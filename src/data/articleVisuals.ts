@@ -10,7 +10,9 @@ export type Visual =
 	| { kind: 'cards'; caption?: string; tone?: 'warn'; items: { icon: IconName; title: string; text?: string }[] }
 	| { kind: 'steps'; caption?: string; tone?: 'warn'; items: { icon: IconName; title: string; text?: string }[] }
 	| { kind: 'compare'; caption?: string; yes: { title: string; items: string[] }; no: { title: string; items: string[] } }
-	| { kind: 'balcony' };
+	| { kind: 'balcony' }
+	| { kind: 'lot' }
+	| { kind: 'bills'; caption?: string; items: { bill: string; name: string; before: string; after: string; who: string; signed: string; tag: string; owners?: boolean }[] };
 
 export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 	'sb-721-balcony-inspection-los-angeles-apartment-owners': {
@@ -188,6 +190,136 @@ export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 					{ icon: 'clipboard', title: 'A CPA' },
 					{ icon: 'key', title: 'A lender' },
 					{ icon: 'home', title: 'A broker who knows the neighborhood' },
+				],
+			},
+		],
+	},
+	'adu-laws-california-apartment-building-owners-2027': {
+		'Four New Laws at a Glance': [
+			{
+				kind: 'bills',
+				caption: 'All four are statewide California laws. Signed in September 2026, expected to take effect January 1, 2027.',
+				items: [
+					{
+						bill: 'SB 1117',
+						name: 'ADU impact fees',
+						before: 'Impact fees on an ADU over 750 SF are set in proportion to the size of the main home.',
+						after: 'On a lot with up to two ADUs, the fee applies only to the area above 750 SF.',
+						who: 'Owners adding ADUs, including on apartment lots',
+						signed: 'Signed Sept. 29, 2026 | Chapter 809',
+						tag: 'Matters to apartment owners',
+						owners: true,
+					},
+					{
+						bill: 'AB 956',
+						name: 'ADUs on single-family lots',
+						before: 'A city must approve one new detached ADU on a single-family lot.',
+						after: 'It must approve two. HOA and deed limits are also blocked on lots zoned to allow single-family homes.',
+						who: 'Single-family and HOA property owners',
+						signed: 'Signed Sept. 29, 2026 | Chapter 791',
+						tag: 'Mostly single-family',
+					},
+					{
+						bill: 'SB 1169',
+						name: 'Subdivision maps last longer',
+						before: 'An approved tentative map expires after 24 months, with up to 24 more by local ordinance.',
+						after: '48 months, with up to 36 more by local ordinance, including maps not expired on Dec. 31, 2026.',
+						who: 'Developers and land owners with approved maps',
+						signed: 'Signed Sept. 20, 2026 | Chapter 423',
+						tag: 'Developers and land',
+					},
+					{
+						bill: 'AB 1621',
+						name: 'Faster permit reviews',
+						before: 'Permit appeals are decided within 60 business days (25 units or fewer) or 90 (26 or more).',
+						after: '30 or 45 business days, and no more than two plan check reviews on a building permit.',
+						who: 'Builders of housing projects waiting on permits',
+						signed: 'Signed Sept. 29, 2026 | Chapter 780',
+						tag: 'Developers and land',
+					},
+				],
+			},
+		],
+		'Key Takeaways': [
+			{
+				kind: 'stats',
+				caption: 'ADUs on an apartment lot at a glance',
+				items: [
+					{ value: '8', label: 'detached ADUs at most, and never more than the existing unit count' },
+					{ value: '25%', label: 'of existing units can be created from non-livable space (at least one)' },
+					{ value: '60 days', label: 'for the city to act on a complete application' },
+					{ value: '750 SF', label: 'ADUs at or under this size pay no impact fees' },
+				],
+			},
+		],
+		'Two Ways to Add Units to an Existing Apartment Building': [
+			{ kind: 'lot' },
+			{
+				kind: 'cards',
+				caption: 'Space that can become ADUs inside the building',
+				items: [
+					{ icon: 'key', title: 'Garages and passageways', text: 'Parts of the building not used as livable space.' },
+					{ icon: 'building', title: 'Basements and attics', text: 'Each new unit has to meet state building standards for dwellings.' },
+					{ icon: 'wrench', title: 'Storage and boiler rooms', text: 'At least one unit, and up to 25 percent of the existing units.' },
+				],
+			},
+		],
+		'Height, Setbacks, and What a City Cannot Require': [
+			{
+				kind: 'compare',
+				caption: 'Minimum rights for detached ADUs',
+				yes: {
+					title: 'A city has to allow',
+					items: ['At least 16 feet of height (18 feet near major transit or on a multistory multifamily lot)', 'Side and rear setbacks of no more than four feet', 'No changes to an existing building with a smaller setback'],
+				},
+				no: {
+					title: 'A city cannot require',
+					items: ['Design standards the statute does not authorize', 'Correction of nonconforming zoning conditions', 'Fire sprinklers in the ADU if the main building has none, or in the existing building because of the ADU'],
+				},
+			},
+		],
+		'How Long Approval Takes': [
+			{
+				kind: 'timeline',
+				caption: 'From application to permit',
+				steps: [
+					{ label: 'Submit a complete application', detail: 'A complete package starts the clock. Missing documents can start it late.' },
+					{ label: 'The city applies objective standards', detail: 'Ministerial review: no discretionary hearing.' },
+					{ label: 'The city acts within 60 days', detail: 'For a lot that already has a single-family or multifamily home.' },
+				],
+			},
+		],
+		'What an ADU Costs in Fees': [
+			{
+				kind: 'cards',
+				caption: 'How the impact fee rules stack up (section 66311.5, as changed by SB 1117 from January 1, 2027)',
+				items: [
+					{ icon: 'check', title: '750 SF or less', text: 'No impact fees. For a junior ADU, 500 SF or less.' },
+					{ icon: 'ruler', title: 'Over 750 SF, up to two ADUs on the lot', text: 'Impact fees only on the area above 750 SF, proportionate to the main dwelling.' },
+					{ icon: 'building', title: 'More than two ADUs on the lot', text: 'The earlier proportionate rule continues for ADUs over 750 SF.' },
+					{ icon: 'doc', title: 'Not impact fees', text: 'Utility connection fees and capacity charges, permits, plan check, and construction.' },
+				],
+			},
+		],
+		'Rent Control and Tenants in Los Angeles': [
+			{
+				kind: 'steps',
+				caption: 'Before you build in a rent-stabilized building',
+				items: [
+					{ icon: 'search', title: 'Get an RSO answer', text: 'Ask the LAHD RSO Determinations Unit about your building and the new unit.' },
+					{ icon: 'key', title: 'Plan for parking and storage', text: 'Removing a service a tenant had from the start of the tenancy requires a rent reduction.' },
+					{ icon: 'doc', title: 'Give written notice', text: 'Any change to the terms of a tenancy needs notice that complies with state law.' },
+				],
+			},
+		],
+		'ADU Potential When You Sell or Buy': [
+			{
+				kind: 'cards',
+				caption: 'How we see ADU potential from the buyer’s side',
+				items: [
+					{ icon: 'check', title: 'Permitted, built, rented', text: 'Priced like other income, with permits, final sign-offs, and rent history behind it.' },
+					{ icon: 'clipboard', title: 'Plans and fee estimate in hand', text: 'Easier to price than an open question.' },
+					{ icon: 'warning', title: 'Potential on paper', text: 'An option the buyer has to verify for zoning, utilities, parking, tenants, cost, and timing.' },
 				],
 			},
 		],

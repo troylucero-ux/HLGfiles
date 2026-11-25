@@ -1517,6 +1517,142 @@ const allPosts: Post[] = [
 		],
 	},
 	{
+		slug: 'adu-laws-california-apartment-building-owners-2027',
+		title: 'ADUs on an Apartment Lot in California: What the Law Allows and What Changes in 2027',
+		seoTitle: 'ADUs on an Apartment Lot in California: 2027 Rules',
+		description:
+			'How many ADUs can an apartment lot add? Conversions up to 25% of units, up to eight detached, the 2027 fee change (SB 1117), and LA rent control.',
+		date: '2026-11-24',
+		sections: [
+			{
+				heading: 'Key Takeaways',
+				paragraphs: [
+					'California law makes it easier to add units to an existing apartment building than many owners realize. A city has to approve the main routes ministerially, which means it checks objective standards instead of holding a discretionary hearing.',
+					'On a lot with an existing multifamily building, a city has to allow at least one accessory dwelling unit (ADU) created from space inside the building that is not livable, and up to 25 percent of the existing units. It also has to allow detached ADUs, up to eight, but not more than the number of units already on the lot.',
+					'Two new laws, SB 1117 and AB 956, were signed on September 29, 2026 and, as non-urgency laws, are expected to take effect January 1, 2027. SB 1117 changes how impact fees are charged on larger ADUs. AB 956 limits HOA and deed restrictions on ADUs and raises the number of detached ADUs a city must approve on a single-family lot from one to two, so it matters less for an apartment owner.',
+					'In the City of Los Angeles, adding an ADU to a rent-stabilized building raises rent control questions, including what happens when a tenant loses a parking space. Ask the Los Angeles Housing Department before you design.',
+					'If you are selling or buying, treat ADU potential as something to verify, not as income, until the unit is permitted and built.',
+				],
+			},
+			{
+				heading: 'Four New Laws at a Glance',
+				paragraphs: [
+					'Here is each bill in plain terms. SB 1117 and AB 956 touch ADUs, which this article covers. The other two are mainly for developers and land owners: SB 1169 keeps an approved subdivision map alive longer, and AB 1621 limits building-permit review rounds and speeds up appeals on housing projects.',
+				],
+			},
+			{
+				heading: 'What Changes on January 1, 2027',
+				paragraphs: [
+					'All four laws below amend California state law, so they apply statewide, not only in Los Angeles County. One part of this article is local: the rent control section further down covers the City of Los Angeles.',
+					'The Governor signed all four in September 2026: SB 1169 on September 20 and SB 1117, AB 956, and AB 1621 on September 29. They are non-urgency bills. Under the California Constitution, non-urgency statutes generally take effect on the January 1 after they are enacted, which here would be January 1, 2027. Confirm the effective date before you rely on it.',
+				],
+			},
+			{
+				heading: 'SB 1117: Lower Impact Fees on Some ADUs',
+				paragraphs: [
+					'SB 1117 amends [Government Code section 66311.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66311.5), which limits the fees a city or utility can charge for an ADU. Existing law already bars impact fees on an ADU of 750 square feet or less, and on a junior ADU of 500 square feet or less. For a larger ADU, impact fees have to be proportionate to the size of the main dwelling. SB 1117 adds a rule for lots with up to two ADUs: the fee on an ADU over 750 square feet is charged only on the area above 750 square feet. On a lot with more than two ADUs, the proportionate rule stays as it was, without that excess-only calculation. That detail matters to apartment owners, because a multifamily lot can have many ADUs.',
+					'The law keeps connection fees and capacity charges for water and sewer separate from impact fees. An ADU is generally not treated as a new residential use for those charges unless it is built together with a new single-family home.',
+				],
+			},
+			{
+				heading: 'AB 956: Two Detached ADUs on Single-Family Lots',
+				paragraphs: [
+					'AB 956 does two things. First, it amends Civil Code sections 714.3 and 4751, which make HOA rules and recorded restrictions void if they effectively prohibit or unreasonably restrict an ADU or junior ADU. It changes the lot test from a lot “zoned for single-family residential use” to a lot “zoned to allow single-family residential use.” Second, it amends the ministerial approval rule in section 66323 so that, on a lot with a proposed or existing single-family dwelling, a city has to approve two detached new-construction ADUs instead of one. A city does not have to approve a junior ADU on a lot where two detached ADUs have been built. Both changes mainly affect single-family and HOA properties, not a typical single-owner apartment building.',
+				],
+			},
+			{
+				heading: 'SB 1169: Subdivision Maps Last Longer',
+				paragraphs: [
+					'This one is mainly for developers and land owners. Under existing law, an approved or conditionally approved tentative subdivision map generally expires after 24 months, and a local ordinance can allow up to 24 more. SB 1169 changes those periods to 48 months and up to 36 more, with exceptions provided in the statute, and applies them to any approved or conditionally approved tentative map that has not expired as of December 31, 2026.',
+					'The statute also has separate extension rules, including one tied to large off-site public improvement costs. If you own or are buying land with an approved map, check its expiration date with the planning department or a land use attorney.',
+				],
+			},
+			{
+				heading: 'AB 1621: Faster Building Permit Reviews',
+				paragraphs: [
+					'This one is mainly for builders. It covers postentitlement phase permits, as the statute defines them, for housing development projects. An agency may not require or request more than two plan check and specification reviews for a building permit application as part of that review. It may deny an application that still does not meet the permit standards after two reviews, and the applicant may ask to submit again.',
+					'AB 1621 also shortens the time to decide an appeal to 30 business days for projects of 25 units or fewer and 45 business days for projects of 26 units or more, down from 60 and 90. It lets an applicant ask a court to compel approval if an appeal is denied or not decided in time, and it makes violations of these permit rules violations of the Housing Accountability Act.',
+				],
+			},
+			{
+				heading: 'Two Ways to Add Units to an Existing Apartment Building',
+				paragraphs: [
+					'Convert space inside the building. Under [Government Code section 66323](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66323), a city has to ministerially approve ADUs created from parts of an existing multifamily building that are not used as livable space, such as storage rooms, boiler rooms, passageways, attics, basements, and garages, as long as each unit meets state building standards for dwellings. The city has to allow at least one, and up to 25 percent of the existing units. In a 16-unit building, that is up to four.',
+					'Build detached units. The same section lets an owner add ADUs that are detached from a building that already exists on the lot. The limit is eight, and never more than the number of units already there, so a four-unit building can add up to four and a twelve-unit building up to eight. On a lot with a multifamily building that is only proposed, the limit is two.',
+					'The two routes can be combined. The statute says a city must approve any of these units “or any combination” of them. If an existing building has less than a four-foot side or rear setback, the city cannot require the owner to change the existing building as a condition of approving a detached ADU.',
+				],
+			},
+			{
+				heading: 'Height, Setbacks, and What a City Cannot Require',
+				paragraphs: [
+					'For detached ADUs, a city cannot enforce a height limit below 16 feet. The minimum rises to 18 feet within one-half mile walking distance of a major transit stop or high-quality transit corridor, and to 18 feet on a lot with an existing or proposed multistory multifamily building ([section 66321](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66321)). Rear and side setbacks can be no more than four feet. These are minimums; a city may allow more.',
+					'Under section 66323, a city also cannot impose objective development or design standards beyond those the section authorizes, cannot require the owner to correct nonconforming zoning conditions as a condition of approval, and cannot require fire sprinklers in an ADU if sprinklers are not required for the main building. Building an ADU also cannot trigger a requirement to install fire sprinklers in the existing multifamily building.',
+					'Los Angeles has its own ADU ordinance and permit process through the Department of Building and Safety and City Planning, but it has to work within these state minimums. Confirm the current local requirements with the city before you hire a designer.',
+					'Rental term. For ADUs created under section 66323, the city must require that a rental be for a term longer than 30 days, so these units cannot be used as short-term rentals.',
+				],
+			},
+			{
+				heading: 'How Long Approval Takes',
+				paragraphs: [
+					'When the lot already has a single-family or multifamily home, [section 66317](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66317) requires the city to act on a complete ADU application within 60 days. Because approval is ministerial, the city applies its objective standards to your plans and does not hold a discretionary hearing. A different timing rule applies when the ADU application is submitted together with a permit for a new dwelling.',
+					'Sixty days runs from a complete application, so incomplete drawings or missing documents can start the clock late. In our view, the best way to protect your schedule is to have an architect or engineer who knows the local checklist prepare the submission.',
+				],
+			},
+			{
+				heading: 'What an ADU Costs in Fees',
+				paragraphs: [
+					'The fee rules in section 66311.5 work in layers. An ADU of 750 square feet or less pays no impact fees. For a larger ADU, impact fees are limited as described above, and SB 1117 narrows the charge to the area over 750 square feet when the lot has up to two ADUs. Impact fees are not the only costs: utility connection fees, permits, plan check, design, and construction are separate, and the statute’s impact fee definition leaves connection fees and capacity charges out.',
+					'On a multifamily lot, plan for the case where you add more than two ADUs. The new excess-only calculation is written for lots with up to two, so ask the city and your utilities for a written fee estimate that matches the number of units you intend to build.',
+				],
+			},
+			{
+				heading: 'Rent Control and Tenants in Los Angeles',
+				paragraphs: [
+					'This section covers the City of Los Angeles only. Unincorporated Los Angeles County and cities such as Santa Monica and West Hollywood have their own rent rules.',
+					'The Rent Stabilization Ordinance (RSO) generally covers rental units in the City of Los Angeles that were built on or before October 1, 1978, according to the Los Angeles Housing Department (LAHD). Whether a new ADU on an apartment lot falls under the RSO depends on the existing building and how the ADU is created. LAHD’s ADU guidance works through examples for single-family homes: for instance, an ADU completely detached from a pre-1978 single-family home is generally not subject to the RSO, and an ADU converted from non-habitable space is generally subject to the Just Cause Ordinance instead. LAHD’s examples on that page are for single-family homes, so an owner of a multi-unit building should get an answer from the RSO Determinations Unit at (213) 928-9097 before designing.',
+					'The Just Cause Ordinance (JCO) regulates evictions and requires registration but does not regulate rent increases, according to LAHD. A unit that is not under the RSO may still carry those obligations.',
+					'Tenants’ parking and storage matter more than most owners expect. LAHD says the RSO requires a reduction in rent when a housing service provided at the start of a tenancy is removed, and that a loss of parking or storage may be calculated using the reasonable replacement cost. An owner who converts a garage or parking space for an ADU without reducing rent may be treated as raising rent in violation of the RSO. Any change to the terms of a tenancy needs written notice that complies with state law. Our guide to the [City’s 2026 RSO changes](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) covers the current rent limits.',
+				],
+			},
+			{
+				heading: 'ADU Potential When You Sell or Buy',
+				paragraphs: [
+					'ADU potential can be a real selling point, but it is worth less to a buyer until it is proven. In our view, a buyer prices a unit that is permitted, built, and rented like other income, while ADU potential that exists only on paper is an option the buyer has to verify for zoning, utilities, parking, tenants, cost, and timing. That is why listings that mention possible ADUs, such as our [15835-15837 Saticoy St listing in Van Nuys](/listings/15835-15837-saticoy-st-los-angeles-ca-91406/), say that the buyer should verify.',
+					'If you are selling, the most useful things you can show are approved plans or permits, a written fee estimate, and an RSO status answer from LAHD. An owner who builds before selling should expect buyers to ask for permits, final inspection sign-offs, and rent history on the new units.',
+					'If you are buying, add ADU questions to your due diligence. Ask whether any unit was added without permits, because an unpermitted unit can bring orders to correct or remove it, and read the permit history. Our [due diligence checklist for buyers](/insights/la-apartment-building-due-diligence-checklist-for-buyers/) explains how to check the unit count, and our guide to [how buyers value an apartment building](/insights/how-to-value-an-apartment-building-in-los-angeles/) shows how income, risk, and deferred work come off the price.',
+				],
+			},
+			{
+				heading: 'Before You Plan an ADU on an Apartment Lot',
+				paragraphs: [
+					'Count the existing units, because they set the caps for both conversions and detached units. Identify garages, storage rooms, basements, attics, and boiler rooms that are not livable space and could be converted. Check the zoning and whether the lot is in a residential or mixed-use zone.',
+					'Find out whether the building is covered by the RSO, and plan for tenants who will lose parking or storage. Ask the city and your utilities for written fee estimates. Then hire a licensed architect or engineer to confirm that each unit can meet state building standards for dwellings.',
+				],
+			},
+			{
+				heading: 'Talk With Us',
+				paragraphs: [
+					'If you are thinking about selling a building with ADU potential, or about buying one, we can help you decide whether to build before you sell or sell as is, and how to price either way. Start with a free, confidential [Broker Opinion of Value](/contact/?intent=bov). Not sure who to hire? Our guide to [how to choose a multifamily broker](/insights/how-to-choose-a-multifamily-broker-in-los-angeles/) explains what to look for.',
+					'This article is general information, not legal, tax, or engineering advice. The law and Los Angeles’ procedures can change, so please confirm the details with the city, a licensed design professional, and your attorney.',
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[California Government Code section 66323 (multifamily and single-family ADU approvals)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66323)',
+					'[California Government Code section 66311.5 (ADU fees)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66311.5)',
+					'[California Government Code section 66317 (ADU approval timing)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66317)',
+					'[California Government Code section 66321 (ADU height and setback minimums)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=66321)',
+					'[SB 1117 (2025-2026), Accessory dwelling units and junior accessory dwelling units](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1117)',
+					'[AB 956 (2025-2026), Accessory dwelling units and junior accessory dwelling units](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB956)',
+					'[SB 1169 (2025-2026), Subdivision Map Act: tentative maps: expiration dates](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260SB1169)',
+					'[AB 1621 (2025-2026), Planning and Zoning Law: postentitlement phase permits: Housing Accountability Act](https://leginfo.legislature.ca.gov/faces/billNavClient.xhtml?bill_id=202520260AB1621)',
+					'[Los Angeles Housing Department: Accessory Dwelling Units (ADU) guidance for rental property owners](https://housing.lacity.gov/rental-property-owners/accessory-dwelling-unit)',
+				],
+			},
+		],
+	},
+	{
 		slug: 'sb-721-balcony-inspection-los-angeles-apartment-owners',
 		title: 'SB 721 Balcony Inspections in Los Angeles: What Apartment Owners Must Do Now',
 		seoTitle: 'SB 721 Los Angeles: Missed the Deadline? Inspection Guide',
@@ -2477,6 +2613,7 @@ export const relatedPostSlugs: Record<string, string[]> = {
 	'la-apartment-market-update-q3-2026': ['la-apartment-market-report-october-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026', 'how-to-value-an-apartment-building-in-los-angeles'],
 	'la-apartment-market-report-october-2026': ['la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026', 'should-i-sell-my-la-apartment-building'],
 	'inherited-apartment-building-los-angeles-what-to-do': ['capital-gains-depreciation-recapture-selling-la-apartment-building', 'broker-opinion-of-value-vs-appraisal-apartment-building', 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles', 'sb-721-balcony-inspection-los-angeles-apartment-owners'],
+	'adu-laws-california-apartment-building-owners-2027': ['how-to-value-an-apartment-building-in-los-angeles', 'la-apartment-building-due-diligence-checklist-for-buyers', 'la-rso-rent-increase-rules-2026-apartment-owners'],
 	'sb-721-balcony-inspection-los-angeles-apartment-owners': ['how-to-value-an-apartment-building-in-los-angeles', 'how-to-sell-an-apartment-building-in-los-angeles-step-by-step', 'selling-la-apartment-building-with-tenants-rent-control'],
 	'air-conditioning-law-los-angeles-apartment-owners-electrical-panel': ['sb-721-balcony-inspection-los-angeles-apartment-owners', 'how-to-value-an-apartment-building-in-los-angeles', 'selling-la-apartment-building-with-tenants-rent-control'],
 	'measure-ula-hold-or-sell-la-apartment-building': ['measure-ula-2026-thresholds-selling-la-apartment-building', 'capital-gains-depreciation-recapture-selling-la-apartment-building', 'should-i-sell-my-la-apartment-building'],
@@ -3047,6 +3184,32 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		{
 			q: 'How do I sell an inherited apartment building quickly?',
 			a: 'The legal side sets the pace more than the market. A trust sale can move once the trustee is ready, and a probate sale needs the court’s authority first. After that, a typical Los Angeles apartment sale takes 60 to 90 days from listing to closing. We can prepare the pricing and buyer list while the paperwork finishes. A quiet sale to a limited group of buyers is also an option, and our article on [selling off-market vs. listing openly](/insights/selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles/) explains the tradeoffs.',
+		},
+	],
+	'adu-laws-california-apartment-building-owners-2027': [
+		{
+			q: 'How many ADUs can I add to an apartment building in California?',
+			a: 'On a lot with an existing multifamily building, a city has to allow up to eight detached ADUs, but not more than the number of units already on the lot. It also has to allow at least one ADU inside the building, and up to 25 percent of the existing units, if the space is not currently livable, such as a storage room, boiler room, attic, basement, or garage. The two routes can be combined.',
+		},
+		{
+			q: 'Can I convert a garage or storage room in my apartment building into an ADU?',
+			a: 'Yes, in most cases. California law requires cities to ministerially approve ADUs created from portions of an existing multifamily building that are not used as livable space, including storage rooms, boiler rooms, passageways, attics, basements, and garages, if each unit meets state building standards for dwellings. In a Los Angeles building covered by the RSO, LAHD says a tenant who loses a parking space or storage they had from the start of the tenancy is owed a rent reduction.',
+		},
+		{
+			q: 'What does SB 1117 change for ADU fees?',
+			a: 'Starting January 1, 2027, on a lot with up to two ADUs, impact fees on an ADU larger than 750 square feet are charged only on the area above 750 square feet. An ADU of 750 square feet or less already pays no impact fees. For lots with more than two ADUs, the earlier proportionate rule continues without the excess-only calculation. Connection fees and capacity charges are separate.',
+		},
+		{
+			q: 'How long does a city have to approve an ADU permit?',
+			a: 'When the lot already has a single-family or multifamily home, the city has to act on a complete application within 60 days. Approval is ministerial, so the city applies objective standards and does not hold a discretionary hearing. Different timing applies when the ADU is submitted with a permit for a new dwelling.',
+		},
+		{
+			q: 'Does a new ADU in Los Angeles fall under rent control?',
+			a: 'It depends on the existing building and how the ADU is created. LAHD says the RSO generally covers units built on or before October 1, 1978, and its ADU guidance gives examples for single-family homes. For an apartment building, ask the LAHD RSO Determinations Unit at (213) 928-9097 before you design. A unit that is not under the RSO may still be covered by the Just Cause Ordinance, which regulates evictions but not rent increases.',
+		},
+		{
+			q: 'Does ADU potential add value when I sell an apartment building?',
+			a: 'It can help, but buyers usually pay less for potential than for income they can see. A permitted, built, and rented unit is priced like other income. Potential on paper is an option the buyer has to verify for zoning, utilities, parking, tenants, cost, and timing. Approved plans, a fee estimate, and an RSO status answer make the potential easier to price. Our [guide to how buyers value an apartment building](/insights/how-to-value-an-apartment-building-in-los-angeles/) explains how risk and deferred work come off the price.',
 		},
 	],
 	'sb-721-balcony-inspection-los-angeles-apartment-owners': [

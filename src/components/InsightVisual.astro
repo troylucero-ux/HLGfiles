@@ -162,6 +162,87 @@ const ICON: Record<IconName, string> = {
 	)
 }
 
+{
+	visual.kind === 'lot' && (
+		<figure class="av av-lot">
+			<figcaption>The two ways to add units on a lot with an existing apartment building</figcaption>
+			<svg viewBox="0 0 680 330" role="img" aria-labelledby="av-lot-title av-lot-desc">
+				<title id="av-lot-title">Plan view of an apartment lot showing converted interior space and detached ADUs</title>
+				<desc id="av-lot-desc">An apartment building sits in the middle of a lot. Garages, basement, and storage inside the building can be converted to ADUs. Detached ADUs can be built behind the building, with rear and side setbacks of no more than four feet.</desc>
+				<rect x="20" y="16" width="640" height="270" fill="#f4efe2" stroke="#8a97a6" stroke-width="2" stroke-dasharray="8 6" />
+				<rect x="20" y="286" width="640" height="34" fill="#d8d3c4" />
+				<text x="340" y="308" text-anchor="middle" class="av-lot__t">Street</text>
+				<text x="30" y="34" class="av-lot__t av-lot__t--s">Rear of lot</text>
+				<text x="312" y="50" text-anchor="middle" class="av-lot__t av-lot__t--b">Detached ADUs</text>
+				<rect x="130" y="60" width="76" height="48" fill="#b6944a" stroke="#0c2e50" />
+				<rect x="226" y="60" width="76" height="48" fill="#b6944a" stroke="#0c2e50" />
+				<rect x="322" y="60" width="76" height="48" fill="#b6944a" stroke="#0c2e50" />
+				<rect x="418" y="60" width="76" height="48" fill="#b6944a" stroke="#0c2e50" />
+				<text x="168" y="88" text-anchor="middle" class="av-lot__t">ADU</text>
+				<text x="264" y="88" text-anchor="middle" class="av-lot__t">ADU</text>
+				<text x="360" y="88" text-anchor="middle" class="av-lot__t">ADU</text>
+				<text x="456" y="88" text-anchor="middle" class="av-lot__t">ADU</text>
+				<text x="506" y="76" class="av-lot__t">Up to eight, never more</text>
+				<text x="506" y="92" class="av-lot__t">than the existing units.</text>
+				<text x="506" y="108" class="av-lot__t">Setbacks: 4 ft or less.</text>
+				<rect x="90" y="134" width="420" height="112" fill="#efe9d8" stroke="#0c2e50" stroke-width="2" />
+				<text x="300" y="156" text-anchor="middle" class="av-lot__t av-lot__t--b">Existing apartment building</text>
+				<rect x="104" y="176" width="86" height="58" fill="#b6944a" stroke="#0c2e50" />
+				<text x="147" y="202" text-anchor="middle" class="av-lot__t">Garage</text>
+				<rect x="204" y="176" width="86" height="58" fill="#b6944a" stroke="#0c2e50" />
+				<text x="247" y="202" text-anchor="middle" class="av-lot__t">Basement</text>
+				<rect x="304" y="176" width="86" height="58" fill="#b6944a" stroke="#0c2e50" />
+				<text x="347" y="202" text-anchor="middle" class="av-lot__t">Storage</text>
+				<rect x="404" y="176" width="92" height="58" fill="#cfe0ef" stroke="#0c2e50" />
+				<text x="450" y="202" text-anchor="middle" class="av-lot__t">Units</text>
+				<text x="524" y="182" class="av-lot__t">Gold spaces inside:</text>
+				<text x="524" y="198" class="av-lot__t">at least one ADU, up</text>
+				<text x="524" y="214" class="av-lot__t">to 25% of the units</text>
+			</svg>
+			<p class="av-lot__note">A simple illustration, not a site plan. Gold shows space that can become ADUs.</p>
+		</figure>
+	)
+}
+
+{
+	visual.kind === 'bills' && (
+		<figure class="av av-bills">
+			{visual.caption && <figcaption>{visual.caption}</figcaption>}
+			<ul role="list">
+				{visual.items.map((b) => (
+					<li class={b.owners ? 'is-owners' : ''}>
+						<div class="av-bills__head">
+							<strong>{b.bill}</strong>
+							<span>{b.name}</span>
+						</div>
+						<div class="av-bills__body">
+							<p class="av-bills__tag">{b.tag}</p>
+							<div class="av-bills__was">
+								<em>Before</em>
+								<p>{b.before}</p>
+							</div>
+							<div class="av-bills__arrow" aria-hidden="true">
+								<svg viewBox="0 0 24 24">
+									<path d="M12 4v15M6 13l6 6 6-6" />
+								</svg>
+							</div>
+							<div class="av-bills__now">
+								<em>New</em>
+								<p>{b.after}</p>
+							</div>
+							<p class="av-bills__who">
+								<b>Who it affects:</b> {b.who}
+							</p>
+							<p class="av-bills__signed">{b.signed}</p>
+							<a class="av-bills__more" href={`#${b.bill.toLowerCase().replace(' ', '-')}`}>Read about {b.bill}</a>
+						</div>
+					</li>
+				))}
+			</ul>
+		</figure>
+	)
+}
+
 <style>
 	.av {
 		margin: 1.75rem 0 2rem;
@@ -402,6 +483,163 @@ const ICON: Record<IconName, string> = {
 		border-radius: 50%;
 		background: currentColor;
 		opacity: 0.5;
+	}
+
+	/* Bill rundown cards */
+	.av-bills ul {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 0.9rem;
+		align-items: stretch;
+	}
+
+	.av-bills li {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--border);
+		background: var(--paper);
+	}
+
+	.av-bills__head {
+		background: #5b6b7d;
+		color: #fff;
+		padding: 0.7rem 0.9rem;
+	}
+
+	.av-bills li.is-owners .av-bills__head {
+		background: var(--navy-dark);
+	}
+
+	.av-bills__head strong {
+		display: block;
+		font-family: var(--font-serif);
+		font-size: 1.5rem;
+		line-height: 1.1;
+	}
+
+	.av-bills__head span {
+		font-size: 0.9rem;
+	}
+
+	.av-bills__body {
+		display: flex;
+		flex-direction: column;
+		flex: 1;
+		padding: 0.8rem 0.9rem 0.9rem;
+	}
+
+	.av-bills p {
+		margin: 0;
+	}
+
+	.av-bills .av-bills__tag {
+		align-self: flex-start;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		background: #e8e4d8;
+		color: #444441;
+		padding: 0.2rem 0.55rem;
+		margin-bottom: 0.7rem;
+	}
+
+	.av-bills li.is-owners .av-bills__tag {
+		background: var(--gold);
+		color: var(--navy-dark);
+	}
+
+	.av-bills em {
+		display: block;
+		font-style: normal;
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		margin-bottom: 0.2rem;
+	}
+
+	.av-bills__was,
+	.av-bills__now {
+		padding: 0.55rem 0.7rem;
+		font-size: 0.9rem;
+		line-height: 1.45;
+	}
+
+	.av-bills__was {
+		background: #fff;
+		border: 1px solid var(--border);
+		color: #5b6b7d;
+	}
+
+	.av-bills__now {
+		background: #eef6e6;
+		border: 1px solid #b9d79a;
+		color: #17340a;
+		font-weight: 600;
+	}
+
+	.av-bills__arrow {
+		display: flex;
+		justify-content: center;
+		padding: 0.15rem 0;
+	}
+
+	.av-bills__arrow svg {
+		width: 1.2rem;
+		height: 1.2rem;
+		fill: none;
+		stroke: var(--gold);
+		stroke-width: 2.4;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.av-bills .av-bills__who {
+		margin-top: 0.75rem;
+		font-size: 0.85rem;
+		line-height: 1.45;
+	}
+
+	.av-bills .av-bills__signed {
+		margin-top: auto;
+		padding-top: 0.6rem;
+		font-size: 0.75rem;
+		color: var(--ink-light);
+	}
+
+	.av-bills__more {
+		margin-top: 0.5rem;
+		font-size: 0.85rem;
+		font-weight: 700;
+	}
+
+	/* Lot plan diagram */
+	.av-lot svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.av-lot__t {
+		font-family: var(--font-sans);
+		font-size: 12.5px;
+		fill: #0c2e50;
+	}
+
+	.av-lot__t--b {
+		font-weight: 700;
+	}
+
+	.av-lot__t--s {
+		fill: #5b6b7d;
+		font-size: 11px;
+	}
+
+	.av-lot__note {
+		margin: 0.75rem 0 0;
+		font-size: 0.8rem;
+		color: var(--ink-light);
 	}
 
 	/* Balcony diagram */
