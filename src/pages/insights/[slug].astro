@@ -54,6 +54,10 @@ const dateFormatted = formatQuarter(post.date);
 const updatedFormatted = post.updated ? new Date(`${post.updated}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 const visuals = articleVisuals[post.slug] ?? {};
 
+// Anchor ids and the "In this article" list, for long articles that set toc.
+const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const tocItems = post.toc ? post.sections.filter((s) => s.heading !== 'Key Takeaways' && s.heading !== 'Sources') : [];
+
 // Headings written as "SB 1117: ..." or "AB 956: ..." are shown as a banner with the bill number, so readers can see where each bill starts.
 const billHeading = (heading: string) => {
 	const m = heading.match(/^((?:SB|AB) \d+): (.+)$/);
@@ -95,7 +99,21 @@ const articleSchema = {
 			{esSlug && <LanguageSwitch to="es" href={`/es/insights/${esSlug}/`} />}
 			{post.image && <img class="post-detail__image" src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="eager" />}
 
-			<div class="post-detail__body">
+			{tocItems.length > 0 && (
+					<nav class="post-toc" aria-label="In this article">
+						<details>
+							<summary>In this article</summary>
+							<ul role="list">
+								{tocItems.map((s) => (
+									<li><a href={`#${anchor(s.heading)}`}>{s.heading}</a></li>
+								))}
+								{faqs.length > 0 && <li><a href="#article-faqs">Frequently asked questions</a></li>}
+							</ul>
+						</details>
+					</nav>
+				)}
+
+				<div class="post-detail__body">
 				{
 					post.sections.map((s) => (
 						<>
@@ -105,7 +123,7 @@ const articleSchema = {
 										<span class="bill-heading__title">{billHeading(s.heading)!.title}</span>
 									</h2>
 								) : (
-									<h2>{s.heading}</h2>
+									<h2 id={post.toc ? anchor(s.heading) : undefined} class={post.toc ? 'has-anchor' : undefined}>{s.heading}</h2>
 								)}
 							{s.paragraphs.map((p) => (
 								<p>{toParts(p).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
@@ -127,7 +145,7 @@ const articleSchema = {
 				}
 			</div>
 
-				{faqs.length > 0 && <ArticleFaq faqs={faqs} />}
+				{faqs.length > 0 && <div id="article-faqs" class="has-anchor"><ArticleFaq faqs={faqs} /></div>}
 
 			{
 				related.length > 0 && (
@@ -219,6 +237,34 @@ const articleSchema = {
 		padding: 0.75rem 1rem;
 		color: var(--navy-dark);
 		font-size: 1.25rem;
+	}
+
+	.post-toc {
+		margin: 1.5rem 0 0;
+		border: 1px solid var(--border);
+		background: var(--navy-tint);
+	}
+
+	.post-toc summary {
+		padding: 0.8rem 1rem;
+		font-weight: 700;
+		color: var(--navy-dark);
+		cursor: pointer;
+	}
+
+	.post-toc ul {
+		list-style: none;
+		margin: 0;
+		padding: 0 1rem 0.8rem;
+	}
+
+	.post-toc li {
+		margin: 0.4rem 0;
+		line-height: 1.4;
+	}
+
+	.has-anchor {
+		scroll-margin-top: 6rem;
 	}
 
 	.post-detail__body h2 {

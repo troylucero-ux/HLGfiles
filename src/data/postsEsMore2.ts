@@ -25,7 +25,7 @@ export const postsEsMore2: PostEs[] = [
 				paragraphs: [
 					'La Ciudad de Los Ángeles aprobó en diciembre de 2025 una ordenanza que reduce cuánto puede subir la renta cada año en los edificios cubiertos por la Ordenanza de Estabilización de Rentas (RSO).',
 					'Según el Departamento de Vivienda de Los Ángeles (LAHD), desde el 2 de febrero de 2026 un propietario ya no puede incluir ningún porcentaje adicional por servicios en un aumento anual.',
-					'El aumento anual publicado por la Ciudad para las unidades RSO es de 3%, y una página de una oficina del Concejo indica que se mantiene en 3% hasta el 30 de junio de 2027. La ordenanza también describe una fórmula nueva, que se explica más abajo, así que confirme la cifra vigente y cómo aplica con el Departamento de Vivienda antes de enviar un aviso.',
+					'Según el boletín del Departamento de Vivienda de Los Ángeles (LAHD), el aumento anual permitido para las unidades RSO es de 3% del 1 de julio de 2026 al 30 de junio de 2027. También fue de 3% del 1 de julio de 2025 al 30 de junio de 2026. El boletín indica que el aumento anual no es acumulativo ni retroactivo, así que un aumento que no se aplicó un año no se puede sumar después.',
 					'Esto es independiente del límite estatal de la AB 1482, que aplica a edificios más nuevos y es de 8.7% para los aumentos que entren en vigor a partir del 1 de agosto de 2026.',
 				],
 			},
@@ -48,7 +48,7 @@ export const postsEsMore2: PostEs[] = [
 			{
 				heading: 'Cuánto puede cobrar ahora',
 				paragraphs: [
-					'La calculadora de aumentos de renta de la RSO del Departamento de Vivienda usa 3%, y una página de una oficina del Concejo Municipal, actualizada por última vez en marzo de 2026, indica que el aumento anual de la RSO se mantiene en 3% del 1 de julio de 2025 al 30 de junio de 2027. El anuncio del propio Departamento de Vivienda en la página de su calculadora todavía describe el período anterior, así que verifíquelo antes de apoyarse en una cifra.',
+					'El aumento de 3% para el período del 1 de julio de 2026 al 30 de junio de 2027 se puede aplicar una vez cada 12 meses. LAHD señala que la cifra aplica a menos que el Concejo Municipal la cambie.',
 					'Algunos puntos prácticos. La ley estatal exige un aviso por escrito con 30 días de anticipación para aumentos de renta de menos de 10%. Las cuotas de la RSO y del Programa Sistemático de Cumplimiento del Código de la Ciudad solo se pueden trasladar a los inquilinos después de que usted registre la unidad y dé un aviso por escrito. La página de la calculadora indica los montos actuales de traslado: $1.61 y $2.83 al mes.',
 				],
 			},
@@ -80,7 +80,7 @@ export const postsEsMore2: PostEs[] = [
 				heading: 'Fuentes',
 				paragraphs: [
 					'[Departamento de Vivienda de Los Ángeles: Calculadora de aumentos de renta de la RSO](https://housing.lacity.gov/rso-rent-increase-calculator) (en inglés)',
-					'[Concejal Nithya Raman, Distrito 4: Derechos y protecciones de los inquilinos](https://cd4.lacity.gov/initiative/renters-rights/) (en inglés)',
+					'[Departamento de Vivienda de Los Ángeles: Boletín sobre aumentos de renta permitidos](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf) (en inglés)',
 					'[Apartment Association of Greater Los Angeles: Cambio de la fórmula de la RSO de L.A.](https://members.aagla.org/news/la-rso-formula-change-we-address-the-1-adders-for-utilities) (en inglés)',
 				],
 			},
@@ -88,7 +88,7 @@ export const postsEsMore2: PostEs[] = [
 		faqs: [
 			{
 				q: '¿Cuánto puedo subir la renta en un edificio RSO de Los Ángeles en 2026?',
-				a: 'El aumento anual publicado por la Ciudad para las unidades RSO es de 3%, y una página de una oficina del Concejo indica que se mantiene en 3% hasta el 30 de junio de 2027. La ordenanza también describe una fórmula nueva, así que confirme la cifra vigente con el Departamento de Vivienda antes de enviar un aviso.',
+				a: 'El aumento anual permitido para las unidades RSO es de 3% del 1 de julio de 2026 al 30 de junio de 2027, según el boletín del Departamento de Vivienda de Los Ángeles. No es acumulativo ni retroactivo, y se puede aplicar una vez cada 12 meses.',
 			},
 			{
 				q: '¿Qué cambió en la ordenanza de estabilización de rentas de Los Ángeles?',

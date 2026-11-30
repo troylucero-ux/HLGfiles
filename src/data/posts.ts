@@ -32,6 +32,8 @@ export type Post = {
 	description: string; // also used as the meta description, so keep it to ~155 characters
 	date: string; // ISO date
 updated?: string; // ISO date of the last substantive update; shown under the title and sent to Google as dateModified
+	// Shows a linked "In this article" list under the header image.
+	toc?: boolean;
 	image?: { src: string; alt: string; width: number; height: number }; // optional graphic shown under the date and used for social sharing
 	sections: { heading: string; paragraphs: string[] }[];
 };
@@ -163,6 +165,7 @@ const allPosts: Post[] = [
 					'Look for a specialist in apartment buildings, with closed sales you can verify, recent experience in your neighborhood, and a clear plan for finding buyers.',
 					'Be careful with the broker who offers the highest price. A pricing opinion is only useful if it is backed by comparable sales and a realistic net-proceeds estimate.',
 					'Ask for references and check the broker’s license before you sign anything.',
+					'Own a rent-stabilized building? See what to ask a [broker to sell a rent-controlled apartment building](/insights/selling-la-apartment-building-with-tenants-rent-control/).',
 				],
 			},
 			{
@@ -423,11 +426,13 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'selling-la-apartment-building-with-tenants-rent-control',
-		title: 'Selling an LA Apartment Building With Tenants Under Rent Control',
-		seoTitle: 'Selling a Rent-Controlled Apartment Building in Los Angeles',
+		title: 'Selling a Rent-Controlled Apartment Building in Los Angeles: Brokers, Price and Tenants',
+		seoTitle: 'Broker to Sell Your Rent-Controlled Apartment Building in LA',
 		description:
-			'Selling a rent-controlled apartment building in Los Angeles? How rent control and long-term tenants affect your price, your buyers, and your timeline.',
+			'Selling a rent-controlled apartment building in LA? How to choose a broker, how buyers price below-market rents, and the tenant rules to follow.',
 		date: '2026-10-15',
+		updated: '2026-11-30',
+		toc: true,
 		image: {
 			src: '/images/insights/selling-with-rent-controlled-tenants.webp',
 			alt: "Graphic: yes, you can sell an apartment building with rent-controlled tenants. Leases carry over, rent control still applies, and buyers price in the rent gap.",
@@ -436,60 +441,97 @@ const allPosts: Post[] = [
 		},
 		sections: [
 			{
-				heading: 'Can You Sell a Building With Tenants in It?',
+				heading: 'Key Takeaways',
 				paragraphs: [
-					'Yes. Most apartment buildings in Los Angeles sell with tenants in place, and many buyers specifically look for occupied buildings with stable income. A sale does not by itself end anyone’s tenancy. The leases and the rent rules that apply to the building stay with the building, so the new owner steps into the owner’s position.',
-					'That is also why rent control matters so much to value. A buyer is not paying for what the building could earn at today’s market rents. They are paying for what it earns under the rules that apply to your tenants.',
+					'You can sell a rent-controlled apartment building in Los Angeles with your tenants in place. A sale does not by itself end anyone’s tenancy, and the new owner steps into your position.',
+					'For units covered by the City’s Rent Stabilization Ordinance (RSO), the Los Angeles Housing Department says a landlord cannot evict a tenant in order to sell the property, unless the property is owned by the federal government.',
+					'Buyers price the building mainly on the rents in place. Below-market rents count as upside, but only partly, because the rent can usually be reset only after certain kinds of vacancies.',
+					'Choose a broker who can show recent work with rent-stabilized buildings, explain your rent roll to buyers, and plan tenant access the right way.',
+					'Want a price for your building? Request a free [Broker Opinion of Value](/contact/?intent=bov).',
+				],
+			},
+			{
+				heading: 'How to Choose a Broker to Sell Your Rent-Controlled Apartment Building',
+				paragraphs: [
+					'A rent-controlled building is priced on details a general agent may not work with often: each unit’s rent, how far it sits below market, how long each tenant has lived there, and what the City’s rules allow next.',
+					'Ask for addresses, not just a pitch. A broker should be able to point to buildings they have actually sold, explain who bought them, and say what made those deals harder or easier. You can look through our [closed sales](/closed-sales/) and [case studies](/case-studies/).',
+					'Be careful with the highest suggested price. A price that assumes market rents on occupied, rent-stabilized units can sit on the market, and buyers will recalculate it from the rent roll anyway.',
+					'Our team, [Josh Kaplan](/josh-kaplan/) and [Troy Lucero](/troy-lucero/), represents apartment owners across Los Angeles, including owners of occupied, rent-stabilized buildings. A free [Broker Opinion of Value](/contact/?intent=bov) shows how we would price and market yours. Our guide on [how to choose a multifamily broker](/insights/how-to-choose-a-multifamily-broker-in-los-angeles/) lists more to check before you sign.',
+					'Before you sign a listing agreement, ask every broker you interview these questions and compare the answers.',
+				],
+			},
+			{
+				heading: 'How Buyers Price a Rent-Controlled Building',
+				paragraphs: [
+					'Buyers start with the net operating income (NOI), which is the rent you actually collect minus operating expenses. They divide it by the cap rate they want to earn. Our guide to [how to value an apartment building](/insights/how-to-value-an-apartment-building-in-los-angeles/) walks through the math.',
+					'Then they look at the loss to lease, the gap between your current rents and what vacant units would rent for today. They give some credit for that upside, but not all of it, because they cannot count on when a unit will turn over. They also build in the City’s yearly limit on increases, covered in our [2026 RSO rent increase guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/).',
+					'The mix of tenants matters too. At 453 S Gramercy Pl, most tenants were long-term occupants paying well below market, and we found an off-market buyer experienced with exactly that kind of property, as our [case study](/case-studies/453-s-gramercy-pl-koreatown-apartments/) describes. At 1513 Arlington Ave, vacant units gave buyers a clear way to see the opportunity, which we cover in that [case study](/case-studies/1513-arlington-ave-arlington-heights-apartments/).',
+					'Here is how large the gap can be on one of our current listings. At [3815 Don Tomaso Dr](/listings/3815-don-tomaso-dr-los-angeles-ca-90008/), a six-unit building, in-place rents sit roughly 47% below market, a loss to lease of $4,904 a month. On the income in place, NOI is $79,148 and the cap rate is 6.33%. If the units reached market rents through turnover, NOI would be $129,826 and the cap rate 10.39% at the same price. Those market figures are a projection that depends on turnover, not income a buyer receives on day one, and each buyer must verify them.',
 				],
 			},
 			{
 				heading: 'Which Rent Rules Apply to Your Building',
 				paragraphs: [
-					'In Los Angeles, apartment buildings with a certificate of occupancy issued before October 1, 1978 are generally covered by the City’s Rent Stabilization Ordinance (RSO), which limits annual increases and adds eviction protections. Newer buildings typically fall under the statewide AB 1482 cap instead. Our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) explains the current numbers.',
-					'Which set of rules applies to your property affects your income, your expenses, and how buyers underwrite the deal, so it is the first thing we confirm.',
+					'The Los Angeles Housing Department (LAHD) says the RSO generally covers rental properties first built on or before October 1, 1978. That includes apartments, condominiums, townhomes, duplexes, accessory dwelling units, and two or more single-family homes on the same parcel. Some newer units that replaced demolished RSO units are covered too.',
+					'Most newer buildings are not covered by the RSO. Those that are at least 15 years old generally fall under the statewide [AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/), and the City’s Just Cause Ordinance adds eviction protections for many units outside the RSO.',
+					'You can check an address on the City’s ZIMAS map under the Housing tab. Buildings in Santa Monica, West Hollywood, Pasadena, unincorporated Los Angeles County and other cities follow their own rules. We confirm which rules apply before we put a price on a building.',
 				],
 			},
 			{
-				heading: 'How Below-Market Rents Affect Price',
+				heading: 'Can You Evict Tenants Before You Sell?',
 				paragraphs: [
-					'Long-term tenants in rent-controlled units often pay well below what a vacant unit would rent for today. Buyers call this the loss to lease, and they value it carefully. They will usually price the building on the rents in place, then add some value for the upside they can capture as units turn over naturally. A building with all long-term tenants sells differently from one with several vacant units.',
-					'Two examples from our own work show how it plays out. At 453 S Gramercy Pl, most tenants were long-term occupants paying well below market, and we found an off-market buyer experienced with exactly that kind of property, as we describe in our [case study](/case-studies/453-s-gramercy-pl-koreatown-apartments/). At 1513 Arlington Ave, vacant units gave buyers a clear way to see the opportunity, which we cover in that [case study](/case-studies/1513-arlington-ave-arlington-heights-apartments/).',
+					'Not in order to sell. On its page about no-fault evictions for RSO units, LAHD states that a landlord cannot evict a tenant in order to sell the property, unless the property is owned by the federal government.',
+					'The RSO does allow some no-fault evictions for other reasons, such as owner or family occupancy or removing units from the rental market. They require filings with LAHD and relocation assistance, and they can limit what a unit may rent for later. Do not start one to prepare for a sale without advice from a landlord-tenant attorney.',
 				],
 			},
 			{
-				heading: 'Vacant Units',
+				heading: 'Vacant Units: What Rent Can the Next Owner Charge?',
 				paragraphs: [
-					'Under California law, a unit that becomes vacant can generally be re-rented at market rent, which is why units delivered vacant are attractive to buyers. If you have vacant units, they are often worth highlighting. Any agreement to have a tenant move out voluntarily has to follow state and City rules, so talk to a landlord-tenant attorney before offering or signing one.',
+					'Vacant units are often attractive to buyers, but in an RSO building a vacancy does not always mean market rent. LAHD’s rent increase bulletin says the rent may be raised to any amount only when the unit became vacant for certain reasons.',
+					'For vacancies that happened for other reasons, the rent for the new tenant must stay the same. The bulletin’s examples include an eviction so the landlord, a family member or a resident manager could move in, even if that person later moves out.',
+					'Keep a record of why each vacant unit became vacant, with dates and documents. A buyer will ask. In buildings covered only by AB 1482, state law generally lets the owner set the starting rent for a new tenancy when no tenant from the prior tenancy remains.',
 				],
 			},
 			{
-				heading: 'Getting Ready to Sell With Tenants in Place',
+				heading: 'Cash for Keys Before a Sale',
 				paragraphs: [
-					'A few steps make the process smoother and protect your price.',
-					'Build an accurate rent roll. Buyers will check every rent, lease start date, and unit against your records and the leases, and mistakes cost credibility.',
-					'Gather your lease files. Have each tenant’s lease, any addenda, and notices ready, along with a clear record of security deposits, since deposits transfer to the buyer.',
-					'Confirm your City compliance. Make sure your RSO registration and fees are current, because a buyer’s attorney will ask.',
-					'Expect estoppel requests. Buyers often ask tenants to confirm the terms of their tenancy during escrow, and clean files make this quick.',
-					'Keep your rental practices normal. Continue to follow the usual rules for repairs and for giving tenants proper written notice before entering a unit, including for showings.',
+					'A tenant buyout, often called cash for keys, is a written agreement in which a landlord pays a tenant to move out voluntarily. In RSO units it is regulated by the City’s Tenant Buyout Notification Program. A tenant does not have to accept an offer.',
+					'A buyout is not automatically worth its cost. Compare what you would pay with what a buyer would actually add to the price for that unit delivered vacant, and talk to a landlord-tenant attorney before you offer or sign anything.',
+					'LAHD says the steps below apply. If they are not followed, the tenant may cancel the agreement at any time.',
+				],
+			},
+			{
+				heading: 'Showings, Inspections and Estoppels With Tenants in Place',
+				paragraphs: [
+					'California law lets a landlord enter to show a unit to prospective or actual buyers, but only with proper notice. You generally must give written notice with the date, approximate time and purpose, and 24 hours is presumed reasonable. Unless the tenant agrees otherwise at the time, entry is during normal business hours.',
+					'For buyer showings only, notice may be given by phone or in person if you or your agent told the tenant in writing, within the previous 120 days, that the property is for sale and that you may contact them orally. Leave written evidence of the entry inside the unit. A landlord may not abuse the right of access or use it to harass a tenant, and the City’s Tenant Anti-Harassment Ordinance applies to all residential units in Los Angeles.',
+					'Plan showings so tenants are disturbed as little as possible, and ask your broker how they will schedule them. Buyers also commonly ask tenants to sign estoppels, short statements confirming their rent, deposit and lease dates. Check what each lease says about signing one.',
+				],
+			},
+			{
+				heading: 'Security Deposits and the New-Owner Notice',
+				paragraphs: [
+					'Before a voluntary sale, California law requires the seller to give the buyer a written statement showing the security deposits remaining, any lawful deductions, and whether each deposit is being transferred or returned.',
+					'If a deposit is transferred, the tenant must be told in writing, by personal delivery or first-class mail, including the amount, any claims against it, and the new owner’s name, address and phone number. If the transfer rules are not followed, the buyer can be jointly liable with the seller, which is why buyers check this closely.',
+					'The new owner or manager also has 15 days to give tenants the updated owner and manager information required by Civil Code section 1962. For RSO units, LAHD says rent cannot legally be collected unless the annual registration is current, so the registration should be in order before closing.',
+				],
+			},
+			{
+				heading: 'What to Gather Before You List',
+				paragraphs: [
+					'Clean files protect your price. Buyers will compare every number with a document, and gaps lead to lower offers or delays in escrow.',
 				],
 			},
 			{
 				heading: 'Talking With Your Tenants',
 				paragraphs: [
-					'Tell tenants about a sale honestly, and do not promise anything on a buyer’s behalf. Most tenants just want to know that their lease and their rent stay the same, and in a sale of an occupied building they generally do. Showings, inspections, and estoppels all require some access to units, so plan for them with proper notice.',
+					'Tell tenants about a sale honestly, and do not promise anything on a buyer’s behalf. Most tenants want to know that their lease and their rent stay the same, and in a sale of an occupied building they generally do. A short note about what to expect, and later who to pay and who to call for repairs, prevents most problems.',
 				],
 			},
 			{
 				heading: 'Measure ULA and Other Costs of Selling',
 				paragraphs: [
-					'Rent rules are only part of the picture. For buildings priced near $5.4 million or $10.9 million inside the City of Los Angeles, the Measure ULA transfer tax can change what you net, as we explain in our [Measure ULA guide](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). And if you are still deciding whether to sell, start with our list of [seven questions to ask first](/insights/should-i-sell-my-la-apartment-building/).',
-				],
-			},
-			{
-				heading: 'Choosing a Broker to Sell a Rent-Controlled Building',
-				paragraphs: [
-					'A rent-controlled building is priced on its rents in place, its loss to lease, and its tenants, so the broker you hire needs real experience with those details. Ask whether they have sold similar rent-stabilized buildings in your neighborhood recently, how they would present your rent roll and the upside to buyers, and which buyers they would approach, since some investors specialize in buildings with long-term, below-market tenants.',
-					'Our guide on [how to choose a multifamily broker](/insights/how-to-choose-a-multifamily-broker-in-los-angeles/) lists seven things to check before you sign, and our [step-by-step guide to selling](/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/) shows how the process runs from pricing to closing.',
+					'Rent rules are only part of the picture. For buildings priced near $5.4 million or $10.9 million inside the City of Los Angeles, the Measure ULA transfer tax can change what you net, as we explain in our [Measure ULA guide](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). If you are still deciding whether to sell, start with [seven questions to ask first](/insights/should-i-sell-my-la-apartment-building/), and see our [step-by-step guide to selling](/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/) for how the process runs from pricing to closing.',
 				],
 			},
 			{
@@ -502,7 +544,15 @@ const allPosts: Post[] = [
 			{
 				heading: 'Sources',
 				paragraphs: [
-					'[Los Angeles Housing Department: Rental Property Owners](https://housing.lacity.gov/rental-property-owners)',
+					'[LAHD: RSO Units, No-Fault Evictions](https://housing.lacity.gov/rental-property-owners/rso-units-no-fault-evictions)',
+					'[LAHD: Rent Stabilization Bulletin, Allowable Rent Increase](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+					'[LAHD: Tenant Buyout Notification Program](https://housing.lacity.gov/rental-property-owners/tenant-buyout-notification-program)',
+					'[LAHD: Owning a Rent Stabilized Property](https://housing.lacity.gov/rental-property-owners/owning-a-rent-stabilized-property)',
+					'[LAHD: Renter Protections](https://housing.lacity.gov/renter-protections-2)',
+					'[California Civil Code section 1954 (entry and showings)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954)',
+					'[California Civil Code section 1950.5 (security deposits)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5)',
+					'[California Civil Code section 1962 (owner information)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1962)',
+					'[California Civil Code section 1947.12 (AB 1482 rent limits)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
 				],
 			},
 		],
@@ -2166,14 +2216,16 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'la-rso-rent-increase-rules-2026-apartment-owners',
-		title: 'LA Rent Stabilization in 2026: What Changed for Apartment Owners',
-		seoTitle: 'LA RSO Rent Increase Rules 2026: What Owners Need to Know',
+		title: 'LA RSO Rent Increase 2026: 3% Through June 30, 2027',
+		seoTitle: 'LA RSO Rent Increase 2026-2027: 3% Limit, Rules and Notice',
 		description:
-			'Los Angeles rewrote its rent control formula in 2025. What changed for RSO buildings in 2026: the annual increase, utility add-on and what buyers underwrite.',
+			'The LA RSO rent increase is 3% from July 1, 2026 to June 30, 2027. Rules on timing, notice, skipped years, deposits, utilities and nearby city caps.',
 		date: '2026-10-27',
+		updated: '2026-11-30',
+		toc: true,
 		image: {
 			src: '/images/insights/la-rso-rent-increase-2026.webp',
-			alt: 'Graphic: the City of Los Angeles publishes a 3% rent increase for rent-stabilized units through June 2027, the utility add-on ended February 2, 2026, and the AB 1482 cap for newer buildings is 8.7%.',
+			alt: "Graphic: the City of Los Angeles publishes a 3% rent increase for rent-stabilized units through June 2027, the utility add-on ended February 2, 2026, and the AB 1482 cap for newer buildings is 8.7%.",
 			width: 1200,
 			height: 900,
 		},
@@ -2181,63 +2233,101 @@ const allPosts: Post[] = [
 			{
 				heading: 'Key Takeaways',
 				paragraphs: [
-					'The City of Los Angeles passed an ordinance in December 2025 that lowers how much rent can rise each year in buildings covered by the Rent Stabilization Ordinance (RSO).',
-					'According to the Los Angeles Housing Department, since February 2, 2026 a landlord can no longer include any extra percentage for utilities in an annual increase.',
-					'The City’s published annual increase for RSO units is 3%, and a council office page states it stays at 3% through June 30, 2027. The ordinance also describes a new formula, covered below, so confirm the current number and how it applies with the Housing Department before you send a notice.',
-					'This is separate from the statewide AB 1482 cap, which applies to newer buildings and is 8.7% for increases effective on or after August 1, 2026.',
-					'To see what the annual increase adds to your building’s income, value and refinance proceeds, try our [rent increase calculator](/rent-increase-calculator/).',
+					'The allowable annual rent increase for units covered by the City of Los Angeles Rent Stabilization Ordinance (RSO) is 3% from July 1, 2026 through June 30, 2027. It was also 3% from July 1, 2025 through June 30, 2026. The Los Angeles Housing Department (LAHD) notes that this applies unless the City Council changes it.',
+					'The increase can be applied once every 12 months. LAHD’s bulletin says it is not cumulative or retroactive, so a year you skip cannot be added later.',
+					'For an increase under 10%, give at least 30 days’ written notice. Since February 2, 2026, no extra percentage may be added for utilities.',
+					'To see what 3% adds to your building’s income, value and refinance proceeds, use our free [rent increase calculator](/rent-increase-calculator/).',
 				],
 			},
 			{
-				heading: 'Which Buildings Are Covered',
+				heading: 'LA RSO Rent Increase by Year',
 				paragraphs: [
-					'The RSO generally covers apartment buildings in the City of Los Angeles with a certificate of occupancy issued before October 1, 1978. Newer buildings typically fall under the statewide cap instead. You can check a property on the City’s ZIMAS map, and the Housing Department lists a text-message lookup on its RSO page. Other cities, including [Santa Monica](/submarkets/santa-monica/), [West Hollywood](/submarkets/west-hollywood/), and [Beverly Hills](/submarkets/beverly-hills/), have their own rent control, so a building outside the City of Los Angeles follows different rules.',
+					'These are the allowable annual increases in LAHD’s bulletin for recent periods, including the pandemic-era freeze. Use the percentage that applies on the date your increase takes effect, and confirm it with LAHD before you serve a notice.',
+				],
+			},
+			{
+				heading: 'How Much Can You Raise the Rent in 2026?',
+				paragraphs: [
+					'Two City fees can be passed through separately, on top of the rent: $1.61 a month for the RSO registration fee and $2.83 a month for the Systematic Code Enforcement Program (SCEP) fee. LAHD says they can be collected only after the units are registered and the tenant has had written notice.',
+					'Apply the 3% to the rent itself. Do not include surcharges such as the City fee pass-throughs when you calculate it. Here is what 3% comes to at common rent levels.',
+				],
+			},
+			{
+				heading: 'Rules to Check Before You Send a Notice',
+				paragraphs: [
+					'A correct percentage is not enough on its own. State law also requires 90 days’ written notice for an increase of more than 10% within 12 months, which can matter for buildings outside the RSO. Check each of these before you serve an RSO increase.',
+				],
+			},
+			{
+				heading: 'Can You Make Up Rent Increases You Skipped?',
+				paragraphs: [
+					'No. LAHD’s allowable rent increase bulletin states that the annual increase is not cumulative or retroactive. If you did not raise a rent last year, you cannot add last year’s percentage to this year’s.',
+					'The cost builds over time. On a $2,000 rent, one skipped 3% increase is $60 a month, or $720 a year, and every later increase is figured on the lower rent.',
+				],
+			},
+			{
+				heading: 'Security Deposits, Utilities and Added Tenants',
+				paragraphs: [
+					'Security deposits. The bulletin allows the security deposit to be increased by the same percentage, at the same time as the annual increase. State limits on the size of security deposits still apply.',
+					'Utilities. Since February 2, 2026, the annual increase cannot include any extra percentage for utilities, even where the owner pays for gas or electricity.',
+					'Added dependents and tenants. Since February 2, 2026, no increase is allowed for adding a dependent. LAHD still allows a 10% increase for each additional tenant who is not a dependent, and the deposit may rise by 10% too. Tenants must be notified of that increase within 60 days of the landlord learning of the new tenant, and the rent must be reduced when that person moves out.',
+				],
+			},
+			{
+				heading: 'What Rent Can You Charge When a Unit Becomes Vacant?',
+				paragraphs: [
+					'It depends on why the unit is vacant. LAHD says the rent may be raised to any amount for the next tenant if the previous tenant left voluntarily, was evicted for not paying the legal rent, was evicted for violating the rental agreement and not fixing it, or signed the City’s disclosure notice and then a cash-for-keys agreement under the Tenant Buyout Notification Program.',
+					'For vacancies that happened for other reasons, including an eviction so the landlord or a family member could move in, the rent for the new tenant must stay the same. Our guide to [selling a rent-controlled apartment building](/insights/selling-la-apartment-building-with-tenants-rent-control/) explains why buyers care about this.',
+				],
+			},
+			{
+				heading: 'Increases That Need City Approval',
+				paragraphs: [
+					'Beyond the annual increase, an owner may apply to the City’s Rent Stabilization Division to recover certain costs. Each requires its own application and approval before the extra amount is charged. The bulletin lists capital improvements, rehabilitation work, primary renovation work (which needs an approved Tenant Habitability Plan before work starts), mandated seismic retrofit work, and a just and reasonable increase when the automatic adjustment does not provide a just and reasonable return.',
+				],
+			},
+			{
+				heading: 'Which Buildings Are Covered by the RSO?',
+				paragraphs: [
+					'LAHD says the RSO generally covers rental properties first built on or before October 1, 1978, along with certain replacement units. That includes apartments, condominiums, townhomes, duplexes, accessory dwelling units, and two or more single-family homes on the same parcel.',
+					'To check an address, open the City’s [ZIMAS map](https://zimas.lacity.org/), enter the address and look under the Housing tab.',
+				],
+			},
+			{
+				heading: 'Rent Increase Limits Around Los Angeles',
+				paragraphs: [
+					'The 3% figure applies only to RSO units in the City of Los Angeles. A Los Angeles mailing address does not always mean a property is inside the city.',
+					'Our [rent increase calculator](/rent-increase-calculator/) covers Los Angeles, the statewide cap, Santa Monica, Pasadena and West Hollywood. The [AB 1482 guide](/insights/ab-1482-rent-cap-2026/) explains how the statewide figure is calculated.',
+					'Here are the limits we have checked. Each place has its own coverage and notice rules, so confirm before you serve a notice.',
 				],
 			},
 			{
 				heading: 'What the 2025 Ordinance Changed',
 				paragraphs: [
-					'The City Council passed the ordinance on December 12, 2025, and Mayor Bass signed it on December 23. The Apartment Association of Greater Los Angeles summarizes its main points as follows.',
-					'A new formula. The annual allowable increase is to be calculated at 90% of the Consumer Price Index for all items, down from 100%, with a ceiling of 4%, down from 8%, and a floor of 1%, down from 3%.',
-					'No utility add-on. The extra 1% previously allowed for owners who pay for gas or electricity on behalf of tenants was eliminated. The Housing Department says that beginning February 2, 2026, a landlord can no longer include any additional percentage increase for utilities.',
-					'No automatic 10% for added dependents. The separate 10% increase that had been allowed when an additional dependent was added to a tenancy was eliminated.',
-					'Relocation amounts. Relocation assistance amounts are to be adjusted each year using 100% of the CPI.',
+					'The City Council passed a new RSO formula in December 2025. According to the Apartment Association of Greater Los Angeles, it passed on December 12 and Mayor Bass signed it on December 23.',
+					'A new formula. LAHD says the formula is now based on 90% of the average Consumer Price Index (CPI) instead of 100%. Starting February 2, 2026 it can range from 1% to 4%. The old range was 3% to 8%. LAHD also states that the increase remains at 3% from July 1, 2025 to June 30, 2027.',
+					'No utility or dependent add-ons. The extra percentage for utilities and the 10% increase for an added dependent ended on February 2, 2026.',
 				],
 			},
 			{
-				heading: 'What You Can Charge Now',
+				heading: 'What a Rent Increase Is Worth When You Sell',
 				paragraphs: [
-					'The Housing Department’s RSO rent increase calculator uses 3%, and a City Council office page last updated in March 2026 states that the RSO annual rent increase remains at 3% from July 1, 2025 to June 30, 2027. The Housing Department’s own announcement on its calculator page still describes the earlier period, so check it before you rely on a number.',
-					'A few practical points. State law requires 30 days’ written notice for rent increases of less than 10%. The City’s RSO and Systematic Code Enforcement Program fees can be passed through to tenants only after you register the unit and give written notice. The calculator page lists the current pass-through amounts of $1.61 and $2.83 a month.',
-				],
-			},
-			{
-				heading: 'How This Compares With AB 1482',
-				paragraphs: [
-					'For newer buildings outside the RSO, the statewide rent cap is the lower of 10% or 5% plus the regional CPI change. For increases effective on or after August 1, 2026, that is 8.7%. Our [AB 1482 guide](/insights/ab-1482-rent-cap-2026/) explains how it is calculated.',
-					'The gap is large. On a $2,000 rent, a 3% increase is $60 a month, and an 8.7% increase is $174. Over a year that is about $720 versus $2,088 per unit, which is why the two kinds of buildings are priced differently.',
-				],
-			},
-			{
-				heading: 'What It Means for Value',
-				paragraphs: [
-					'Buyers underwrite rents in place and the legal limit on how fast they can grow. A lower ceiling slows rent growth in an RSO building, and buyers give only partial credit for upside they cannot capture until units turn over. See our [cap rates and prices by neighborhood](/insights/la-apartment-cap-rates-and-prices-by-neighborhood-2026/).',
-					'As an illustration, take a 10-unit building with $2,000 rents. A 3% increase adds $7,200 a year in rent. At a 6% cap rate, that income is worth about $120,000 to a buyer, and expenses that do not rise with rent mean most of it reaches net operating income. This is an example, not a quote for your building, but it shows why an unused allowable increase has value.',
-					'Before you list, ask whether to take an allowable increase you have not yet used. Notices have to be served properly, and timing relative to a listing matters. A free [Broker Opinion of Value](/contact/?intent=bov) can show what the increase is worth to a buyer.',
-				],
-			},
-			{
-				heading: 'Selling an RSO Building',
-				paragraphs: [
-					'The rent rules stay with the building, so a buyer steps into your position. Have your RSO registration and fee records, rent increase notices, and rent roll ready. Our guide to [selling with tenants under rent control](/insights/selling-la-apartment-building-with-tenants-rent-control/) walks through what buyers ask for, and our [property value calculator](/property-value/) gives a quick range.',
+					'Buyers underwrite the rents in place and the legal limit on how fast they can grow. As an illustration, take a 10-unit building with $2,000 rents. A 3% increase adds $7,200 a year in rent. If it comes with no added expense, at a 6% cap rate that income is worth about $120,000 to a buyer. This is an example, not a quote for your building.',
+					'Because skipped increases cannot be recovered later, it is worth deciding on each year’s increase deliberately, weighing the income against the risk of losing a good tenant. If you plan to sell, notices need to be served properly and timed around the listing. A free [Broker Opinion of Value](/contact/?intent=bov) shows what your rents mean to a buyer today. See also our [cap rates and prices by neighborhood](/insights/la-apartment-cap-rates-and-prices-by-neighborhood-2026/).',
+					'The rent rules stay with the building, so a buyer steps into your position. Have your registration and fee records, rent increase notices and rent roll ready. Our guide to [selling with tenants under rent control](/insights/selling-la-apartment-building-with-tenants-rent-control/) covers what buyers ask for.',
 					'This article is general information, not legal advice. Rent rules change, so please confirm the current figures with the Los Angeles Housing Department or an attorney before you serve any notice.',
 				],
 			},
 			{
 				heading: 'Sources',
 				paragraphs: [
-					'[Los Angeles Housing Department: RSO Rent Increase Calculator](https://housing.lacity.gov/rso-rent-increase-calculator)',
-					'[Councilmember Nithya Raman, Council District 4: Renters Rights and Protections](https://cd4.lacity.gov/initiative/renters-rights/)',
+					'[LAHD: Rent Stabilization Bulletin, Allowable Rent Increase](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+					'[LAHD: Renter Protections](https://housing.lacity.gov/renter-protections-2)',
+					'[LAHD: RSO Rent Increase Calculator](https://housing.lacity.gov/rso-rent-increase-calculator)',
+					'[LAHD: Owning a Rent Stabilized Property](https://housing.lacity.gov/rental-property-owners/owning-a-rent-stabilized-property)',
+					'[Los Angeles County: Rent Stabilization Program](https://dcba.lacounty.gov/rentstabilizationprogram/)',
+					'[City of Santa Monica: Maximum Lawful Rent](https://www.santamonica.gov/maximum-lawful-rent)',
+					'[City of Pasadena: Rent Stabilization](https://www.cityofpasadena.net/rent-stabilization/)',
 					'[Apartment Association of Greater Los Angeles: L.A. RSO Formula Change](https://members.aagla.org/news/la-rso-formula-change-we-address-the-1-adders-for-utilities)',
 				],
 			},
@@ -2709,27 +2799,47 @@ export const postFaqs: Record<string, PostFaq[]> = {
 	'selling-la-apartment-building-with-tenants-rent-control': [
 		{
 			q: 'Can I sell my apartment building with tenants still living in it?',
-			a: 'Yes. Most apartment buildings in Los Angeles sell with tenants in place, and many buyers look for occupied buildings with stable income. A sale does not by itself end anyone’s tenancy. The leases and the rent rules that apply to the building stay with the building, so the new owner steps into the owner’s position.',
+			a: 'Yes. A sale does not by itself end anyone’s tenancy. The leases and the rent rules that apply to the building stay with the building, so the new owner steps into the owner’s position.',
+		},
+		{
+			q: 'How do I choose a broker to sell my rent-controlled apartment building?',
+			a: 'Ask which rent-stabilized buildings the broker has sold and for the addresses, how they would price your rents in place and your loss to lease, which buyers they would contact, and how they will handle tenant notices, showings and estoppels. Compare the reasoning behind each suggested price, not only the number.',
+		},
+		{
+			q: 'Do you sell rent-controlled apartment buildings in Los Angeles?',
+			a: 'Yes. Josh Kaplan and Troy Lucero of the Highlight Multifamily Group at Equity Union Commercial help owners sell occupied, rent-controlled buildings across Los Angeles. You can request a free [Broker Opinion of Value](/contact/?intent=bov).',
+		},
+		{
+			q: 'Can I evict tenants so I can sell my building empty?',
+			a: 'Not in order to sell. For RSO units, the Los Angeles Housing Department says a landlord cannot evict a tenant in order to sell the property, unless the property is owned by the federal government. Talk to a landlord-tenant attorney before taking any step toward ending a tenancy.',
 		},
 		{
 			q: 'How do I know if my building is rent controlled in Los Angeles?',
-			a: 'Apartment buildings in Los Angeles with a certificate of occupancy issued before October 1, 1978 are generally covered by the City’s Rent Stabilization Ordinance (RSO), which limits annual increases and adds eviction protections. Newer buildings typically fall under the statewide AB 1482 cap instead. See our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/).',
+			a: 'The City’s Rent Stabilization Ordinance generally covers rental properties first built on or before October 1, 1978, including apartments and duplexes. You can check an address on the City’s ZIMAS map under the Housing tab. Many newer buildings fall under the statewide [AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) instead.',
 		},
 		{
 			q: 'My tenants pay low rent. How does that affect what I can sell my building for?',
-			a: 'Buyers call the gap between in-place and market rents the loss to lease, and they value it carefully. They usually price the building on the rents in place, then add some value for the upside they can capture as units turn over naturally. A building with all long-term tenants sells differently from one with several vacant units.',
+			a: 'Buyers call the gap between in-place and market rents the loss to lease. They usually price the building on the rents in place, then add some value for upside they may capture as units turn over. A building with all long-term tenants sells differently from one with several vacant units.',
 		},
 		{
-			q: 'Can I raise the rent to market price when a tenant moves out of a rent-controlled unit?',
-			a: 'Under California law, a unit that becomes vacant can generally be re-rented at market rent, which is why units delivered vacant are attractive to buyers. Any agreement to have a tenant move out voluntarily has to follow state and City rules, so talk to a landlord-tenant attorney before offering or signing one.',
+			q: 'Can the rent be raised to market when a tenant moves out of a rent-controlled unit?',
+			a: 'It depends on why the tenant left. Under the Los Angeles RSO, the rent may be set at any amount after certain vacancies, such as when the tenant moved out voluntarily. After many other kinds of vacancy, including an eviction so the owner or a relative could move in, the rent for the next tenant must stay the same.',
 		},
 		{
-			q: 'What do I need to get ready before selling a building with tenants?',
-			a: 'Build an accurate rent roll, gather each tenant’s lease and a clear record of security deposits (which transfer to the buyer), confirm your RSO registration and fees are current, and expect buyers to request estoppels, in which tenants confirm the terms of their tenancy during escrow.',
+			q: 'Can I offer cash for keys before I sell?',
+			a: 'Yes, if you follow the City’s Tenant Buyout Notification Program for RSO units. The tenant must receive the City’s disclosure notice first, may cancel the agreement for 30 days after everyone signs, and does not have to accept it. The landlord must file the signed documents with LAHD within 60 days.',
+		},
+		{
+			q: 'Do my tenants have to let buyers see their units?',
+			a: 'California law allows a landlord to enter to show a unit to prospective or actual buyers with proper notice. Written notice of 24 hours is presumed reasonable, and entry is during normal business hours unless the tenant agrees otherwise. A landlord may not use access to harass a tenant.',
+		},
+		{
+			q: 'What happens to security deposits when I sell?',
+			a: 'The seller either transfers each remaining deposit to the buyer, after which the tenant must be notified in writing, or returns it to the tenant with an accounting. Before a voluntary sale, the seller must also give the buyer a written statement about the deposits.',
 		},
 		{
 			q: 'What should I tell my tenants when I am selling the building?',
-			a: 'Tell them honestly, and do not promise anything on a buyer’s behalf. Most tenants just want to know that their lease and their rent stay the same, and in a sale of an occupied building they generally do. Showings, inspections, and estoppels require some access to units, so plan for them with proper written notice.',
+			a: 'Tell them honestly, and do not promise anything on a buyer’s behalf. Explain how showings and inspections will be scheduled, and after closing make sure they know who to pay and who to call for repairs.',
 		},
 	],
 	'capital-gains-depreciation-recapture-selling-la-apartment-building': [
@@ -3368,28 +3478,52 @@ export const postFaqs: Record<string, PostFaq[]> = {
 	],
 	'la-rso-rent-increase-rules-2026-apartment-owners': [
 		{
-			q: 'How much can I raise rent on a rent-stabilized unit in Los Angeles in 2026?',
-			a: 'The City’s Rent Stabilization Ordinance calculator uses 3%, and a City Council office page states the annual increase remains at 3% from July 1, 2025 to June 30, 2027. Confirm the current figure with the Los Angeles Housing Department before you send a notice.',
+			q: 'What is the LA RSO rent increase for 2026?',
+			a: 'For City of Los Angeles rent-stabilized units, the allowable annual increase is 3% for July 1, 2026 through June 30, 2027. It was also 3% from July 1, 2025 through June 30, 2026. LAHD notes the current figure applies unless the City Council changes it.',
 		},
 		{
-			q: 'Can I still add an extra 1% for utilities on an RSO unit?',
-			a: 'No. The Los Angeles Housing Department says that beginning February 2, 2026, a landlord can no longer include any additional percentage increase for utilities in an annual rent increase.',
+			q: 'What was the LA rent increase for 2025?',
+			a: 'LAHD’s bulletin shows 4% from July 1, 2024 through June 30, 2025, and 3% from July 1, 2025 through June 30, 2026.',
 		},
 		{
-			q: 'What is the new RSO rent increase formula?',
-			a: 'According to the Apartment Association of Greater Los Angeles, the ordinance sets the annual allowable increase at 90% of the Consumer Price Index for all items, with a ceiling of 4% and a floor of 1%. Confirm with the Housing Department how it applies to your notice date.',
+			q: 'What will the RSO rent increase be after June 30, 2027?',
+			a: 'LAHD has not published that figure yet. Under the formula that took effect February 2, 2026, the annual increase is based on 90% of the average CPI, with a minimum of 1% and a maximum of 4%.',
 		},
 		{
-			q: 'Which Los Angeles buildings are covered by the RSO?',
-			a: 'Generally apartment buildings in the City of Los Angeles with a certificate of occupancy issued before October 1, 1978. Newer buildings typically fall under the statewide AB 1482 cap, which is 8.7% for increases effective on or after August 1, 2026.',
+			q: 'How often can I raise rent on an RSO unit?',
+			a: 'Once every 12 months, by the allowable annual percentage.',
+		},
+		{
+			q: 'I did not raise the rent last year. Can I raise it 6% this year?',
+			a: 'No. LAHD’s bulletin states that the annual increase is not cumulative or retroactive, so a skipped year cannot be added to a later increase.',
 		},
 		{
 			q: 'How much notice do I have to give for a rent increase?',
-			a: 'State law requires 30 days’ written notice for rent increases of less than 10%. The Housing Department also notes that RSO and Systematic Code Enforcement Program fees can be passed through to tenants only with proper written notice.',
+			a: 'State law requires at least 30 days’ written notice for a rent increase of less than 10%, and 90 days for an increase of more than 10% within a 12-month period.',
 		},
 		{
-			q: 'How does the lower RSO cap affect what my building is worth?',
-			a: 'It limits how fast rents can grow, and buyers give only partial credit for upside they cannot capture until units turn over. A free [Broker Opinion of Value](/contact/?intent=bov) shows how buyers would price your building today.',
+			q: 'Can I still add an extra percentage for utilities on an RSO unit?',
+			a: 'No. Beginning February 2, 2026, a landlord can no longer include any additional percentage increase for utilities in the annual rent increase.',
+		},
+		{
+			q: 'Can I increase the security deposit when I raise the rent?',
+			a: 'LAHD’s bulletin allows the security deposit to be increased by the same percentage at the same time as the annual increase. State limits on security deposit amounts still apply.',
+		},
+		{
+			q: 'Which Los Angeles buildings are covered by the RSO?',
+			a: 'Generally, rental properties in the City of Los Angeles first built on or before October 1, 1978, plus certain replacement units. Check an address on the City’s ZIMAS map under the Housing tab.',
+		},
+		{
+			q: 'What is the rent increase limit in unincorporated Los Angeles County?',
+			a: 'For July 1, 2026 through June 30, 2027, the County lists 1.919% for general rent-stabilized units, 2.919% for qualifying small property landlords and 3.919% for qualifying luxury units. These apply to covered units in unincorporated areas, not in the City of Los Angeles.',
+		},
+		{
+			q: 'Can I charge market rent after a tenant moves out?',
+			a: 'Only after certain kinds of vacancy, such as when the tenant left voluntarily or was evicted for not paying the legal rent. After many other kinds of vacancy, including an owner move-in eviction, the rent for the next tenant must stay the same.',
+		},
+		{
+			q: 'Do I have to register an RSO unit before raising the rent?',
+			a: 'LAHD says that, unless a unit is exempt from registration, a landlord cannot legally collect rent unless the annual registration fees are paid. Make sure registration is current before you serve an increase.',
 		},
 	],
 	'la-apartment-building-due-diligence-checklist-for-buyers': [

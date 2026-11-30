@@ -615,7 +615,7 @@ export const postsEsMore5: PostEs[] = [
 			{
 				heading: 'Unidades vacías y acuerdos para que un inquilino se mude',
 				paragraphs: [
-					'Bajo la ley de California, una unidad que queda vacía generalmente puede volver a rentarse a la renta de mercado, y por eso las unidades entregadas vacías son atractivas para los compradores. Pero cualquier acuerdo para que un inquilino se mude voluntariamente tiene que seguir las reglas del estado y de la Ciudad. Hable con un abogado especializado en leyes de propietarios e inquilinos antes de ofrecer o firmar uno. No presione a un inquilino para que se vaya antes de una venta.',
+					'En un edificio bajo la RSO, la renta para el siguiente inquilino depende de por qué quedó vacía la unidad. Según el boletín del Departamento de Vivienda de Los Ángeles (LAHD), la renta puede fijarse en cualquier cantidad si el inquilino anterior se fue voluntariamente, fue desalojado por no pagar la renta legal, fue desalojado por violar el contrato de renta y no corregirlo, o firmó el aviso de divulgación de la Ciudad y luego un acuerdo de “cash for keys” (pago por desocupar) bajo el programa de notificación de esos acuerdos. Cuando la unidad quedó vacía por otras razones, incluido un desalojo para que el dueño o un familiar se mudara, la renta del nuevo inquilino debe seguir igual. Cualquier acuerdo para que un inquilino se mude voluntariamente tiene que seguir las reglas del estado y de la Ciudad, así que hable con un abogado especializado en leyes de propietarios e inquilinos antes de ofrecer o firmar uno. No presione a un inquilino para que se vaya antes de una venta.',
 				],
 			},
 			{

@@ -12,9 +12,144 @@ export type Visual =
 	| { kind: 'compare'; caption?: string; yes: { title: string; items: string[] }; no: { title: string; items: string[] } }
 	| { kind: 'balcony' }
 	| { kind: 'lot' }
+	| { kind: 'table'; caption?: string; head: string[]; rows: string[][]; note?: string }
 	| { kind: 'bills'; caption?: string; items: { bill: string; name: string; before: string; after: string; who: string; signed: string; tag: string; owners?: boolean }[] };
 
 export const articleVisuals: Record<string, Record<string, Visual[]>> = {
+	'selling-la-apartment-building-with-tenants-rent-control': {
+		'How to Choose a Broker to Sell Your Rent-Controlled Apartment Building': [
+			{
+				kind: 'steps',
+				caption: 'Five questions to ask every broker',
+				items: [
+					{ icon: 'building', title: 'Which rent-stabilized buildings have you sold?', text: 'Ask for addresses and who bought them.' },
+					{ icon: 'ruler', title: 'How did you get to this price?', text: 'It should start from the rents in place and show the loss to lease.' },
+					{ icon: 'users', title: 'Which buyers will you contact?', text: 'Some investors specialize in long-term, below-market tenants.' },
+					{ icon: 'clock', title: 'How will you handle tenant access?', text: 'Notices, showing schedules, inspections and estoppels.' },
+					{ icon: 'clipboard', title: 'What do you need from me before listing?', text: 'Rent roll, leases, deposits and City registration.' },
+				],
+			},
+		],
+		'How Buyers Price a Rent-Controlled Building': [
+			{
+				kind: 'table',
+				caption: 'One listing, two income pictures: 3815 Don Tomaso Dr (6 units)',
+				head: ['', 'Rents in place', 'If units reach market rent'],
+				rows: [
+					['Net operating income', '$79,148', '$129,826'],
+					['Cap rate at the same price', '6.33%', '10.39%'],
+				],
+				note: 'The market-rent column is a projection that depends on units turning over. Buyers must verify all figures.',
+			},
+		],
+		'Vacant Units: What Rent Can the Next Owner Charge?': [
+			{
+				kind: 'compare',
+				caption: 'Rent for the next tenant in an RSO unit, from LAHD’s bulletin',
+				yes: { title: 'May be set at any amount', items: ['The tenant left voluntarily', 'Eviction for not paying the legal rent', 'Eviction for breaking the rental agreement and not fixing it', 'Disclosure notice filed, then a cash-for-keys agreement'] },
+				no: { title: 'Must stay the same (examples)', items: ['Eviction so the landlord, family or a resident manager could move in, even if they later leave', 'Eviction for refusing to sign a similar new rental agreement', 'Eviction for refusing reasonable access to the unit'] },
+			},
+		],
+		'Cash for Keys Before a Sale': [
+			{
+				kind: 'timeline',
+				caption: 'Tenant buyout steps for RSO units',
+				steps: [
+					{ label: 'Give the City’s disclosure notice first', detail: 'It must be signed and dated before any offer or agreement.' },
+					{ label: 'Put the agreement in writing', detail: 'In the tenant’s primary language, with the required cancellation statement in bold above the signature line.' },
+					{ label: '30 days to cancel', detail: 'The tenant may cancel up to 30 days after everyone has signed, without penalty.' },
+					{ label: 'File within 60 days', detail: 'The signed notice and agreement are filed with LAHD online.' },
+				],
+			},
+		],
+		'What to Gather Before You List': [
+			{
+				kind: 'cards',
+				caption: 'Pre-listing file checklist',
+				items: [
+					{ icon: 'doc', title: 'Rent roll', text: 'Every unit, rent, move-in date and deposit, matched to the leases.' },
+					{ icon: 'clipboard', title: 'Leases and notices', text: 'Leases, addenda and past rent increase notices.' },
+					{ icon: 'shield', title: 'City records', text: 'RSO registration, fee receipts and any buyout filings.' },
+					{ icon: 'home', title: 'Vacancy history', text: 'Why and when each vacant unit became vacant.' },
+					{ icon: 'search', title: 'Income and expenses', text: 'The last 12 months, with utility bills.' },
+					{ icon: 'wrench', title: 'Building reports', text: 'SB 721 inspection, seismic retrofit records and open code cases.' },
+				],
+			},
+		],
+	},
+	'la-rso-rent-increase-rules-2026-apartment-owners': {
+		'Key Takeaways': [
+			{
+				kind: 'stats',
+				caption: 'City of Los Angeles RSO at a glance',
+				items: [
+					{ value: '3%', label: 'July 1, 2026 to June 30, 2027' },
+					{ value: '12 months', label: 'between annual increases' },
+					{ value: '30 days', label: 'written notice for an increase under 10%' },
+					{ value: '0%', label: 'extra for utilities since February 2, 2026' },
+				],
+			},
+		],
+		'LA RSO Rent Increase by Year': [
+			{
+				kind: 'table',
+				caption: 'Allowable annual RSO increase',
+				head: ['Period', 'Increase'],
+				rows: [
+					['July 1, 2026 to June 30, 2027', '3%'],
+					['July 1, 2025 to June 30, 2026', '3%'],
+					['July 1, 2024 to June 30, 2025', '4%'],
+					['February 1, 2024 to June 30, 2024', '4%'],
+					['March 30, 2020 to January 31, 2024', '0% (freeze)'],
+					['July 1, 2019 to March 29, 2020', '4%'],
+				],
+				note: 'Source: LAHD, Rent Stabilization Bulletin, Allowable Rent Increase.',
+			},
+		],
+		'How Much Can You Raise the Rent in 2026?': [
+			{
+				kind: 'table',
+				caption: 'A 3% increase at common rent levels',
+				head: ['Current rent', '3% increase', 'New rent'],
+				rows: [
+					['$1,200', '$36.00', '$1,236.00'],
+					['$1,500', '$45.00', '$1,545.00'],
+					['$1,800', '$54.00', '$1,854.00'],
+					['$2,000', '$60.00', '$2,060.00'],
+					['$2,500', '$75.00', '$2,575.00'],
+				],
+				note: 'Surcharges are separate from the rent and are not included.',
+			},
+		],
+		'Rules to Check Before You Send a Notice': [
+			{
+				kind: 'steps',
+				items: [
+					{ icon: 'search', title: 'Confirm the unit is under the RSO', text: 'Check the address on ZIMAS, under the Housing tab.' },
+					{ icon: 'shield', title: 'Confirm registration is current', text: 'Rent cannot legally be collected unless annual registration fees are paid, unless the unit is exempt from registration.' },
+					{ icon: 'clock', title: 'Check the last increase date', text: 'The annual increase applies once every 12 months.' },
+					{ icon: 'ruler', title: 'Calculate on the rent only', text: 'Leave surcharges out of the 3% calculation.' },
+					{ icon: 'doc', title: 'Give written notice', text: 'At least 30 days for an increase under 10%.' },
+				],
+			},
+		],
+		'Rent Increase Limits Around Los Angeles': [
+			{
+				kind: 'table',
+				caption: 'Current limits by location',
+				head: ['Location', 'Limit', 'When it applies'],
+				rows: [
+					['City of Los Angeles (RSO)', '3%', 'July 1, 2026 to June 30, 2027'],
+					['Unincorporated LA County', '1.919% (2.919% small property, 3.919% luxury)', 'July 1, 2026 to June 30, 2027'],
+					['Santa Monica rent control', '2.6%, $70 ceiling at higher rents', 'Effective September 1, 2026'],
+					['Pasadena rent control', '2.5%', 'October 1, 2026 to September 30, 2027'],
+					['West Hollywood', 'Sets its own yearly figure', 'See the city or our calculator'],
+					['Statewide AB 1482 (LA area)', '8.7%', 'Increases from August 1, 2026, covered buildings only'],
+				],
+				note: 'Coverage differs by building. Qualifying rules apply to the small property and luxury figures.',
+			},
+		],
+	},
 	'sb-721-balcony-inspection-los-angeles-apartment-owners': {
 		'Key Takeaways': [
 			{

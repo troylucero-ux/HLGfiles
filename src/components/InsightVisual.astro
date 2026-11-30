@@ -243,6 +243,34 @@ const ICON: Record<IconName, string> = {
 	)
 }
 
+{
+	visual.kind === 'table' && (
+		<figure class={`av av-table${visual.head.length > 2 ? ' av-table--stack' : ''}`}>
+			{visual.caption && <figcaption>{visual.caption}</figcaption>}
+			<div class="av-table__scroll" tabindex="0">
+				<table>
+					<thead>
+						<tr>
+							{visual.head.map((h) => (h ? <th scope="col">{h}</th> : <td />))}
+						</tr>
+					</thead>
+					<tbody>
+						{visual.rows.map((r) => (
+							<tr>
+								<th scope="row">{r[0]}</th>
+								{r.slice(1).map((cell, k) => (
+									<td data-label={visual.head[k + 1]}>{cell}</td>
+								))}
+							</tr>
+						))}
+					</tbody>
+				</table>
+			</div>
+			{visual.note && <p class="av-table__note">{visual.note}</p>}
+		</figure>
+	)
+}
+
 <style>
 	.av {
 		margin: 1.75rem 0 2rem;
@@ -612,6 +640,82 @@ const ICON: Record<IconName, string> = {
 		margin-top: 0.5rem;
 		font-size: 0.85rem;
 		font-weight: 700;
+	}
+
+	/* Data table */
+	.av-table__scroll {
+		overflow-x: auto;
+	}
+
+	.av-table table {
+		width: 100%;
+		border-collapse: collapse;
+		font-size: 0.95rem;
+		line-height: 1.4;
+		background: #fff;
+	}
+
+	.av-table th,
+	.av-table td {
+		border: 1px solid var(--border);
+		padding: 0.55rem 0.7rem;
+		text-align: left;
+		vertical-align: top;
+	}
+
+	.av-table thead th {
+		background: var(--navy-dark);
+		color: #fff;
+		font-weight: 700;
+	}
+
+	.av-table tbody th {
+		font-weight: 600;
+		color: var(--navy-dark);
+		background: var(--navy-tint);
+	}
+
+	.av-table .av-table__note {
+		margin: 0.5rem 0 0;
+		font-size: 0.8rem;
+		color: var(--ink-light);
+	}
+
+	/* On phones, tables with three or more columns become one labeled block per row, so nothing is cut off. */
+	@media (max-width: 560px) {
+		.av-table--stack thead {
+			position: absolute;
+			width: 1px;
+			height: 1px;
+			overflow: hidden;
+			clip-path: inset(50%);
+		}
+
+		.av-table--stack table,
+		.av-table--stack tbody,
+		.av-table--stack tr,
+		.av-table--stack tbody th,
+		.av-table--stack td {
+			display: block;
+		}
+
+		.av-table--stack tr {
+			margin-bottom: 0.7rem;
+		}
+
+		.av-table--stack td {
+			border-top: 0;
+		}
+
+		.av-table--stack td::before {
+			content: attr(data-label);
+			display: block;
+			font-size: 0.7rem;
+			font-weight: 700;
+			letter-spacing: 0.06em;
+			text-transform: uppercase;
+			color: var(--ink-light);
+		}
 	}
 
 	/* Lot plan diagram */
