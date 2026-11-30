@@ -1710,7 +1710,7 @@ const allPosts: Post[] = [
 	{
 		slug: 'sb-721-balcony-inspection-los-angeles-apartment-owners',
 		title: 'SB 721 Balcony Inspections in Los Angeles: What Apartment Owners Must Do Now',
-		seoTitle: 'SB 721 Los Angeles: Missed the Deadline? Inspection Guide',
+		seoTitle: 'SB 721 Balcony Inspection Los Angeles: Missed the Deadline?',
 		description:
 			'The SB 721 balcony inspection deadline was Jan 1, 2026. Missed it? What LA apartment owners must inspect, who can inspect, repairs, and penalties.',
 		date: '2026-10-22',
