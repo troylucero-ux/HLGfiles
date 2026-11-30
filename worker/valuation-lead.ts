@@ -8,6 +8,7 @@
 import { createLead, createPerson, pipedriveConfigured } from './pipedrive';
 import { corsHeaders, type Env } from './env';
 import { californiaStatus, checkAddress, describeAddressCheck, type AddressCheck } from './address';
+import { sourceNote } from './source';
 
 interface ValuationLeadBody {
 	address?: string;
