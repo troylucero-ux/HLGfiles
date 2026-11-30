@@ -69,7 +69,7 @@ export async function handleValuationLead(request: Request, env: Env): Promise<R
 				].filter((line): line is string => Boolean(line));
 
 				await createLead(env, {
-					title: `${addressCheck.status === 'not_found' ? '[CHECK ADDRESS] ' : ''}Valuation Calculator — ${address}`,
+					title: `${addressCheck.status === 'not_found' ? '[CHECK ADDRESS] ' : ''}Valuation Calculator - ${address}`,
 					personId: person.id,
 					note: noteLines.join('\n'),
 				});

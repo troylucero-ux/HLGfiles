@@ -62,7 +62,7 @@ export async function handleBovLead(request: Request, env: Env): Promise<Respons
 				noteLines.push(...sourceNote(body.source));
 
 				await createLead(env, {
-					title: `${spanish ? '[ESPAÑOL] ' : ''}${addressCheck.status === 'not_found' ? '[CHECK ADDRESS] ' : ''}BOV Request — ${name} — ${address}`,
+					title: `${spanish ? '[ESPAÑOL] ' : ''}${addressCheck.status === 'not_found' ? '[CHECK ADDRESS] ' : ''}BOV Request - ${name} - ${address}`,
 					personId: person.id,
 					note: noteLines.join('\n'),
 				});

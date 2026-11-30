@@ -63,24 +63,45 @@ export async function createPerson(
 	return json.data ? { id: json.data.id } : null;
 }
 
-export async function createLead(env: PipedriveEnv, input: { title: string; personId: number; note?: string }): Promise<boolean> {
-	const res = await fetch(`${baseUrl(env)}/v1/leads`, {
-		method: 'POST',
-		headers: headers(env),
-		body: JSON.stringify({ title: input.title, person_id: input.personId }),
-	});
+type LeadInput = { title: string; personId: number; note?: string };
 
-	if (!res.ok || !input.note) return res.ok;
+// POSTs to Pipedrive and reports a failure as text instead of failing silently.
+async function post(env: PipedriveEnv, path: string, body: unknown): Promise<{ res: Response; error: null } | { res: null; error: string }> {
+	try {
+		const res = await fetch(`${baseUrl(env)}${path}`, { method: 'POST', headers: headers(env), body: JSON.stringify(body) });
+		if (res.ok) return { res, error: null };
+		const detail = await res.text().catch(() => '');
+		return { res: null, error: `HTTP ${res.status} ${detail.slice(0, 600)}` };
+	} catch (err) {
+		return { res: null, error: String(err).slice(0, 600) };
+	}
+}
 
-	const json = (await res.json()) as { data?: { id: string } };
+// If the lead or its note cannot be saved, keep what the visitor submitted as a note on the contact, with the reason.
+async function saveBackupNote(env: PipedriveEnv, input: LeadInput, problem: string): Promise<void> {
+	console.error('Pipedrive lead sync problem:', { title: input.title, personId: input.personId, problem });
+	const content = [`WEBSITE LEAD NEEDS ATTENTION. ${problem}`, `Lead title: ${input.title}`, input.note ?? ''].filter(Boolean).join('\n');
+	const backup = await post(env, '/v1/notes', { content, person_id: input.personId });
+	if (backup.error) console.error('Pipedrive backup note failed:', { personId: input.personId, error: backup.error });
+}
+
+export async function createLead(env: PipedriveEnv, input: LeadInput): Promise<boolean> {
+	const lead = await post(env, '/v1/leads', { title: input.title, person_id: input.personId });
+	if (!lead.res) {
+		await saveBackupNote(env, input, `The lead was not created. Pipedrive said: ${lead.error}`);
+		return false;
+	}
+	if (!input.note) return true;
+
+	const json = (await lead.res.json().catch(() => ({}))) as { data?: { id: string } };
 	const leadId = json.data?.id;
-	if (!leadId) return true;
+	if (!leadId) {
+		await saveBackupNote(env, input, 'The lead was created, but Pipedrive returned no lead ID for its note.');
+		return true;
+	}
 
-	await fetch(`${baseUrl(env)}/v1/notes`, {
-		method: 'POST',
-		headers: headers(env),
-		body: JSON.stringify({ content: input.note, lead_id: leadId }),
-	});
+	const note = await post(env, '/v1/notes', { content: input.note, lead_id: leadId });
+	if (note.error) await saveBackupNote(env, input, `The lead was created, but its note failed. Pipedrive said: ${note.error}`);
 
 	return true;
 }
