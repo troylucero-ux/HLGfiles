@@ -1,10 +1,14 @@
 // Sales statistics and valuation assumptions for the free property value calculator
 // (/property-value/) and the "2026 Sales Data" section on each submarket page.
 //
-// Source: two CoStar exports supplied by the user, "LA County Sales 01.01.26 to 09.22.26.xlsx" and "CostarExport (22).xlsx"
-// (sales dated 9/1/26 to 10/30/26), merged with repeated rows (same address, price, and date) counted once and filtered to
-// Sale Status = Sold and Property Type = Multifamily: 1,513 sold comps from January 2 to October 30, 2026, of which 1,407
-// remain after the rules below.
+// Source: the LA County multifamily sales master built from the user's CoStar exports. The 2026 rows are the Sep 23 export
+// (January 2 to August 31) and the Nov 30 export (September 1 to November 27), plus a few older September and October rows
+// that the Nov 30 export no longer shows. Updated November 30, 2026: 1,489 sold comps of 5 to 99 units remain after these rules:
+// Sale Status = Sold, Property Type = Multifamily, sales whose price is marked Approximate or Allocated left out, sales of
+// 100 or more units left out, rows marked No under "Include in Reports" left out, and repeated rows (same address, price,
+// and date) counted once. Price per unit and per SF are CoStar's columns. "City of Los Angeles" means the Property City is
+// not one of the nearby independent cities. These rules reproduced the previous (October) comp total exactly (1,369) and
+// nearly all of its figures. January to August comes from the older export, so late-recorded sales may be missing.
 //
 // RSO buildings (built before 1978, under the LA Rent Stabilization Ordinance) trade differently
 // than buildings built 1978 or later (AB 1482), so every figure is computed separately for each
@@ -22,8 +26,8 @@
 // This goes stale as comps age. Re-derive it from a fresh county sales export every quarter or
 // two: send Claude the new file and ask it to rerun the analysis and update this file.
 
-export const VALUATION_DATA_AS_OF = 'October 2026';
-export const VALUATION_DATA_PERIOD = 'January-October 2026';
+export const VALUATION_DATA_AS_OF = 'November 2026';
+export const VALUATION_DATA_PERIOD = 'January-November 2026';
 
 // Minimum comps before a figure is shown (see the note at the top of this file).
 export const MIN_PRICE_COMPS_PAGE = 3;
@@ -52,13 +56,13 @@ export interface GroupStats {
 export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	koreatown: {
 		rso: {
-			pricePerUnit: { median: 161875, compCount: 28 },
-			pricePerSf: { median: 217, compCount: 28 },
-			capRate: { low: 0.0595, high: 0.0767, compCount: 23 },
+			pricePerUnit: { median: 156250, compCount: 29 },
+			pricePerSf: { median: 214, compCount: 29 },
+			capRate: { low: 0.0594, high: 0.08, compCount: 21 },
 		},
 		post1978: {
-			pricePerUnit: null,
-			pricePerSf: null,
+			pricePerUnit: { median: 178000, compCount: 1 },
+			pricePerSf: { median: 208, compCount: 1 },
 			capRate: null,
 		},
 	},
@@ -76,9 +80,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	westlake: {
 		rso: {
-			pricePerUnit: { median: 135857, compCount: 14 },
-			pricePerSf: { median: 219, compCount: 14 },
-			capRate: { low: 0.059, high: 0.0719, compCount: 9 },
+			pricePerUnit: { median: 135857, compCount: 16 },
+			pricePerSf: { median: 219, compCount: 16 },
+			capRate: { low: 0.0603, high: 0.0795, compCount: 11 },
 		},
 		post1978: {
 			pricePerUnit: { median: 198611, compCount: 1 },
@@ -88,9 +92,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'east-hollywood': {
 		rso: {
-			pricePerUnit: { median: 173684, compCount: 19 },
-			pricePerSf: { median: 228, compCount: 19 },
-			capRate: { low: 0.0596, high: 0.068, compCount: 16 },
+			pricePerUnit: { median: 168333, compCount: 23 },
+			pricePerSf: { median: 215, compCount: 23 },
+			capRate: { low: 0.0603, high: 0.068, compCount: 20 },
 		},
 		post1978: {
 			pricePerUnit: { median: 259722, compCount: 6 },
@@ -100,8 +104,8 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'silver-lake': {
 		rso: {
-			pricePerUnit: { median: 266667, compCount: 13 },
-			pricePerSf: { median: 392, compCount: 13 },
+			pricePerUnit: { median: 270667, compCount: 14 },
+			pricePerSf: { median: 399, compCount: 14 },
 			capRate: { low: 0.0558, high: 0.0629, compCount: 6 },
 		},
 		post1978: {
@@ -112,9 +116,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	brentwood: {
 		rso: {
-			pricePerUnit: { median: 446250, compCount: 4 },
-			pricePerSf: { median: 407, compCount: 4 },
-			capRate: null,
+			pricePerUnit: { median: 475000, compCount: 5 },
+			pricePerSf: { median: 452, compCount: 5 },
+			capRate: { low: 0.0441, high: 0.0513, compCount: 5 },
 		},
 		post1978: {
 			pricePerUnit: { median: 779217, compCount: 2 },
@@ -124,9 +128,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'santa-monica': {
 		rso: {
-			pricePerUnit: { median: 387500, compCount: 37 },
-			pricePerSf: { median: 415, compCount: 37 },
-			capRate: { low: 0.0493, high: 0.0594, compCount: 22 },
+			pricePerUnit: { median: 377857, compCount: 40 },
+			pricePerSf: { median: 416, compCount: 40 },
+			capRate: { low: 0.05, high: 0.0592, compCount: 25 },
 		},
 		post1978: {
 			pricePerUnit: { median: 592764, compCount: 4 },
@@ -136,9 +140,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'north-hollywood': {
 		rso: {
-			pricePerUnit: { median: 195000, compCount: 31 },
-			pricePerSf: { median: 276, compCount: 31 },
-			capRate: { low: 0.0542, high: 0.0706, compCount: 28 },
+			pricePerUnit: { median: 200000, compCount: 31 },
+			pricePerSf: { median: 271, compCount: 31 },
+			capRate: { low: 0.0541, high: 0.0664, compCount: 25 },
 		},
 		post1978: {
 			pricePerUnit: { median: 233215, compCount: 6 },
@@ -148,9 +152,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'van-nuys': {
 		rso: {
-			pricePerUnit: { median: 195833, compCount: 19 },
-			pricePerSf: { median: 214, compCount: 19 },
-			capRate: { low: 0.054, high: 0.0646, compCount: 13 },
+			pricePerUnit: { median: 192500, compCount: 21 },
+			pricePerSf: { median: 216, compCount: 21 },
+			capRate: { low: 0.0524, high: 0.0636, compCount: 14 },
 		},
 		post1978: {
 			pricePerUnit: { median: 235834, compCount: 6 },
@@ -163,8 +167,8 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// no price is left out.
 	'mid-wilshire': {
 		rso: {
-			pricePerUnit: { median: 209375, compCount: 5 },
-			pricePerSf: { median: 277, compCount: 5 },
+			pricePerUnit: { median: 181250, compCount: 7 },
+			pricePerSf: { median: 261, compCount: 7 },
 			capRate: { low: 0.0563, high: 0.0641, compCount: 5 },
 		},
 		post1978: {
@@ -195,9 +199,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// Beverly Hills is the export's Property City = Beverly Hills (16 sales after the rules above).
 	'beverly-hills': {
 		rso: {
-			pricePerUnit: { median: 462500, compCount: 15 },
-			pricePerSf: { median: 445, compCount: 15 },
-			capRate: { low: 0.0437, high: 0.0499, compCount: 12 },
+			pricePerUnit: { median: 457500, compCount: 17 },
+			pricePerSf: { median: 445, compCount: 17 },
+			capRate: { low: 0.043, high: 0.0561, compCount: 13 },
 		},
 		post1978: {
 			pricePerUnit: { median: 1320000, compCount: 1 },
@@ -210,14 +214,14 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// Culver City is a separate city, so both are left out. WEST_LA_AREAS below splits the same sales by area.
 	'west-la': {
 		rso: {
-			pricePerUnit: { median: 251667, compCount: 69 },
-			pricePerSf: { median: 308, compCount: 69 },
-			capRate: { low: 0.0483, high: 0.0631, compCount: 50 },
+			pricePerUnit: { median: 250083, compCount: 77 },
+			pricePerSf: { median: 308, compCount: 77 },
+			capRate: { low: 0.05, high: 0.0633, compCount: 58 },
 		},
 		post1978: {
-			pricePerUnit: { median: 407143, compCount: 21 },
-			pricePerSf: { median: 402, compCount: 21 },
-			capRate: { low: 0.05, high: 0.0538, compCount: 12 },
+			pricePerUnit: { median: 409524, compCount: 22 },
+			pricePerSf: { median: 385, compCount: 22 },
+			capRate: { low: 0.0501, high: 0.0568, compCount: 15 },
 		},
 	},
 	// Added October 27, 2026 from the same CoStar export and the same rules as Beverly Hills above (Sale Status = Sold,
@@ -226,9 +230,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// Hollywood is the export's Hollywood submarket in the City of Los Angeles (31 sales; ZIPs 90028, 90038, 90046).
 	hollywood: {
 		rso: {
-			pricePerUnit: { median: 210400, compCount: 25 },
-			pricePerSf: { median: 267, compCount: 25 },
-			capRate: { low: 0.057, high: 0.0699, compCount: 20 },
+			pricePerUnit: { median: 211325, compCount: 28 },
+			pricePerSf: { median: 277, compCount: 28 },
+			capRate: { low: 0.0583, high: 0.0693, compCount: 22 },
 		},
 		post1978: {
 			pricePerUnit: { median: 708929, compCount: 6 },
@@ -241,9 +245,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// shows "not enough data".
 	'south-la': {
 		rso: {
-			pricePerUnit: { median: 146354, compCount: 48 },
-			pricePerSf: { median: 193, compCount: 48 },
-			capRate: { low: 0.0637, high: 0.0799, compCount: 27 },
+			pricePerUnit: { median: 142786, compCount: 52 },
+			pricePerSf: { median: 190, compCount: 52 },
+			capRate: { low: 0.068, high: 0.0812, compCount: 28 },
 		},
 		post1978: {
 			pricePerUnit: { median: 335443, compCount: 3 },
@@ -261,16 +265,16 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 			capRate: { low: 0.0486, high: 0.0593, compCount: 6 },
 		},
 		post1978: {
-			pricePerUnit: { median: 324316, compCount: 8 },
-			pricePerSf: { median: 323, compCount: 8 },
+			pricePerUnit: { median: 325357, compCount: 10 },
+			pricePerSf: { median: 323, compCount: 10 },
 			capRate: { low: 0.054, high: 0.0656, compCount: 8 },
 		},
 	},
 	'studio-city': {
 		rso: {
-			pricePerUnit: { median: 316500, compCount: 5 },
-			pricePerSf: { median: 326, compCount: 5 },
-			capRate: { low: 0.0515, high: 0.0628, compCount: 5 },
+			pricePerUnit: { median: 323333, compCount: 7 },
+			pricePerSf: { median: 326, compCount: 7 },
+			capRate: { low: 0.0523, high: 0.0611, compCount: 7 },
 		},
 		post1978: {
 			pricePerUnit: { median: 320000, compCount: 2 },
@@ -292,9 +296,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'palms': {
 		rso: {
-			pricePerUnit: { median: 237778, compCount: 21 },
-			pricePerSf: { median: 279, compCount: 21 },
-			capRate: { low: 0.0539, high: 0.0665, compCount: 15 },
+			pricePerUnit: { median: 238889, compCount: 24 },
+			pricePerSf: { median: 286, compCount: 24 },
+			capRate: { low: 0.0553, high: 0.067, compCount: 17 },
 		},
 		post1978: {
 			pricePerUnit: { median: 319723, compCount: 4 },
@@ -304,9 +308,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'mar-vista': {
 		rso: {
-			pricePerUnit: { median: 240556, compCount: 8 },
-			pricePerSf: { median: 285, compCount: 8 },
-			capRate: { low: 0.0546, high: 0.0649, compCount: 6 },
+			pricePerUnit: { median: 236111, compCount: 9 },
+			pricePerSf: { median: 280, compCount: 9 },
+			capRate: { low: 0.054, high: 0.0644, compCount: 7 },
 		},
 		post1978: {
 			pricePerUnit: { median: 407143, compCount: 3 },
@@ -328,13 +332,13 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'venice': {
 		rso: {
-			pricePerUnit: { median: 332917, compCount: 8 },
-			pricePerSf: { median: 671, compCount: 8 },
+			pricePerUnit: { median: 352500, compCount: 9 },
+			pricePerSf: { median: 662, compCount: 9 },
 			capRate: { low: 0.0584, high: 0.059, compCount: 5 },
 		},
 		post1978: {
-			pricePerUnit: null,
-			pricePerSf: null,
+			pricePerUnit: { median: 364555, compCount: 2 },
+			pricePerSf: { median: 448, compCount: 2 },
 			capRate: null,
 		},
 	},
@@ -344,9 +348,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// apply; "older" is still built before 1978 so the figures line up with the other pages. The export holds buildings of 5 or more units.
 	'pasadena': {
 		rso: {
-			pricePerUnit: { median: 266750, compCount: 28 },
-			pricePerSf: { median: 354, compCount: 28 },
-			capRate: { low: 0.0497, high: 0.0603, compCount: 21 },
+			pricePerUnit: { median: 259000, compCount: 32 },
+			pricePerSf: { median: 334, compCount: 32 },
+			capRate: { low: 0.0499, high: 0.0602, compCount: 23 },
 		},
 		post1978: {
 			pricePerUnit: { median: 440000, compCount: 1 },
@@ -356,50 +360,50 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'burbank': {
 		rso: {
-			pricePerUnit: { median: 326562, compCount: 15 },
-			pricePerSf: { median: 395, compCount: 15 },
-			capRate: { low: 0.0512, high: 0.0607, compCount: 11 },
+			pricePerUnit: { median: 322000, compCount: 19 },
+			pricePerSf: { median: 395, compCount: 19 },
+			capRate: { low: 0.051, high: 0.0585, compCount: 13 },
 		},
 		post1978: {
 			pricePerUnit: { median: 446188, compCount: 6 },
 			pricePerSf: { median: 492, compCount: 6 },
-			capRate: { low: 0.0500, high: 0.0586, compCount: 5 },
+			capRate: { low: 0.05, high: 0.0586, compCount: 5 },
 		},
 	},
 	'glendale': {
 		rso: {
-			pricePerUnit: { median: 266167, compCount: 34 },
-			pricePerSf: { median: 334, compCount: 34 },
-			capRate: { low: 0.0493, high: 0.0598, compCount: 24 },
+			pricePerUnit: { median: 270917, compCount: 40 },
+			pricePerSf: { median: 325, compCount: 40 },
+			capRate: { low: 0.0489, high: 0.059, compCount: 30 },
 		},
 		post1978: {
-			pricePerUnit: { median: 410000, compCount: 14 },
-			pricePerSf: { median: 338, compCount: 14 },
-			capRate: { low: 0.0456, high: 0.0580, compCount: 11 },
+			pricePerUnit: { median: 400000, compCount: 17 },
+			pricePerSf: { median: 326, compCount: 17 },
+			capRate: { low: 0.0459, high: 0.0574, compCount: 12 },
 		},
 	},
 	'long-beach': {
 		rso: {
-			pricePerUnit: { median: 221167, compCount: 101 },
-			pricePerSf: { median: 334, compCount: 101 },
-			capRate: { low: 0.0536, high: 0.0682, compCount: 74 },
+			pricePerUnit: { median: 214286, compCount: 107 },
+			pricePerSf: { median: 317, compCount: 107 },
+			capRate: { low: 0.0539, high: 0.0685, compCount: 84 },
 		},
 		post1978: {
 			pricePerUnit: { median: 287500, compCount: 16 },
 			pricePerSf: { median: 363, compCount: 16 },
-			capRate: { low: 0.0472, high: 0.0632, compCount: 11 },
+			capRate: { low: 0.0481, high: 0.0626, compCount: 12 },
 		},
 	},
 	'inglewood': {
 		rso: {
-			pricePerUnit: { median: 235417, compCount: 36 },
-			pricePerSf: { median: 269, compCount: 36 },
-			capRate: { low: 0.0597, high: 0.0700, compCount: 25 },
+			pricePerUnit: { median: 227083, compCount: 37 },
+			pricePerSf: { median: 264, compCount: 37 },
+			capRate: { low: 0.0597, high: 0.07, compCount: 25 },
 		},
 		post1978: {
-			pricePerUnit: { median: 270833, compCount: 3 },
-			pricePerSf: { median: 280, compCount: 3 },
-			capRate: { low: 0.0568, high: 0.0630, compCount: 3 },
+			pricePerUnit: { median: 306845, compCount: 4 },
+			pricePerSf: { median: 305, compCount: 4 },
+			capRate: { low: 0.0589, high: 0.0627, compCount: 4 },
 		},
 	},
 };
@@ -408,9 +412,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 // sales. Shown on the West LA page, which only prints an area when it has at least MIN_PRICE_COMPS_PAGE sales.
 export const WEST_LA_AREAS: { name: string; zips: string; pricePerUnit: { median: number; compCount: number } }[] = [
 	{ name: 'Westwood', zips: '90024', pricePerUnit: { median: 441000, compCount: 9 } },
-	{ name: 'West Los Angeles', zips: '90025 and 90064', pricePerUnit: { median: 303333, compCount: 25 } },
-	{ name: 'Palms', zips: '90034', pricePerUnit: { median: 237778, compCount: 21 } },
-	{ name: 'Mar Vista', zips: '90066', pricePerUnit: { median: 240556, compCount: 8 } },
+	{ name: 'West Los Angeles', zips: '90025 and 90064', pricePerUnit: { median: 306250, compCount: 27 } },
+	{ name: 'Palms', zips: '90034', pricePerUnit: { median: 238889, compCount: 24 } },
+	{ name: 'Mar Vista', zips: '90066', pricePerUnit: { median: 236111, compCount: 9 } },
 ];
 
 export interface AgeBracket {

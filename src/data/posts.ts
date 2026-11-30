@@ -288,7 +288,7 @@ const allPosts: Post[] = [
 				heading: '2. Capitalization Rate (Cap Rate)',
 				paragraphs: [
 					'The cap rate is NOI divided by price. Flip it around and you get a quick estimate of value: NOI divided by the cap rate. For example, a building with $100,000 of NOI that buyers are pricing at a 5.5% cap rate is worth about $1.8 million. A lower cap rate means buyers are paying more for each dollar of income.',
-					`Cap rates are not one number across Los Angeles. In 2026 sales through October, rent-stabilized buildings (built before 1978) with a recorded cap rate traded at a typical range of ${hoodCap('koreatown')} in Koreatown, ${hoodCap('north-hollywood')} in North Hollywood, and ${hoodCap('santa-monica')} in Santa Monica. We publish these ranges, with the number of sales behind each, on our [neighborhood pages](/submarkets/).`,
+					`Cap rates are not one number across Los Angeles. In 2026 sales through November, rent-stabilized buildings (built before 1978) with a recorded cap rate traded at a typical range of ${hoodCap('koreatown')} in Koreatown, ${hoodCap('north-hollywood')} in North Hollywood, and ${hoodCap('santa-monica')} in Santa Monica. We publish these ranges, with the number of sales behind each, on our [neighborhood pages](/submarkets/).`,
 				],
 			},
 			{
@@ -349,7 +349,7 @@ const allPosts: Post[] = [
 				heading: 'What Is Your Building Worth?',
 				paragraphs: [
 					'For a quick range, try our [free property value calculator](/property-value/), which uses real 2026 sales in your neighborhood and splits rent-stabilized buildings from newer ones. For a number you can plan around, request a free [Broker Opinion of Value](/contact/?intent=bov) and we will build it from your actual rent roll, expenses, and condition. If you are still deciding whether to sell, start with our [seven questions to ask first](/insights/should-i-sell-my-la-apartment-building/).',
-					'Sales figures are medians or ranges from closed LA County multifamily transactions in 2026 through October, and only appear where enough sales reported the figure. This article is general information, not an appraisal or investment advice.',
+					'Sales figures are medians or ranges from closed LA County multifamily transactions in 2026 through November, and only appear where enough sales reported the figure. This article is general information, not an appraisal or investment advice.',
 				],
 			},
 		],
@@ -2767,7 +2767,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'What is a good cap rate for an apartment building in Los Angeles?',
-			a: `It depends on the neighborhood. In 2026 sales through October, rent-stabilized buildings (built before 1978) with a recorded cap rate traded at a typical range of ${hoodCap('koreatown')} in Koreatown, ${hoodCap('north-hollywood')} in North Hollywood, and ${hoodCap('santa-monica')} in Santa Monica. See our [cap rates and prices by neighborhood](/insights/la-apartment-cap-rates-and-prices-by-neighborhood-2026/) and each [neighborhood page](/submarkets/) for the number of sales behind each range.`,
+			a: `It depends on the neighborhood. In 2026 sales through November, rent-stabilized buildings (built before 1978) with a recorded cap rate traded at a typical range of ${hoodCap('koreatown')} in Koreatown, ${hoodCap('north-hollywood')} in North Hollywood, and ${hoodCap('santa-monica')} in Santa Monica. See our [cap rates and prices by neighborhood](/insights/la-apartment-cap-rates-and-prices-by-neighborhood-2026/) and each [neighborhood page](/submarkets/) for the number of sales behind each range.`,
 		},
 		{
 			q: 'How much is an apartment building worth per unit in Los Angeles?',

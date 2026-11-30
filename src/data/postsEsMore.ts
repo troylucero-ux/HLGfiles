@@ -287,7 +287,7 @@ export const postsEsMore: PostEs[] = [
 				heading: '2. Tasa de capitalización (cap rate)',
 				paragraphs: [
 					'La tasa de capitalización es el NOI dividido entre el precio. Si lo da vuelta, obtiene un cálculo rápido del valor: el NOI dividido entre la tasa de capitalización. Por ejemplo, un edificio con $100,000 de NOI que los compradores valoran con una tasa de capitalización de 5.5% vale alrededor de $1.8 millones. Una tasa más baja significa que los compradores pagan más por cada dólar de ingreso.',
-					`Las tasas de capitalización no son un solo número en todo Los Ángeles. En las ventas de 2026 hasta octubre, los edificios con rentas estabilizadas (construidos antes de 1978) y con tasa registrada se vendieron en un rango típico de ${hoodCap('koreatown')} en Koreatown, ${hoodCap('north-hollywood')} en North Hollywood y ${hoodCap('santa-monica')} en Santa Mónica. Publicamos estos rangos, con el número de ventas detrás de cada uno, en nuestras [páginas de vecindarios](/submarkets/) (en inglés).`,
+					`Las tasas de capitalización no son un solo número en todo Los Ángeles. En las ventas de 2026 hasta noviembre, los edificios con rentas estabilizadas (construidos antes de 1978) y con tasa registrada se vendieron en un rango típico de ${hoodCap('koreatown')} en Koreatown, ${hoodCap('north-hollywood')} en North Hollywood y ${hoodCap('santa-monica')} en Santa Mónica. Publicamos estos rangos, con el número de ventas detrás de cada uno, en nuestras [páginas de vecindarios](/submarkets/) (en inglés).`,
 				],
 			},
 			{
@@ -349,7 +349,7 @@ export const postsEsMore: PostEs[] = [
 				heading: '¿Cuánto vale su edificio?',
 				paragraphs: [
 					`Para un rango rápido, pruebe nuestra [calculadora gratuita de valor de propiedad](/property-value/) (en inglés), que usa ventas reales de 2026 en su vecindario y separa los edificios con rentas estabilizadas de los más nuevos. Para un número con el que pueda planear, pida una [opinión de valor](${BOV}) gratis y la prepararemos con su lista de rentas, sus gastos y el estado del edificio. Si todavía está decidiendo si vender, empiece con nuestras [siete preguntas para hacerse primero](${p('vender')}).`,
-					'Las cifras de ventas son medianas o rangos de transacciones multifamiliares cerradas en el condado de Los Ángeles de enero a octubre de 2026, y solo aparecen cuando suficientes ventas reportaron la cifra. Este artículo es información general, no un avalúo ni asesoría de inversión.',
+					'Las cifras de ventas son medianas o rangos de transacciones multifamiliares cerradas en el condado de Los Ángeles de enero a noviembre de 2026, y solo aparecen cuando suficientes ventas reportaron la cifra. Este artículo es información general, no un avalúo ni asesoría de inversión.',
 				],
 			},
 		],
