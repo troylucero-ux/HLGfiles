@@ -64,6 +64,10 @@ const billHeading = (heading: string) => {
 	return m ? { bill: m[1], title: m[2], id: m[1].toLowerCase().replace(' ', '-') } : null;
 };
 
+// Articles with a named byline.
+const AUTHORS = { 'troy-lucero': { name: 'Troy Lucero', path: '/troy-lucero/' } };
+const byline = post.author ? AUTHORS[post.author] : null;
+
 const articleSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
@@ -72,10 +76,9 @@ const articleSchema = {
 	datePublished: post.date,
 	...(post.updated ? { dateModified: post.updated } : {}),
 	...(post.image ? { image: `${site.url}${post.image.src}` } : {}),
-	author: {
-		'@type': 'Organization',
-		name: site.name,
-	},
+	author: byline
+		? { '@type': 'Person', name: byline.name, url: `${site.url}${byline.path}`, worksFor: { '@type': 'Organization', name: site.name } }
+		: { '@type': 'Organization', name: site.name },
 	publisher: {
 		'@type': 'Organization',
 		name: site.name,
@@ -95,6 +98,7 @@ const articleSchema = {
 			<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: post.title }]} />
 			<span class="eyebrow">Insights</span>
 			<h1>{post.title}</h1>
+			{byline && <p class="post-detail__byline">By <a href={byline.path}>{byline.name}</a>, {site.name}</p>}
 			<p class="post-detail__date">{dateFormatted}{updatedFormatted && ` | Updated ${updatedFormatted}`}</p>
 			{esSlug && <LanguageSwitch to="es" href={`/es/insights/${esSlug}/`} />}
 			{post.image && <img class="post-detail__image" src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="eager" />}
@@ -237,6 +241,12 @@ const articleSchema = {
 		padding: 0.75rem 1rem;
 		color: var(--navy-dark);
 		font-size: 1.25rem;
+	}
+
+	.post-detail__byline {
+		margin: 0 0 0.35rem;
+		font-weight: 600;
+		color: var(--navy-dark);
 	}
 
 	.post-toc {

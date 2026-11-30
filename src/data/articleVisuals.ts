@@ -46,8 +46,8 @@ export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 			{
 				kind: 'compare',
 				caption: 'Rent for the next tenant in an RSO unit, from LAHD’s bulletin',
-				yes: { title: 'May be set at any amount', items: ['The tenant left voluntarily', 'Eviction for not paying the legal rent', 'Eviction for breaking the rental agreement and not fixing it', 'Disclosure notice filed, then a cash-for-keys agreement'] },
-				no: { title: 'Must stay the same (examples)', items: ['Eviction so the landlord, family or a resident manager could move in, even if they later leave', 'Eviction for refusing to sign a similar new rental agreement', 'Eviction for refusing reasonable access to the unit'] },
+				yes: { title: 'Usually can go to market', items: ['The tenant left voluntarily', 'Eviction for not paying the legal rent', 'Eviction for breaking the rental agreement and not fixing it', 'Disclosure notice filed, then a cash-for-keys agreement'] },
+				no: { title: 'Exceptions (examples)', items: ['Eviction so the landlord, family or a resident manager could move in, even if they later leave', 'Eviction for refusing to sign a similar new rental agreement', 'Eviction for refusing reasonable access to the unit', 'Rented again within five years of an Ellis Act withdrawal'] },
 			},
 		],
 		'Cash for Keys Before a Sale': [

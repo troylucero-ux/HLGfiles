@@ -34,6 +34,8 @@ export type Post = {
 updated?: string; // ISO date of the last substantive update; shown under the title and sent to Google as dateModified
 	// Shows a linked "In this article" list under the header image.
 	toc?: boolean;
+	// Named byline under the title, also sent to Google as the article author.
+	author?: 'troy-lucero';
 	image?: { src: string; alt: string; width: number; height: number }; // optional graphic shown under the date and used for social sharing
 	sections: { heading: string; paragraphs: string[] }[];
 };
@@ -433,6 +435,7 @@ const allPosts: Post[] = [
 		date: '2026-10-15',
 		updated: '2026-11-30',
 		toc: true,
+		author: 'troy-lucero',
 		image: {
 			src: '/images/insights/selling-with-rent-controlled-tenants.webp',
 			alt: "Graphic: yes, you can sell an apartment building with rent-controlled tenants. Leases carry over, rent control still applies, and buyers price in the rent gap.",
@@ -445,7 +448,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'You can sell a rent-controlled apartment building in Los Angeles with your tenants in place. A sale does not by itself end anyone’s tenancy, and the new owner steps into your position.',
 					'For units covered by the City’s Rent Stabilization Ordinance (RSO), the Los Angeles Housing Department says a landlord cannot evict a tenant in order to sell the property, unless the property is owned by the federal government.',
-					'Buyers price the building mainly on the rents in place. Below-market rents count as upside, but only partly, because the rent can usually be reset only after certain kinds of vacancies.',
+					'Buyers price the building mainly on the rents in place. Below-market rents count as upside, but only partly, because no one knows when a unit will turn over. When one does, the rent can usually go back to market, with some exceptions.',
 					'Choose a broker who can show recent work with rent-stabilized buildings, explain your rent roll to buyers, and plan tenant access the right way.',
 					'Want a price for your building? Request a free [Broker Opinion of Value](/contact/?intent=bov).',
 				],
@@ -456,7 +459,7 @@ const allPosts: Post[] = [
 					'A rent-controlled building is priced on details a general agent may not work with often: each unit’s rent, how far it sits below market, how long each tenant has lived there, and what the City’s rules allow next.',
 					'Ask for addresses, not just a pitch. A broker should be able to point to buildings they have actually sold, explain who bought them, and say what made those deals harder or easier. You can look through our [closed sales](/closed-sales/) and [case studies](/case-studies/).',
 					'Be careful with the highest suggested price. A price that assumes market rents on occupied, rent-stabilized units can sit on the market, and buyers will recalculate it from the rent roll anyway.',
-					'Our team, [Josh Kaplan](/josh-kaplan/) and [Troy Lucero](/troy-lucero/), represents apartment owners across Los Angeles, including owners of occupied, rent-stabilized buildings. A free [Broker Opinion of Value](/contact/?intent=bov) shows how we would price and market yours. Our guide on [how to choose a multifamily broker](/insights/how-to-choose-a-multifamily-broker-in-los-angeles/) lists more to check before you sign.',
+					'Our team, [Josh Kaplan](/josh-kaplan/) and [Troy Lucero](/troy-lucero/), represents apartment owners across Los Angeles, including owners of occupied, rent-stabilized buildings. To keep tenants undisturbed before a property is under contract, we generally have buyers tour after an offer is accepted, or show a vacant unit when there is one. A free [Broker Opinion of Value](/contact/?intent=bov) shows how we would price and market your building. Our guide on [how to choose a multifamily broker](/insights/how-to-choose-a-multifamily-broker-in-los-angeles/) lists more to check before you sign.',
 					'Before you sign a listing agreement, ask every broker you interview these questions and compare the answers.',
 				],
 			},
@@ -487,8 +490,8 @@ const allPosts: Post[] = [
 			{
 				heading: 'Vacant Units: What Rent Can the Next Owner Charge?',
 				paragraphs: [
-					'Vacant units are often attractive to buyers, but in an RSO building a vacancy does not always mean market rent. LAHD’s rent increase bulletin says the rent may be raised to any amount only when the unit became vacant for certain reasons.',
-					'For vacancies that happened for other reasons, the rent for the new tenant must stay the same. The bulletin’s examples include an eviction so the landlord, a family member or a resident manager could move in, even if that person later moves out.',
+					'Usually, yes. In an RSO building, LAHD’s rent increase bulletin says the rent for the next tenant may be raised to any amount if the last tenant left voluntarily, was evicted for not paying the legal rent or for an uncured violation of the rental agreement, or signed the City’s disclosure notice and then a cash-for-keys agreement. That is why vacant units are attractive to buyers.',
+					'There are exceptions. After a vacancy for other reasons, LAHD says the rent must stay the same. Its examples include an eviction so the landlord, a family member or a resident manager could move in, even if that person later moves out. State law also lets cities limit rents on units withdrawn under the Ellis Act and rented again within five years, and it limits resets in some other cases, such as certain uncorrected code violations.',
 					'Keep a record of why each vacant unit became vacant, with dates and documents. A buyer will ask. In buildings covered only by AB 1482, state law generally lets the owner set the starting rent for a new tenancy when no tenant from the prior tenancy remains.',
 				],
 			},
@@ -505,7 +508,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'California law lets a landlord enter to show a unit to prospective or actual buyers, but only with proper notice. You generally must give written notice with the date, approximate time and purpose, and 24 hours is presumed reasonable. Unless the tenant agrees otherwise at the time, entry is during normal business hours.',
 					'For buyer showings only, notice may be given by phone or in person if you or your agent told the tenant in writing, within the previous 120 days, that the property is for sale and that you may contact them orally. Leave written evidence of the entry inside the unit. A landlord may not abuse the right of access or use it to harass a tenant, and the City’s Tenant Anti-Harassment Ordinance applies to all residential units in Los Angeles.',
-					'Plan showings so tenants are disturbed as little as possible, and ask your broker how they will schedule them. Buyers also commonly ask tenants to sign estoppels, short statements confirming their rent, deposit and lease dates. Check what each lease says about signing one.',
+					'To avoid disturbing tenants before a property is under contract, we generally have buyers tour after their offer is accepted. When a building has a vacant unit, we can show that one before then. Ask any broker you interview how they will schedule showings. Buyers also commonly ask tenants to sign estoppels, short statements confirming their rent, deposit and lease dates. Check what each lease says about signing one.',
 				],
 			},
 			{
@@ -553,6 +556,8 @@ const allPosts: Post[] = [
 					'[California Civil Code section 1950.5 (security deposits)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5)',
 					'[California Civil Code section 1962 (owner information)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1962)',
 					'[California Civil Code section 1947.12 (AB 1482 rent limits)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[California Civil Code section 1954.53 (initial rent after a vacancy)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.53)',
+					'[California Government Code section 7060.2 (rents after an Ellis Act withdrawal)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=7060.2)',
 				],
 			},
 		],
@@ -2223,6 +2228,7 @@ const allPosts: Post[] = [
 		date: '2026-10-27',
 		updated: '2026-11-30',
 		toc: true,
+		author: 'troy-lucero',
 		image: {
 			src: '/images/insights/la-rso-rent-increase-2026.webp',
 			alt: "Graphic: the City of Los Angeles publishes a 3% rent increase for rent-stabilized units through June 2027, the utility add-on ended February 2, 2026, and the AB 1482 cap for newer buildings is 8.7%.",
@@ -2276,8 +2282,8 @@ const allPosts: Post[] = [
 			{
 				heading: 'What Rent Can You Charge When a Unit Becomes Vacant?',
 				paragraphs: [
-					'It depends on why the unit is vacant. LAHD says the rent may be raised to any amount for the next tenant if the previous tenant left voluntarily, was evicted for not paying the legal rent, was evicted for violating the rental agreement and not fixing it, or signed the City’s disclosure notice and then a cash-for-keys agreement under the Tenant Buyout Notification Program.',
-					'For vacancies that happened for other reasons, including an eviction so the landlord or a family member could move in, the rent for the new tenant must stay the same. Our guide to [selling a rent-controlled apartment building](/insights/selling-la-apartment-building-with-tenants-rent-control/) explains why buyers care about this.',
+					'Usually market rent. LAHD says the rent may be raised to any amount for the next tenant if the previous tenant left voluntarily, was evicted for not paying the legal rent, was evicted for violating the rental agreement and not fixing it, or signed the City’s disclosure notice and then a cash-for-keys agreement under the Tenant Buyout Notification Program.',
+					'There are exceptions. After a vacancy for other reasons, including an eviction so the landlord or a family member could move in, the rent for the new tenant must stay the same. Units withdrawn under the Ellis Act can also carry rent limits if rented again within five years. Our guide to [selling a rent-controlled apartment building](/insights/selling-la-apartment-building-with-tenants-rent-control/) explains why buyers care about this.',
 				],
 			},
 			{
@@ -2329,6 +2335,8 @@ const allPosts: Post[] = [
 					'[City of Santa Monica: Maximum Lawful Rent](https://www.santamonica.gov/maximum-lawful-rent)',
 					'[City of Pasadena: Rent Stabilization](https://www.cityofpasadena.net/rent-stabilization/)',
 					'[Apartment Association of Greater Los Angeles: L.A. RSO Formula Change](https://members.aagla.org/news/la-rso-formula-change-we-address-the-1-adders-for-utilities)',
+					'[California Civil Code section 1954.53 (initial rent after a vacancy)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.53)',
+					'[California Government Code section 7060.2 (rents after an Ellis Act withdrawal)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=GOV&sectionNum=7060.2)',
 				],
 			},
 		],
@@ -2823,7 +2831,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Can the rent be raised to market when a tenant moves out of a rent-controlled unit?',
-			a: 'It depends on why the tenant left. Under the Los Angeles RSO, the rent may be set at any amount after certain vacancies, such as when the tenant moved out voluntarily. After many other kinds of vacancy, including an eviction so the owner or a relative could move in, the rent for the next tenant must stay the same.',
+			a: 'Usually, yes. Under the Los Angeles RSO, the rent may be set at any amount after common vacancies, such as when the tenant moved out voluntarily or was evicted for not paying the legal rent. There are exceptions. For example, after an eviction so the owner or a relative could move in, the rent for the next tenant must stay the same, and units withdrawn under the Ellis Act can carry rent limits if rented again within five years.',
 		},
 		{
 			q: 'Can I offer cash for keys before I sell?',
@@ -2831,7 +2839,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Do my tenants have to let buyers see their units?',
-			a: 'California law allows a landlord to enter to show a unit to prospective or actual buyers with proper notice. Written notice of 24 hours is presumed reasonable, and entry is during normal business hours unless the tenant agrees otherwise. A landlord may not use access to harass a tenant.',
+			a: 'California law allows a landlord to enter to show a unit to prospective or actual buyers with proper notice. Written notice of 24 hours is presumed reasonable, and entry is during normal business hours unless the tenant agrees otherwise. On our listings, we generally have buyers tour after their offer is accepted, or show a vacant unit when there is one, so tenants are not disturbed before the property is under contract.',
 		},
 		{
 			q: 'What happens to security deposits when I sell?',
@@ -3519,7 +3527,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Can I charge market rent after a tenant moves out?',
-			a: 'Only after certain kinds of vacancy, such as when the tenant left voluntarily or was evicted for not paying the legal rent. After many other kinds of vacancy, including an owner move-in eviction, the rent for the next tenant must stay the same.',
+			a: 'Usually, yes, for example when the tenant left voluntarily or was evicted for not paying the legal rent. There are exceptions, such as after an owner move-in eviction, when the rent for the next tenant must stay the same.',
 		},
 		{
 			q: 'Do I have to register an RSO unit before raising the rent?',
