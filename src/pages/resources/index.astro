@@ -1,0 +1,431 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import GoogleStars from '../../components/GoogleStars.astro';
+import { site } from '../../data/site';
+import { posts } from '../../data/posts';
+import { guideTopics } from '../../data/ownerGuides';
+import { formatQuarter } from '../../lib/format';
+
+const bySlug = new Map(posts.map((p) => [p.slug, p]));
+const topicCards = guideTopics.map((t) => {
+	const list = [t.startHere, ...t.more].map((s) => bySlug.get(s)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+	return { ...t, count: list.length, first: list.slice(0, 2) };
+});
+const latest = [...posts].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+
+// icon: path data for a 24x24 line icon
+const tools = [
+	{
+		href: '/property-value/',
+		title: 'Property Value Calculator',
+		text: 'Enter your rents and building details to see a value range based on recent sales in your neighborhood.',
+		cta: 'Estimate my value',
+		icon: 'M3 21V10l9-7 9 7v11M9 21v-6h6v6',
+	},
+	{
+		href: '/measure-ula-calculator/',
+		title: 'Measure ULA Calculator',
+		text: 'See transfer taxes and what you would have left at any sale price, and when a higher price leaves you with less.',
+		cta: 'Check my net proceeds',
+		icon: 'M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2',
+	},
+	{
+		href: '/rent-increase-calculator/',
+		title: 'Rent Increase Calculator',
+		text: 'See what the legal increase could add to income, value and refinancing in Los Angeles, Pasadena, Santa Monica and West Hollywood.',
+		cta: 'See the upside',
+		icon: 'M3 17l6-6 4 4 8-8M15 7h6v6',
+	},
+	{
+		href: '/market-report/',
+		title: 'Monthly Market Report',
+		text: 'Sales, price per unit, cap rates and the 10-year Treasury, built from sales data and updated monthly.',
+		cta: 'Read the report',
+		icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
+	},
+	{
+		href: '/triple-net-dst/',
+		title: 'Triple Net & DST Calculators',
+		text: 'Thinking about a passive 1031 replacement? Compare the options and try the numbers on your own building.',
+		cta: 'Compare options',
+		icon: 'M4 8h13l-3-3M20 16H7l3 3',
+	},
+	{
+		href: '/faqs/',
+		title: 'Owner FAQs',
+		text: 'Short answers to common questions about selling, value, rent control, Measure ULA, taxes and 1031 exchanges.',
+		cta: 'Find an answer',
+		icon: 'M12 22a10 10 0 100-20 10 10 0 000 20zM9.3 9.3a2.8 2.8 0 115 1.7c-.9.8-2.3 1.4-2.3 3M12 17.5v.1',
+	},
+];
+
+const listSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: 'Resources for Los Angeles Apartment Owners',
+	url: `${site.url}/resources/`,
+	hasPart: tools.map((t) => ({ '@type': 'WebPage', name: t.title, url: `${site.url}${t.href}` })),
+};
+---
+
+<BaseLayout
+	title="LA Apartment Owner Resources and Free Calculators"
+	description="Free tools for Los Angeles apartment owners: property value, Measure ULA and rent increase calculators, a monthly market report, owner guides and FAQs."
+>
+	<script type="application/ld+json" set:html={JSON.stringify(listSchema)} slot="head" />
+	<link rel="alternate" hreflang="en" href={`${site.url}/resources/`} slot="head" />
+	<link rel="alternate" hreflang="es" href={`${site.url}/es/recursos/`} slot="head" />
+	<link rel="alternate" hreflang="x-default" href={`${site.url}/resources/`} slot="head" />
+
+	<section class="res-hero">
+		<div class="container">
+			<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Resources' }]} light />
+			<span class="res-hero__eyebrow">Owner Resources</span>
+			<h1>Tools and Guides for LA Apartment Owners</h1>
+			<p class="res-hero__lede">
+				Free calculators, market data and plain-English guides, whether you plan to sell, hold, raise rents or take over a building from family.
+			</p>
+			<GoogleStars dark />
+			<p class="res-hero__lang"><a href="/es/recursos/" hreflang="es" lang="es">Recursos en español &rarr;</a></p>
+		</div>
+	</section>
+
+	<section class="section res-tools" aria-labelledby="tools-heading">
+		<div class="container">
+			<span class="eyebrow">Free Tools</span>
+			<h2 id="tools-heading">Run the Numbers</h2>
+			<ul class="tool-grid" role="list">
+				{tools.map((t) => (
+					<li>
+						<a href={t.href} class="tool-card">
+							<span class="tool-card__icon" aria-hidden="true">
+								<svg viewBox="0 0 24 24"><path d={t.icon} /></svg>
+							</span>
+							<h3>{t.title}</h3>
+							<p>{t.text}</p>
+							<span class="tool-card__cta">{t.cta} &rarr;</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section section-alt" aria-labelledby="guides-heading">
+		<div class="container">
+			<span class="eyebrow">Owner Guides</span>
+			<h2 id="guides-heading">Find a Guide by Topic</h2>
+			<ul class="topic-grid" role="list">
+				{topicCards.map((t) => (
+					<li class="topic-card">
+						<h3><a href={`/owner-guides/#${t.id}`}>{t.title}</a></h3>
+						<p>{t.intro}</p>
+						<ul role="list">
+							{t.first.map((p) => (
+								<li><a href={`/insights/${p.slug}/`}>{p.title}</a></li>
+							))}
+						</ul>
+						<a class="topic-card__all" href={`/owner-guides/#${t.id}`}>See this topic ({t.count} {t.count === 1 ? 'guide' : 'guides'}) &rarr;</a>
+					</li>
+				))}
+				<li class="topic-card topic-card--dark">
+					<h3>Have a Question About Your Building?</h3>
+					<p>A calculator or a guide can't see your rents, condition or plans. A Broker Opinion of Value is free.</p>
+					<a href="/broker-opinion-of-value/" class="topic-card__btn">Get a Free Opinion of Value</a>
+					<a href={`tel:+1${site.phone.replace(/\D/g, '')}`} class="topic-card__call">Or call {site.phone}</a>
+				</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="section" aria-labelledby="latest-heading">
+		<div class="container">
+			<span class="eyebrow">Insights</span>
+			<h2 id="latest-heading">Latest Articles</h2>
+			<ul class="latest-grid" role="list">
+				{latest.map((p) => (
+					<li>
+						<a href={`/insights/${p.slug}/`} class="latest-card">
+							{p.image ? (
+								<img src={p.image.src} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" />
+							) : (
+								<span class="latest-card__blank" aria-hidden="true">New Article</span>
+							)}
+							<div>
+								<span>{formatQuarter(p.date)}</span>
+								<h3>{p.title}</h3>
+							</div>
+						</a>
+					</li>
+				))}
+			</ul>
+			<p class="latest-more"><a href="/insights/" class="btn btn-outline">All Insights Articles</a></p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.res-hero {
+		color: #fff;
+		background: radial-gradient(120% 140% at 85% 0%, #1c5b99 0%, var(--navy) 38%, var(--navy-dark) 100%);
+		padding-block: 2.25rem clamp(3rem, 6vw, 4.5rem);
+	}
+
+	.res-hero__eyebrow {
+		display: inline-block;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--gold-light);
+		margin-bottom: 0.9rem;
+	}
+
+	.res-hero h1 {
+		color: #fff;
+		font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+		max-width: 26ch;
+		text-wrap: balance;
+		margin: 0 0 1rem;
+	}
+
+	.res-hero__lede {
+		max-width: 62ch;
+		font-size: 1.12rem;
+		color: #d7e0ea;
+		margin: 0;
+	}
+
+	.res-hero__lang {
+		margin: 1rem 0 0;
+		font-weight: 600;
+		font-size: 0.92rem;
+	}
+
+	.res-hero__lang a {
+		color: var(--gold-light);
+	}
+
+	.res-tools {
+		padding-top: clamp(3rem, 6vw, 4.5rem);
+	}
+
+	.tool-grid,
+	.topic-grid,
+	.latest-grid {
+		list-style: none;
+		margin: 1.75rem 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.tool-card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: 1.6rem 1.6rem 1.4rem;
+		background: var(--paper);
+		border: 1px solid var(--border);
+		border-top: 3px solid var(--gold);
+		color: var(--ink);
+		transition: transform 0.2s ease, box-shadow 0.2s ease;
+	}
+
+	.tool-card:hover {
+		transform: translateY(-3px);
+		box-shadow: 0 18px 40px -24px rgba(12, 46, 80, 0.4);
+		text-decoration: none;
+	}
+
+	.tool-card__icon {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 46px;
+		height: 46px;
+		border-radius: 50%;
+		background: var(--navy-dark);
+		margin-bottom: 1rem;
+	}
+
+	.tool-card__icon svg {
+		width: 22px;
+		height: 22px;
+		fill: none;
+		stroke: var(--gold-light);
+		stroke-width: 1.7;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.tool-card h3 {
+		font-size: 1.28rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.tool-card p {
+		color: var(--ink-soft);
+		font-size: 0.95rem;
+		margin: 0 0 1.1rem;
+	}
+
+	.tool-card__cta {
+		margin-top: auto;
+		font-weight: 600;
+		font-size: 0.9rem;
+		color: var(--navy);
+	}
+
+	.topic-card {
+		display: flex;
+		flex-direction: column;
+		background: var(--paper);
+		border: 1px solid var(--border);
+		padding: 1.5rem 1.6rem 1.35rem;
+	}
+
+	.topic-card h3 {
+		font-size: 1.25rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.topic-card h3 a {
+		color: var(--navy-dark);
+	}
+
+	.topic-card > p {
+		color: var(--ink-soft);
+		font-size: 0.93rem;
+		margin: 0 0 0.9rem;
+	}
+
+	.topic-card ul {
+		list-style: none;
+		margin: 0 0 1rem;
+		padding: 0;
+		border-top: 1px solid var(--border-soft);
+	}
+
+	.topic-card ul li {
+		padding: 0.55rem 0;
+		border-bottom: 1px solid var(--border-soft);
+		font-size: 0.9rem;
+		line-height: 1.45;
+	}
+
+	.topic-card__all {
+		margin-top: auto;
+		font-weight: 600;
+		font-size: 0.9rem;
+	}
+
+	.topic-card--dark {
+		background: var(--navy-dark);
+		border-color: var(--navy-dark);
+		grid-column: span 2;
+		justify-content: center;
+		align-items: flex-start;
+	}
+
+	.topic-card--dark h3 {
+		color: #fff;
+		font-size: 1.55rem;
+	}
+
+	.topic-card--dark > p {
+		color: #d7e0ea;
+		max-width: 52ch;
+	}
+
+	.topic-card__btn {
+		background: var(--gold-light);
+		color: var(--navy-dark);
+		font-weight: 700;
+		font-size: 0.8rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		padding: 0.8rem 1.3rem;
+		border-radius: 2px;
+	}
+
+	.topic-card__call {
+		color: #fff;
+		margin-top: 0.8rem;
+		font-weight: 600;
+	}
+
+	.latest-card {
+		display: block;
+		height: 100%;
+		border: 1px solid var(--border);
+		background: var(--paper);
+		color: var(--ink);
+	}
+
+	.latest-card:hover {
+		border-color: var(--gold);
+		text-decoration: none;
+	}
+
+	.latest-card img {
+		width: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.latest-card .latest-card__blank {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		aspect-ratio: 4 / 3;
+		background: var(--navy-dark);
+		color: var(--gold-light);
+		font-family: var(--font-serif);
+		font-size: 1.5rem;
+		text-transform: none;
+		letter-spacing: 0;
+	}
+
+	.latest-card div {
+		padding: 1rem 1.2rem 1.2rem;
+	}
+
+	.latest-card span {
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		color: var(--ink-light);
+	}
+
+	.latest-card h3 {
+		font-size: 1.1rem;
+		margin: 0.35rem 0 0;
+	}
+
+	.latest-more {
+		margin: 1.75rem 0 0;
+	}
+
+	@media (max-width: 960px) {
+		.tool-grid,
+		.topic-grid,
+		.latest-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.tool-grid,
+		.topic-grid,
+		.latest-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.topic-card--dark {
+			grid-column: auto;
+		}
+	}
+</style>

@@ -1,0 +1,260 @@
+---
+// Spanish Resources page: the tools and the Spanish guides grouped by topic (the English site splits these between /resources/ and /owner-guides/).
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../../components/Breadcrumbs.astro';
+import GoogleStars from '../../../components/GoogleStars.astro';
+import { postsEs, type PostEs } from '../../../data/postsEs';
+import { ES, BOV, PAGES_ES } from '../../../data/esSlugs';
+import { site } from '../../../data/site';
+
+const en = `${site.url}/resources/`;
+const es = `${site.url}/es/recursos/`;
+
+const tools = [
+	{ href: '/property-value/', title: 'Calculadora de valor', english: true, text: 'Escriba sus rentas y los datos del edificio para ver un rango de valor basado en ventas recientes de su vecindario.' },
+	{ href: '/measure-ula-calculator/', title: 'Calculadora de la Medida ULA', english: true, text: 'Vea los impuestos de transferencia y cuánto le quedaría con cualquier precio de venta.' },
+	{ href: '/rent-increase-calculator/', title: 'Calculadora de aumento de renta', english: true, text: 'Vea lo que el aumento permitido por la ley podría sumar a su ingreso, al valor y a un refinanciamiento.' },
+	{ href: '/market-report/', title: 'Reporte mensual del mercado', english: true, text: 'Ventas, precio por unidad, tasas de capitalización y el bono del Tesoro a 10 años, cada mes.' },
+	{ href: PAGES_ES.tripleNet, title: 'Calculadoras de triple net y DST', english: false, text: 'Compare las opciones para un reemplazo 1031 pasivo y haga las cuentas con su propio edificio.' },
+	{ href: '/es/preguntas-frecuentes/', title: 'Preguntas frecuentes', english: false, text: 'Respuestas cortas a preguntas comunes de dueños de edificios de apartamentos.' },
+];
+
+type Key = keyof typeof ES;
+// The first article of each topic is its "start here". An article may appear in more than one topic.
+const topics: { id: string; title: string; keys: Key[] }[] = [
+	{ id: 'rentas', title: 'Reglas de renta', keys: ['rso', 'ab1482', 'sb1365', 'inquilinos'] },
+	{ id: 'requisitos', title: 'Requisitos y mantenimiento del edificio', keys: ['sb721', 'aire', 'ab628', 'servicios'] },
+	{ id: 'impuestos', title: 'Impuestos, Medida ULA y 1031', keys: ['impuestos', 'ula', 'ulaConservar', 'intercambio', 'hijos'] },
+	{ id: 'vender', title: 'Vender su edificio', keys: ['paso', 'vender', 'corredor', 'sinCorredor', 'costos', 'fueraDelMercado', 'fourplex', 'inquilinos', 'inquilinosVenta', 'findeano'] },
+	{ id: 'herencias', title: 'Herencias y familia', keys: ['heredado', 'hijos'] },
+	{ id: 'valor', title: 'Valor y precio', keys: ['valorar', 'bov'] },
+];
+
+const bySlug = new Map(postsEs.map((p) => [p.slug, p]));
+const sections = topics.map((t) => ({ ...t, list: t.keys.map((k) => bySlug.get(ES[k])).filter((p): p is PostEs => Boolean(p)) }));
+const assigned = new Set(sections.flatMap((s) => s.list.map((p) => p.slug)));
+const unassigned = postsEs.filter((p) => !assigned.has(p.slug));
+if (unassigned.length) sections.push({ id: 'mas', title: 'Más guías', keys: [], list: unassigned });
+---
+
+<BaseLayout
+	lang="es"
+	title="Recursos para Dueños de Edificios en Los Ángeles"
+	description="Calculadoras gratuitas, reporte del mercado y guías en español para dueños de edificios de apartamentos en Los Ángeles, ordenadas por tema."
+>
+	<link rel="alternate" hreflang="es" href={es} slot="head" />
+	<link rel="alternate" hreflang="en" href={en} slot="head" />
+	<link rel="alternate" hreflang="x-default" href={en} slot="head" />
+
+	<section class="res-hero">
+		<div class="container">
+			<Breadcrumbs items={[{ label: 'Inicio', href: '/es/' }, { label: 'Recursos' }]} light />
+			<span class="res-hero__eyebrow">Recursos para dueños</span>
+			<h1>Herramientas y guías para dueños de edificios en Los Ángeles</h1>
+			<p class="res-hero__lede">
+				Calculadoras gratuitas, datos del mercado y guías claras, ya sea que piense vender, conservar o hacerse cargo de un edificio de su familia.
+			</p>
+			<GoogleStars lang="es" dark />
+		</div>
+	</section>
+
+	<section class="section res-tools" aria-labelledby="herramientas">
+		<div class="container">
+			<span class="eyebrow">Herramientas gratuitas</span>
+			<h2 id="herramientas">Haga las cuentas</h2>
+			<ul class="tool-grid" role="list">
+				{tools.map((t) => (
+					<li>
+						<a href={t.href} class="tool-card">
+							<h3>{t.title}</h3>
+							<p>{t.text}</p>
+							<span class="tool-card__cta">Abrir{t.english ? ' (en inglés)' : ''} &rarr;</span>
+						</a>
+					</li>
+				))}
+			</ul>
+		</div>
+	</section>
+
+	<section class="section section-alt" aria-labelledby="guias">
+		<div class="container">
+			<span class="eyebrow">Guías en español</span>
+			<h2 id="guias">Busque por tema</h2>
+			<ul class="guide-grid" role="list">
+				{sections.map((s) => (
+					<li class="guide-card" id={s.id}>
+						<h3>{s.title}</h3>
+						<ul role="list">
+							{s.list.map((p, i) => (
+								<li>
+									{i === 0 && <span>Empiece aquí</span>}
+									<a href={`/es/insights/${p.slug}/`}>{p.title}</a>
+								</li>
+							))}
+						</ul>
+					</li>
+				))}
+			</ul>
+			<p class="all-articles"><a href="/es/insights/" class="btn btn-outline">Todos los artículos</a></p>
+		</div>
+	</section>
+
+	<section class="section res-cta">
+		<div class="container">
+			<h2>¿Tiene una pregunta sobre su edificio?</h2>
+			<p>Una calculadora o una guía no ve sus rentas, el estado del edificio ni sus planes. La opinión de valor es gratis y puede pedirla en español.</p>
+			<a href={BOV} class="btn btn-navy">Pida su opinión de valor gratis</a>
+			<p class="res-cta__call"><a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>O llame al {site.phone}</a></p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.res-hero {
+		color: #fff;
+		background: radial-gradient(120% 140% at 85% 0%, #1c5b99 0%, var(--navy) 38%, var(--navy-dark) 100%);
+		padding-block: 2.25rem clamp(3rem, 6vw, 4.5rem);
+	}
+
+	.res-hero__eyebrow {
+		display: inline-block;
+		font-size: 0.72rem;
+		font-weight: 700;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--gold-light);
+		margin-bottom: 0.9rem;
+	}
+
+	.res-hero h1 {
+		color: #fff;
+		font-size: clamp(2rem, 4.4vw, 3.2rem);
+		max-width: 24ch;
+		margin: 0 0 1rem;
+	}
+
+	.res-hero__lede {
+		max-width: 62ch;
+		font-size: 1.12rem;
+		color: #d7e0ea;
+		margin: 0;
+	}
+
+	.res-tools {
+		padding-top: clamp(3rem, 6vw, 4.5rem);
+	}
+
+	.tool-grid,
+	.guide-grid {
+		list-style: none;
+		margin: 1.75rem 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+	}
+
+	.tool-card {
+		display: flex;
+		flex-direction: column;
+		height: 100%;
+		padding: 1.5rem 1.6rem 1.35rem;
+		background: var(--paper);
+		border: 1px solid var(--border);
+		border-top: 3px solid var(--gold);
+		color: var(--ink);
+	}
+
+	.tool-card:hover {
+		box-shadow: 0 18px 40px -24px rgba(12, 46, 80, 0.4);
+		text-decoration: none;
+	}
+
+	.tool-card h3 {
+		font-size: 1.22rem;
+		margin: 0 0 0.5rem;
+	}
+
+	.tool-card p {
+		color: var(--ink-soft);
+		font-size: 0.95rem;
+		margin: 0 0 1.1rem;
+	}
+
+	.tool-card__cta {
+		margin-top: auto;
+		font-weight: 600;
+		font-size: 0.9rem;
+		color: var(--navy);
+	}
+
+	.guide-card {
+		background: var(--paper);
+		border: 1px solid var(--border);
+		padding: 1.4rem 1.5rem 0.8rem;
+		scroll-margin-top: 6rem;
+	}
+
+	.guide-card h3 {
+		font-size: 1.2rem;
+		border-top: 3px solid var(--gold);
+		padding-top: 0.7rem;
+		margin: 0 0 0.6rem;
+	}
+
+	.guide-card ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.guide-card li li,
+	.guide-card ul li {
+		padding: 0.6rem 0;
+		border-top: 1px solid var(--border-soft);
+		font-size: 0.92rem;
+		line-height: 1.45;
+	}
+
+	.guide-card ul li span {
+		display: block;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: var(--gold-dark);
+		margin-bottom: 0.2rem;
+	}
+
+	.all-articles {
+		margin: 1.75rem 0 0;
+	}
+
+	.res-cta {
+		text-align: center;
+	}
+
+	.res-cta p {
+		max-width: 620px;
+		margin-inline: auto;
+	}
+
+	.res-cta__call {
+		margin-top: 1rem;
+		font-weight: 600;
+	}
+
+	@media (max-width: 960px) {
+		.tool-grid,
+		.guide-grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 640px) {
+		.tool-grid,
+		.guide-grid {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

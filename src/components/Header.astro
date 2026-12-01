@@ -18,6 +18,7 @@ const englishCounterpart: Record<string, string> = {
 	'/es/triple-net-dst/': '/triple-net-dst/',
 	'/es/preguntas-frecuentes/': '/faqs/',
 	'/es/insights/': '/insights/',
+	'/es/recursos/': '/resources/',
 };
 const englishHref = englishCounterpart[Astro.url.pathname] ?? '/';
 
@@ -49,13 +50,21 @@ const navGroupsEs = [
 			{ href: '/case-studies/', label: 'Casos de éxito (en inglés)' },
 		],
 	},
+	{
+		label: 'Recursos',
+		links: [
+			{ href: '/es/recursos/', label: 'Todos los recursos y guías' },
+			{ href: '/es/insights/', label: 'Artículos' },
+			{ href: '/es/preguntas-frecuentes/', label: 'Preguntas frecuentes' },
+			{ href: '/property-value/', label: 'Calculadora de valor (en inglés)' },
+			{ href: '/measure-ula-calculator/', label: 'Calculadora Medida ULA (en inglés)' },
+			{ href: '/rent-increase-calculator/', label: 'Aumento de renta (en inglés)' },
+			{ href: '/market-report/', label: 'Reporte del mercado (en inglés)' },
+		],
+	},
 ];
 
-const simpleLinksEs = [
-	{ href: '/es/insights/', label: 'Artículos' },
-	{ href: '/es/preguntas-frecuentes/', label: 'Preguntas frecuentes' },
-	{ href: '/es/#formulario', label: 'Contacto' },
-];
+const simpleLinksEs = [{ href: '/es/#formulario', label: 'Contacto' }];
 
 const text = es
 	? {
@@ -126,15 +135,21 @@ const navGroups = es ? navGroupsEs : [
 			{ href: '/market-report/', label: 'Market Report' },
 		],
 	},
+	{
+		label: 'Resources',
+		links: [
+			{ href: '/resources/', label: 'All Resources' },
+			{ href: '/owner-guides/', label: 'Owner Guides' },
+			{ href: '/property-value/', label: 'Property Value Calculator' },
+			{ href: '/measure-ula-calculator/', label: 'Measure ULA Calculator' },
+			{ href: '/rent-increase-calculator/', label: 'Rent Increase Calculator' },
+			{ href: '/insights/', label: 'Insights Articles' },
+			{ href: '/faqs/', label: 'FAQs' },
+		],
+	},
 ];
 
-const simpleLinks = es
-	? simpleLinksEs
-	: [
-			{ href: '/insights/', label: 'Insights' },
-			{ href: '/faqs/', label: 'FAQs' },
-			{ href: '/contact/', label: 'Contact' },
-		];
+const simpleLinks = es ? simpleLinksEs : [{ href: '/contact/', label: 'Contact' }];
 ---
 
 {!hideUtilityBar && (
@@ -402,6 +417,7 @@ const simpleLinks = es
 		text-transform: none;
 		letter-spacing: 0;
 		color: var(--ink);
+		white-space: nowrap;
 	}
 
 	.main-nav__submenu a:hover {
@@ -472,6 +488,10 @@ const simpleLinks = es
 			flex-direction: column;
 			gap: 0;
 			padding: 0.5rem 1.5rem 1rem;
+			max-height: calc(100vh - 11rem);
+			max-height: calc(100dvh - 11rem);
+			overflow-y: auto;
+			overscroll-behavior: contain;
 		}
 
 		.main-nav__list.is-open {

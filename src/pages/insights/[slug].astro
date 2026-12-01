@@ -12,6 +12,9 @@ import ArticleFaq from '../../components/ArticleFaq.astro';
 import InsightVisual from '../../components/InsightVisual.astro';
 import { articleVisuals } from '../../data/articleVisuals';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
+import DealStory from '../../components/DealStory.astro';
+import { dealStories } from '../../data/dealStories';
+import { homeTopicFor } from '../../data/ownerGuides';
 import { posts, relatedPostSlugs, postFaqs } from '../../data/posts';
 import { esSlugFor } from '../../data/postsEs';
 import { site } from '../../data/site';
@@ -33,6 +36,12 @@ const esSlug = esSlugFor[post.slug];
 
 // Hand-picked onward reading for this article. Posts that are not live yet are skipped.
 const related = (relatedPostSlugs[post.slug] ?? []).map((slug) => posts.find((p) => p.slug === slug)).filter((p): p is NonNullable<typeof p> => Boolean(p));
+
+// A short example from one of our case studies, and the article's topic in the owner guide hub.
+const dealStory = dealStories[post.slug];
+// Held unchanged until the December 14, 2026 search check on these three articles. Remove this list after that check.
+const HELD = ['la-rso-rent-increase-rules-2026-apartment-owners', 'selling-la-apartment-building-with-tenants-rent-control', 'sb-721-balcony-inspection-los-angeles-apartment-owners'];
+const guideTopic = HELD.includes(post.slug) ? undefined : homeTopicFor(post.slug);
 
 // Questions and answers shown at the end of the article and mirrored into FAQPage structured data.
 const faqs = postFaqs[post.slug] ?? [];
@@ -149,6 +158,8 @@ const articleSchema = {
 				}
 			</div>
 
+			{dealStory && <DealStory story={dealStory} />}
+
 				{faqs.length > 0 && <div id="article-faqs" class="has-anchor"><ArticleFaq faqs={faqs} /></div>}
 
 			{
@@ -164,6 +175,7 @@ const articleSchema = {
 							))}
 						</ul>
 						<p class="related__explore">
+							{guideTopic && <><a href={`/owner-guides/#${guideTopic.id}`}>All {guideTopic.title} guides</a> · </>}
 							Explore more: <a href="/property-value/">Free Property Value Calculator</a> · <a href="/measure-ula-calculator/">Measure ULA Calculator</a> · <a href="/closed-sales/">Our Closed Sales</a> · <a href="/submarkets/">LA Submarkets</a> · <a href="/1031-exchanges/">1031 Exchanges</a>
 						</p>
 					</aside>

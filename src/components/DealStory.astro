@@ -1,0 +1,74 @@
+---
+// A short real example from one of our case studies, shown near the end of an article. Text lives in src/data/dealStories.ts.
+import type { DealStory } from '../data/dealStories';
+import { caseStudies } from '../data/caseStudies';
+
+interface Props {
+	story: DealStory;
+}
+
+const { story } = Astro.props;
+// Fails the build if a box points at a case study that no longer exists.
+const study = caseStudies.find((c) => c.slug === story.caseSlug);
+if (!study) throw new Error(`DealStory: no case study "${story.caseSlug}"`);
+const photo = study.images?.[0];
+---
+
+<aside class="deal" aria-labelledby="deal-heading">
+	{photo && <img class="deal__photo" src={photo} alt={`${study.title}, ${study.location}`} loading="lazy" />}
+	<div class="deal__body">
+		<span class="deal__eyebrow">From Our Deals</span>
+		<h2 id="deal-heading">{story.heading}</h2>
+		<p>{story.text}</p>
+		<a class="deal__link" href={`/case-studies/${study.slug}/`}>Read the {study.title} case study &rarr;</a>
+		<p class="deal__note">A past transaction. Every building and market is different, and past results do not guarantee future ones.</p>
+	</div>
+</aside>
+
+<style>
+	.deal {
+		margin-top: 2.75rem;
+		background: var(--navy-tint);
+		border-top: 3px solid var(--gold);
+	}
+
+	.deal__photo {
+		width: 100%;
+		aspect-ratio: 16 / 7;
+		object-fit: cover;
+	}
+
+	.deal__body {
+		padding: 1.5rem 1.75rem 1.4rem;
+	}
+
+	.deal__eyebrow {
+		display: block;
+		font-size: 0.72rem;
+		font-weight: 600;
+		letter-spacing: 0.18em;
+		text-transform: uppercase;
+		color: var(--gold-dark);
+		margin-bottom: 0.6rem;
+	}
+
+	.deal h2 {
+		font-size: 1.35rem;
+		margin: 0 0 0.6rem;
+	}
+
+	.deal p {
+		margin: 0 0 0.85rem;
+		line-height: 1.7;
+	}
+
+	.deal__link {
+		font-weight: 600;
+	}
+
+	.deal .deal__note {
+		margin: 0.9rem 0 0;
+		font-size: 0.8rem;
+		color: var(--ink-light);
+	}
+</style>

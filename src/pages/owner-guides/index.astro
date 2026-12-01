@@ -1,0 +1,273 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import BOVForm from '../../components/BOVForm.astro';
+import { site } from '../../data/site';
+import { posts, type Post } from '../../data/posts';
+import { guideTopics } from '../../data/ownerGuides';
+
+const bySlug = new Map(posts.map((p) => [p.slug, p]));
+const find = (slugs: string[]) => slugs.map((s) => bySlug.get(s)).filter((p): p is Post => Boolean(p));
+
+const topics = guideTopics.map((t) => ({ ...t, first: bySlug.get(t.startHere), rest: find(t.more) }));
+
+// Articles nobody has assigned to a topic yet still get listed here.
+const assigned = new Set(guideTopics.flatMap((t) => [t.startHere, ...t.more]));
+const unassigned = posts.filter((p) => !assigned.has(p.slug)).sort((a, b) => b.date.localeCompare(a.date));
+
+const listSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'CollectionPage',
+	name: 'Los Angeles Apartment Owner Guides',
+	url: `${site.url}/owner-guides/`,
+	hasPart: posts.map((p) => ({ '@type': 'Article', headline: p.title, url: `${site.url}/insights/${p.slug}/` })),
+};
+---
+
+<BaseLayout
+	title="LA Apartment Owner Guides by Topic"
+	description="Guides for Los Angeles apartment owners, sorted by topic: rent rules, building requirements, taxes and Measure ULA, selling, inherited property, values and buying."
+>
+	<script type="application/ld+json" set:html={JSON.stringify(listSchema)} slot="head" />
+
+	<section class="og-hero">
+		<div class="container">
+			<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Resources', href: '/resources/' }, { label: 'Owner Guides' }]} />
+			<span class="eyebrow">Owner Guides</span>
+			<h1>Guides for LA Apartment Owners, by Topic</h1>
+			<p>Pick the question you are working on. Each topic starts with the guide to read first.</p>
+			<nav class="og-chips" aria-label="Topics">
+				{topics.map((t) => <a href={`#${t.id}`}>{t.title}</a>)}
+			</nav>
+		</div>
+	</section>
+
+	{topics.map((t, i) => (
+		<section class:list={['og-topic', { 'section-alt': i % 2 === 1 }]} id={t.id} aria-labelledby={`${t.id}-heading`}>
+			<div class="container og-topic__grid">
+				<div class="og-topic__about">
+					<h2 id={`${t.id}-heading`}>{t.title}</h2>
+					<p>{t.intro}</p>
+					<ul role="list">
+						{t.links.map((l) => (
+							<li><a href={l.href}>{l.label} &rarr;</a></li>
+						))}
+					</ul>
+				</div>
+
+				<div>
+					{t.first && (
+						<a href={`/insights/${t.first.slug}/`} class="og-start">
+							{t.first.image && <img src={t.first.image.src} alt={t.first.image.alt} width={t.first.image.width} height={t.first.image.height} loading="lazy" />}
+							<div>
+								<span>Start here</span>
+								<h3>{t.first.title}</h3>
+								<p>{t.first.description}</p>
+							</div>
+						</a>
+					)}
+					{t.rest.length > 0 && (
+						<ul class="og-list" role="list">
+							{t.rest.map((p) => (
+								<li>
+									<a href={`/insights/${p.slug}/`}>{p.title}</a>
+									<span>{p.description}</span>
+								</li>
+							))}
+						</ul>
+					)}
+				</div>
+			</div>
+		</section>
+	))}
+
+	{unassigned.length > 0 && (
+		<section class="og-topic" id="more">
+			<div class="container og-topic__grid">
+				<div class="og-topic__about">
+					<h2>More Guides</h2>
+				</div>
+				<ul class="og-list" role="list">
+					{unassigned.map((p) => (
+						<li>
+							<a href={`/insights/${p.slug}/`}>{p.title}</a>
+							<span>{p.description}</span>
+						</li>
+					))}
+				</ul>
+			</div>
+		</section>
+	)}
+
+	<section class="section section-alt" id="bov-form">
+		<div class="container">
+			<BOVForm />
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.og-hero {
+		background: var(--paper-alt);
+		border-bottom: 1px solid var(--border);
+		padding-block: 2.25rem 2.5rem;
+	}
+
+	.og-hero h1 {
+		font-size: clamp(2.1rem, 4.4vw, 3.2rem);
+		margin: 0 0 0.75rem;
+	}
+
+	.og-hero p {
+		max-width: 640px;
+		color: var(--ink-soft);
+		margin: 0;
+	}
+
+	.og-chips {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		margin-top: 1.4rem;
+	}
+
+	.og-chips a {
+		font-size: 0.85rem;
+		font-weight: 600;
+		color: var(--navy);
+		background: var(--paper);
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		padding: 0.45rem 1rem;
+	}
+
+	.og-chips a:hover {
+		border-color: var(--gold);
+		text-decoration: none;
+	}
+
+	.og-topic {
+		padding-block: clamp(2.75rem, 5vw, 4.25rem);
+		/* keeps the heading clear of the sticky header when a topic link is used */
+		scroll-margin-top: 5.5rem;
+	}
+
+	.og-topic__grid {
+		display: grid;
+		grid-template-columns: 300px minmax(0, 1fr);
+		gap: 3rem;
+		align-items: start;
+	}
+
+	.og-topic__about h2 {
+		font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+		border-top: 3px solid var(--gold);
+		padding-top: 0.9rem;
+	}
+
+	.og-topic__about p {
+		color: var(--ink-soft);
+	}
+
+	.og-topic__about ul {
+		list-style: none;
+		padding: 0;
+		margin: 0;
+	}
+
+	.og-topic__about li {
+		margin: 0.45rem 0;
+		font-weight: 600;
+		font-size: 0.93rem;
+	}
+
+	.og-start {
+		display: grid;
+		grid-template-columns: 240px minmax(0, 1fr);
+		background: var(--paper);
+		border: 1px solid var(--border);
+		color: var(--ink);
+	}
+
+	.og-start:hover {
+		border-color: var(--gold);
+		text-decoration: none;
+	}
+
+	.og-start img {
+		width: 100%;
+		height: 100%;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+	}
+
+	.og-start div {
+		padding: 1.25rem 1.5rem;
+		align-self: center;
+	}
+
+	.og-start span {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.16em;
+		text-transform: uppercase;
+		color: var(--gold-dark);
+	}
+
+	.og-start h3 {
+		font-size: 1.3rem;
+		margin: 0.35rem 0 0.45rem;
+	}
+
+	.og-start p {
+		margin: 0;
+		font-size: 0.93rem;
+		color: var(--ink-soft);
+	}
+
+	.og-list {
+		list-style: none;
+		margin: 1.1rem 0 0;
+		padding: 0;
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		column-gap: 2rem;
+	}
+
+	.og-list li {
+		border-top: 1px solid var(--border);
+		padding: 0.85rem 0;
+	}
+
+	.og-list a {
+		display: block;
+		font-weight: 600;
+		line-height: 1.4;
+	}
+
+	.og-list span {
+		display: -webkit-box;
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		line-clamp: 2;
+		overflow: hidden;
+		margin-top: 0.3rem;
+		font-size: 0.87rem;
+		line-height: 1.5;
+		color: var(--ink-light);
+	}
+
+	@media (max-width: 960px) {
+		.og-topic__grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.25rem;
+		}
+	}
+
+	@media (max-width: 640px) {
+		.og-start,
+		.og-list {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

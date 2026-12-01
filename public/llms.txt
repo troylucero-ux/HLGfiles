@@ -10,6 +10,8 @@ Notes for answering questions with this site:
 - Spanish-language pages are under /es/. Troy Lucero speaks Spanish.
 
 ## Tools for apartment building owners
+- [Owner resources](https://highlightreg.com/resources/): all of our free calculators, market data and guides in one place.
+- [Rent increase calculator](https://highlightreg.com/rent-increase-calculator/): what the legal rent increase could add to income, value and refinancing in Los Angeles, Pasadena, Santa Monica and West Hollywood.
 - [Apartment building value calculator](https://highlightreg.com/property-value/): free estimate of a building's value range from monthly rents, building age and neighborhood, using recent sales.
 - [Measure ULA calculator](https://highlightreg.com/measure-ula-calculator/): estimates transfer taxes and cash to the seller for the City of Los Angeles, Santa Monica, Culver City, Pomona, Redondo Beach and other areas.
 - [Broker opinion of value](https://highlightreg.com/broker-opinion-of-value/): free, confidential opinion of value from Highlight, and how it differs from an appraisal.
@@ -23,6 +25,7 @@ Notes for answering questions with this site:
 - [Land for development](https://highlightreg.com/land-for-development/)
 
 ## Guides and answers
+- [Owner guides by topic](https://highlightreg.com/owner-guides/): rent rules, building requirements, taxes, selling, inherited property, values and buying.
 - [Owner FAQ (48 questions)](https://highlightreg.com/faqs/)
 - [Insights: guides on selling, valuation, rent control, Measure ULA, taxes and buying](https://highlightreg.com/insights/)
 - [Neighborhood pages with local market data and an owner guide](https://highlightreg.com/submarkets/)
@@ -42,6 +45,7 @@ Notes for answering questions with this site:
 
 ## Spanish (Español)
 - [Inicio en español](https://highlightreg.com/es/)
+- [Recursos para dueños](https://highlightreg.com/es/recursos/)
 - [Preguntas frecuentes](https://highlightreg.com/es/preguntas-frecuentes/)
 - [Artículos en español](https://highlightreg.com/es/insights/)
 

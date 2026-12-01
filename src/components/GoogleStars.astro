@@ -1,0 +1,46 @@
+---
+// "5 Stars on Google" badge. On purpose: no review count and no link to the Google profile or review form (see googleReviews in site.ts).
+import { googleReviews } from '../data/site';
+
+interface Props {
+	lang?: 'en' | 'es';
+	dark?: boolean; // for navy backgrounds
+}
+
+const { lang = 'en', dark = false } = Astro.props;
+const label = lang === 'es' ? `${googleReviews.rating} estrellas en Google` : `${googleReviews.rating} Stars on Google`;
+---
+
+<p class:list={['gstars', { 'gstars--dark': dark }]}>
+	<span class="gstars__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
+	<span>{label}</span>
+</p>
+
+<style>
+	.gstars {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin: 1.1rem 0 0;
+		padding: 0.45rem 0.95rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		background: var(--paper);
+		color: var(--navy-dark);
+		font-size: 0.85rem;
+		font-weight: 600;
+		line-height: 1.2;
+	}
+
+	.gstars__stars {
+		color: #e2a93b;
+		letter-spacing: 0.08em;
+		font-size: 1rem;
+	}
+
+	.gstars--dark {
+		background: rgba(255, 255, 255, 0.08);
+		border-color: rgba(217, 196, 145, 0.55);
+		color: #fff;
+	}
+</style>
