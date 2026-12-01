@@ -13,6 +13,7 @@ import InsightVisual from '../../components/InsightVisual.astro';
 import { articleVisuals } from '../../data/articleVisuals';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 import DealStory from '../../components/DealStory.astro';
+import { RENT_EMERGENCY_NOTE } from '../../data/emergencyRentNote';
 import ValuationCompare from '../../components/ValuationCompare.astro';
 import { dealStories } from '../../data/dealStories';
 import { homeTopicFor } from '../../data/ownerGuides';
@@ -140,7 +141,7 @@ const articleSchema = {
 									<h2 id={post.toc ? anchor(s.heading) : undefined} class={post.toc ? 'has-anchor' : undefined}>{s.heading}</h2>
 								)}
 							{s.paragraphs.map((p) => (
-								<p>{toParts(p).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
+								<p class={RENT_EMERGENCY_NOTE.includes(p) ? 'rent-alert' : undefined}>{toParts(p).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
 							))}
 							{(visuals[s.heading] ?? []).map((v) => <InsightVisual visual={v} />)}
 							{s.heading === 'How a 1031 Exchange Makes the Move Tax-Deferred' && <ExchangeTimeline />}
@@ -203,6 +204,19 @@ const articleSchema = {
 </BaseLayout>
 
 <style>
+	/* Temporary storm emergency rent notice; remove with src/data/emergencyRentNote.ts. */
+	.post-detail__body p.rent-alert {
+		background: #fdf6e3;
+		border-left: 4px solid #b8892b;
+		padding: 14px 18px;
+		margin-bottom: 0;
+		color: #1f2933;
+	}
+	.post-detail__body p.rent-alert + p.rent-alert {
+		margin-top: 0;
+		padding-top: 0;
+		margin-bottom: 1.4rem;
+	}
 	.post-detail {
 		max-width: 760px;
 	}

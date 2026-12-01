@@ -1,4 +1,5 @@
 ---
+import { RENT_EMERGENCY_SHORT } from '../data/emergencyRentNote';
 // Owner's guide for neighborhoods inside the City of Los Angeles (enabled per submarket with
 // laOwnerGuide). Everything neighborhood-specific is computed from that submarket's SALES_STATS, so the
 // same component can serve every LA page. Sources, checked October 2026:
@@ -99,6 +100,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 			<li>
 				<strong>Market rent comes back only when a tenant leaves on their own.</strong> Under the state&rsquo;s Costa-Hawkins law, you can set a new
 				rent when a tenant moves out voluntarily. That reset is the upside buyers are paying for.
+				<span class="lag-alert">{RENT_EMERGENCY_SHORT}</span>
 			</li>
 			<li>
 				<strong>You can only raise rent if your registration is current.</strong> LA requires every RSO building to be registered and its fees paid
@@ -382,6 +384,16 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 	.lag-rules li {
 		margin-bottom: 0.9rem;
 		line-height: 1.65;
+	}
+
+	/* Temporary storm emergency rent notice; remove with src/data/emergencyRentNote.ts. */
+	.lag-rules .lag-alert {
+		display: block;
+		margin-top: 0.5rem;
+		background: #fdf6e3;
+		border-left: 4px solid #b8892b;
+		padding: 10px 14px;
+		color: #1f2933;
 	}
 
 	.lag-rules strong {

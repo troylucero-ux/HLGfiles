@@ -1,3 +1,4 @@
+import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 // Insights / blog posts. Add entries here as content is written — src/pages/insights/[slug].astro
 // renders each one automatically. Good remaining topics per the project brief: RSO updates,
 // Measure ULA, long-tail submarket + process keywords.
@@ -444,7 +445,7 @@ const allPosts: Post[] = [
 		description:
 			'Selling a rent-controlled apartment building in LA? How to choose a broker, how buyers price below-market rents, and the tenant rules to follow.',
 		date: '2026-10-15',
-		updated: '2026-11-30',
+		updated: '2026-12-01',
 		toc: true,
 		author: 'troy-lucero',
 		image: {
@@ -459,7 +460,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'You can sell a rent-controlled apartment building in Los Angeles with your tenants in place. A sale does not by itself end anyone’s tenancy, and the new owner steps into your position.',
 					'For units covered by the City’s Rent Stabilization Ordinance (RSO), the Los Angeles Housing Department says a landlord cannot evict a tenant in order to sell the property, unless the property is owned by the federal government.',
-					'Buyers price the building mainly on the rents in place. Below-market rents count as upside, but only partly, because no one knows when a unit will turn over. When one does, the rent can usually go back to market, with some exceptions.',
+					'Buyers price the building mainly on the rents in place. Below-market rents count as upside, but only partly, because no one knows when a unit will turn over. When one does, the rent can usually go back to market, with some exceptions.' + ' ' + RENT_EMERGENCY_SHORT,
 					'Choose a broker who can show recent work with rent-stabilized buildings, explain your rent roll to buyers, and plan tenant access the right way.',
 					'Want a price for your building? Request a free [Broker Opinion of Value](/contact/?intent=bov).',
 				],
@@ -501,6 +502,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Vacant Units: What Rent Can the Next Owner Charge?',
 				paragraphs: [
+					...RENT_EMERGENCY_NOTE,
 					'Usually, yes. In an RSO building, LAHD’s rent increase bulletin says the rent for the next tenant may be raised to any amount if the last tenant left voluntarily, was evicted for not paying the legal rent or for an uncured violation of the rental agreement, or signed the City’s disclosure notice and then a cash-for-keys agreement. That is why vacant units are attractive to buyers.',
 					'There are exceptions. After a vacancy for other reasons, LAHD says the rent must stay the same. Its examples include an eviction so the landlord, a family member or a resident manager could move in, even if that person later moves out. State law also lets cities limit rents on units withdrawn under the Ellis Act and rented again within five years, and it limits resets in some other cases, such as certain uncorrected code violations.',
 					'Keep a record of why each vacant unit became vacant, with dates and documents. A buyer will ask. In buildings covered only by AB 1482, state law generally lets the owner set the starting rent for a new tenancy when no tenant from the prior tenancy remains.',
@@ -2242,7 +2244,7 @@ const allPosts: Post[] = [
 		description:
 			'The LA RSO rent increase is 3% from July 1, 2026 to June 30, 2027. Rules on timing, notice, skipped years, deposits, utilities and nearby city caps.',
 		date: '2026-10-27',
-		updated: '2026-11-30',
+		updated: '2026-12-01',
 		toc: true,
 		author: 'troy-lucero',
 		image: {
@@ -2298,6 +2300,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'What Rent Can You Charge When a Unit Becomes Vacant?',
 				paragraphs: [
+					...RENT_EMERGENCY_NOTE,
 					'Usually market rent. LAHD says the rent may be raised to any amount for the next tenant if the previous tenant left voluntarily, was evicted for not paying the legal rent, was evicted for violating the rental agreement and not fixing it, or signed the City’s disclosure notice and then a cash-for-keys agreement under the Tenant Buyout Notification Program.',
 					'There are exceptions. After a vacancy for other reasons, including an eviction so the landlord or a family member could move in, the rent for the new tenant must stay the same. Units withdrawn under the Ellis Act can also carry rent limits if rented again within five years. Our guide to [selling a rent-controlled apartment building](/insights/selling-la-apartment-building-with-tenants-rent-control/) explains why buyers care about this.',
 				],
@@ -2847,7 +2850,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Can the rent be raised to market when a tenant moves out of a rent-controlled unit?',
-			a: 'Usually, yes. Under the Los Angeles RSO, the rent may be set at any amount after common vacancies, such as when the tenant moved out voluntarily or was evicted for not paying the legal rent. There are exceptions. For example, after an eviction so the owner or a relative could move in, the rent for the next tenant must stay the same, and units withdrawn under the Ellis Act can carry rent limits if rented again within five years.',
+			a: 'Usually, yes. Under the Los Angeles RSO, the rent may be set at any amount after common vacancies, such as when the tenant moved out voluntarily or was evicted for not paying the legal rent. There are exceptions. For example, after an eviction so the owner or a relative could move in, the rent for the next tenant must stay the same, and units withdrawn under the Ellis Act can carry rent limits if rented again within five years.' + ' ' + RENT_EMERGENCY_SHORT,
 		},
 		{
 			q: 'Can I offer cash for keys before I sell?',
@@ -3543,7 +3546,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Can I charge market rent after a tenant moves out?',
-			a: 'Usually, yes, for example when the tenant left voluntarily or was evicted for not paying the legal rent. There are exceptions, such as after an owner move-in eviction, when the rent for the next tenant must stay the same.',
+			a: 'Usually, yes, for example when the tenant left voluntarily or was evicted for not paying the legal rent. There are exceptions, such as after an owner move-in eviction, when the rent for the next tenant must stay the same.' + ' ' + RENT_EMERGENCY_SHORT,
 		},
 		{
 			q: 'Do I have to register an RSO unit before raising the rent?',
