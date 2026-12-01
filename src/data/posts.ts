@@ -2016,6 +2016,12 @@ const allPosts: Post[] = [
 		description:
 			'How many ADUs can an apartment lot add? Conversions up to 25% of units, up to eight detached, the 2027 fee change (SB 1117), and LA rent control.',
 		date: '2026-11-24',
+		image: {
+			src: '/images/insights/adu-laws-california-apartment-building-owners-2027.webp',
+			alt: 'Graphic: you may be able to add units to your apartment lot. A city must allow ADUs converted from space that is not livable, up to 25 percent of existing units, and up to eight detached ADUs, never more than the units already on the lot. SB 1117, expected to take effect in 2027, lowers impact fees on some ADUs.',
+			width: 1200,
+			height: 900,
+		},
 		sections: [
 			{
 				heading: 'Key Takeaways',
