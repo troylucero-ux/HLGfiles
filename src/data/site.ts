@@ -15,8 +15,8 @@ export const site = {
 	googleMapsApiKey: 'AIzaSyCkvLUOVAfSFT_WMocNQwhpLaWIp_FDhvY',
 	// Homepage stat-bar figures, as displayed live on highlightreg.com (rounded marketing figures).
 	stats: {
-		unitsSold: '1,400+',
-		closedSalesVolume: '$350M',
+		unitsSold: '1,370+', // Troy chose this Dec 1, 2026: the closed sales list adds up to 1,379
+		closedSalesVolume: '$350M+', // the closed sales list adds up to $350.18M
 		landSqFtSold: '135,000+', // matches statsPrecise.landSqFt (135,000 SF of land for development), rounded
 		listToSaleRatio: '97.2%',
 		exchangeSuccessRate: '100%',
@@ -26,8 +26,8 @@ export const site = {
 	},
 	// Precise figures per the About page / project brief — use these in body copy and schema, not the rounded stat bar.
 	statsPrecise: {
-		units: 1390,
-		volume: 345000000,
+		units: 1370,
+		volume: 350000000,
 		landSqFt: 135000,
 	},
 	social: {
@@ -53,7 +53,7 @@ export const team = [
 		facebook: 'https://www.facebook.com/josh.kaplan.549',
 		headshot: '/images/bio/josh-kaplan-headshot.webp',
 		bio: [
-			'Josh Kaplan brings more than 22 years of experience in real estate brokerage, acquisitions, and asset management to every transaction. As co-founder of Highlight Multifamily Group, he has helped close over 1,390 multifamily units, 135,000 square feet of land for development, and more than $345,000,000 in sale value for his clients.',
+			'Josh Kaplan brings more than 22 years of experience in real estate brokerage, acquisitions, and asset management to every transaction. As co-founder of Highlight Multifamily Group, he has helped close over 1,370 multifamily units, 135,000 square feet of land for development, and more than $350,000,000 in sale value for his clients.',
 			'Before founding Highlight, Josh served as Managing Director of Multifamily at Transwestern and as Director of Asset Management at Federal Realty Investment Trust. He spent seven years at Watt Companies, where he sourced and underwrote more than $900 million in acquisitions, and began his career in Deloitte’s financial advisory services group.',
 			'Josh holds a B.S. in Economics and History from UCLA. He is an active member of the Apartment Association of Greater Los Angeles Products and Services Council and the UCLA Ziman Real Estate Alumni Group.',
 		],
@@ -74,7 +74,7 @@ export const team = [
 		facebook: 'https://www.facebook.com/troy.lucero.980',
 		headshot: '/images/bio/troy-lucero-headshot.webp',
 		bio: [
-			'Troy Lucero has spent more than 10 years in commercial real estate, negotiating dispositions, 1031 exchanges, and development site sales for apartment owners across Los Angeles and nationwide. As co-founder of Highlight Multifamily Group, he has helped close over 1,390 multifamily units, 135,000 square feet of land for development, and more than $345,000,000 in sale value for his clients.',
+			'Troy Lucero has spent more than 10 years in commercial real estate, negotiating dispositions, 1031 exchanges, and development site sales for apartment owners across Los Angeles and nationwide. As co-founder of Highlight Multifamily Group, he has helped close over 1,370 multifamily units, 135,000 square feet of land for development, and more than $350,000,000 in sale value for his clients.',
 			'Troy holds a B.S. in Finance from California State University, Northridge, and brings a disciplined, data-driven approach to every listing and every client relationship.',
 			'Troy grew up in a Spanish-speaking household and is fluent in Spanish. He works with apartment owners and their families in English or Spanish. Se habla español.',
 		],

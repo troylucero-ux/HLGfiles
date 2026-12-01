@@ -13,7 +13,7 @@ export const TREASURY = {
 	octoberHigh: 5.31, // October 5
 	octoberLow: 4.94, // October 30
 	februaryLow: 3.97, // the lowest close of 2026 so far, at the end of February
-	monthlyAverage: { 1: 4.21, 2: 4.13, 3: 4.25, 4: 4.32, 5: 4.48, 6: 4.47, 7: 4.6, 8: 4.68, 9: 4.99, 10: 5.14 } as Record<number, number>,
+	monthlyAverage: { 1: 4.21, 2: 4.13, 3: 4.25, 4: 4.32, 5: 4.48, 6: 4.47, 7: 4.6, 8: 4.68, 9: 4.99, 10: 5.13 } as Record<number, number>,
 } as const;
 
 export const COSTAR_OCT_2026 = {

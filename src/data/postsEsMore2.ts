@@ -7,11 +7,13 @@ const p = (key: keyof typeof ES) => `/es/insights/${ES[key]}/`;
 export const postsEsMore2: PostEs[] = [
 	{
 		slug: ES.rso,
+		author: 'troy-lucero',
 		enSlug: 'la-rso-rent-increase-rules-2026-apartment-owners',
 		title: 'Estabilización de rentas en Los Ángeles en 2026: qué cambió para los dueños de edificios',
 		seoTitle: 'Reglas de Aumento de Rentas RSO en Los Ángeles 2026',
 		description: 'Los Ángeles reescribió su fórmula de control de rentas. Qué cambió en 2026 para los edificios RSO: el aumento anual, el adicional por servicios y el valor.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/aumentos-rso-2026.webp',
 			alt: 'Gráfica: la Ciudad de Los Ángeles publica un aumento de 3% para unidades con rentas estabilizadas hasta junio de 2027, el adicional por servicios terminó el 2 de febrero de 2026 y el límite de la AB 1482 para edificios nuevos es de 8.7%.',
@@ -32,7 +34,7 @@ export const postsEsMore2: PostEs[] = [
 			{
 				heading: 'Qué edificios están cubiertos',
 				paragraphs: [
-					'La RSO generalmente cubre los edificios de apartamentos de la Ciudad de Los Ángeles con certificado de ocupación emitido antes del 1 de octubre de 1978. Los edificios más nuevos normalmente caen bajo el límite estatal. Puede consultar una propiedad en el mapa ZIMAS de la Ciudad, y el Departamento de Vivienda indica en su página de la RSO una consulta por mensaje de texto. Otras ciudades, incluidas [Santa Mónica](/submarkets/santa-monica/), [West Hollywood](/submarkets/west-hollywood/) y [Beverly Hills](/submarkets/beverly-hills/) (en inglés), tienen su propio control de rentas, así que un edificio fuera de la Ciudad de Los Ángeles sigue reglas distintas.',
+					'La RSO generalmente cubre los edificios de apartamentos de la Ciudad de Los Ángeles con certificado de ocupación emitido el 1 de octubre de 1978 o antes. Los edificios más nuevos normalmente caen bajo el límite estatal. Puede consultar una propiedad en el mapa ZIMAS de la Ciudad, y el Departamento de Vivienda indica en su página de la RSO una consulta por mensaje de texto. Otras ciudades, incluidas [Santa Mónica](/submarkets/santa-monica/), [West Hollywood](/submarkets/west-hollywood/) y [Beverly Hills](/submarkets/beverly-hills/) (en inglés), tienen su propio control de rentas, así que un edificio fuera de la Ciudad de Los Ángeles sigue reglas distintas.',
 				],
 			},
 			{
@@ -100,7 +102,7 @@ export const postsEsMore2: PostEs[] = [
 			},
 			{
 				q: '¿Cómo sé si mi edificio está cubierto por la RSO?',
-				a: 'La RSO generalmente cubre los edificios de apartamentos de la Ciudad de Los Ángeles con certificado de ocupación emitido antes del 1 de octubre de 1978. Puede consultar una propiedad en el mapa ZIMAS de la Ciudad. Otras ciudades, como Santa Mónica, West Hollywood y Beverly Hills, tienen su propio control de rentas.',
+				a: 'La RSO generalmente cubre los edificios de apartamentos de la Ciudad de Los Ángeles con certificado de ocupación emitido el 1 de octubre de 1978 o antes. Puede consultar una propiedad en el mapa ZIMAS de la Ciudad. Otras ciudades, como Santa Mónica, West Hollywood y Beverly Hills, tienen su propio control de rentas.',
 			},
 			{
 				q: '¿Cuál es la diferencia entre la RSO y la AB 1482?',
@@ -114,11 +116,13 @@ export const postsEsMore2: PostEs[] = [
 	},
 	{
 		slug: ES.intercambio,
+		author: 'troy-lucero',
 		enSlug: '1031-exchange-into-triple-net-properties',
 		title: 'Por qué dueños de apartamentos en Los Ángeles hacen un intercambio 1031 hacia propiedades triple net',
 		seoTitle: 'Intercambio 1031 hacia Propiedades Triple Net (NNN)',
 		description: 'Cómo los dueños de apartamentos en Los Ángeles usan un intercambio 1031 para pasar a inversiones triple net pasivas, con un ejemplo real de 24 unidades.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/intercambio-1031-triple-net.webp',
 			alt: 'Gráfica: un intercambio 1031 de apartamentos a propiedades triple net, con 45 días para identificar y 180 días para cerrar.',
@@ -169,6 +173,15 @@ export const postsEsMore2: PostEs[] = [
 					`Si está considerando vender y quiere entender cómo se vería un intercambio 1031 hacia una inversión NNN pasiva para su edificio en particular, con gusto lo revisamos con usted. Empiece con una [opinión de valor](${BOV}) gratis, y vea también nuestra guía sobre [cómo planear el calendario antes de fin de año](${p('findeano')}). Este artículo es información general, no asesoría legal ni de impuestos. Hable con su contador y con su asesor de intercambios.`,
 				],
 			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[IRS: instrucciones del Formulario 8824 (plazos del intercambio) (en inglés)](https://www.irs.gov/instructions/i8824)',
+					'[IRS: intercambios de bienes similares, consejos de impuestos sobre bienes raíces (en inglés)](https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips)',
+					'[Código Civil de California, sección 1947.12 (límite de la AB 1482) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[Departamento de Vivienda de Los Ángeles (LAHD): resumen de la RSO (en inglés)](https://housing.lacity.gov/residents/rso-overview)',
+				],
+			},
 		],
 		faqs: [
 			{
@@ -199,6 +212,7 @@ export const postsEsMore2: PostEs[] = [
 	},
 	{
 		slug: ES.heredado,
+		author: 'troy-lucero',
 		enSlug: 'inherited-apartment-building-los-angeles-what-to-do',
 		title: '¿Heredó un edificio de apartamentos en Los Ángeles? Qué hacer primero',
 		seoTitle: 'Heredó un Edificio de Apartamentos en Los Ángeles',
@@ -330,11 +344,13 @@ export const postsEsMore2: PostEs[] = [
 	},
 	{
 		slug: ES.findeano,
+		author: 'troy-lucero',
 		enSlug: 'selling-la-apartment-building-before-year-end',
 		title: '¿Piensa vender? El reloj de fin de año ya empezó',
 		seoTitle: 'Vender un Edificio Antes de Fin de Año: Calendario',
 		description: 'Una venta en Los Ángeles suele tomar de 2 a 3 meses y medio. Cómo programar un cierre en diciembre o enero, y qué significa para un intercambio 1031.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/calendario-venta-fin-de-ano.webp',
 			alt: 'Gráfica de calendario para cerrar este año: anunciar a mediados de septiembre, ofertas y escrow de septiembre a diciembre y cerrar antes del 31 de diciembre. Es una guía para planear, no una garantía.',
@@ -379,6 +395,13 @@ export const postsEsMore2: PostEs[] = [
 					'Este artículo es información general, no asesoría legal ni de impuestos. Hable con su contador o con su abogado de impuestos sobre cómo le afecta el momento de una venta.',
 				],
 			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[IRS: instrucciones del Formulario 8824 (plazos del intercambio) (en inglés)](https://www.irs.gov/instructions/i8824)',
+					'[IRS: intercambios de bienes similares, consejos de impuestos sobre bienes raíces (en inglés)](https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips)',
+				],
+			},
 		],
 		faqs: [
 			{
@@ -409,11 +432,13 @@ export const postsEsMore2: PostEs[] = [
 	},
 	{
 		slug: ES.fourplex,
+		author: 'troy-lucero',
 		enSlug: 'selling-a-fourplex-or-small-apartment-building-in-los-angeles',
 		title: 'Vender un fourplex o un edificio de apartamentos pequeño en Los Ángeles',
 		seoTitle: 'Vender un Fourplex o Edificio Pequeño en Los Ángeles',
 		description: 'Cómo difieren los compradores, el financiamiento, el control de rentas y el precio al vender un fourplex o un edificio pequeño frente a uno grande.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/vender-fourplex.webp',
 			alt: 'Gráfica: un fourplex se vende de otra manera. Hay dos tipos de compradores, quienes vivirán en el edificio e inversionistas. Los edificios de una a cuatro unidades muchas veces usan préstamos residenciales. Fije el precio con ventas comparables locales.',
@@ -455,7 +480,7 @@ export const postsEsMore2: PostEs[] = [
 			{
 				heading: 'El control de rentas sigue aplicando',
 				paragraphs: [
-					`Ser pequeño no saca a un edificio de las reglas de renta. En la Ciudad de Los Ángeles, la Ordenanza de Estabilización de Rentas generalmente cubre los edificios de varias unidades con certificado de ocupación emitido antes del 1 de octubre de 1978, incluidos los más pequeños, y los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482, a menos que estén exentos. Nuestros artículos sobre [vender con inquilinos bajo control de rentas](${p('inquilinos')}) y el [límite de rentas de la AB 1482 en 2026](${p('ab1482')}) explican cómo esas reglas afectan el precio.`,
+					`Ser pequeño no saca a un edificio de las reglas de renta. En la Ciudad de Los Ángeles, la Ordenanza de Estabilización de Rentas generalmente cubre los edificios de varias unidades con certificado de ocupación emitido el 1 de octubre de 1978 o antes, incluidos los más pequeños, y los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482, a menos que estén exentos. Nuestros artículos sobre [vender con inquilinos bajo control de rentas](${p('inquilinos')}) y el [límite de rentas de la AB 1482 en 2026](${p('ab1482')}) explican cómo esas reglas afectan el precio.`,
 				],
 			},
 			{
@@ -475,6 +500,15 @@ export const postsEsMore2: PostEs[] = [
 				heading: 'Próximos pasos',
 				paragraphs: [
 					`Si usted es dueño de un fourplex o de un edificio de apartamentos pequeño en Los Ángeles y quiere saber por cuánto se vendería, pida una [opinión de valor](${BOV}) gratis y confidencial. Este artículo es información general, no asesoría legal ni de impuestos. Hable con su abogado y su contador sobre su situación.`,
+				],
+			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[Oficina para la Protección Financiera del Consumidor: definiciones del Reglamento Z (una vivienda tiene de una a cuatro unidades) (en inglés)](https://www.consumerfinance.gov/rules-policy/regulations/1026/2/)',
+					'[Fannie Mae: condiciones del programa de préstamos pequeños (propiedades de 5 unidades o más) (en inglés)](https://multifamily.fanniemae.com/financing-options/small-loans/small-mortgage-loan-program-term-sheet)',
+					'[Departamento de Vivienda de Los Ángeles (LAHD): resumen de la RSO (en inglés)](https://housing.lacity.gov/residents/rso-overview)',
+					'[Código Civil de California, sección 1947.12 (límite de la AB 1482) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
 				],
 			},
 		],
@@ -497,7 +531,7 @@ export const postsEsMore2: PostEs[] = [
 			},
 			{
 				q: '¿El control de rentas aplica a un edificio pequeño?',
-				a: 'Sí. En la Ciudad de Los Ángeles, la Ordenanza de Estabilización de Rentas generalmente cubre los edificios de varias unidades con certificado de ocupación anterior al 1 de octubre de 1978, incluidos los pequeños, y los más nuevos normalmente caen bajo el límite estatal de la AB 1482, a menos que estén exentos.',
+				a: 'Sí. En la Ciudad de Los Ángeles, la Ordenanza de Estabilización de Rentas generalmente cubre los edificios de varias unidades con certificado de ocupación del 1 de octubre de 1978 o anterior, incluidos los pequeños, y los más nuevos normalmente caen bajo el límite estatal de la AB 1482, a menos que estén exentos.',
 			},
 			{
 				q: '¿Cómo preparo mi edificio pequeño para la venta?',

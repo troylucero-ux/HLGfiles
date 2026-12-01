@@ -351,7 +351,7 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 		cards: [
 			{
 				title: 'Older and newer buildings are different markets',
-				body: `Newer buildings fall under the statewide AB 1482 cap rather than LA’s rent control ordinance, and they sell for much more per unit. In our 2026 data, older Brentwood buildings had a median of ${money(rso('brentwood').pricePerUnit!.median)} per unit and newer ones ${money(newer('brentwood').pricePerUnit!.median)}. A headline price per unit from a newer building does not translate to yours if it was built before October 1, 1978.`,
+				body: `Newer buildings fall under the statewide AB 1482 cap rather than LA’s rent control ordinance, and they sell for much more per unit. In our 2026 data, older Brentwood buildings had a median of ${money(rso('brentwood').pricePerUnit!.median)} per unit and newer ones ${money(newer('brentwood').pricePerUnit!.median)}. A headline price per unit from a newer building does not translate to yours if it was built on or before October 1, 1978.`,
 			},
 			{
 				title: 'With this few sales, an average is fragile',

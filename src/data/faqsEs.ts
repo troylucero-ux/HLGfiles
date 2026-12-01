@@ -88,7 +88,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 		items: [
 			{
 				q: '¿Mi edificio tiene control de rentas?',
-				a: 'En la Ciudad de Los Ángeles, los edificios con certificado de ocupación emitido antes del 1 de octubre de 1978 generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO). Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Otras ciudades, como Santa Mónica, West Hollywood y Beverly Hills, tienen sus propias reglas.',
+				a: 'En la Ciudad de Los Ángeles, los edificios con certificado de ocupación emitido el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO). Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Otras ciudades, como Santa Mónica, West Hollywood y Beverly Hills, tienen sus propias reglas.',
 			},
 			{
 				q: '¿Cuánto puedo subir la renta en Los Ángeles en 2026?',
@@ -254,7 +254,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Puedo ver los edificios que realmente han vendido?',
-				a: 'Sí. Nuestra página de [ventas cerradas](/closed-sales/) (en inglés) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,390 unidades y $345 millones en ventas cerradas. Nuestros [casos de estudio](/case-studies/) (en inglés) explican cómo manejamos algunas de las más complejas.',
+				a: 'Sí. Nuestra página de [ventas cerradas](/closed-sales/) (en inglés) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,370 unidades y $350 millones en ventas cerradas. Nuestros [casos de estudio](/case-studies/) (en inglés) explican cómo manejamos algunas de las más complejas.',
 			},
 		],
 	},

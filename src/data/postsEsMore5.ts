@@ -8,6 +8,7 @@ const p = (key: keyof typeof ES) => `/es/insights/${ES[key]}/`;
 export const postsEsMore5: PostEs[] = [
 	{
 		slug: ES.sb1365,
+		author: 'troy-lucero',
 		enSlug: 'sb-1365-emergency-rent-cap-la-apartment-owners',
 		title: 'SB 1365: el límite de rentas de emergencia de California cubrirá contratos de cualquier duración',
 		seoTitle: 'SB 1365: Límite de Rentas de Emergencia en California',
@@ -119,6 +120,7 @@ export const postsEsMore5: PostEs[] = [
 	},
 	{
 		slug: ES.aire,
+		author: 'troy-lucero',
 		enSlug: 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel',
 		title: 'Aire acondicionado en apartamentos de Los Ángeles: qué significa para los dueños la regla de 82 grados del condado y en qué está la Ciudad',
 		seoTitle: 'Aire Acondicionado en LA: Regla de 82°F del Condado',
@@ -261,10 +263,12 @@ export const postsEsMore5: PostEs[] = [
 	},
 	{
 		slug: ES.sinCorredor,
+		author: 'troy-lucero',
 		title: '¿Puedo vender mi edificio de apartamentos sin corredor?',
 		seoTitle: '¿Puedo Vender mi Edificio de Apartamentos sin Corredor?',
 		description: 'Se puede vender sin corredor, pero hay que hacer todo el trabajo. Qué hace un corredor, los riesgos de vender solo y cómo decidir con información.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/vender-sin-corredor.webp',
 			alt: 'Gráfica: se puede vender un edificio sin corredor, pero hay que hacer todo el trabajo: fijar el precio, encontrar compradores, negociar y llevar el escrow. Empiece con una opinión de valor.',
@@ -332,6 +336,14 @@ export const postsEsMore5: PostEs[] = [
 					'Este artículo es información general, no asesoría legal ni de impuestos. Hable con su abogado y su contador sobre su situación.',
 				],
 			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[Oficina de Finanzas de Los Ángeles: preguntas sobre el impuesto de transferencia y la Medida ULA (en inglés)](https://finance.lacity.gov/faq/measure-ula)',
+					'[Código de Salud y Seguridad de California, sección 17973 (inspección de balcones, SB 721) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17973)',
+					'[LAHD: ordenanza de causa justa y registro anual de rentas (en inglés)](https://housing.lacity.gov/residents/just-cause-for-eviction-ordinance-jco)',
+				],
+			},
 		],
 		faqs: [
 			{
@@ -362,6 +374,7 @@ export const postsEsMore5: PostEs[] = [
 	},
 	{
 		slug: ES.costos,
+		author: 'troy-lucero',
 		title: '¿Cuánto cuesta vender un edificio de apartamentos en Los Ángeles? Comisión, impuestos y otros costos',
 		seoTitle: 'Cuánto Cuesta Vender un Edificio de Apartamentos en LA',
 		description: 'Qué sale del dinero al vender un edificio en Los Ángeles: la comisión, los impuestos de transferencia, la Medida ULA, los impuestos sobre la renta y más.',
@@ -463,6 +476,7 @@ export const postsEsMore5: PostEs[] = [
 	},
 	{
 		slug: ES.hijos,
+		author: 'troy-lucero',
 		title: '¿Traspasar el edificio a mis hijos o venderlo? Lo que debe saber sobre la Proposición 19 y los impuestos',
 		seoTitle: '¿Traspasar el Edificio a mis Hijos o Venderlo?',
 		description: 'Heredar, regalar o vender: cómo cambian los impuestos, la base fiscal y el impuesto a la propiedad, y por qué la Proposición 19 no protege una renta.',
@@ -565,10 +579,12 @@ export const postsEsMore5: PostEs[] = [
 	},
 	{
 		slug: ES.inquilinosVenta,
+		author: 'troy-lucero',
 		title: '¿Qué pasa con mis inquilinos si vendo el edificio?',
 		seoTitle: '¿Qué Pasa con mis Inquilinos si Vendo el Edificio?',
 		description: 'Qué pasa con los contratos, las rentas y los depósitos cuando se vende un edificio ocupado en Los Ángeles, y cómo hablar con sus inquilinos.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/inquilinos-si-vendo.webp',
 			alt: 'Gráfica: qué pasa con los inquilinos si vende su edificio. Los contratos de renta siguen igual y el nuevo dueño ocupa su lugar, los depósitos pasan al comprador, y usted debe avisar con honestidad sin prometer nada en nombre del comprador.',
@@ -624,6 +640,16 @@ export const postsEsMore5: PostEs[] = [
 					'Prepare una lista de rentas exacta. Reúna los expedientes de los contratos, con los anexos, los avisos y el registro de depósitos. Confirme que su registro de la RSO y sus cuotas estén al día, si el edificio está en la Ciudad de Los Ángeles. Espere solicitudes de estoppel, y mantenga sus prácticas de renta normales.',
 					`Nuestra [guía paso a paso para vender](${p('paso')}) muestra dónde encajan estos pasos. Si quiere saber cuánto vale su edificio con sus rentas y sus inquilinos actuales, pida una [opinión de valor](${BOV}) gratis y confidencial, y Troy Lucero se la explica en español.`,
 					'Este artículo es información general, no asesoría legal. Las leyes de control de rentas y de inquilinos son detalladas y cambian, así que confirme con un abogado especializado en leyes de propietarios e inquilinos cómo aplican a su edificio.',
+				],
+			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[Departamento de Vivienda de Los Ángeles (LAHD): resumen de la RSO (en inglés)](https://housing.lacity.gov/residents/rso-overview)',
+					'[LAHD: boletín de la RSO sobre el aumento de renta permitido (en inglés)](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+					'[Código Civil de California, sección 1947.12 (límite de la AB 1482) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[Código Civil de California, sección 1950.5 (depósitos de seguridad) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5)',
+					'[Código Civil de California, sección 1954.53 (renta inicial después de una vacante) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.53)',
 				],
 			},
 		],

@@ -269,7 +269,7 @@ export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 				kind: 'cards',
 				caption: 'Which rules apply in the City of Los Angeles',
 				items: [
-					{ icon: 'building', title: 'Certificate of occupancy before October 1, 1978', text: 'Generally covered by the Rent Stabilization Ordinance (RSO).' },
+					{ icon: 'building', title: 'Certificate of occupancy on or before October 1, 1978', text: 'Generally covered by the Rent Stabilization Ordinance (RSO).' },
 					{ icon: 'home', title: 'Newer buildings', text: 'Typically fall under the statewide AB 1482 cap.' },
 					{ icon: 'key', title: 'Other cities', text: 'Santa Monica, West Hollywood, and Beverly Hills have their own rent control.' },
 				],

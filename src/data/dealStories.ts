@@ -22,7 +22,7 @@ export const dealStories: Record<string, DealStory> = {
 	'how-to-choose-a-multifamily-broker-in-los-angeles': {
 		caseSlug: '11642-kiowa-ave-brentwood-apartments',
 		heading: 'A new approach after nearly a year on the market',
-		text: '11642 Kiowa Ave, a 9-unit rent-controlled building in Brentwood, had sat on the market for nearly a year before we became the second brokerage to take it on. We contacted earlier buyers nearby and in comparable neighborhoods and worked with buyer brokers, which produced multiple offers. The buyer came from our own client network, and escrow closed within two weeks of going under contract.',
+		text: '11642 Kiowa Ave, a 9-unit rent-controlled building in Brentwood, had sat on the market for nearly a year before we became the second brokerage to take it on. We contacted earlier buyers nearby and in comparable neighborhoods and worked with buyer brokers, which produced multiple offers. We found the buyer in our own client network in two weeks, and escrow closed within two weeks of going under contract.',
 	},
 	'should-i-sell-my-la-apartment-building': {
 		caseSlug: '1201-s-orange-grove-ave-mid-wilshire-apartments',

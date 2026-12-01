@@ -39,7 +39,7 @@ export const caseStudies: CaseStudy[] = [
 		title: '941 N Normandie Ave',
 		location: 'East Hollywood, Los Angeles, CA',
 		submarket: 'east-hollywood',
-		summary: 'A 7-unit non-rent-controlled East Hollywood building with rents 45% below market sold at 97% of list within one week of marketing.',
+		summary: 'A 7-unit non-rent-controlled East Hollywood building with rents 45% below market drew multiple offers in its first week of marketing and sold at 97% of list.',
 		dealType: ['value-add'],
 		opportunity:
 			'941 N. Normandie Avenue was a value-add, 7-unit, non-rent-controlled apartment building in East Hollywood. Its challenges included a busy street location, extensive deferred maintenance, and rents running roughly 45% below market.',
@@ -154,13 +154,13 @@ export const caseStudies: CaseStudy[] = [
 		title: '11642 Kiowa Ave',
 		location: 'Brentwood, Los Angeles, CA',
 		submarket: 'brentwood',
-		summary: 'A Brentwood asset that sat stale on the market for nearly a year found a buyer within our own network in two weeks.',
+		summary: 'A Brentwood asset that sat stale on the market for nearly a year found a buyer within our own network in two weeks, then closed escrow within two weeks of going under contract.',
 		dealType: ['value-add'],
 		opportunity:
 			'11642 Kiowa was an opportunity to be the second brokerage to sell a 9-unit, value-add, rent-controlled apartment building in Brentwood. Built in 1967, rents ran roughly a third below market, and the property had sat on the market for nearly a year without traction, needing fresh positioning.',
 		solution:
 			'We contacted previous buyers in the immediate vicinity and in comparable prestigious neighborhoods, coordinating with buyer brokers to generate multiple competitive offers. A prospect from our own client network who had previously shown interest in our listings emerged as the buyer.',
-		results: 'We procured the buyer and closed escrow within two weeks of going under contract, with both parties satisfied by the efficient process.',
+		results: 'We procured the buyer in two weeks and closed escrow within two weeks of going under contract, with both parties satisfied by the efficient process.',
 		closingSlug: '11642-kiowa-ave-los-angeles-ca-90049',
 		images: ['/images/listings/11642-kiowa-ave-los-angeles-ca-90049/11642-kiowa-ave-los-angeles-ca.webp'],
 	},

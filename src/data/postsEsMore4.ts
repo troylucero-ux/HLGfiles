@@ -7,6 +7,7 @@ const p = (key: keyof typeof ES) => `/es/insights/${ES[key]}/`;
 export const postsEsMore4: PostEs[] = [
 	{
 		slug: ES.fueraDelMercado,
+		author: 'troy-lucero',
 		enSlug: 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles',
 		title: '¿Fuera del mercado o anunciado? Cómo vender un edificio de apartamentos en Los Ángeles',
 		seoTitle: '¿Fuera del Mercado o Anunciado? Vender su Edificio en LA',
@@ -111,6 +112,7 @@ export const postsEsMore4: PostEs[] = [
 	},
 	{
 		slug: ES.servicios,
+		author: 'troy-lucero',
 		enSlug: 'utility-bill-diligence-la-apartment-owners',
 		title: 'Por qué los dueños cuidadosos de apartamentos en Los Ángeles revisan sus recibos de servicios cada mes',
 		seoTitle: 'Por Qué Revisar los Recibos de Servicios de su Edificio',
@@ -199,6 +201,7 @@ export const postsEsMore4: PostEs[] = [
 	},
 	{
 		slug: ES.ab628,
+		author: 'troy-lucero',
 		enSlug: 'ab-628-stove-refrigerator-law-la-apartment-owners',
 		title: 'AB 628: la ley de California sobre estufas y refrigeradores en unidades de renta',
 		seoTitle: 'Ley AB 628 de Estufa y Refrigerador: Guía para Dueños',

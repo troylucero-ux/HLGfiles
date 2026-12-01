@@ -37,6 +37,13 @@ const faqSchema = {
 	})),
 };
 
+// Articles with a named byline.
+const AUTHORS = { 'troy-lucero': { name: 'Troy Lucero', path: '/troy-lucero/' } };
+const byline = post.author ? AUTHORS[post.author] : null;
+const updatedFormatted = post.updated
+	? new Date(`${post.updated}T12:00:00`).toLocaleDateString('es-US', { year: 'numeric', month: 'long', day: 'numeric' })
+	: null;
+
 const articleSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'Article',
@@ -45,7 +52,10 @@ const articleSchema = {
 	description: post.description,
 	datePublished: post.date,
 	...(post.image ? { image: `${site.url}${post.image.src}` } : {}),
-	author: { '@type': 'Organization', name: site.name },
+	...(post.updated ? { dateModified: post.updated } : {}),
+	author: byline
+		? { '@type': 'Person', name: byline.name, url: `${site.url}${byline.path}`, worksFor: { '@type': 'Organization', name: site.name } }
+		: { '@type': 'Organization', name: site.name },
 	publisher: { '@type': 'Organization', name: site.name },
 };
 ---
@@ -62,7 +72,8 @@ const articleSchema = {
 			<Breadcrumbs items={[{ label: 'Inicio', href: '/es/' }, { label: 'Artículos en español', href: '/es/insights/' }, { label: post.title }]} />
 			<span class="eyebrow">Artículos</span>
 			<h1>{post.title}</h1>
-			<p class="post-detail__date">{formatTrimestre(post.date)}</p>
+			{byline && <p class="post-detail__byline">Por <a href={byline.path}>{byline.name}</a>, {site.name}</p>}
+			<p class="post-detail__date">{formatTrimestre(post.date)}{updatedFormatted && ` | Actualizado el ${updatedFormatted}`}</p>
 			{post.enSlug && <LanguageSwitch to="en" href={`/insights/${post.enSlug}/`} />}
 			{post.image && <img class="post-detail__image" src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="eager" />}
 
@@ -141,6 +152,12 @@ const articleSchema = {
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
 		margin-top: -0.5rem;
+	}
+
+	.post-detail__byline {
+		margin: 0 0 0.35rem;
+		font-weight: 600;
+		color: var(--navy-dark);
 	}
 
 	.post-detail__body {

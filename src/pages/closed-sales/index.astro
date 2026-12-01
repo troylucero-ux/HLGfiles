@@ -4,6 +4,7 @@ import YouTubeFacade from '../../components/YouTubeFacade.astro';
 import { closings, closingStats } from '../../data/closings';
 import { submarkets } from '../../data/submarkets';
 import { formatPrice } from '../../lib/format';
+import { site } from '../../data/site';
 
 const submarketNames = Object.fromEntries(submarkets.map((s) => [s.slug, s.name]));
 
@@ -24,7 +25,7 @@ const priceBands = [
 			<span class="eyebrow">Track Record</span>
 			<h1>LA Apartment Building Closed Sales</h1>
 			<p>
-				{closingStats.totalUnits.toLocaleString()}+ units and {formatPrice(closingStats.totalVolume)} in closed sale value across Los Angeles
+				{site.stats.unitsSold} units and {site.stats.closedSalesVolume} in closed sale value across Los Angeles
 				multifamily and development land.
 			</p>
 		</div>

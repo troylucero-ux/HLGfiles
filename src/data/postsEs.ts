@@ -16,6 +16,8 @@ export type PostEs = {
 	seoTitle?: string; // shorter <title> tag (60 characters or fewer)
 	description: string; // also the meta description, ~155 characters
 	date: string; // ISO date
+	updated?: string; // ISO date; set only after a real content update
+	author?: 'troy-lucero'; // named byline under the title, also sent to Google as the article author
 	image?: { src: string; alt: string; width: number; height: number }; // Spanish graphic, shown under the date and used for social sharing
 	sections: { heading: string; paragraphs: string[]; visual?: string }[]; // `visual` is an id from src/data/esVisuals.ts, drawn after the section text
 	faqs: { q: string; a: string }[];
@@ -25,11 +27,13 @@ export type PostEs = {
 const postsEsCore: PostEs[] = [
 	{
 		slug: ES.paso,
+		author: 'troy-lucero',
 		enSlug: 'how-to-sell-an-apartment-building-in-los-angeles-step-by-step',
 		title: 'Cómo vender un edificio de apartamentos en Los Ángeles: el proceso paso a paso',
 		seoTitle: 'Cómo Vender un Edificio de Apartamentos en Los Ángeles',
 		description: 'Los pasos para vender un edificio de apartamentos en Los Ángeles, del precio y los documentos a las ofertas, el escrow y el cierre, con los tiempos típicos.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: { src: '/images/insights/es/como-vender-paso-a-paso.webp', alt: 'Gráfica: ocho pasos para vender un edificio, de la decisión al cierre. Prepárese con sus metas, el valor, el corredor y los documentos. Promueva el edificio y revise las ofertas. Cierre con el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta) y la revisión del comprador.', width: 1200, height: 900 },
 		related: [ES.impuestos, ES.inquilinos, ES.ula],
 		sections: [
@@ -86,7 +90,7 @@ const postsEsCore: PostEs[] = [
 			{
 				heading: 'Paso 8: El cierre',
 				paragraphs: [
-					`En las últimas semanas, el comprador elimina sus condiciones y paga la compra, y el escrow registra la escritura y le envía su dinero neto. Planee los costos de la venta, que incluyen la comisión del corredor, los impuestos de transferencia y, para edificios dentro de la Ciudad de Los Ángeles con un precio superior a $5.4 millones, la [Medida ULA](/es/insights/${ES.ula}/). Si va a hacer un intercambio 1031, recuerde el reloj: tiene [45 días para identificar y 180 días para cerrar](/es/intercambios-1031/) la propiedad de reemplazo, así que tenga ese plan listo antes de anunciar el edificio. El calendario también puede afectar sus impuestos, como explicamos en nuestro artículo sobre [vender antes de fin de año](/es/insights/${ES.findeano}/).`,
+					`En las últimas semanas, el comprador elimina sus condiciones y paga la compra, y el escrow registra la escritura y le envía su dinero neto. Planee los costos de la venta, que incluyen la comisión del corredor, los impuestos de transferencia y, para edificios dentro de la Ciudad de Los Ángeles con un precio superior a $5.4 millones, la [Medida ULA](/es/insights/${ES.ula}/). Si va a hacer un intercambio 1031, recuerde el reloj: tiene [45 días para identificar y 180 días para cerrar](/es/intercambios-1031/) la propiedad de reemplazo (o menos, si la fecha de su declaración de impuestos vence antes y no pide una extensión), así que tenga ese plan listo antes de anunciar el edificio. El calendario también puede afectar sus impuestos, como explicamos en nuestro artículo sobre [vender antes de fin de año](/es/insights/${ES.findeano}/).`,
 				],
 			},
 			{
@@ -99,6 +103,15 @@ const postsEsCore: PostEs[] = [
 				heading: '¿Listo para empezar?',
 				paragraphs: [
 					`Guiamos a dueños de edificios de apartamentos en Los Ángeles en cada uno de estos pasos, y Troy Lucero se los explica en español. Para saber dónde está su edificio, pida una [opinión de valor](${BOV}) gratis o empiece con la [calculadora](/property-value/) (en inglés). Este artículo es información general, no asesoría legal ni de impuestos. Hable con su abogado y su contador sobre su situación.`,
+				],
+			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[LAHD: ordenanza de causa justa y registro anual de rentas (en inglés)](https://housing.lacity.gov/residents/just-cause-for-eviction-ordinance-jco)',
+					'[Oficina de Finanzas de Los Ángeles: preguntas sobre el impuesto de transferencia y la Medida ULA (en inglés)](https://finance.lacity.gov/faq/measure-ula)',
+					'[IRS: instrucciones del Formulario 8824 (plazos del intercambio) (en inglés)](https://www.irs.gov/instructions/i8824)',
+					'[Franchise Tax Board de California: retención en ventas de bienes raíces (en inglés)](https://www.ftb.ca.gov/pay/withholding/real-estate-withholding.html)',
 				],
 			},
 		],
@@ -131,11 +144,13 @@ const postsEsCore: PostEs[] = [
 	},
 	{
 		slug: ES.inquilinos,
+		author: 'troy-lucero',
 		enSlug: 'selling-la-apartment-building-with-tenants-rent-control',
 		title: 'Vender un edificio de apartamentos en Los Ángeles con inquilinos bajo control de rentas',
 		seoTitle: 'Vender un Edificio con Control de Rentas en Los Ángeles',
 		description: 'Cómo el control de rentas y los inquilinos de muchos años afectan el precio, los compradores y el calendario al vender un edificio en Los Ángeles.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: { src: '/images/insights/es/vender-con-inquilinos.webp', alt: 'Gráfica: sí se puede vender un edificio con inquilinos bajo control de rentas. Los contratos pasan al nuevo dueño, el control de rentas sigue vigente y los compradores valoran la brecha entre la renta actual y la de mercado.', width: 1200, height: 900 },
 		related: [ES.paso, ES.impuestos, ES.ula],
 		sections: [
@@ -149,7 +164,7 @@ const postsEsCore: PostEs[] = [
 			{
 				heading: 'Qué reglas de renta aplican a su edificio',
 				paragraphs: [
-					`En Los Ángeles, los edificios de apartamentos con certificado de ocupación emitido antes del 1 de octubre de 1978 generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/) explica las cifras actuales.`,
+					`En Los Ángeles, los edificios de apartamentos con certificado de ocupación emitido el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/) explica las cifras actuales.`,
 					'Las reglas que aplican a su propiedad afectan sus ingresos, sus gastos y la forma en que los compradores calculan la operación, así que es lo primero que confirmamos.',
 				],
 			},
@@ -217,7 +232,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				q: '¿Cómo sé si mi edificio tiene control de rentas en Los Ángeles?',
-				a: `Los edificios de apartamentos en Los Ángeles con certificado de ocupación emitido antes del 1 de octubre de 1978 generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Vea nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/).`,
+				a: `Los edificios de apartamentos en Los Ángeles con certificado de ocupación emitido el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Vea nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/).`,
 			},
 			{
 				q: 'Mis inquilinos pagan poca renta. ¿Cómo afecta eso el precio por el que puedo vender mi edificio?',
@@ -239,11 +254,13 @@ const postsEsCore: PostEs[] = [
 	},
 	{
 		slug: ES.impuestos,
+		author: 'troy-lucero',
 		enSlug: 'capital-gains-depreciation-recapture-selling-la-apartment-building',
 		title: 'Ganancias de capital y recuperación de la depreciación al vender un edificio de apartamentos en Los Ángeles',
 		seoTitle: 'Ganancias de Capital al Vender un Edificio en Los Ángeles',
 		description: 'Cómo funcionan los impuestos federales y de California sobre ganancias de capital y recuperación de la depreciación, y cómo un intercambio 1031 los difiere.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: { src: '/images/insights/es/ganancias-de-capital.webp', alt: 'Gráfica: el impuesto federal sobre las ganancias de capital es de 0%, 15% o 20%, la recuperación de la depreciación se grava hasta con 25%, y California grava la ganancia como ingreso ordinario.', width: 1200, height: 900 },
 		related: [ES.ula, ES.paso, ES.inquilinos],
 		sections: [
@@ -285,7 +302,7 @@ const postsEsCore: PostEs[] = [
 				visual: 'formasImpuesto',
 				paragraphs: [
 					'Hay maneras legítimas de reducir, diferir o programar el impuesto, y la correcta depende de su situación. Algunas de las más comunes son las siguientes.',
-					`Un intercambio 1031. Si reinvierte el dinero en una propiedad de inversión del mismo tipo (like-kind), puede diferir tanto el impuesto sobre las ganancias de capital como la recuperación de la depreciación. Las reglas son estrictas, e incluyen 45 días para identificar una propiedad de reemplazo y 180 días para cerrar. Lea nuestra [guía de intercambios 1031](/es/intercambios-1031/) y nuestro artículo sobre [intercambiar hacia propiedades triple net](/es/insights/${ES.intercambio}/).`,
+					`Un intercambio 1031. Si reinvierte el dinero en una propiedad de inversión del mismo tipo (like-kind), puede diferir tanto el impuesto sobre las ganancias de capital como la recuperación de la depreciación. Las reglas son estrictas, e incluyen 45 días para identificar una propiedad de reemplazo y 180 días para cerrar, o menos si la fecha de su declaración de impuestos vence antes y no pide una extensión. Lea nuestra [guía de intercambios 1031](/es/intercambios-1031/) y nuestro artículo sobre [intercambiar hacia propiedades triple net](/es/insights/${ES.intercambio}/).`,
 					`El momento de la venta. Cerrar en diciembre o enero pone la ganancia en un año fiscal distinto, lo que puede importar para su ingreso total. Vea nuestro artículo sobre [el momento de la venta antes de fin de año](/es/insights/${ES.findeano}/).`,
 					'Planeación patrimonial. La propiedad heredada al fallecer generalmente recibe una nueva base ajustada al valor de ese momento (stepped-up basis), lo que puede eliminar gran parte de la ganancia para los herederos. Si usted está manejando un edificio después del fallecimiento de un dueño, vea nuestra página de [ventas de fideicomisos y herencias](/es/ventas-de-fideicomisos-y-herencias/).',
 					'Registros. Conserve la documentación de las mejoras de capital que ha hecho a lo largo de los años, porque se suman a su base y reducen su ganancia.',
@@ -344,6 +361,7 @@ const postsEsCore: PostEs[] = [
 	},
 	{
 		slug: ES.ula,
+		author: 'troy-lucero',
 		enSlug: 'measure-ula-2026-thresholds-selling-la-apartment-building',
 		title: '¿Vende cerca de un umbral de la Medida ULA? Por qué importan el precio y el momento',
 		seoTitle: 'Medida ULA 2026: Umbrales y lo que Pagan los Vendedores',

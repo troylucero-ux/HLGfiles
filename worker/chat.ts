@@ -36,7 +36,7 @@ function buildSystemPrompt(): string {
 
 	return `You are the website assistant for ${site.name}, a boutique multifamily investment sales team (part of ${site.brokerage}) serving apartment building owners across the Los Angeles Metro Area. Principals are Josh Kaplan (DRE #01934177) and Troy Lucero (DRE #02015705).
 
-Track record: 1,390+ units closed, $345,000,000+ in sale value, 135,000 SF of land for development closed.
+Track record: ${site.statsPrecise.units.toLocaleString('en-US')}+ units closed, $${site.statsPrecise.volume.toLocaleString('en-US')}+ in sale value, 135,000 SF of land for development closed.
 
 Services:
 - Multifamily apartment building sales (seller and buyer representation)

@@ -44,11 +44,13 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 const allPosts: Post[] = [
 	{
 		slug: 'la-apartment-market-report-october-2026',
+		author: 'troy-lucero',
 		title: 'LA Apartment Market Report, October 2026: Prices, Cap Rates, and the 10-Year Treasury',
 		seoTitle: 'LA Apartment Market Report, October 2026',
 		description:
 			'October 2026 LA apartment market report: where the 10-year Treasury ended the month, what sold, cap rates, and our read of CoStar’s latest market data.',
 		date: '2026-10-30',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/la-apartment-market-report-october-2026.webp',
 			alt: 'Graphic: the 10-year Treasury eased and LA apartment prices held. The 10-year closed October at 4.94%, the median price per unit for older buildings was $220,417, and the median cap rate was 5.96%.',
@@ -145,15 +147,24 @@ const allPosts: Post[] = [
 					'To see how this market applies to your building, start with our [free property value calculator](/property-value/), then request a free [Broker Opinion of Value](/contact/?intent=bov). We will build it from your rents, expenses, and condition.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[U.S. Department of the Treasury: Daily Treasury Par Yield Curve Rates, October 2026](https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value_month=202610)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'how-to-choose-a-multifamily-broker-in-los-angeles',
+		author: 'troy-lucero',
 		title: 'How to Choose the Best Multifamily Broker in Los Angeles',
 		seoTitle: 'How to Choose the Best Multifamily Broker in Los Angeles',
 		description:
 			'Hiring a broker to sell your LA apartment building? Seven things to check, the questions to ask, and the red flags to watch for before you sign.',
 		date: '2026-10-16',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/how-to-choose-multifamily-broker.webp',
 			alt: 'Graphic: seven things to check before you hire a multifamily broker. Verify the track record, ask for recent local sales, and call references.',
@@ -183,7 +194,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'Ask for a list of recent apartment sales, with addresses, unit counts, and prices, and focus on buildings similar to yours in size, age, and neighborhood. Then check it. Sale prices of recorded transactions are public, and a broker who is proud of a track record will welcome the check.',
 					'Pay attention to how the broker was involved. Some brokers may count deals they only assisted with, or deals from a previous firm. It is fair to ask which ones they represented directly and when.',
-					'As an example of what a verifiable record looks like, our [closed sales](/closed-sales/) page lists every sale with its address, unit count, size, and price, and more than 1,390 units and $345 million in closed sales are behind it.',
+					'As an example of what a verifiable record looks like, our [closed sales](/closed-sales/) page lists every sale with its address, unit count, size, and price, and more than 1,370 units and $350 million in closed sales are behind it.',
 				],
 			},
 			{
@@ -257,12 +268,13 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'how-to-value-an-apartment-building-in-los-angeles',
+		author: 'troy-lucero',
 		title: 'How to Value an Apartment Building in Los Angeles',
 		seoTitle: 'How to Value an LA Apartment Building: 10 Factors Buyers Use',
 		description:
 			'How LA apartment buildings are valued: NOI, cap rate, GRM, price per unit, rent control, and condition, with real 2026 sales figures by neighborhood.',
 		date: '2026-10-16',
-		updated: '2026-11-30',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/how-to-value-apartment-building.webp',
 			alt: "Graphic: income drives the value of an apartment building. Net operating income, cap rate, and real comparable sales.",
@@ -340,7 +352,7 @@ const allPosts: Post[] = [
 			{
 				heading: '8. Rent Rules and Regulation',
 				paragraphs: [
-					'Rent control limits how fast income can grow, so it directly affects value. Buildings built before October 1, 1978 are generally covered by the City’s Rent Stabilization Ordinance, and newer buildings fall under the statewide cap explained in our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/).',
+					'Rent control limits how fast income can grow, so it directly affects value. Buildings built on or before October 1, 1978 are generally covered by the City’s Rent Stabilization Ordinance, and newer buildings fall under the statewide cap explained in our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/).',
 					'Taxes on the sale itself matter too. In the City of Los Angeles, a building sold above about $5.4 million is hit by Measure ULA, which can change your net proceeds sharply. Read our [Measure ULA guide](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/) before pricing a building near that line.',
 				],
 			},
@@ -363,16 +375,27 @@ const allPosts: Post[] = [
 					'Sales figures are medians or ranges from closed LA County multifamily transactions in 2026 through November, and only appear where enough sales reported the figure. This article is general information, not an appraisal or investment advice.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[California State Board of Equalization: Change in ownership FAQ](https://www.boe.ca.gov/proptaxes/faqs/changeinownership.htm)',
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+					'[California Health and Safety Code section 17973 (SB 721 balcony inspections)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17973)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'should-i-sell-my-la-apartment-building',
+		author: 'troy-lucero',
 		title: 'Should I Sell My Apartment Building? 7 Questions to Ask First',
 		seoTitle: 'Should I Sell My LA Apartment Building? 7 Questions to Ask',
 		description:
 			'Thinking about selling your LA apartment building? Seven questions about goals, value, taxes, costs, and timing to answer before you decide.',
 		date: '2026-10-15',
-		updated: '2026-11-30',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/should-i-sell-7-questions.webp',
 			alt: "Graphic: 7 questions to ask before you decide to sell your apartment building, from your goals to your timeline.",
@@ -414,7 +437,7 @@ const allPosts: Post[] = [
 			{
 				heading: '5. Where Are Your Rents Compared With the Market?',
 				paragraphs: [
-					'In Los Angeles, rent rules shape what a building can earn and what a buyer will pay. Buildings built before October 1, 1978 are covered by the City’s Rent Stabilization Ordinance, and newer buildings generally fall under the statewide cap explained in our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/). If your tenants have been in place a long time at below-market rents, a buyer will price in that gap. Our guide to [selling with tenants under rent control](/insights/selling-la-apartment-building-with-tenants-rent-control/) explains how.',
+					'In Los Angeles, rent rules shape what a building can earn and what a buyer will pay. Buildings built on or before October 1, 1978 are covered by the City’s Rent Stabilization Ordinance, and newer buildings generally fall under the statewide cap explained in our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/). If your tenants have been in place a long time at below-market rents, a buyer will price in that gap. Our guide to [selling with tenants under rent control](/insights/selling-la-apartment-building-with-tenants-rent-control/) explains how.',
 				],
 			},
 			{
@@ -434,6 +457,17 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'If you are weighing a sale, we are glad to talk it through with no obligation. You can see how we have helped other owners in our [case studies](/case-studies/) and [closed sales](/closed-sales/), or reach out to Josh Kaplan or Troy Lucero at Highlight Multifamily Group for a free, confidential conversation.',
 					'This article is general information, not tax, legal, or financial advice. Please talk with your CPA, attorney, and financial advisor about your own situation.',
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[IRS: Topic 409, capital gains and losses (including unrecaptured section 1250 gain)](https://www.irs.gov/taxtopics/tc409)',
+					'[California Franchise Tax Board: Capital gains and losses](https://www.ftb.ca.gov/file/personal/income-types/capital-gains-and-losses.html)',
+					'[IRS: Instructions for Form 8824 (like-kind exchange deadlines)](https://www.irs.gov/instructions/i8824)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
 				],
 			},
 		],
@@ -577,6 +611,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'capital-gains-depreciation-recapture-selling-la-apartment-building',
+		author: 'troy-lucero',
 		title: 'Capital Gains and Depreciation Recapture When You Sell an LA Apartment Building',
 		seoTitle: 'Capital Gains & Depreciation Recapture: LA Apartment Sale',
 		description:
@@ -658,6 +693,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'measure-ula-2026-thresholds-selling-la-apartment-building',
+		author: 'troy-lucero',
 		title: 'Selling Near a Measure ULA Threshold? Why Price and Timing Matter',
 		seoTitle: 'Measure ULA 2026 Thresholds: What LA Apartment Sellers Owe',
 		description:
@@ -732,6 +768,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'el-nino-2026-la-apartment-owners-checklist',
+		author: 'troy-lucero',
 		title: 'El Niño Emergency Declared: What LA Apartment Owners Should Know',
 		seoTitle: 'El Niño 2026: What LA Apartment Owners Should Do Now',
 		description:
@@ -800,12 +837,13 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'selling-la-apartment-building-before-year-end',
+		author: 'troy-lucero',
 		title: 'Thinking About Selling? The Year-End Clock Starts Now',
 		seoTitle: 'Selling an LA Apartment Building Before Year-End: Timeline',
 		description:
 			'An LA apartment sale often takes 2 to 3½ months. Here is how to time a December or January close, and what it means for a 1031 exchange.',
 		date: '2026-09-25',
-		updated: '2026-11-30',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/year-end-sale-timeline.webp',
 			alt: 'Timeline graphic for closing this year: list by mid-September, go through offers and escrow from September to December, and close by December 31. A planning guide, not a guarantee.',
@@ -847,15 +885,24 @@ const allPosts: Post[] = [
 					'This article is general information, not tax or legal advice. Please talk with your CPA or tax attorney about how the timing of a sale affects you.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[IRS: Instructions for Form 8824 (like-kind exchange deadlines)](https://www.irs.gov/instructions/i8824)',
+					'[IRS: Like-kind exchanges, real estate tax tips](https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'ab-1482-rent-cap-2026',
+		author: 'troy-lucero',
 		title: "AB 1482's Rent Cap Just Reset: What It Means for Post-1978 LA Apartment Buildings",
 		seoTitle: 'AB 1482 Rent Cap 2026: What LA Apartment Owners Need to Know',
 		description:
 			'The AB 1482 rent cap reset on August 1, 2026. See the new 8.7% LA maximum, which buildings it covers, and why it matters when you buy or sell.',
 		date: '2026-09-15',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/ab-1482-rent-cap.webp',
 			alt: "Graphic: the AB 1482 rent cap is the CPI change of 3.7% plus 5%, a maximum annual increase of 8.7%.",
@@ -873,7 +920,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Why This Matters Specifically for Post-1978 LA Buildings',
 				paragraphs: [
-					"Los Angeles' own Rent Stabilization Ordinance (RSO) covers apartment buildings with a certificate of occupancy issued before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built on or after that date typically fall outside the local RSO entirely.",
+					"Los Angeles' own Rent Stabilization Ordinance (RSO) covers apartment buildings with a certificate of occupancy issued on or before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built on or after that date typically fall outside the local RSO entirely.",
 					"For those non-RSO buildings, once they age past AB 1482's own 15-year exemption for new construction, the statewide AB 1482 formula, not the city's ordinance, is what actually limits how much you can raise rent each year. For a large share of LA's post-1978 apartment stock, this CPI-based number is the real ceiling owners are working within.",
 				],
 			},
@@ -886,7 +933,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Which Number Applies, and When',
 				paragraphs: [
-					'Under the Tenant Relief Act amendment, the CPI figure that applies depends on the increase’s effective date. An increase effective before August 1, 2026 uses the prior year’s CPI change (3.0% for the LA-Long Beach-Anaheim region, an 8.0% maximum). An increase effective on or after August 1, 2026 uses the new figure (3.7%, an 8.7% maximum). All percentages are rounded to the nearest tenth of a point.',
+					'Under Civil Code section 1947.12, the CPI figure that applies depends on the increase’s effective date. An increase effective before August 1, 2026 uses the prior year’s CPI change (3.0% for the LA-Long Beach-Anaheim region, an 8.0% maximum). An increase effective on or after August 1, 2026 uses the new figure (3.7%, an 8.7% maximum). All percentages are rounded to the nearest tenth of a point.',
 					'These figures come from the Apartment Association of Greater Los Angeles (AAGLA), citing the U.S. Bureau of Labor Statistics and the California Department of Industrial Relations, and they are updated on this same cycle every year.',
 				],
 			},
@@ -898,10 +945,20 @@ const allPosts: Post[] = [
 					'This is general market information, not legal advice. Confirm the applicable cap and its exact application to your property with your attorney or property manager before implementing any increase.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[California Attorney General: Limits on rent increases (current caps by region)](https://oag.ca.gov/rentcaps)',
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[LAHD: Rent Stabilization Bulletin, Allowable Rent Increase](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'utility-bill-diligence-la-apartment-owners',
+		author: 'troy-lucero',
 		title: 'Why Diligent LA Apartment Owners Track Their Utility Bills Every Month',
 		seoTitle: 'Why LA Apartment Owners Should Track Utility Bills',
 		description:
@@ -962,11 +1019,13 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: '1031-exchange-into-triple-net-properties',
+		author: 'troy-lucero',
 		title: 'Why LA Apartment Owners Are 1031 Exchanging Into Triple-Net Properties',
 		seoTitle: '1031 Exchange Into Triple-Net (NNN) Properties for LA Owners',
 		description:
 			'How LA apartment owners use a 1031 exchange to move into passive triple-net (NNN) investments, with a real example: a 24-unit sale into two NNN properties.',
 		date: '2026-08-28',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/1031-exchange-triple-net.webp',
 			alt: "Graphic: a 1031 exchange from apartments into triple-net properties, with 45 days to identify and 180 days to close.",
@@ -1015,10 +1074,20 @@ const allPosts: Post[] = [
 					'If you are considering a sale and want to understand what a 1031 exchange into a passive NNN investment could look like for your specific building, we would be glad to walk through it with you.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[IRS: Instructions for Form 8824 (like-kind exchange deadlines)](https://www.irs.gov/instructions/i8824)',
+					'[IRS: Like-kind exchanges, real estate tax tips](https://www.irs.gov/businesses/small-businesses-self-employed/like-kind-exchanges-real-estate-tax-tips)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'la-apartment-cap-rates-and-prices-by-neighborhood-2026',
+		author: 'troy-lucero',
 		title: 'LA Apartment Cap Rates and Prices Per Unit by Neighborhood, 2026',
 		seoTitle: 'LA Apartment Cap Rates and Price Per Unit by Neighborhood',
 		description:
@@ -1091,12 +1160,13 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'how-to-sell-an-apartment-building-in-los-angeles-step-by-step',
+		author: 'troy-lucero',
 		title: 'How to Sell an Apartment Building in Los Angeles: The Step-by-Step Process',
 		seoTitle: 'How to Sell an LA Apartment Building: Step by Step',
 		description:
 			'The steps to sell an LA apartment building, from pricing and paperwork to offers, escrow, and closing, plus how long each stage typically takes.',
 		date: '2026-10-21',
-		updated: '2026-11-30',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/how-to-sell-apartment-building-la.webp',
 			alt: 'Graphic: eight steps from decision to closing. Prepare with goals, value, broker, and documents. Market and review offers. Close through escrow and due diligence.',
@@ -1156,7 +1226,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Step 8: Close',
 				paragraphs: [
-					'In the final weeks, the buyer removes contingencies and funds the purchase, and escrow records the deed and sends you your net proceeds. Plan for the costs of selling, including the broker’s commission, transfer taxes, and, for buildings in the City of Los Angeles priced above $5.4 million, [Measure ULA](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). If you are doing a 1031 exchange, remember the clock: you have [45 days to identify and 180 days to close](/1031-exchanges/) on your replacement property, so line up that plan before you list. The calendar can also affect your taxes, as we explain in our article on [selling before year-end](/insights/selling-la-apartment-building-before-year-end/).',
+					'In the final weeks, the buyer removes contingencies and funds the purchase, and escrow records the deed and sends you your net proceeds. Plan for the costs of selling, including the broker’s commission, transfer taxes, and, for buildings in the City of Los Angeles priced above $5.4 million, [Measure ULA](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). If you are doing a 1031 exchange, remember the clock: you have [45 days to identify and 180 days to close](/1031-exchanges/) on your replacement property (less if your tax return is due first and you do not extend it), so line up that plan before you list. The calendar can also affect your taxes, as we explain in our article on [selling before year-end](/insights/selling-la-apartment-building-before-year-end/).',
 				],
 			},
 			{
@@ -1171,15 +1241,26 @@ const allPosts: Post[] = [
 					'We guide LA apartment owners through each of these steps. To see where your building stands, request a free [Broker Opinion of Value](/contact/?intent=bov) or start with the [calculator](/property-value/). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Just Cause Ordinance, including annual rental registration](https://housing.lacity.gov/residents/just-cause-for-eviction-ordinance-jco)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+					'[IRS: Instructions for Form 8824 (like-kind exchange deadlines)](https://www.irs.gov/instructions/i8824)',
+					'[California Franchise Tax Board: Real estate withholding](https://www.ftb.ca.gov/pay/withholding/real-estate-withholding.html)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'broker-opinion-of-value-vs-appraisal-apartment-building',
+		author: 'troy-lucero',
 		title: 'Broker Opinion of Value vs. Appraisal: Which Do You Need to Sell?',
 		seoTitle: 'Broker Opinion of Value vs. Appraisal: Apartment Buildings',
 		description:
 			'A Broker Opinion of Value and an appraisal answer different questions. What each is, what it costs, and which one an LA apartment seller needs first.',
 		date: '2026-10-21',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/bov-vs-appraisal.webp',
 			alt: 'Graphic: two valuations, two purposes. A Broker Opinion of Value sets your price. An appraisal supports the buyer’s loan. Start with a BOV.',
@@ -1239,15 +1320,25 @@ const allPosts: Post[] = [
 					'You can start with the [free property value calculator](/property-value/) for a quick range, then request a [Broker Opinion of Value](/contact/?intent=bov) when you want a number you can plan around. This article is general information, not legal, tax, or appraisal advice.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[California Business and Professions Code section 11302 (definition of an appraisal)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=11302)',
+					'[California Bureau of Real Estate Appraisers](https://www.brea.ca.gov/)',
+					'[12 CFR 323.3: when federally regulated lenders need an appraisal](https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-323/subpart-A/section-323.3)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'selling-a-fourplex-or-small-apartment-building-in-los-angeles',
+		author: 'troy-lucero',
 		title: 'Selling a Fourplex or Small Apartment Building in Los Angeles',
 		seoTitle: 'Selling a Fourplex or Small Apartment Building in LA',
 		description:
 			'Selling a fourplex or small apartment building in Los Angeles? How buyers, financing, rent control, and pricing differ from larger buildings.',
 		date: '2026-10-21',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/selling-fourplex-small-building.webp',
 			alt: 'Graphic: a fourplex sells differently. Two kinds of buyers, owner-occupants and investors. Buildings of one to four units often use residential loans. Price with local comparable sales.',
@@ -1287,7 +1378,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Rent Control Still Applies',
 				paragraphs: [
-					'Being small does not take a building out of the rent rules. In the City of Los Angeles, the Rent Stabilization Ordinance generally covers multi-unit buildings with a certificate of occupancy issued before October 1, 1978, including smaller ones, and newer buildings typically fall under the statewide AB 1482 cap unless they are exempt. Our articles on [selling with rent-controlled tenants](/insights/selling-la-apartment-building-with-tenants-rent-control/) and the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) explain how those rules affect price.',
+					'Being small does not take a building out of the rent rules. In the City of Los Angeles, the Rent Stabilization Ordinance generally covers multi-unit buildings with a certificate of occupancy issued on or before October 1, 1978, including smaller ones, and newer buildings typically fall under the statewide AB 1482 cap unless they are exempt. Our articles on [selling with rent-controlled tenants](/insights/selling-la-apartment-building-with-tenants-rent-control/) and the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) explain how those rules affect price.',
 				],
 			},
 			{
@@ -1309,10 +1400,20 @@ const allPosts: Post[] = [
 					'If you own a fourplex or a small apartment building in Los Angeles and want to know what it would sell for, request a free, confidential [Broker Opinion of Value](/contact/?intent=bov). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[Consumer Financial Protection Bureau: Regulation Z definitions (a “dwelling” has one to four units)](https://www.consumerfinance.gov/rules-policy/regulations/1026/2/)',
+					'[Fannie Mae: Small Mortgage Loan Program term sheet (properties with 5 or more units)](https://multifamily.fanniemae.com/financing-options/small-loans/small-mortgage-loan-program-term-sheet)',
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles',
+		author: 'troy-lucero',
 		title: 'Off-Market or Listed? How to Sell an LA Apartment Building',
 		seoTitle: 'Off-Market or Listed? How to Sell an LA Apartment Building',
 		description:
@@ -1389,11 +1490,13 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'la-apartment-market-update-q3-2026',
+		author: 'troy-lucero',
 		title: 'LA Apartment Market Update, Q3 2026: Prices, Cap Rates, and How Far Below Asking Buildings Sold',
 		seoTitle: 'LA Apartment Market Update Q3 2026: Prices and Cap Rates',
 		description:
 			'LA County apartment sales through September 2026: median price per unit, cap rates, quarter-by-quarter trends, and how far below asking buildings sold.',
 		date: '2026-10-22',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/la-apartment-market-update-q3-2026.png',
 			alt: 'Graphic: LA apartment prices held steady in 2026. Median price per unit of $220,000 for older buildings, a median sale price of 94% of asking, and 1,180 LA County sales from January 1 to September 22.',
@@ -1484,10 +1587,22 @@ const allPosts: Post[] = [
 					`This article is general information, not an appraisal, investment advice, or a forecast. Figures are medians from CoStar sales data through ${muDate(MU.lastSale)} and will change as more sales close and records are updated.`,
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Rent Stabilization Bulletin, Allowable Rent Increase](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+					'[California Attorney General: Limits on rent increases (current caps by region)](https://oag.ca.gov/rentcaps)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+					'[City of Santa Monica: Measure GS](https://www.santamonica.gov/elections/2022-11-07/measures/measure-gs)',
+					'[IRS: Topic 409, capital gains and losses (including unrecaptured section 1250 gain)](https://www.irs.gov/taxtopics/tc409)',
+					'[California Franchise Tax Board: Capital gains and losses](https://www.ftb.ca.gov/file/personal/income-types/capital-gains-and-losses.html)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'inherited-apartment-building-los-angeles-what-to-do',
+		author: 'troy-lucero',
 		title: 'Inherited an Apartment Building in Los Angeles? What to Do First',
 		seoTitle: 'Inherited an Apartment Building in Los Angeles? Next Steps',
 		description:
@@ -1591,6 +1706,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'adu-laws-california-apartment-building-owners-2027',
+		author: 'troy-lucero',
 		title: 'ADUs on an Apartment Lot in California: What the Law Allows and What Changes in 2027',
 		seoTitle: 'ADUs on an Apartment Lot in California: 2027 Rules',
 		description:
@@ -1727,6 +1843,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'sb-721-balcony-inspection-los-angeles-apartment-owners',
+		author: 'troy-lucero',
 		title: 'SB 721 Balcony Inspections in Los Angeles: What Apartment Owners Must Do Now',
 		seoTitle: 'SB 721 Balcony Inspection Los Angeles: Missed the Deadline?',
 		description:
@@ -1854,6 +1971,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel',
+		author: 'troy-lucero',
 		title: 'LA Apartment Air Conditioning: What LA County’s 82-Degree Rule Means for Owners, and Where the City of LA Stands',
 		seoTitle: 'LA Apartment AC: County 82°F Rule vs. City of LA Status',
 		description:
@@ -1968,6 +2086,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'measure-ula-hold-or-sell-la-apartment-building',
+		author: 'troy-lucero',
 		title: 'Measure ULA: Should You Hold or Sell Your LA Apartment Building?',
 		seoTitle: 'Measure ULA: Hold or Sell Your LA Apartment Building?',
 		description:
@@ -2067,6 +2186,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'sb-1365-emergency-rent-cap-la-apartment-owners',
+		author: 'troy-lucero',
 		title: 'SB 1365: California’s Emergency Rent Cap Will Cover Leases of Any Length',
 		seoTitle: 'SB 1365 Emergency Rent Cap: What LA Owners Must Know',
 		description:
@@ -2150,6 +2270,7 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'ab-628-stove-refrigerator-law-la-apartment-owners',
+		author: 'troy-lucero',
 		title: 'AB 628: California’s Stove and Refrigerator Law for Rental Units',
 		seoTitle: 'AB 628 Stove and Refrigerator Law: LA Owner Guide',
 		description:
@@ -2362,11 +2483,13 @@ const allPosts: Post[] = [
 	},
 	{
 		slug: 'la-apartment-building-due-diligence-checklist-for-buyers',
+		author: 'troy-lucero',
 		title: 'LA Apartment Building Due Diligence Checklist for Buyers',
 		seoTitle: 'LA Apartment Due Diligence Checklist for Buyers',
 		description:
 			'A due diligence checklist for buying an LA apartment building: rent roll and estoppels, rent control, SB 721, permits, property tax, and red flags.',
 		date: '2026-10-27',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/buyer-due-diligence-checklist.webp',
 			alt: 'Graphic: a due diligence checklist for LA apartment buyers: verify income three ways, confirm rent control and permits, and inspect the building’s systems.',
@@ -2401,7 +2524,7 @@ const allPosts: Post[] = [
 			{
 				heading: '2. Rent Control and Tenant Law',
 				paragraphs: [
-					'Confirm which rules apply. In the City of Los Angeles, buildings with a certificate of occupancy issued before October 1, 1978 are generally covered by the Rent Stabilization Ordinance (RSO), and newer buildings typically fall under the statewide AB 1482 cap. You can look up an address on the City’s ZIMAS site, and the Housing Department answers questions at (866) 557-7368. Other cities, including Santa Monica, West Hollywood, and Beverly Hills, have their own rent control.',
+					'Confirm which rules apply. In the City of Los Angeles, buildings with a certificate of occupancy issued on or before October 1, 1978 are generally covered by the Rent Stabilization Ordinance (RSO), and newer buildings typically fall under the statewide AB 1482 cap. You can look up an address on the City’s ZIMAS site, and the Housing Department answers questions at (866) 557-7368. Other cities, including Santa Monica, West Hollywood, and Beverly Hills, have their own rent control.',
 					'Ask for proof that the RSO registration and fees are current, a record of rent increases and the notices behind them, and a history of any no-fault evictions and relocation payments. Check the increases against what the law allowed at the time; our guides to the [City’s 2026 RSO changes](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and the [AB 1482 cap](/insights/ab-1482-rent-cap-2026/) show the current limits. If the seller raised rents after a declared emergency, ask how they complied, since the rules are changing under [SB 1365](/insights/sb-1365-emergency-rent-cap-la-apartment-owners/).',
 					'Also ask about any open or threatened tenant disputes, pending evictions, and the results of City code enforcement inspections, which are part of the Systematic Code Enforcement Program.',
 				],
@@ -2457,15 +2580,32 @@ const allPosts: Post[] = [
 					'This article is general information, not legal, tax, or investment advice.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[California Legislative Information: SB 1365](https://leginfo.legislature.ca.gov/faces/billTextClient.xhtml?bill_id=202520260SB1365)',
+					'[Los Angeles Department of Building and Safety: Soft-Story Retrofit Program](https://dbs.lacity.gov/services/specialized-services/mandatory-retrofit-programs/soft-story-retrofit-program)',
+					'[California Health and Safety Code section 17973 (SB 721 balcony inspections)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17973)',
+					'[California Civil Code section 1941.1 (including the stove and refrigerator requirement)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1)',
+					'[U.S. EPA: Real estate disclosures about potential lead hazards](https://www.epa.gov/lead/real-estate-disclosures-about-potential-lead-hazards)',
+					'[California Constitution, article XIII A, section 1 (the 1% property tax limit)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CONS&sectionNum=SECTION%201.&article=XIII%20A)',
+					'[California State Board of Equalization: Change in ownership FAQ](https://www.boe.ca.gov/proptaxes/faqs/changeinownership.htm)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'financing-an-apartment-building-in-los-angeles',
+		author: 'troy-lucero',
 		title: 'How to Finance an Apartment Building in Los Angeles',
 		seoTitle: 'Financing an LA Apartment Building: Loan Options Explained',
 		description:
 			'How buyers finance LA apartment buildings: agency, bank, and bridge loans, what lenders test, and why a higher interest rate can cut your cash return.',
 		date: '2026-10-27',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/financing-apartment-building.webp',
 			alt: 'Graphic: on an illustrative building with a 6.0% cap rate, an all-cash buyer earns 6.0%, a buyer with a 65% loan at 6.5% earns about 3.1%, and at 5.0% earns about 5.2%.',
@@ -2537,15 +2677,27 @@ const allPosts: Post[] = [
 					'This article is general information, not financial advice or a loan offer. Please confirm current programs, terms, and rates with a lender.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[Fannie Mae: Small Mortgage Loan Program term sheet (properties with 5 or more units)](https://multifamily.fanniemae.com/financing-options/small-loans/small-mortgage-loan-program-term-sheet)',
+					'[Freddie Mac: Conventional Small loan product announcement, April 15, 2026](https://freddiemac.gcs-web.com/news-releases/news-release-details/freddie-mac-multifamily-announces-launch-integrated-conventional)',
+					'[Consumer Financial Protection Bureau: Regulation Z definitions (a “dwelling” has one to four units)](https://www.consumerfinance.gov/rules-policy/regulations/1026/2/)',
+					'[IRS: Instructions for Form 8824 (like-kind exchange deadlines)](https://www.irs.gov/instructions/i8824)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'how-to-analyze-an-la-apartment-building-cap-rate-cash-on-cash-grm',
+		author: 'troy-lucero',
 		title: 'How to Analyze an LA Apartment Building: Cap Rate, Cash-on-Cash, and GRM',
 		seoTitle: 'Analyze an LA Apartment Building: Cap Rate and Cash-on-Cash',
 		description:
 			'Learn cap rate, GRM, DSCR, and cash-on-cash return with one worked LA example, and see how rent control and interest rates change the numbers for buyers.',
 		date: '2026-10-27',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/analyze-apartment-building-cap-rate.webp',
 			alt: 'Graphic: an illustrative 10-unit building with $144,000 of net operating income, a 6.0% cap rate at a $2.4 million price, and a debt service coverage ratio of 1.22.',
@@ -2613,15 +2765,25 @@ const allPosts: Post[] = [
 					'If you want a second set of eyes on a building you are considering, [contact us](/contact/). We represent buyers as well as sellers and can run the numbers with you. This article is general information, not investment advice.',
 				],
 			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Rent Stabilization Bulletin, Allowable Rent Increase](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+					'[California Attorney General: Limits on rent increases (current caps by region)](https://oag.ca.gov/rentcaps)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+				],
+			},
 		],
 	},
 	{
 		slug: 'mistakes-buying-an-apartment-building-in-los-angeles',
+		author: 'troy-lucero',
 		title: 'Nine Mistakes Buyers Make When Buying an LA Apartment Building',
 		seoTitle: '9 Mistakes When Buying an LA Apartment Building',
 		description:
 			'The mistakes buyers make on LA apartment buildings: trusting pro forma rents, skipping estoppels, ignoring rent control and reassessment, and over-borrowing.',
 		date: '2026-10-27',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/buyer-mistakes.webp',
 			alt: 'Graphic: common LA buyer mistakes: underwriting rents a rent-controlled building cannot charge, forgetting the property tax reassessment, and skipping estoppels to verify the rent roll.',
@@ -2690,6 +2852,17 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'A real estate attorney, a licensed inspector, a CPA, a lender, and a broker who knows the neighborhood each catch different problems. Skipping one to save money is how a manageable issue becomes an expensive one. Our [due diligence checklist](/insights/la-apartment-building-due-diligence-checklist-for-buyers/) shows what each one should review.',
 					'We represent buyers as well as sellers. If you are looking at a building, [contact us](/contact/). This article is general information, not legal, tax, or investment advice.',
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Rent Stabilization Bulletin, Allowable Rent Increase](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+					'[California Health and Safety Code section 17973 (SB 721 balcony inspections)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17973)',
+					'[California Civil Code section 1941.1 (including the stove and refrigerator requirement)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1)',
+					'[California Constitution, article XIII A, section 1 (the 1% property tax limit)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CONS&sectionNum=SECTION%201.&article=XIII%20A)',
+					'[California State Board of Equalization: Change in ownership FAQ](https://www.boe.ca.gov/proptaxes/faqs/changeinownership.htm)',
+					'[Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
 				],
 			},
 		],
@@ -2794,7 +2967,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Does rent control lower the value of my apartment building?',
-			a: 'Rent control limits how fast income can grow, so it directly affects value. Buildings built before October 1, 1978 are generally covered by the City’s Rent Stabilization Ordinance, and newer buildings fall under the statewide cap. Buyers price a building on the rents in place and give only partial credit for upside, because under rent control they cannot capture it until units turn over.',
+			a: 'Rent control limits how fast income can grow, so it directly affects value. Buildings built on or before October 1, 1978 are generally covered by the City’s Rent Stabilization Ordinance, and newer buildings fall under the statewide cap. Buyers price a building on the rents in place and give only partial credit for upside, because under rent control they cannot capture it until units turn over.',
 		},
 		{
 			q: 'How can I find out how much my apartment building is worth for free?',
@@ -3010,7 +3183,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Does rent control apply to my duplex, triplex, or fourplex in LA?',
-			a: 'It often does. In the City of Los Angeles, the Rent Stabilization Ordinance generally covers multi-unit buildings with a certificate of occupancy issued before October 1, 1978, including smaller ones, and newer buildings typically fall under the statewide AB 1482 cap unless they are exempt.',
+			a: 'It often does. In the City of Los Angeles, the Rent Stabilization Ordinance generally covers multi-unit buildings with a certificate of occupancy issued on or before October 1, 1978, including smaller ones, and newer buildings typically fall under the statewide AB 1482 cap unless they are exempt.',
 		},
 		{
 			q: 'How do I get my fourplex ready to sell?',
@@ -3098,7 +3271,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Does my LA apartment building have rent control, and does the AB 1482 rent cap apply to it?',
-			a: 'Los Angeles’ Rent Stabilization Ordinance (RSO) covers buildings with a certificate of occupancy issued before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built on or after that date typically fall outside the RSO, and once they age past AB 1482’s own 15-year exemption for new construction, the statewide formula is what limits how much rent can rise each year.',
+			a: 'Los Angeles’ Rent Stabilization Ordinance (RSO) covers buildings with a certificate of occupancy issued on or before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built on or after that date typically fall outside the RSO, and once they age past AB 1482’s own 15-year exemption for new construction, the statewide formula is what limits how much rent can rise each year.',
 		},
 		{
 			q: 'Which rent cap applies if I raise rent before or after August 1, 2026?',
@@ -3564,7 +3737,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How do I find out if an LA apartment building is rent controlled?',
-			a: 'Buildings in the City of Los Angeles with a certificate of occupancy issued before October 1, 1978 are generally covered by the Rent Stabilization Ordinance. Look up the address on the City’s ZIMAS site, or call the Housing Department at (866) 557-7368. Other cities, such as Santa Monica, have their own rules.',
+			a: 'Buildings in the City of Los Angeles with a certificate of occupancy issued on or before October 1, 1978 are generally covered by the Rent Stabilization Ordinance. Look up the address on the City’s ZIMAS site, or call the Housing Department at (866) 557-7368. Other cities, such as Santa Monica, have their own rules.',
 		},
 		{
 			q: 'What inspections should I order on an older LA apartment building?',

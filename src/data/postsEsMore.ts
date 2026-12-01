@@ -17,11 +17,13 @@ const donTomaso = listings.find((l) => l.slug === '3815-don-tomaso-dr-los-angele
 export const postsEsMore: PostEs[] = [
 	{
 		slug: ES.vender,
+		author: 'troy-lucero',
 		enSlug: 'should-i-sell-my-la-apartment-building',
 		title: '¿Debo vender mi edificio de apartamentos? 7 preguntas para hacerse primero',
 		seoTitle: '¿Debo Vender mi Edificio de Apartamentos? 7 Preguntas',
 		description: '¿Piensa vender su edificio de apartamentos en Los Ángeles? Siete preguntas sobre metas, valor, impuestos, costos y calendario antes de decidir.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/debo-vender-7-preguntas.webp',
 			alt: 'Gráfica: 7 preguntas para hacerse antes de decidir vender su edificio de apartamentos, de sus metas a su calendario.',
@@ -65,7 +67,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: '5. ¿Cómo están sus rentas frente al mercado?',
 				paragraphs: [
-					`En Los Ángeles, las reglas de renta determinan lo que un edificio puede producir y lo que un comprador pagará. Los edificios construidos antes del 1 de octubre de 1978 están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, y los más nuevos generalmente caen bajo el límite estatal que explicamos en nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](${p('ab1482')}). Si sus inquilinos llevan mucho tiempo en el edificio y pagan rentas por debajo del mercado, un comprador tomará en cuenta esa diferencia. Nuestra guía sobre [vender con inquilinos bajo control de rentas](${p('inquilinos')}) explica cómo.`,
+					`En Los Ángeles, las reglas de renta determinan lo que un edificio puede producir y lo que un comprador pagará. Los edificios construidos el 1 de octubre de 1978 o antes están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, y los más nuevos generalmente caen bajo el límite estatal que explicamos en nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](${p('ab1482')}). Si sus inquilinos llevan mucho tiempo en el edificio y pagan rentas por debajo del mercado, un comprador tomará en cuenta esa diferencia. Nuestra guía sobre [vender con inquilinos bajo control de rentas](${p('inquilinos')}) explica cómo.`,
 				],
 			},
 			{
@@ -85,6 +87,17 @@ export const postsEsMore: PostEs[] = [
 				paragraphs: [
 					'Si está considerando vender, con gusto conversamos con usted sin ningún compromiso. Puede ver cómo hemos ayudado a otros dueños en nuestros [casos de estudio](/case-studies/) (en inglés) y [ventas cerradas](/closed-sales/) (en inglés), o comunicarse con Troy Lucero, de Highlight Multifamily Group, que le atiende en español, para una conversación gratuita y confidencial.',
 					'Este artículo es información general, no asesoría legal, de impuestos ni financiera. Hable con su contador, su abogado y su asesor financiero sobre su situación.',
+				],
+			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[IRS: tema 409, ganancias y pérdidas de capital (en inglés)](https://www.irs.gov/taxtopics/tc409)',
+					'[Franchise Tax Board de California: ganancias y pérdidas de capital (en inglés)](https://www.ftb.ca.gov/file/personal/income-types/capital-gains-and-losses.html)',
+					'[IRS: instrucciones del Formulario 8824 (plazos del intercambio) (en inglés)](https://www.irs.gov/instructions/i8824)',
+					'[Oficina de Finanzas de Los Ángeles: preguntas sobre el impuesto de transferencia y la Medida ULA (en inglés)](https://finance.lacity.gov/faq/measure-ula)',
+					'[Departamento de Vivienda de Los Ángeles (LAHD): resumen de la RSO (en inglés)](https://housing.lacity.gov/residents/rso-overview)',
+					'[Código Civil de California, sección 1947.12 (límite de la AB 1482) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
 				],
 			},
 		],
@@ -117,11 +130,13 @@ export const postsEsMore: PostEs[] = [
 	},
 	{
 		slug: ES.corredor,
+		author: 'troy-lucero',
 		enSlug: 'how-to-choose-a-multifamily-broker-in-los-angeles',
 		title: '¿Cómo elegir al mejor corredor de edificios multifamiliares en Los Ángeles?',
 		seoTitle: 'Cómo Elegir un Corredor de Edificios en Los Ángeles',
 		description: '¿Va a contratar un corredor para vender su edificio en Los Ángeles? Siete cosas que revisar, preguntas que hacer y señales de alerta antes de firmar.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/como-elegir-corredor.webp',
 			alt: 'Gráfica: siete cosas que revisar antes de contratar a un corredor multifamiliar. Verifique su trayectoria, pida ventas locales recientes y llame a las referencias.',
@@ -152,7 +167,7 @@ export const postsEsMore: PostEs[] = [
 				paragraphs: [
 					'Pida una lista de ventas recientes de apartamentos, con direcciones, número de unidades y precios, y concéntrese en edificios parecidos al suyo en tamaño, edad y vecindario. Luego verifíquela. Los precios de venta de las transacciones registradas son públicos, y un corredor orgulloso de su trayectoria recibirá bien la verificación.',
 					'Fíjese en cómo participó el corredor. Algunos pueden contar ventas en las que solo ayudaron, o ventas de una empresa anterior. Es justo preguntar cuáles representaron directamente y cuándo.',
-					'Como ejemplo de lo que es un historial verificable, nuestra página de [ventas cerradas](/closed-sales/) (en inglés) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,390 unidades y $345 millones en ventas cerradas.',
+					'Como ejemplo de lo que es un historial verificable, nuestra página de [ventas cerradas](/closed-sales/) (en inglés) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,370 unidades y $350 millones en ventas cerradas.',
 				],
 			},
 			{
@@ -253,11 +268,13 @@ export const postsEsMore: PostEs[] = [
 	},
 	{
 		slug: ES.valorar,
+		author: 'troy-lucero',
 		enSlug: 'how-to-value-an-apartment-building-in-los-angeles',
 		title: '¿Cómo valorar un edificio de apartamentos en Los Ángeles?',
 		seoTitle: 'Cómo Valorar un Edificio de Apartamentos en Los Ángeles',
 		description: 'Cómo se valoran los edificios en Los Ángeles: NOI, tasa de capitalización, GRM, precio por unidad, control de rentas y estado, con ventas reales de 2026.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/como-valorar-edificio.webp',
 			alt: 'Gráfica: el ingreso determina el valor de un edificio de apartamentos. Ingreso operativo neto, tasa de capitalización y ventas comparables reales.',
@@ -339,7 +356,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: '8. Reglas de renta y regulación',
 				paragraphs: [
-					`El control de rentas limita qué tan rápido puede crecer el ingreso, así que afecta directamente el valor. Los edificios construidos antes del 1 de octubre de 1978 generalmente están cubiertos por la Ordenanza de Estabilización de Rentas de la Ciudad, y los más nuevos caen bajo el límite estatal que explicamos en nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](${p('ab1482')}).`,
+					`El control de rentas limita qué tan rápido puede crecer el ingreso, así que afecta directamente el valor. Los edificios construidos el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas de la Ciudad, y los más nuevos caen bajo el límite estatal que explicamos en nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](${p('ab1482')}).`,
 					`Los impuestos de la venta misma también importan. En la Ciudad de Los Ángeles, un edificio que se vende por más de unos $5.4 millones paga la Medida ULA, que puede cambiar mucho lo que usted recibe neto. Lea nuestra [guía de la Medida ULA](${p('ula')}) antes de fijar el precio de un edificio cercano a esa línea.`,
 				],
 			},
@@ -362,6 +379,16 @@ export const postsEsMore: PostEs[] = [
 					'Las cifras de ventas son medianas o rangos de transacciones multifamiliares cerradas en el condado de Los Ángeles de enero a noviembre de 2026, y solo aparecen cuando suficientes ventas reportaron la cifra. Este artículo es información general, no un avalúo ni asesoría de inversión.',
 				],
 			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[Junta Estatal de Igualación de California: preguntas sobre cambio de propiedad (en inglés)](https://www.boe.ca.gov/proptaxes/faqs/changeinownership.htm)',
+					'[Departamento de Vivienda de Los Ángeles (LAHD): resumen de la RSO (en inglés)](https://housing.lacity.gov/residents/rso-overview)',
+					'[Código Civil de California, sección 1947.12 (límite de la AB 1482) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[Oficina de Finanzas de Los Ángeles: preguntas sobre el impuesto de transferencia y la Medida ULA (en inglés)](https://finance.lacity.gov/faq/measure-ula)',
+					'[Código de Salud y Seguridad de California, sección 17973 (inspección de balcones, SB 721) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17973)',
+				],
+			},
 		],
 		faqs: [
 			{
@@ -374,7 +401,7 @@ export const postsEsMore: PostEs[] = [
 			},
 			{
 				q: '¿Cómo afecta el control de rentas el valor de mi edificio?',
-				a: 'El control de rentas limita qué tan rápido puede crecer el ingreso. Los edificios construidos antes del 1 de octubre de 1978 generalmente están cubiertos por la Ordenanza de Estabilización de Rentas de la Ciudad de Los Ángeles, y se venden de forma distinta a los más nuevos, así que las ventas comparables tienen que ser del mismo tipo.',
+				a: 'El control de rentas limita qué tan rápido puede crecer el ingreso. Los edificios construidos el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas de la Ciudad de Los Ángeles, y se venden de forma distinta a los más nuevos, así que las ventas comparables tienen que ser del mismo tipo.',
 			},
 			{
 				q: '¿Qué es el loss to lease y por qué importa al vender?',
@@ -392,11 +419,13 @@ export const postsEsMore: PostEs[] = [
 	},
 	{
 		slug: ES.bov,
+		author: 'troy-lucero',
 		enSlug: 'broker-opinion-of-value-vs-appraisal-apartment-building',
 		title: 'Opinión de valor frente a avalúo: ¿cuál necesita para vender?',
 		seoTitle: 'Opinión de Valor vs. Avalúo: Edificios de Apartamentos',
 		description: 'Una opinión de valor del corredor y un avalúo responden preguntas distintas. Qué es cada uno, cuánto cuestan y cuál necesita primero un vendedor.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/opinion-de-valor-vs-avaluo.webp',
 			alt: 'Gráfica: dos valuaciones, dos propósitos. Una opinión de valor del corredor fija su precio. Un avalúo respalda el préstamo del comprador. Empiece con la opinión de valor.',
@@ -458,6 +487,14 @@ export const postsEsMore: PostEs[] = [
 					`Puede empezar con la [calculadora gratuita de valor de propiedad](/property-value/) (en inglés) para un rango rápido, y luego pedir una [opinión de valor](${BOV}) cuando quiera un número con el que pueda planear. Este artículo es información general, no asesoría legal, de impuestos ni de avalúo.`,
 				],
 			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[Código de Negocios y Profesiones de California, sección 11302 (definición de avalúo) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=BPC&sectionNum=11302)',
+					'[Oficina de Valuadores de Bienes Raíces de California (BREA) (en inglés)](https://www.brea.ca.gov/)',
+					'[12 CFR 323.3: cuándo los prestamistas regulados necesitan un avalúo (en inglés)](https://www.ecfr.gov/current/title-12/chapter-III/subchapter-B/part-323/subpart-A/section-323.3)',
+				],
+			},
 		],
 		faqs: [
 			{
@@ -488,11 +525,13 @@ export const postsEsMore: PostEs[] = [
 	},
 	{
 		slug: ES.ab1482,
+		author: 'troy-lucero',
 		enSlug: 'ab-1482-rent-cap-2026',
 		title: 'El límite de rentas de la AB 1482 se actualizó: lo que significa para los edificios posteriores a 1978 en Los Ángeles',
 		seoTitle: 'Límite de Rentas AB 1482 en 2026: Lo que Deben Saber',
 		description: 'El límite de la AB 1482 se actualizó el 1 de agosto de 2026. El nuevo máximo es 8.7% en Los Ángeles: qué edificios cubre y por qué importa.',
 		date: '2026-11-03',
+		updated: '2026-12-01',
 		image: {
 			src: '/images/insights/es/limite-ab-1482.webp',
 			alt: 'Gráfica: el límite de la AB 1482 es el cambio del CPI de 3.7% más 5%, un aumento anual máximo de 8.7%.',
@@ -510,7 +549,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: 'Por qué esto importa especialmente a los edificios posteriores a 1978 en Los Ángeles',
 				paragraphs: [
-					'La Ordenanza de Estabilización de Rentas (RSO) de la propia Ciudad de Los Ángeles cubre los edificios de apartamentos con certificado de ocupación emitido antes del 1 de octubre de 1978, y fija su propio límite de aumento anual, que generalmente es más bajo. Los edificios construidos en esa fecha o después normalmente quedan fuera de la RSO local.',
+					'La Ordenanza de Estabilización de Rentas (RSO) de la propia Ciudad de Los Ángeles cubre los edificios de apartamentos con certificado de ocupación emitido el 1 de octubre de 1978 o antes, y fija su propio límite de aumento anual, que generalmente es más bajo. Los edificios construidos en esa fecha o después normalmente quedan fuera de la RSO local.',
 					'Para esos edificios sin RSO, una vez que pasan la exención de 15 años de la propia AB 1482 para la construcción nueva, la fórmula estatal de la AB 1482, y no la ordenanza de la Ciudad, es la que realmente limita cuánto se puede subir la renta cada año. Para una gran parte de los edificios de apartamentos posteriores a 1978 en Los Ángeles, este número basado en el CPI es el verdadero techo dentro del cual trabajan los dueños.',
 				],
 			},
@@ -524,7 +563,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: 'Qué número aplica, y cuándo',
 				paragraphs: [
-					'Según la enmienda de la Ley de Alivio para Inquilinos, la cifra del CPI que aplica depende de la fecha en que entra en vigor el aumento. Un aumento que entre en vigor antes del 1 de agosto de 2026 usa el cambio del CPI del año anterior (3.0% para la región Los Ángeles-Long Beach-Anaheim, un máximo de 8.0%). Un aumento que entre en vigor a partir del 1 de agosto de 2026 usa la nueva cifra (3.7%, un máximo de 8.7%). Todos los porcentajes se redondean a la décima de punto más cercana.',
+					'Según la sección 1947.12 del Código Civil, la cifra del CPI que aplica depende de la fecha en que entra en vigor el aumento. Un aumento que entre en vigor antes del 1 de agosto de 2026 usa el cambio del CPI del año anterior (3.0% para la región Los Ángeles-Long Beach-Anaheim, un máximo de 8.0%). Un aumento que entre en vigor a partir del 1 de agosto de 2026 usa la nueva cifra (3.7%, un máximo de 8.7%). Todos los porcentajes se redondean a la décima de punto más cercana.',
 					'Estas cifras provienen de la Apartment Association of Greater Los Angeles (AAGLA), que cita a la Oficina de Estadísticas Laborales de Estados Unidos y al Departamento de Relaciones Industriales de California, y se actualizan en este mismo ciclo cada año.',
 				],
 			},
@@ -536,6 +575,15 @@ export const postsEsMore: PostEs[] = [
 					'Esta es información general del mercado, no asesoría legal. Confirme el límite aplicable y su aplicación exacta a su propiedad con su abogado o su administrador de propiedades antes de aplicar cualquier aumento.',
 				],
 			},
+			{
+				heading: 'Fuentes',
+				paragraphs: [
+					'[Código Civil de California, sección 1947.12 (límite de la AB 1482) (en inglés)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'[Fiscal General de California: límites a los aumentos de renta por región (en inglés)](https://oag.ca.gov/rentcaps)',
+					'[Departamento de Vivienda de Los Ángeles (LAHD): resumen de la RSO (en inglés)](https://housing.lacity.gov/residents/rso-overview)',
+					'[LAHD: boletín de la RSO sobre el aumento de renta permitido (en inglés)](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf)',
+				],
+			},
 		],
 		faqs: [
 			{
@@ -544,7 +592,7 @@ export const postsEsMore: PostEs[] = [
 			},
 			{
 				q: '¿Qué edificios cubre la AB 1482?',
-				a: 'La AB 1482 es la ley estatal que limita la mayoría de los aumentos de renta residencial. En Los Ángeles, los edificios con certificado de ocupación anterior al 1 de octubre de 1978 están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, y los más nuevos, una vez pasada la exención de 15 años para construcción nueva, quedan bajo el límite estatal.',
+				a: 'La AB 1482 es la ley estatal que limita la mayoría de los aumentos de renta residencial. En Los Ángeles, los edificios con certificado de ocupación del 1 de octubre de 1978 o anterior están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, y los más nuevos, una vez pasada la exención de 15 años para construcción nueva, quedan bajo el límite estatal.',
 			},
 			{
 				q: '¿Cómo se calcula el límite de la AB 1482?',
@@ -560,7 +608,7 @@ export const postsEsMore: PostEs[] = [
 			},
 			{
 				q: '¿La AB 1482 reemplaza a la RSO de la Ciudad de Los Ángeles?',
-				a: 'No. La RSO cubre los edificios con certificado de ocupación anterior al 1 de octubre de 1978 y fija su propio límite, generalmente más bajo. La AB 1482 es el límite estatal que aplica a los edificios más nuevos que quedan fuera de la RSO.',
+				a: 'No. La RSO cubre los edificios con certificado de ocupación del 1 de octubre de 1978 o anterior y fija su propio límite, generalmente más bajo. La AB 1482 es el límite estatal que aplica a los edificios más nuevos que quedan fuera de la RSO.',
 			},
 		],
 	},

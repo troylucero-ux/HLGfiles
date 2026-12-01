@@ -7,6 +7,7 @@ const p = (key: keyof typeof ES) => `/es/insights/${ES[key]}/`;
 export const postsEsMore3: PostEs[] = [
 	{
 		slug: ES.sb721,
+		author: 'troy-lucero',
 		enSlug: 'sb-721-balcony-inspection-los-angeles-apartment-owners',
 		title: 'Inspecciones de balcones de la SB 721 en Los Ángeles: lo que los dueños de edificios deben hacer ahora',
 		seoTitle: 'Inspección de Balcones SB 721 en Los Ángeles: Guía',
@@ -151,6 +152,7 @@ export const postsEsMore3: PostEs[] = [
 	},
 	{
 		slug: ES.ulaConservar,
+		author: 'troy-lucero',
 		enSlug: 'measure-ula-hold-or-sell-la-apartment-building',
 		title: 'Medida ULA: ¿debe conservar o vender su edificio de apartamentos en Los Ángeles?',
 		seoTitle: 'Medida ULA: ¿Conservar o Vender su Edificio en Los Ángeles?',
