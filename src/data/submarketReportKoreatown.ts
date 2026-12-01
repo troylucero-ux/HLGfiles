@@ -315,9 +315,9 @@ export const KOREATOWN_REPORT = {
 	],
 	"large": {
 		"last": {
-			"sales": 4,
-			"units": 1238,
-			"volume": 218215000
+			"sales": 3,
+			"units": 1036,
+			"volume": 213175000
 		},
 		"now": {
 			"sales": 2,
