@@ -1,0 +1,400 @@
+---
+// Table, monthly line charts and rent control vs AB 1482 cards for the "LA Apartment Market Update: 2026 vs 2025"
+// article. Every number comes from src/data/marketYtd.ts, which scripts/market-ytd.mjs generates, so a refresh only
+// needs that script rerun. Two series, 2025 (gold) and 2026 (blue), labeled directly and in a legend; chart colors were
+// checked for color-blind separation. A data table sits under each chart for readers and for search engines.
+import { MARKET_YTD as D } from '../data/marketYtd';
+import { n0, usd, bn, vol, k, capf, pct, arrow, capDelta, askPts, numWord } from '../lib/marketYtdFormat';
+
+interface Props {
+	kind: 'headline' | 'monthly' | 'groups';
+}
+const { kind } = Astro.props;
+
+const a = D.last, b = D.now;
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+// One line chart panel. The newest month is drawn dashed with an open dot because it is still filling in.
+const W = 520, H = 330, L = 58, R = 88, T = 18, B = 40;
+const panel = (title: string, s25: number[], s26: number[], max: number, step: number, fmt: (v: number) => string) => {
+	const pw = W - L - R, ph = H - T - B;
+	const x = (i: number) => L + (i / (s25.length - 1)) * pw;
+	const y = (v: number) => T + ph - (v / max) * ph;
+	const ticks: number[] = [];
+	for (let v = 0; v <= max; v += step) ticks.push(v);
+	const path = (arr: number[], upTo: number) => arr.slice(0, upTo).map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)} ${y(v).toFixed(1)}`).join(' ');
+	const n = s25.length;
+	return {
+		title,
+		ticks: ticks.map((v) => ({ y: y(v), label: fmt(v) })),
+		months: MONTHS.slice(0, n).map((m, i) => ({ x: x(i), m: m[0] })),
+		p25: path(s25, n),
+		p26: path(s26, n - 1),
+		d26: `M${x(n - 2).toFixed(1)} ${y(s26[n - 2]).toFixed(1)} L${x(n - 1).toFixed(1)} ${y(s26[n - 1]).toFixed(1)}`,
+		e25: { x: x(n - 1), y: y(s25[n - 1]) },
+		e26: { x: x(n - 1), y: y(s26[n - 1]) },
+		labelX: x(n - 1) + 14,
+		above25: y(s25[n - 1]) <= y(s26[n - 1]),
+	};
+};
+const salesPanel = panel('Number of sales', D.monthly.map((m) => m.sales25), D.monthly.map((m) => m.sales26), 200, 50, (v) => String(v));
+const volumePanel = panel('Dollar volume ($ millions)', D.monthly.map((m) => Math.round(m.volume25 / 1e6)), D.monthly.map((m) => Math.round(m.volume26 / 1e6)), 700, 100, (v) => '$' + v);
+
+const cols = [
+	{ key: 'rc', head: 'Rent control', cls: 'rc', sub: 'City of Los Angeles, built before 1978 (RSO)' },
+	{ key: 'ab', head: 'AB 1482', cls: 'ab', sub: 'City of Los Angeles, built 1978 or later' },
+	{ key: 'rest', head: 'Rest of LA County', cls: 'rest', sub: 'Other cities and unincorporated areas; local rules vary' },
+] as const;
+const metrics = [
+	{ label: 'Sales', f: (g: any) => n0(g.sales), d: (x: any, y: any) => `${arrow(x.sales, y.sales)} ${pct(x.sales, y.sales)}` },
+	{ label: 'Dollar volume', f: (g: any) => vol(g.volume), d: (x: any, y: any) => `${arrow(x.volume, y.volume)} ${pct(x.volume, y.volume)}` },
+	{ label: 'Median price per unit', f: (g: any) => k(g.ppu), d: (x: any, y: any) => `${arrow(x.ppu, y.ppu)} ${pct(x.ppu, y.ppu)}` },
+	{ label: 'Median cap rate', f: (g: any) => capf(g.cap), d: (x: any, y: any) => `${arrow(x.cap, y.cap)} ${capDelta(x.cap, y.cap)}` },
+];
+---
+
+{
+	kind === 'headline' && (
+		<div class="my-wrap">
+			<table class="my-table">
+				<caption>LA County apartment sales of 5 to 99 units, January 1 to November 30</caption>
+				<thead>
+					<tr>
+						<th scope="col" />
+						<th scope="col">2025</th>
+						<th scope="col">2026</th>
+						<th scope="col">Change</th>
+					</tr>
+				</thead>
+				<tbody>
+					<tr><th scope="row">Sales</th><td>{n0(a.all.sales)}</td><td>{n0(b.all.sales)}</td><td>{pct(a.all.sales, b.all.sales)}</td></tr>
+					<tr><th scope="row">Units sold</th><td>{n0(a.all.units)}</td><td>{n0(b.all.units)}</td><td>{pct(a.all.units, b.all.units)}</td></tr>
+					<tr><th scope="row">Dollar volume</th><td>{bn(a.all.volume)}</td><td>{bn(b.all.volume)}</td><td>{pct(a.all.volume, b.all.volume)}</td></tr>
+					<tr><th scope="row">Median price per unit</th><td>{usd(a.all.ppu)}</td><td>{usd(b.all.ppu)}</td><td>{pct(a.all.ppu, b.all.ppu)}</td></tr>
+					<tr><th scope="row">Median price per square foot</th><td>{usd(a.all.psf)}</td><td>{usd(b.all.psf)}</td><td>{pct(a.all.psf, b.all.psf)}</td></tr>
+					<tr><th scope="row">Median cap rate ({n0(b.all.capN)} sales reporting one)</th><td>{capf(a.all.cap!)}</td><td>{capf(b.all.cap!)}</td><td>{capDelta(a.all.cap!, b.all.cap!)}</td></tr>
+					<tr><th scope="row">Median sale price as a share of asking</th><td>{(a.all.ask! * 100).toFixed(1)}%</td><td>{(b.all.ask! * 100).toFixed(1)}%</td><td>{askPts(a.all.ask!, b.all.ask!)}</td></tr>
+				</tbody>
+			</table>
+			<p class="my-source">Source: CoStar sales data; analysis by Highlight Multifamily Group. Provisional through November 30, 2026.</p>
+		</div>
+	)
+}
+
+{
+	kind === 'monthly' && (
+		<figure class="my-fig">
+			<figcaption>Sales and dollar volume per month, 2026 vs 2025</figcaption>
+			<ul class="my-legend" role="list">
+				<li><span class="my-key my-key--25" aria-hidden="true" />2025</li>
+				<li><span class="my-key my-key--26" aria-hidden="true" />2026</li>
+				<li class="my-legend__note"><span class="my-key my-key--open" aria-hidden="true" />November 2026 is still filling in</li>
+			</ul>
+			<div class="my-panels">
+				{[salesPanel, volumePanel].map((p) => (
+					<div class="my-panel">
+						<h4>{p.title}</h4>
+						<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`${p.title}, monthly line chart, 2025 and 2026. The data table below lists every value.`}>
+							{p.ticks.map((t) => (
+								<>
+									<line x1={L} x2={W - R} y1={t.y} y2={t.y} class="my-grid" />
+									<text x={L - 10} y={t.y + 6} text-anchor="end" class="my-tick">{t.label}</text>
+								</>
+							))}
+							{p.months.map((m) => <text x={m.x} y={H - 12} text-anchor="middle" class="my-tick">{m.m}</text>)}
+							<path d={p.p25} class="my-line my-line--25" />
+							<path d={p.p26} class="my-line my-line--26" />
+							<path d={p.d26} class="my-line my-line--26 my-line--dash" />
+							<circle cx={p.e25.x} cy={p.e25.y} r="7" class="my-dot my-dot--25" />
+							<circle cx={p.e26.x} cy={p.e26.y} r="7" class="my-dot my-dot--open" />
+							<text x={p.labelX} y={p.e25.y + (p.above25 ? -6 : 22)} class="my-end my-end--25">2025</text>
+							<text x={p.labelX} y={p.e26.y + (p.above25 ? 22 : -6)} class="my-end my-end--26">2026</text>
+						</svg>
+					</div>
+				))}
+			</div>
+			<details class="my-details">
+				<summary>View the monthly numbers</summary>
+				<div class="my-wrap">
+					<table class="my-table">
+						<thead>
+							<tr><th scope="col">Month</th><th scope="col">Sales 2025</th><th scope="col">Sales 2026</th><th scope="col">Volume 2025</th><th scope="col">Volume 2026</th></tr>
+						</thead>
+						<tbody>
+							{D.monthly.map((m) => (
+								<tr><th scope="row">{MONTHS[m.month - 1]}{m.month === D.monthly.length ? ' (still filling in)' : ''}</th><td>{n0(m.sales25)}</td><td>{n0(m.sales26)}</td><td>{vol(m.volume25)}</td><td>{vol(m.volume26)}</td></tr>
+							))}
+						</tbody>
+					</table>
+				</div>
+			</details>
+			<p class="my-source">5 to 99 unit apartment buildings, LA County. Source: CoStar; analysis by Highlight Multifamily Group. Provisional through November 30, 2026.</p>
+		</figure>
+	)
+}
+
+{
+	kind === 'groups' && (
+		<figure class="my-fig">
+			<figcaption>Rent control vs. AB 1482, January 1 to November 30, 2026 vs 2025</figcaption>
+			<div class="my-cards">
+				{cols.map((c) => (
+					<section class={`my-card my-card--${c.cls}`}>
+						<h4>{c.head}</h4>
+						<p class="my-card__sub">{c.sub}</p>
+						{metrics.map((m) => (
+							<div class="my-metric">
+								<span class="my-metric__label">{m.label}</span>
+								<span class="my-metric__value">{m.f(b[c.key])}<span class="my-metric__delta">{m.d(a[c.key], b[c.key])}</span></span>
+								<span class="my-metric__was"><b>2025</b> {m.f(a[c.key])}</span>
+							</div>
+						))}
+					</section>
+				))}
+			</div>
+			<p class="my-source">
+				Each box shows 2026, with 2025 underneath. AB 1482 volume includes {numWord(D.abBig70.now.sales).toLowerCase()} sales of 70 to 97 unit buildings totaling {vol(D.abBig70.now.volume)}; 2025 had {numWord(D.abBig70.last.sales).toLowerCase()} ({vol(D.abBig70.last.volume)}).
+				Year built alone cannot separate buildings from October 1, 1978, so 1978 buildings count under AB 1482. {numWord(b.laNoYear.sales)} City of LA sales with no year built appear only in the totals.
+				Source: CoStar; analysis by Highlight Multifamily Group. Provisional.
+			</p>
+		</figure>
+	)
+}
+
+<style>
+	.my-wrap {
+		margin: 1.6rem 0;
+		overflow-x: auto;
+	}
+
+	.my-table {
+		width: 100%;
+		min-width: 520px;
+		border-collapse: collapse;
+		font-size: 0.92rem;
+	}
+
+	.my-table caption {
+		text-align: left;
+		font-family: var(--font-serif);
+		font-size: 1.1rem;
+		color: var(--navy-dark);
+		margin-bottom: 0.85rem;
+	}
+
+	.my-table thead th {
+		text-align: right;
+		background: var(--navy-dark);
+		color: #fff;
+		font-size: 0.7rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-weight: 600;
+		padding: 0.75rem 1rem;
+	}
+
+	.my-table thead th:first-child,
+	.my-table tbody th {
+		text-align: left;
+	}
+
+	.my-table tbody th,
+	.my-table tbody td {
+		padding: 0.7rem 1rem;
+		border-bottom: 1px solid var(--border);
+		font-weight: 400;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.my-table tbody td {
+		text-align: right;
+	}
+
+	.my-table tbody th {
+		font-weight: 500;
+	}
+
+	.my-table tbody tr:last-child th,
+	.my-table tbody tr:last-child td {
+		border-bottom: none;
+	}
+
+	.my-source {
+		font-size: 0.78rem;
+		line-height: 1.5;
+		color: var(--ink-light);
+		margin: 0.75rem 0 0;
+	}
+
+	.my-fig {
+		margin: 2rem 0;
+	}
+
+	.my-fig figcaption {
+		font-family: var(--font-serif);
+		font-size: 1.1rem;
+		color: var(--navy-dark);
+		margin-bottom: 0.7rem;
+	}
+
+	/* Legend and line chart */
+	.my-legend {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.4rem 1.4rem;
+		list-style: none;
+		padding: 0;
+		margin: 0 0 0.9rem;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--navy-dark);
+	}
+
+	.my-legend__note {
+		font-weight: 400;
+		color: var(--ink-soft);
+	}
+
+	.my-key {
+		display: inline-block;
+		width: 1.5rem;
+		height: 0.28rem;
+		border-radius: 2px;
+		vertical-align: middle;
+		margin-right: 0.45rem;
+	}
+
+	.my-key--25 { background: #b8892b; }
+	.my-key--26 { background: #2f6db0; }
+
+	.my-key--open {
+		width: 0.75rem;
+		height: 0.75rem;
+		border-radius: 50%;
+		border: 3px solid #2f6db0;
+		background: #fff;
+	}
+
+	.my-panels {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+		gap: 1.2rem 2rem;
+	}
+
+	.my-panel h4 {
+		font-size: 1rem;
+		font-weight: 700;
+		color: var(--navy-dark);
+		margin: 0 0 0.2rem;
+	}
+
+	.my-panel svg {
+		width: 100%;
+		height: auto;
+		display: block;
+	}
+
+	.my-grid { stroke: #e3e8f0; stroke-width: 1.5; }
+	.my-tick { font-size: 17px; fill: #5b6b7d; font-family: var(--font-sans); }
+	.my-line { fill: none; stroke-width: 4.5; stroke-linejoin: round; stroke-linecap: round; }
+	.my-line--25 { stroke: #b8892b; }
+	.my-line--26 { stroke: #2f6db0; }
+	.my-line--dash { stroke-dasharray: 3 10; }
+	.my-dot--25 { fill: #b8892b; }
+	.my-dot--open { fill: #fff; stroke: #2f6db0; stroke-width: 4; }
+	.my-end { font-size: 21px; font-weight: 800; font-family: var(--font-sans); }
+	.my-end--25 { fill: #8a6516; }
+	.my-end--26 { fill: #2f6db0; }
+
+	.my-details {
+		margin-top: 1rem;
+		font-size: 0.92rem;
+	}
+
+	.my-details summary {
+		cursor: pointer;
+		color: var(--navy);
+		font-weight: 600;
+	}
+
+	/* Rent control vs AB 1482 cards */
+	.my-cards {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+		gap: 1rem;
+	}
+
+	.my-card {
+		border: 2px solid var(--navy);
+		border-radius: 14px;
+		overflow: hidden;
+		background: #fff;
+	}
+
+	.my-card h4 {
+		margin: 0;
+		padding: 0.8rem 1rem;
+		text-align: center;
+		text-transform: uppercase;
+		letter-spacing: 0.08em;
+		font-size: 0.9rem;
+		color: #fff;
+		background: var(--navy);
+	}
+
+	.my-card--ab h4 { background: var(--gold-dark); }
+	.my-card--rest h4 { background: var(--navy-tint); color: var(--navy-dark); }
+
+	.my-card__sub {
+		margin: 0;
+		padding: 0.6rem 1rem;
+		text-align: center;
+		font-size: 0.82rem;
+		line-height: 1.35;
+		background: var(--paper-alt);
+		color: var(--ink);
+	}
+
+	.my-metric {
+		display: grid;
+		gap: 0.15rem;
+		padding: 0.8rem 1rem 0.7rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.my-metric__label {
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-light);
+	}
+
+	.my-metric__value {
+		font-family: var(--font-serif);
+		font-size: 1.75rem;
+		font-weight: 700;
+		line-height: 1.15;
+		color: #2f6db0;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.my-metric__delta {
+		margin-left: 0.6rem;
+		font-family: var(--font-sans);
+		font-size: 0.85rem;
+		font-weight: 700;
+		color: var(--ink);
+	}
+
+	.my-metric__was {
+		font-size: 0.85rem;
+		color: var(--ink-soft);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.my-metric__was b {
+		color: #8a6516;
+		margin-right: 0.3rem;
+	}
+</style>

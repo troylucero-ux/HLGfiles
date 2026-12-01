@@ -12,6 +12,10 @@ import { MARKET_REPORT_OCT_2026 as OCT } from './marketReportOct2026';
 import { TREASURY, COSTAR_OCT_2026 } from './marketReportOct2026Context';
 import { SALES_STATS } from './valuationAssumptions';
 import { listings } from './listings';
+// The year-to-date market update (2026 vs 2025) reads src/data/marketYtd.ts, which scripts/market-ytd.mjs generates from the CoStar sales
+// workbook, so its text, charts, and FAQs stay in step. Number formats are shared with its charts (src/lib/marketYtdFormat.ts).
+import { MARKET_YTD as YTD } from './marketYtd';
+import * as yf from '../lib/marketYtdFormat';
 const muMoney = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 const muPct = (n: number) => `${n.toFixed(2)}%`;
 const muBillion = (millions: number) => `$${(Math.round(millions / 10) / 100).toFixed(2)} billion`;
@@ -24,6 +28,13 @@ const hoodPsf = (slug: string) => `$${hoodRso(slug).pricePerSf!.median}`;
 const hoodCap = (slug: string) => `${(hoodRso(slug).capRate!.low * 100).toFixed(2)}% to ${(hoodRso(slug).capRate!.high * 100).toFixed(2)}%`;
 // 3815 Don Tomaso Dr is quoted in the cap rate and GRM guide; read its price, GRM, and cap rate from the listing so the text follows price changes.
 const donTomaso = listings.find((l) => l.slug === '3815-don-tomaso-dr-los-angeles-ca-90008')!;
+const ytdA = YTD.last;
+const ytdB = YTD.now;
+const ytdSum = (key: 'sales25' | 'sales26', from: number, to: number) => YTD.monthly.filter((m) => m.month >= from && m.month <= to).reduce((s, m) => s + m[key], 0);
+const ytdH1 = { last: ytdSum('sales25', 1, 6), now: ytdSum('sales26', 1, 6) };
+const ytdH2 = { last: ytdSum('sales25', 7, 12), now: ytdSum('sales26', 7, 12) };
+const ytdAllVol = { last: ytdA.all.volume + YTD.large.last.volume, now: ytdB.all.volume + YTD.large.now.volume };
+const ytdLateGain = Math.round((YTD.late.after / YTD.late.before - 1) * 100);
 const muDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 export type Post = {
@@ -42,6 +53,94 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 };
 
 const allPosts: Post[] = [
+	{
+		slug: 'la-apartment-market-update-2026-vs-2025-ytd',
+		author: 'troy-lucero',
+		title: 'LA Apartment Market Update: 2026 vs 2025 Through November',
+		seoTitle: 'LA Apartment Market Update: 2026 vs 2025 Through November',
+		description: `LA apartment sales through November 2026 vs 2025: ${yf.n0(ytdB.all.sales)} sales, ${yf.bnWords(ytdB.all.volume)} in volume, price per unit down ${yf.pctAbs(ytdA.all.ppu, ytdB.all.ppu)}, split by rent control and AB 1482.`,
+		date: '2026-12-01',
+		toc: true,
+		image: {
+			src: '/images/insights/la-apartment-market-update-2026-vs-2025.webp',
+			alt: `Graphic: more sales, lower price per unit. LA County apartment buildings of 5 to 99 units: ${yf.n0(ytdB.all.sales)} sales, up ${yf.pctAbs(ytdA.all.sales, ytdB.all.sales)}; ${yf.bnWords(ytdB.all.volume)} in dollar volume, up ${yf.pctAbs(ytdA.all.volume, ytdB.all.volume)}; a median ${yf.k(ytdB.all.ppu)} per unit, down ${yf.pctAbs(ytdA.all.ppu, ytdB.all.ppu)}. Provisional, January 1 to November 30, 2026.`,
+			width: 1200,
+			height: 900,
+		},
+		sections: [
+			{
+				heading: 'Key Takeaways',
+				paragraphs: [
+					`From January 1 through November 30, ${yf.n0(ytdB.all.sales)} LA County apartment buildings of 5 to 99 units sold in 2026, up ${yf.pctAbs(ytdA.all.sales, ytdB.all.sales)} from ${yf.n0(ytdA.all.sales)} in the same months of 2025. Dollar volume was ${yf.bnWords(ytdB.all.volume)}, up ${yf.pctAbs(ytdA.all.volume, ytdB.all.volume)}.`,
+					`The median price per unit fell ${yf.pctAbs(ytdA.all.ppu, ytdB.all.ppu)}, to ${yf.usd(ytdB.all.ppu)} from ${yf.usd(ytdA.all.ppu)}, and the median cap rate rose to ${yf.capf(ytdB.all.cap!)} from ${yf.capf(ytdA.all.cap!)}. Buyers are paying less for each dollar of income.`,
+					`In the City of Los Angeles, buildings built before 1978 (rent-controlled) had ${yf.pctAbs(ytdA.rc.sales, ytdB.rc.sales)} more sales but ${yf.pctAbs(ytdA.rc.volume, ytdB.rc.volume)} less dollar volume. Buildings built in 1978 or later (AB 1482) had ${yf.pctAbs(ytdA.ab.sales, ytdB.ab.sales)} more sales and ${yf.pctAbs(ytdA.ab.volume, ytdB.ab.volume)} more volume, led by a handful of 70-to-97-unit buildings.`,
+					`The year started strong and slowed: sales were up ${yf.pctAbs(ytdH1.last, ytdH1.now)} from January through June and down ${yf.pctAbs(ytdH2.last, ytdH2.now)} from July through November. The newest months are still being reported, so treat this update as provisional.`,
+					'Want to know where your building fits? Request a free [Broker Opinion of Value](/contact/?intent=bov).',
+				],
+			},
+			{
+				heading: 'The Year So Far',
+				paragraphs: [
+					'Through the end of November, the LA County apartment market for buildings of 5 to 99 units looks like this compared with the same eleven months of 2025. We leave out the largest buildings, which we explain further down.',
+				],
+			},
+			{
+				heading: 'Month by Month',
+				paragraphs: [
+					`Sales started 2026 ahead of last year, with ${yf.n0(ytdH1.now)} sales from January through June against ${yf.n0(ytdH1.last)}. Starting in July, the pace fell behind 2025: ${yf.n0(ytdH2.now)} sales against ${yf.n0(ytdH2.last)}.`,
+				],
+			},
+			{
+				heading: 'Why This Update Is Provisional',
+				paragraphs: [
+					`Sales keep getting added to CoStar's records after they close, so the newest months look light at first. In the last few days before this update, CoStar added ${YTD.late.added} sales dated between October 27 and November 27 that were not in our earlier data, about ${ytdLateGain}% more for that stretch. The 2026 counts, especially for the fall, are likely to rise, and the slowdown may be smaller than it looks today.`,
+					'We will refresh this update as more sales are reported. For the longer view, see our [October market report](/insights/la-apartment-market-report-october-2026/) and our [Q3 market update](/insights/la-apartment-market-update-q3-2026/).',
+				],
+			},
+			{
+				heading: 'Rent-Controlled vs. AB 1482 Buildings',
+				paragraphs: [
+					'Which rent rules cover a building changes what it can earn, so we split the market by those rules. In the City of Los Angeles, buildings first built on or before October 1, 1978 are generally covered by the Rent Stabilization Ordinance (RSO), which limits yearly increases. Newer buildings fall under the statewide AB 1482 cap, which is higher. Our guides to the [2026 RSO rent increase](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) explain both.',
+					'Our sales data records only the year a building was built, so we count buildings built before 1978 as rent-controlled and buildings built in 1978 or later under AB 1482. Outside the City of Los Angeles, each city has its own rules, so we show those sales as one group.',
+				],
+			},
+			{
+				heading: 'What the Numbers Show for Each Group',
+				paragraphs: [
+					`Rent-controlled buildings had more sales than last year, but each sale was smaller on average, so dollar volume fell. They also priced at a higher cap rate, ${yf.capf(ytdB.rc.cap!)} against ${yf.capf(ytdA.rc.cap!)}, which means buyers paid less for each dollar of income.`,
+					`AB 1482 buildings had the biggest gain in dollar volume, but much of it came from larger buildings. ${yf.numWord(YTD.abBig70.now.sales)} sales of buildings with 70 to 97 units added up to ${yf.mmWords(YTD.abBig70.now.volume)} this year, against ${YTD.abBig70.last.sales === 1 ? 'one such sale' : yf.numWord(YTD.abBig70.last.sales).toLowerCase() + ' such sales'} (${yf.mmWords(YTD.abBig70.last.volume)}) last year.`,
+					`A few notes on how we grouped the sales. A year built cannot tell us which 1978 buildings were first built on or before October 1, so the ${yf.n0(YTD.built1978.now)} sales of 1978 buildings in 2026 are counted with AB 1482. AB 1482 does not apply to buildings less than 15 years old. Cities such as Santa Monica, West Hollywood and Pasadena have their own rent rules, which is why they sit in the third group.`,
+				],
+			},
+			{
+				heading: 'What About Buildings of 100 or More Units?',
+				paragraphs: [
+					`We leave buildings of 100 or more units out of the numbers above. They are large, often institutional deals, and the owners we advise typically own smaller buildings. For context, there were ${yf.n0(YTD.large.now.sales)} sales of buildings with 100 or more units this year through November, totaling ${yf.bnWords(YTD.large.now.volume)}, compared with ${yf.n0(YTD.large.last.sales)} sales totaling ${yf.bnWords(YTD.large.last.volume)} a year earlier, down ${yf.pctAbs(YTD.large.last.volume, YTD.large.now.volume)} in dollars. Including them, total apartment dollar volume is down about ${yf.pctAbs(ytdAllVol.last, ytdAllVol.now)}, from ${yf.bnWords(ytdAllVol.last, 1)} to ${yf.bnWords(ytdAllVol.now, 1)}, which is why the market looks weaker in dollars than it does for smaller buildings.`,
+				],
+			},
+			{
+				heading: 'What This Means If You Own a Smaller Apartment Building',
+				paragraphs: [
+					'For buildings of 5 to 99 units, the number of sales has held up, while the median price per unit has moved lower and cap rates have moved higher. A price based on last year\u2019s sales may need to be tested against this year\u2019s. The rent rules that cover your building also matter, because buyers price rent-controlled and AB 1482 buildings differently.',
+					'A free [Broker Opinion of Value](/contact/?intent=bov) shows where your building fits today, and our free [value calculator](/property-value/) gives a quick range. This article is general information, not legal, tax or appraisal advice.',
+				],
+			},
+			{
+				heading: 'About the Data',
+				paragraphs: [
+					`These figures come from CoStar sales data for Los Angeles County apartment buildings of 5 to 99 units sold from January 1 through November 30 of each year. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. We treat a sale as inside the City of Los Angeles using CoStar's city and neighborhood names, so a few sales near the city line may be grouped differently than the City would. This update is provisional: it covers sales CoStar had reported by November 30, 2026.`,
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'CoStar sales data, Los Angeles County, through November 30, 2026',
+				],
+			},
+		],
+	},
 	{
 		slug: 'la-apartment-market-report-october-2026',
 		author: 'troy-lucero',
@@ -2884,6 +2983,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // topic so each article links onward to the ones a reader would want next. Slugs that are not live
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
+	'la-apartment-market-update-2026-vs-2025-ytd': ['la-apartment-market-report-october-2026', 'la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'how-to-choose-a-multifamily-broker-in-los-angeles': ['how-to-sell-an-apartment-building-in-los-angeles-step-by-step', 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles', 'should-i-sell-my-la-apartment-building'],
 	'how-to-value-an-apartment-building-in-los-angeles': ['should-i-sell-my-la-apartment-building', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026', 'broker-opinion-of-value-vs-appraisal-apartment-building', 'la-apartment-market-update-q3-2026'],
 	'should-i-sell-my-la-apartment-building': ['how-to-sell-an-apartment-building-in-los-angeles-step-by-step', 'capital-gains-depreciation-recapture-selling-la-apartment-building', 'how-to-choose-a-multifamily-broker-in-los-angeles', 'la-apartment-market-update-q3-2026'],
@@ -2922,6 +3022,28 @@ export const relatedPostSlugs: Record<string, string[]> = {
 export type PostFaq = { q: string; a: string };
 
 export const postFaqs: Record<string, PostFaq[]> = {
+	'la-apartment-market-update-2026-vs-2025-ytd': [
+		{
+			q: 'How many apartment buildings sold in LA County in 2026 compared with 2025?',
+			a: `Through November 30, ${yf.n0(ytdB.all.sales)} apartment buildings of 5 to 99 units sold in LA County in 2026, up ${yf.pctAbs(ytdA.all.sales, ytdB.all.sales)} from ${yf.n0(ytdA.all.sales)} in the same months of 2025, according to CoStar. Dollar volume was ${yf.bnWords(ytdB.all.volume)}, up ${yf.pctAbs(ytdA.all.volume, ytdB.all.volume)}. The figures are provisional because recent months are still being reported.`,
+		},
+		{
+			q: 'Have apartment prices in Los Angeles fallen in 2026?',
+			a: `Per unit, yes, for buildings of 5 to 99 units. The median price per unit was ${yf.usd(ytdB.all.ppu)} through November, down ${yf.pctAbs(ytdA.all.ppu, ytdB.all.ppu)} from ${yf.usd(ytdA.all.ppu)} a year earlier, and the median cap rate rose to ${yf.capf(ytdB.all.cap!)} from ${yf.capf(ytdA.all.cap!)}. Prices vary by neighborhood, building age, condition and rent control, so a single median is only a starting point.`,
+		},
+		{
+			q: 'How do rent-controlled apartment buildings compare with AB 1482 buildings in 2026?',
+			a: `In the City of Los Angeles, buildings built before 1978 (rent-controlled) had ${yf.n0(ytdB.rc.sales)} sales through November, up ${yf.pctAbs(ytdA.rc.sales, ytdB.rc.sales)}, but dollar volume fell ${yf.pctAbs(ytdA.rc.volume, ytdB.rc.volume)} to ${yf.bnWords(ytdB.rc.volume)}. Buildings built in 1978 or later (AB 1482) had ${yf.n0(ytdB.ab.sales)} sales, up ${yf.pctAbs(ytdA.ab.sales, ytdB.ab.sales)}, and dollar volume rose ${yf.pctAbs(ytdA.ab.volume, ytdB.ab.volume)}, helped by ${yf.n0(YTD.abBig70.now.sales)} sales of buildings with 70 to 97 units.`,
+		},
+		{
+			q: 'Why does this market update leave out buildings of 100 or more units?',
+			a: `Buildings of 100 or more units are large, often institutional deals, and the owners we advise typically own smaller buildings. They were ${yf.n0(YTD.large.now.sales)} sales totaling ${yf.bnWords(YTD.large.now.volume)} this year through November, against ${yf.n0(YTD.large.last.sales)} sales totaling ${yf.bnWords(YTD.large.last.volume)} a year earlier. Including them, total apartment dollar volume is down about ${yf.pctAbs(ytdAllVol.last, ytdAllVol.now)}.`,
+		},
+		{
+			q: 'Why is this market update provisional?',
+			a: `Sales keep being added to CoStar's records after they close, so the newest months look light at first. Shortly before this update, ${YTD.late.added} sales dated October 27 to November 27 were added, about ${ytdLateGain}% more for that stretch. Expect the 2026 counts, especially for the fall, to rise as more sales are reported.`,
+		},
+	],
 	'how-to-choose-a-multifamily-broker-in-los-angeles': [
 		{
 			q: 'How do I choose a good real estate broker to sell my apartment building in Los Angeles?',

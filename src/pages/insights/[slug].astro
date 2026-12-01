@@ -8,6 +8,7 @@ import UlaThresholdTable from '../../components/UlaThresholdTable.astro';
 import SubmarketStatsTable from '../../components/SubmarketStatsTable.astro';
 import DepreciationRecaptureExample from '../../components/DepreciationRecaptureExample.astro';
 import MarketUpdateCharts from '../../components/MarketUpdateCharts.astro';
+import MarketYtdCharts from '../../components/MarketYtdCharts.astro';
 import ArticleFaq from '../../components/ArticleFaq.astro';
 import InsightVisual from '../../components/InsightVisual.astro';
 import { articleVisuals } from '../../data/articleVisuals';
@@ -152,6 +153,9 @@ const articleSchema = {
 							{s.heading === 'Depreciation Recapture' && <DepreciationRecaptureExample />}
 							{s.heading === 'The Four Numbers, Side by Side' && <ValuationCompare />}
 								{s.heading === 'The Headline Numbers' && <MarketUpdateCharts kind="headline" />}
+									{s.heading === 'The Year So Far' && <MarketYtdCharts kind="headline" />}
+									{s.heading === 'Month by Month' && <MarketYtdCharts kind="monthly" />}
+									{s.heading === 'Rent-Controlled vs. AB 1482 Buildings' && <MarketYtdCharts kind="groups" />}
 								{s.heading === 'Quarter by Quarter' && <MarketUpdateCharts kind="quarters" />}
 								{s.heading === 'Bigger Buildings Sell for Less Per Unit' && <MarketUpdateCharts kind="sizes" />}
 								{s.heading === 'How Far Below Asking Did Buildings Sell?' && <MarketUpdateCharts kind="asking" />}
