@@ -29,6 +29,12 @@ export function getStaticPaths() {
 }
 
 const { sm } = Astro.props;
+// Submarket reports published as articles; linked from the top of the page.
+const marketReports: Record<string, { href: string; label: string }> = {
+	koreatown: { href: '/insights/koreatown-apartment-market-2026-vs-2025/', label: 'Koreatown apartment market report' },
+	hollywood: { href: '/insights/hollywood-apartment-market-2026-vs-2025/', label: 'Hollywood apartment market report' },
+};
+const marketReport = marketReports[sm.slug];
 const relatedClosings = closings.filter((c) => c.submarket === sm.slug);
 const relatedCaseStudies = caseStudies.filter((cs) => cs.submarket === sm.slug);
 const relatedListings = listings.filter((l) => l.submarket === sm.slug && l.status !== 'off-market');
@@ -52,13 +58,19 @@ const heroSale = relatedClosings
 const fmtCap = (r: { low: number; high: number }) => `${(r.low * 100).toFixed(2)}% – ${(r.high * 100).toFixed(2)}%`;
 const plural = (n: number) => `${n} ${sm.name} sale${n === 1 ? '' : 's'}`;
 const NOT_ENOUGH = 'Not enough data';
+const sold = (n: number) => (n === 0 ? `No ${sm.name} sales in this category so far in 2026` : `Only ${n} ${sm.name} sale${n === 1 ? '' : 's'} so far in 2026`);
 const salesGroups = (['rso', 'post1978'] as AgeGroup[]).map((group) => {
 	const stats = SALES_STATS[sm.slug]?.[group];
 	const enoughPrice = (m?: { compCount: number } | null) => (m && m.compCount >= MIN_PRICE_COMPS_PAGE ? m : null);
 	const ppu = enoughPrice(stats?.pricePerUnit);
 	const psf = enoughPrice(stats?.pricePerSf);
 	const cap = stats?.capRate && stats.capRate.compCount >= MIN_CAP_RATE_COMPS ? stats.capRate : null;
-	const noPriceNote = `Fewer than ${MIN_PRICE_COMPS_PAGE} ${sm.name} sales in this category`;
+	const priceN = (m?: { compCount: number } | null) => m?.compCount ?? 0;
+	const priceWhy = `We show a median once there are at least ${MIN_PRICE_COMPS_PAGE} sales. With fewer, one building would set the number.`;
+	const salesN = Math.max(priceN(stats?.pricePerUnit), priceN(stats?.pricePerSf));
+	const capN = stats?.capRate?.compCount ?? 0;
+	const capNote = salesN > 0 && capN === 0 ? (salesN === 1 ? 'The 1 sale did not report a cap rate' : `None of the ${salesN} sales reported a cap rate`) : capN === 0 ? `No ${sm.name} sales reporting a cap rate` : `Only ${capN} ${sm.name} sale${capN === 1 ? '' : 's'} reported a cap rate`;
+	const capWhy = `We show a range once at least ${MIN_CAP_RATE_COMPS} sales report one. Not every sale discloses its cap rate, and fewer than that would mostly reflect one or two buildings.`;
 	return {
 		title: cityGuide
 			? cityGuide.ageLabels[group]
@@ -73,17 +85,23 @@ const salesGroups = (['rso', 'post1978'] as AgeGroup[]).map((group) => {
 			{
 				label: 'Median Price Per Unit',
 				value: ppu ? formatPriceFull(ppu.median) : NOT_ENOUGH,
-				note: ppu ? plural(ppu.compCount) : noPriceNote,
+					muted: !ppu,
+				note: ppu ? plural(ppu.compCount) : sold(priceN(stats?.pricePerUnit)),
+					why: ppu ? '' : priceWhy,
 			},
 			{
 				label: 'Median Price Per SF',
 				value: psf ? `$${psf.median.toLocaleString('en-US')}` : NOT_ENOUGH,
-				note: psf ? plural(psf.compCount) : noPriceNote,
+					muted: !psf,
+				note: psf ? plural(psf.compCount) : sold(priceN(stats?.pricePerSf)),
+					why: '',
 			},
 			{
 				label: 'Typical Cap Rate',
 				value: cap ? fmtCap(cap) : NOT_ENOUGH,
-				note: cap ? plural(cap.compCount) : `Fewer than ${MIN_CAP_RATE_COMPS} ${sm.name} sales reporting a cap rate`,
+					muted: !cap,
+				note: cap ? plural(cap.compCount) : capNote,
+					why: cap ? '' : capWhy,
 			},
 		],
 	};
@@ -366,6 +384,14 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 			<span class="eyebrow">{sm.region}</span>
 			<h1>{shortName} Multifamily Broker: Apartment Building Sales</h1>
 			<p>{sm.overview}</p>
+			{
+				marketReport && (
+					<a href={marketReport.href} class="hero-report" data-cta="submarket-hero-report">
+						<span class="hero-report__tag">New</span>
+						<span>{marketReport.label}: 2026 vs 2025, through Nov. 30 &rarr;</span>
+					</a>
+				)
+			}
 			<a href="/contact/?intent=bov" class="btn btn-gold">Get a Free Broker Opinion of Value in {sm.name}</a>
 		</div>
 	</section>
@@ -443,8 +469,9 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 								{group.rows.map((row) => (
 									<div class="sales-data__stat">
 										<dt class="sales-data__label">{row.label}</dt>
-										<dd class="sales-data__num">{row.value}</dd>
+										<dd class={row.muted ? 'sales-data__num sales-data__num--muted' : 'sales-data__num'}>{row.value}</dd>
 										<dd class="sales-data__note">{row.note}</dd>
+										{row.why && <dd class="sales-data__why">{row.why}</dd>}
 									</div>
 								))}
 							</dl>
@@ -646,6 +673,36 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		border-color: var(--gold-light);
 	}
 
+	.hero-report {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.7rem;
+		margin: 0 0 1.4rem;
+		padding: 0.55rem 1rem 0.55rem 0.6rem;
+		border: 1px solid rgba(255, 255, 255, 0.35);
+		border-radius: 999px;
+		background: rgba(255, 255, 255, 0.1);
+		color: #fff;
+		font-weight: 600;
+		font-size: 0.95rem;
+		text-decoration: none;
+	}
+
+	.hero-report:hover {
+		background: rgba(255, 255, 255, 0.2);
+	}
+
+	.hero-report__tag {
+		background: var(--gold);
+		color: var(--navy-dark);
+		border-radius: 999px;
+		padding: 0.15rem 0.6rem;
+		font-size: 0.72rem;
+		font-weight: 800;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+	}
+
 	.score-grid {
 		display: flex;
 		gap: 1.5rem;
@@ -742,6 +799,19 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		font-family: var(--font-serif);
 		font-size: 1.75rem;
 		color: var(--navy-dark);
+	}
+
+	.sales-data__num--muted {
+		font-size: 1.3rem;
+		color: var(--ink-light);
+	}
+
+	.sales-data__why {
+		margin: 0.35rem 0 0;
+		font-size: 0.78rem;
+		line-height: 1.45;
+		color: var(--ink-light);
+		font-style: italic;
 	}
 
 	.sales-data__note {
