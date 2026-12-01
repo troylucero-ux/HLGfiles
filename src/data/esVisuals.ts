@@ -34,7 +34,7 @@ export const visuals: Record<string, Visual> = {
 			{ label: 'Escrow y revisión', desc: 'Inspecciones y estoppels' },
 			{ label: 'El cierre', desc: 'La escritura y su dinero neto' },
 		],
-		note: 'Del anuncio al cierre: de 60 a 90 días, con unas semanas de mercadeo y de 30 a 45 días de escrow. La preparación antes de anunciar se suma a ese tiempo.',
+		note: 'Del anuncio al cierre: de unos 2 a 3 meses y medio, con unas semanas de mercadeo y de 60 a 75 días desde que se abre el escrow. La preparación antes de anunciar se suma a ese tiempo.',
 	},
 
 	// ---- Vender con inquilinos bajo control de rentas
@@ -319,11 +319,11 @@ export const visuals: Record<string, Visual> = {
 		type: 'steps',
 		title: 'El calendario de una venta de fin de año',
 		steps: [
-			{ label: 'Octubre', desc: 'Anunciar el edificio' },
-			{ label: 'Noviembre', desc: 'Escrow y revisión del comprador' },
+			{ label: 'Mediados de septiembre', desc: 'Anunciar el edificio' },
+			{ label: 'Septiembre a diciembre', desc: 'Ofertas, escrow y revisión del comprador' },
 			{ label: 'Diciembre', desc: 'Cierre antes del 31' },
 		],
-		note: 'Si anuncia ahora, un cierre el 31 de diciembre es realista. Si espera hasta noviembre, es probable que cierre en 2027.',
+		note: 'Es una guía para planear, no una garantía. Si anuncia en noviembre o después, es probable que cierre el año siguiente.',
 	},
 	findeanoCols: {
 		type: 'columns',

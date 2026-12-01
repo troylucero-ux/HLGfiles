@@ -42,7 +42,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 		items: [
 			{
 				q: '¿Cuánto tarda vender un edificio de apartamentos en Los Ángeles?',
-				a: 'La mayoría de nuestros listados entran en contrato dentro de 1 a 4 semanas de mercadeo, y el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta) cierra de 30 a 60 días después, según el financiamiento y la revisión del comprador. Las ventas fuera del mercado abierto (off-market) pueden ser más rápidas.',
+				a: 'Calcule de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre. La mayoría de nuestros listados entran en contrato dentro de 1 a 4 semanas de mercadeo. Desde que se abre el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta) hasta el cierre suelen pasar de 60 a 75 días, con la revisión del comprador en los primeros 10 a 14 días, según el financiamiento y lo que encuentre el comprador. Las ventas fuera del mercado abierto (off-market) pueden ser más rápidas.',
 			},
 			{
 				q: '¿Necesito arreglar la propiedad antes de vender?',
@@ -275,7 +275,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Representan a compradores además de vendedores?',
-				a: 'Sí. Hemos representado a compradores y a vendedores, y en algunas operaciones a ambas partes. La página de cada [venta cerrada](/closed-sales/) (en inglés) indica qué parte representamos.',
+				a: 'Sí. Hemos representado a compradores y a vendedores, y en algunas operaciones a ambas partes. Algunas páginas de [ventas cerradas](/closed-sales/) y algunos [casos de éxito](/case-studies/) (en inglés) indican qué parte representamos.',
 			},
 			{
 				q: '¿Cuál es la mejor forma de empezar?',

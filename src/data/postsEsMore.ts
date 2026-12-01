@@ -77,7 +77,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: '7. ¿Cuál es su calendario?',
 				paragraphs: [
-					`Una venta típica de un edificio de apartamentos en Los Ángeles toma de 60 a 90 días desde que se anuncia hasta el cierre, aunque cada venta es diferente. Si quiere que la venta caiga en un año fiscal en particular, o si trabaja contra el plazo de un intercambio 1031, el calendario importa. Nuestro artículo sobre [el momento de vender antes de fin de año](${p('findeano')}) explica cómo.`,
+					`Una venta típica de un edificio de apartamentos en Los Ángeles toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre, aunque cada venta es diferente. Si quiere que la venta caiga en un año fiscal en particular, o si trabaja contra el plazo de un intercambio 1031, el calendario importa. Nuestro artículo sobre [el momento de vender antes de fin de año](${p('findeano')}) explica cómo.`,
 				],
 			},
 			{
@@ -111,7 +111,7 @@ export const postsEsMore: PostEs[] = [
 			},
 			{
 				q: '¿Cuánto tarda vender un edificio de apartamentos en Los Ángeles?',
-				a: 'Una venta típica toma de 60 a 90 días desde que se anuncia hasta el cierre, aunque cada venta es diferente. Si quiere que la venta caiga en un año fiscal en particular, o si trabaja contra el plazo de un intercambio 1031, el calendario importa.',
+				a: 'Una venta típica toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre, aunque cada venta es diferente. Si quiere que la venta caiga en un año fiscal en particular, o si trabaja contra el plazo de un intercambio 1031, el calendario importa.',
 			},
 		],
 	},

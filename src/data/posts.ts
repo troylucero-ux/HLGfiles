@@ -371,6 +371,7 @@ const allPosts: Post[] = [
 		description:
 			'Thinking about selling your LA apartment building? Seven questions about goals, value, taxes, costs, and timing to answer before you decide.',
 		date: '2026-10-15',
+		updated: '2026-11-30',
 		image: {
 			src: '/images/insights/should-i-sell-7-questions.webp',
 			alt: "Graphic: 7 questions to ask before you decide to sell your apartment building, from your goals to your timeline.",
@@ -424,7 +425,7 @@ const allPosts: Post[] = [
 			{
 				heading: '7. What Is Your Timeline?',
 				paragraphs: [
-					'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing, though every deal is different. If you want a sale to land in a particular tax year, or you are working against a 1031 exchange deadline, the calendar matters. Our article on [timing a sale before year-end](/insights/selling-la-apartment-building-before-year-end/) walks through how.',
+					'A typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing, though every deal is different. If you want a sale to land in a particular tax year, or you are working against a 1031 exchange deadline, the calendar matters. Our article on [timing a sale before year-end](/insights/selling-la-apartment-building-before-year-end/) walks through how.',
 				],
 			},
 			{
@@ -800,27 +801,27 @@ const allPosts: Post[] = [
 		title: 'Thinking About Selling? The Year-End Clock Starts Now',
 		seoTitle: 'Selling an LA Apartment Building Before Year-End: Timeline',
 		description:
-			'A typical LA apartment sale takes 60 to 90 days. Here is how to time a December or January close, and what it means for a 1031 exchange.',
+			'An LA apartment sale often takes 2 to 3½ months. Here is how to time a December or January close, and what it means for a 1031 exchange.',
 		date: '2026-09-25',
 		updated: '2026-11-30',
 		image: {
-			src: '/images/insights/year-end-sale-clock.webp',
-			alt: 'Timeline graphic: list in October, escrow in November, close by December 31. Tax year 2026 or 2027? Timing is your choice.',
+			src: '/images/insights/year-end-sale-timeline.webp',
+			alt: 'Timeline graphic for closing this year: list by mid-September, go through offers and escrow from September to December, and close by December 31. A planning guide, not a guarantee.',
 			width: 1200,
 			height: 900,
 		},
 		sections: [
 			{
-				heading: 'Why October Is the Month to Decide',
+				heading: 'Decide on Your Tax Year Early',
 				paragraphs: [
-					'If you are thinking about selling your apartment building, October is the month to decide which tax year you want the sale to land in. In general, a sale is reported for the year it closes, not the year you list it or sign the contract, so the calendar matters more than most owners expect.',
+					'If you are thinking about selling your apartment building, decide early which tax year you want the sale to land in. In general, a sale is reported for the year it closes, not the year you list it or sign the contract, so the calendar matters more than most owners expect.',
 				],
 			},
 			{
 				heading: 'How Long an LA Apartment Sale Typically Takes',
 				paragraphs: [
-					'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing: a few weeks of marketing, then 30 to 45 days of escrow. Every deal is different, and pricing, buyer financing, and due diligence can all move the date, but that range is a useful planning number.',
-					'Work backward from that and the year-end picture gets clear. For a realistic chance of closing by December 31, you generally need to be on the market by early October. List in November or later and you are likely closing in the following year.',
+					'A typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing: a few weeks of marketing to get under contract, then about 60 to 75 days from the opening of escrow to closing. Due diligence usually takes the first 10 to 14 days of escrow. Every deal is different, and pricing, buyer financing, and due diligence can all move the date, but that range is a useful planning number.',
+					'Work backward from that and the year-end picture gets clear. To give yourself a realistic chance of closing by December 31, plan to be on the market by mid-September. An October listing can still make it if marketing and escrow move quickly, but there is little room for delay. List in November or later and you are likely to close in the following year.',
 				],
 			},
 			{
@@ -1093,6 +1094,7 @@ const allPosts: Post[] = [
 		description:
 			'The steps to sell an LA apartment building, from pricing and paperwork to offers, escrow, and closing, plus how long each stage typically takes.',
 		date: '2026-10-21',
+		updated: '2026-11-30',
 		image: {
 			src: '/images/insights/how-to-sell-apartment-building-la.webp',
 			alt: 'Graphic: eight steps from decision to closing. Prepare with goals, value, broker, and documents. Market and review offers. Close through escrow and due diligence.',
@@ -1103,7 +1105,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'How Long Does It Take?',
 				paragraphs: [
-					'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing: a few weeks of marketing, then 30 to 45 days of escrow. The preparation before you list comes on top of that, and it is time well spent. Every deal is different, but the steps below are the same on almost every sale.',
+					'A typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing: a few weeks of marketing to get under contract, then about 60 to 75 days from the opening of escrow to closing. Due diligence usually takes the first 10 to 14 days of escrow. The preparation before you list comes on top of that, and it is time well spent. Every deal is different, but the steps below are the same on almost every sale.',
 				],
 			},
 			{
@@ -1489,6 +1491,7 @@ const allPosts: Post[] = [
 		description:
 			'Inherited an LA apartment building? What to do first, how a trust or probate affects a sale, the stepped-up basis and Prop 19 tax issues, and your options.',
 		date: '2026-10-22',
+		updated: '2026-11-30',
 		image: {
 			src: '/images/insights/inherited-apartment-building-la.png',
 			alt: 'Graphic: inherited an apartment building? In the first 30 days, insure it, collect rents, tell tenants, and call your attorney. The tax basis steps up to the value at death. A trust or probate decides who can sell.',
@@ -1553,7 +1556,7 @@ const allPosts: Post[] = [
 				heading: 'How We Sell Inherited Buildings',
 				paragraphs: [
 					'Buildings that come through an estate are often older, with deferred maintenance and rents that have not moved in years. That is common, and it is not a barrier to a sale. We price these buildings honestly, from the rent roll and comparable sales, and we bring them to buyers who know what they are taking on, so the family is not asked to fix decades of deferred decisions first.',
-					'We work with the trustee or executor, the attorney, and the CPA so the sale fits the legal timeline. A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing, and a sale that needs court confirmation adds a step. Our [step-by-step guide to selling](/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/) shows each stage.',
+					'We work with the trustee or executor, the attorney, and the CPA so the sale fits the legal timeline. A typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing, and a sale that needs court confirmation adds a step. Our [step-by-step guide to selling](/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/) shows each stage.',
 				],
 			},
 			{
@@ -2810,7 +2813,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How long does it take to sell an apartment building in Los Angeles?',
-			a: 'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing, though every deal is different. If you want a sale to land in a particular tax year, or you are working against a 1031 exchange deadline, the calendar matters. See [selling before year-end](/insights/selling-la-apartment-building-before-year-end/).',
+			a: 'A typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing, though every deal is different. If you want a sale to land in a particular tax year, or you are working against a 1031 exchange deadline, the calendar matters. See [selling before year-end](/insights/selling-la-apartment-building-before-year-end/).',
 		},
 		{
 			q: 'How do I find out what my rental property is worth before I decide to sell?',
@@ -2944,7 +2947,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 	'how-to-sell-an-apartment-building-in-los-angeles-step-by-step': [
 		{
 			q: 'How long does it take to sell an apartment building in Los Angeles?',
-			a: 'A typical sale takes 60 to 90 days from listing to closing: a few weeks of marketing, then 30 to 45 days of escrow. The preparation before you list comes on top of that. Every deal is different, but the steps are the same on almost every sale.',
+			a: 'A typical sale takes about 2 to 3½ months from listing to closing: a few weeks of marketing to get under contract, then about 60 to 75 days from the opening of escrow to closing. Due diligence usually takes the first 10 to 14 days of escrow. The preparation before you list comes on top of that. Every deal is different, but the steps are the same on almost every sale.',
 		},
 		{
 			q: 'What are the steps to selling an apartment building from start to finish?',
@@ -3070,7 +3073,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How long does it take to sell an apartment building in LA, and can I still close before the end of the year?',
-			a: 'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing: a few weeks of marketing, then 30 to 45 days of escrow. For a realistic chance of closing by December 31, a building generally needs to be on the market by early October. One listed in November or later is likely to close in the following year. Pricing, buyer financing, and due diligence can all move the date.',
+			a: 'A typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing: a few weeks of marketing to get under contract, then about 60 to 75 days from the opening of escrow to closing. Due diligence usually takes the first 10 to 14 days of escrow. To have a realistic chance of closing by December 31, plan to be on the market by mid-September. An October listing can still make it if marketing and escrow move quickly, but there is little room for delay. One listed in November or later is likely to close in the following year. Pricing, buyer financing, and due diligence can all move the date.',
 		},
 		{
 			q: 'How does a 1031 exchange work if I sell my building in December?',
@@ -3230,7 +3233,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How long does it take to sell an inherited apartment building?',
-			a: 'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing. A probate sale that needs court confirmation adds a step, and sorting out who has authority comes first, so ask your attorney for a timeline before you list.',
+			a: 'A typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing. A probate sale that needs court confirmation adds a step, and sorting out who has authority comes first, so ask your attorney for a timeline before you list.',
 		},
 		{
 			q: 'Do I need an appraisal when I inherit an apartment building?',
@@ -3314,7 +3317,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How do I sell an inherited apartment building quickly?',
-			a: 'The legal side sets the pace more than the market. A trust sale can move once the trustee is ready, and a probate sale needs the court’s authority first. After that, a typical Los Angeles apartment sale takes 60 to 90 days from listing to closing. We can prepare the pricing and buyer list while the paperwork finishes. A quiet sale to a limited group of buyers is also an option, and our article on [selling off-market vs. listing openly](/insights/selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles/) explains the tradeoffs.',
+			a: 'The legal side sets the pace more than the market. A trust sale can move once the trustee is ready, and a probate sale needs the court’s authority first. After that, a typical Los Angeles apartment sale takes about 2 to 3½ months from listing to closing. We can prepare the pricing and buyer list while the paperwork finishes. A quiet sale to a limited group of buyers is also an option, and our article on [selling off-market vs. listing openly](/insights/selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles/) explains the tradeoffs.',
 		},
 	],
 	'adu-laws-california-apartment-building-owners-2027': [

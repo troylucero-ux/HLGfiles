@@ -271,7 +271,7 @@ export const postsEsMore2: PostEs[] = [
 				heading: 'Cómo vendemos edificios heredados',
 				paragraphs: [
 					'Los edificios que llegan por una herencia muchas veces son más viejos, con mantenimiento pendiente y rentas que no se han movido en años. Eso es común, y no impide una venta. Fijamos el precio de estos edificios con honestidad, a partir de la lista de rentas y las ventas comparables, y los presentamos a compradores que saben lo que están asumiendo, para que no se le pida a la familia arreglar décadas de decisiones pospuestas antes de vender.',
-					`Trabajamos con el fideicomisario o el albacea, el abogado y el contador para que la venta encaje con el calendario legal. Una venta típica de un edificio de apartamentos en Los Ángeles toma de 60 a 90 días desde que se anuncia hasta el cierre, y una venta que necesita confirmación de la corte agrega un paso. Nuestra [guía paso a paso para vender](${p('paso')}) muestra cada etapa.`,
+					`Trabajamos con el fideicomisario o el albacea, el abogado y el contador para que la venta encaje con el calendario legal. Una venta típica de un edificio de apartamentos en Los Ángeles toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre, y una venta que necesita confirmación de la corte agrega un paso. Nuestra [guía paso a paso para vender](${p('paso')}) muestra cada etapa.`,
 				],
 			},
 			{
@@ -333,28 +333,28 @@ export const postsEsMore2: PostEs[] = [
 		enSlug: 'selling-la-apartment-building-before-year-end',
 		title: '¿Piensa vender? El reloj de fin de año ya empezó',
 		seoTitle: 'Vender un Edificio Antes de Fin de Año: Calendario',
-		description: 'Una venta típica en Los Ángeles toma de 60 a 90 días. Cómo programar un cierre en diciembre o enero, y qué significa para un intercambio 1031.',
+		description: 'Una venta en Los Ángeles suele tomar de 2 a 3 meses y medio. Cómo programar un cierre en diciembre o enero, y qué significa para un intercambio 1031.',
 		date: '2026-11-03',
 		image: {
-			src: '/images/insights/es/reloj-de-fin-de-ano.webp',
-			alt: 'Gráfica de calendario: anunciar en octubre, escrow en noviembre y cerrar antes del 31 de diciembre. ¿Año fiscal 2026 o 2027? El momento lo decide usted.',
+			src: '/images/insights/es/calendario-venta-fin-de-ano.webp',
+			alt: 'Gráfica de calendario para cerrar este año: anunciar a mediados de septiembre, ofertas y escrow de septiembre a diciembre y cerrar antes del 31 de diciembre. Es una guía para planear, no una garantía.',
 			width: 1200,
 			height: 900,
 		},
 		related: [ES.impuestos, ES.intercambio, ES.vender],
 		sections: [
 			{
-				heading: 'Por qué octubre es el mes para decidir',
+				heading: 'Decida temprano en qué año fiscal quiere vender',
 				paragraphs: [
-					'Si está pensando en vender su edificio de apartamentos, octubre es el mes para decidir en qué año fiscal quiere que caiga la venta. En general, una venta se reporta en el año en que cierra, no en el año en que se anuncia ni en el que se firma el contrato, así que el calendario importa más de lo que muchos dueños esperan.',
+					'Si está pensando en vender su edificio de apartamentos, decida temprano en qué año fiscal quiere que caiga la venta. En general, una venta se reporta en el año en que cierra, no en el año en que se anuncia ni en el que se firma el contrato, así que el calendario importa más de lo que muchos dueños esperan.',
 				],
 			},
 			{
 				heading: 'Cuánto tarda normalmente una venta de apartamentos en Los Ángeles',
 				visual: 'findeanoPasos',
 				paragraphs: [
-					'Una venta típica de un edificio de apartamentos en Los Ángeles toma de 60 a 90 días desde que se anuncia hasta el cierre: unas semanas de mercadeo y luego de 30 a 45 días de escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta). Cada venta es diferente, y el precio, el financiamiento del comprador y la revisión del comprador pueden mover la fecha, pero ese rango es un número útil para planear.',
-					'Si cuenta hacia atrás desde ahí, el panorama de fin de año se aclara. Para tener una posibilidad realista de cerrar antes del 31 de diciembre, normalmente hay que anunciar el edificio a principios de octubre. Si lo anuncia en noviembre o después, es probable que cierre el año siguiente.',
+					'Una venta típica de un edificio de apartamentos en Los Ángeles toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre: unas semanas de mercadeo para entrar en contrato y luego de 60 a 75 días desde que se abre el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta) hasta el cierre. La revisión del comprador suele ocupar los primeros 10 a 14 días del escrow. Cada venta es diferente, y el precio, el financiamiento del comprador y la revisión del comprador pueden mover la fecha, pero ese rango es un número útil para planear.',
+					'Si cuenta hacia atrás desde ahí, el panorama de fin de año se aclara. Para tener una posibilidad realista de cerrar antes del 31 de diciembre, planee anunciar el edificio a mediados de septiembre. Si lo anuncia en octubre todavía puede lograrlo si el mercadeo y el escrow avanzan rápido, pero queda poco margen para retrasos. Si lo anuncia en noviembre o después, es probable que cierre el año siguiente.',
 				],
 			},
 			{
@@ -387,11 +387,11 @@ export const postsEsMore2: PostEs[] = [
 			},
 			{
 				q: '¿Cuánto tarda vender un edificio de apartamentos en Los Ángeles?',
-				a: 'Una venta típica toma de 60 a 90 días desde que se anuncia hasta el cierre: unas semanas de mercadeo y luego de 30 a 45 días de escrow. Cada venta es diferente, pero ese rango es un número útil para planear.',
+				a: 'Una venta típica toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre: unas semanas de mercadeo para entrar en contrato y luego de 60 a 75 días desde que se abre el escrow hasta el cierre. La revisión del comprador suele ocupar los primeros 10 a 14 días del escrow. Cada venta es diferente, pero ese rango es un número útil para planear.',
 			},
 			{
 				q: '¿Si anuncio mi edificio ahora, puedo cerrar antes de fin de año?',
-				a: 'Depende de la fecha. Una venta típica toma de 60 a 90 días desde que se anuncia hasta el cierre. Para tener una posibilidad realista de cerrar antes del 31 de diciembre, normalmente hay que anunciar el edificio a principios de octubre. Si lo anuncia en noviembre o después, es probable que cierre el año siguiente.',
+				a: 'Depende de la fecha. Una venta típica toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre. Para tener una posibilidad realista de cerrar antes del 31 de diciembre, planee anunciar el edificio a mediados de septiembre. Si lo anuncia en octubre todavía puede lograrlo si el mercadeo y el escrow avanzan rápido, pero queda poco margen para retrasos. Si lo anuncia en noviembre o después, es probable que cierre el año siguiente.',
 			},
 			{
 				q: '¿Me conviene más cerrar en diciembre o en enero?',

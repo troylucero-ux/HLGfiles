@@ -36,7 +36,7 @@ const postsEsCore: PostEs[] = [
 				heading: '¿Cuánto tiempo toma?',
 				visual: 'pasos8',
 				paragraphs: [
-					'Una venta típica de un edificio de apartamentos en Los Ángeles toma de 60 a 90 días desde que se anuncia hasta el cierre: unas semanas de mercadeo y luego de 30 a 45 días de escrow (el período en que un tercero neutral maneja el dinero y los documentos hasta cerrar la venta). La preparación antes de anunciar el edificio se suma a ese tiempo, y vale la pena. Cada venta es diferente, pero los pasos siguientes son los mismos en casi todas.',
+					'Una venta típica de un edificio de apartamentos en Los Ángeles toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre: unas semanas de mercadeo para entrar en contrato y luego de 60 a 75 días desde que se abre el escrow (el período en que un tercero neutral maneja el dinero y los documentos hasta cerrar la venta) hasta el cierre. La revisión del comprador suele ocupar los primeros 10 a 14 días del escrow. La preparación antes de anunciar el edificio se suma a ese tiempo, y vale la pena. Cada venta es diferente, pero los pasos siguientes son los mismos en casi todas.',
 				],
 			},
 			{
@@ -104,7 +104,7 @@ const postsEsCore: PostEs[] = [
 		faqs: [
 			{
 				q: '¿Cuánto tarda en venderse un edificio de apartamentos en Los Ángeles?',
-				a: 'Una venta típica toma de 60 a 90 días desde que se anuncia hasta el cierre: unas semanas de mercadeo y luego de 30 a 45 días de escrow. La preparación antes de anunciar el edificio se suma a ese tiempo. Cada venta es diferente, pero los pasos son los mismos en casi todas.',
+				a: 'Una venta típica toma de unos 2 a 3 meses y medio desde que se anuncia hasta el cierre: unas semanas de mercadeo para entrar en contrato y luego de 60 a 75 días desde que se abre el escrow hasta el cierre. La revisión del comprador suele ocupar los primeros 10 a 14 días del escrow. La preparación antes de anunciar el edificio se suma a ese tiempo. Cada venta es diferente, pero los pasos son los mismos en casi todas.',
 			},
 			{
 				q: '¿Cuáles son los pasos para vender un edificio de apartamentos, de principio a fin?',
