@@ -35,6 +35,12 @@ const ytdH1 = { last: ytdSum('sales25', 1, 6), now: ytdSum('sales26', 1, 6) };
 const ytdH2 = { last: ytdSum('sales25', 7, 12), now: ytdSum('sales26', 7, 12) };
 const ytdAllVol = { last: ytdA.all.volume + YTD.large.last.volume, now: ytdB.all.volume + YTD.large.now.volume };
 const ytdLateGain = Math.round((YTD.late.after / YTD.late.before - 1) * 100);
+// The Koreatown market report reads src/data/submarketReportKoreatown.ts (aggregates only), shown by src/components/KoreatownCharts.astro.
+import { KOREATOWN_REPORT as KT } from './submarketReportKoreatown';
+const ktA = KT.last, ktB = KT.now;
+const ktm = (x: number) => '$' + (x / 1e6).toFixed(1) + 'M'; // one decimal, so the text matches the charts
+const ktH1 = { last: KT.quarters[0].sales25 + KT.quarters[1].sales25, now: KT.quarters[0].sales26 + KT.quarters[1].sales26 };
+const ktAllVol = { last: ktA.all.volume + KT.large.last.volume, now: ktB.all.volume + KT.large.now.volume };
 const muDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 export type Post = {
@@ -53,6 +59,100 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 };
 
 const allPosts: Post[] = [
+	{
+		slug: 'koreatown-apartment-market-2026-vs-2025',
+		author: 'troy-lucero',
+		title: 'Koreatown Apartment Market: 2026 vs 2025 Through November 30',
+		seoTitle: 'Koreatown Apartment Market 2026 vs 2025, Through Nov. 30',
+		description: `Koreatown apartment sales, January 1 to November 30, 2026 vs 2025: price per unit ${yf.usd(ktB.all.ppu!)}, ${ktB.all.sales} sales, smaller buildings, split by rent control and AB 1482.`,
+		date: '2026-12-01',
+		toc: true,
+		image: {
+			src: '/images/insights/koreatown-apartment-market-2026-vs-2025.webp',
+			alt: `Graphic: Koreatown prices held steady and buildings got smaller. Koreatown apartment buildings of 5 to 99 units: ${ktB.all.sales} sales against ${ktA.all.sales}, a median ${yf.usd(ktB.all.ppu!)} per unit against ${yf.usd(ktA.all.ppu!)}, and an average building of ${ktB.all.avgUnits!.toFixed(1)} units against ${ktA.all.avgUnits!.toFixed(1)}. Provisional, January 1 to November 30, 2026.`,
+			width: 1200,
+			height: 900,
+		},
+		sections: [
+			{
+				heading: 'Key Takeaways',
+				paragraphs: [
+					`As of November 30, 2026: from January 1 through that date, ${ktB.all.sales} apartment buildings of 5 to 99 units sold in Koreatown, against ${ktA.all.sales} in the same months of 2025. The median price per unit was ${yf.usd(ktB.all.ppu!)}, essentially flat from ${yf.usd(ktA.all.ppu!)} (${yf.pct(ktA.all.ppu!, ktB.all.ppu!)}).`,
+					`The buildings that sold were smaller. The average sale had ${ktB.all.avgUnits!.toFixed(1)} units, down from ${ktA.all.avgUnits!.toFixed(1)}, so total units sold fell ${yf.pctAbs(ktA.all.units, ktB.all.units)} and dollar volume fell ${yf.pctAbs(ktA.all.volume, ktB.all.volume)}, to ${ktm(ktB.all.volume)} from ${ktm(ktA.all.volume)}. Price per unit did not fall with it.`,
+					`The median cap rate rose to ${yf.capf(ktB.all.cap!)} from ${yf.capf(ktA.all.cap!)}. ${ktB.rso.sales} of this year’s ${ktB.all.sales} sales were buildings built before 1978, which are covered by the City of Los Angeles rent control ordinance. Only ${ktB.ab.sales} was built in 1978 or later (AB 1482), too few to report prices for.`,
+					`The first half of the year was busier than 2025 (${ktH1.now} sales against ${ktH1.last} from January through June). Third quarter sales were lower: ${KT.q3Now.all.sales} against ${KT.q3Last.all.sales}. The newest months are still being reported, so treat this report as provisional.`,
+					'Want to know where your building fits? Request a free [Broker Opinion of Value](/contact/?intent=bov).',
+				],
+			},
+			{
+				heading: 'Koreatown, Year to Date',
+				paragraphs: [
+					`Through the end of November, the Koreatown market for buildings of 5 to 99 units looks like this compared with the same eleven months of 2025. Koreatown here means the CoStar Koreatown submarket inside the City of Los Angeles, the same area as our [Koreatown page](/submarkets/koreatown/). We leave out the largest buildings, which we explain further down.`,
+				],
+			},
+			{
+				heading: 'Where Koreatown Buildings Sold',
+				paragraphs: [
+					`Medians hide the spread, so here is every sale. Rent-controlled buildings were priced in a wide band, from ${yf.usd(ktA.rso.ppuMin!)} to more than $350,000 per unit in 2025 and from ${yf.usd(ktB.rso.ppuMin!)} to ${yf.usd(ktB.rso.ppuMax!)} in 2026. The median for rent-controlled buildings barely moved: ${yf.usd(ktA.rso.ppu!)} in 2025 and ${yf.usd(ktB.rso.ppu!)} in 2026.`,
+					`For comparison, the median for rent-controlled buildings across the whole City of Los Angeles was ${yf.usd(KT.cityRsoMedianPpu.now)} this year, so Koreatown buildings sold for less per unit than the citywide median.`,
+				],
+			},
+			{
+				heading: 'Rent Control vs. AB 1482 in Koreatown',
+				paragraphs: [
+					'Which rent rules cover a building changes what it can earn, so we split sales by those rules. In the City of Los Angeles, buildings first built on or before October 1, 1978 are generally covered by the Rent Stabilization Ordinance (RSO). The Los Angeles Housing Department publishes a 3% yearly increase limit for July 1, 2026 through June 30, 2027. Newer buildings fall under the statewide AB 1482 cap, which is 8.7% in the Los Angeles area for increases effective on or after August 1, 2026. Our guides to the [2026 RSO rent increase](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) explain both.',
+					`Almost every Koreatown sale is a rent-controlled building. There were ${ktA.rso.sales} in 2025 and ${ktB.rso.sales} in 2026, against ${ktA.ab.sales} and ${ktB.ab.sales} built in 1978 or later. With so few newer buildings, a median would say more about one or two properties than about the market, so we show the count only. Our sales data records only the year a building was built, so buildings built before 1978 count as rent-controlled and buildings built in 1978 or later count under AB 1482. AB 1482 does not apply to buildings less than 15 years old.`,
+					`Rent-controlled buildings had ${ktB.rso.sales} sales this year against ${ktA.rso.sales}. Dollar volume fell ${yf.pctAbs(ktA.rso.volume, ktB.rso.volume)}, to ${ktm(ktB.rso.volume)} from ${ktm(ktA.rso.volume)}, while the median price per unit held at ${yf.usd(ktB.rso.ppu!)} against ${yf.usd(ktA.rso.ppu!)}. The median cap rate was ${yf.capf(ktB.rso.cap!)}, against ${yf.capf(ktA.rso.cap!)}.`,
+				],
+			},
+			{
+				heading: 'Q3 2026 vs. Q3 2025',
+				paragraphs: [
+					`July through September was slower than the same months of 2025: ${KT.q3Now.all.sales} sales against ${KT.q3Last.all.sales}. Dollar volume fell from ${ktm(KT.q3Last.all.volume)} to ${ktm(KT.q3Now.all.volume)}, and the average building fell from ${KT.q3Last.all.avgUnits!.toFixed(1)} to ${KT.q3Now.all.avgUnits!.toFixed(1)} units. The median price per unit was ${yf.usd(KT.q3Now.all.ppu!)} against ${yf.usd(KT.q3Last.all.ppu!)}, a ${yf.pctAbs(KT.q3Last.all.ppu!, KT.q3Now.all.ppu!)} ${KT.q3Now.all.ppu! >= KT.q3Last.all.ppu! ? 'gain' : 'drop'}.`,
+					`These are small samples. With ${KT.q3Now.all.sales} sales in Q3 2026, one deal can move a median, and only ${KT.q3Now.all.capN} of them reported a cap rate, so read the cap rate change with care. Q3 2025 included ${KT.q3Last.ab.sales} AB 1482 buildings; Q3 2026 had none.`,
+				],
+			},
+			{
+				heading: 'Koreatown Sales by Quarter',
+				paragraphs: [
+					`Koreatown started 2026 ahead of last year, with ${ktH1.now} sales from January through June against ${ktH1.last}. The third quarter reversed that, and October and November added ${KT.quarters[3].sales26} sales against ${KT.quarters[3].sales25} for the same two months of 2025. Late-reported sales may still change the fall.`,
+				],
+			},
+			{
+				heading: 'What About Buildings of 100 or More Units?',
+				paragraphs: [
+					`We report buildings of 100 or more units separately from the numbers above, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. We are glad to value buildings of any size. For context, Koreatown had ${KT.large.now.sales} sales of buildings with 100 or more units this year through November, totaling ${ktm(KT.large.now.volume)}, compared with ${KT.large.last.sales} sales totaling ${ktm(KT.large.last.volume)} a year earlier. Including them, total Koreatown apartment dollar volume was down about ${yf.pctAbs(ktAllVol.last, ktAllVol.now)}, from ${ktm(ktAllVol.last)} to ${ktm(ktAllVol.now)}.`,
+				],
+			},
+			{
+				heading: 'Why These Numbers Are Provisional',
+				paragraphs: [
+					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We will refresh this report after the full November data is in. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/).',
+				],
+			},
+			{
+				heading: 'What This Means If You Own a Koreatown Building',
+				paragraphs: [
+					`For Koreatown buildings of 5 to 99 units, price per unit has held while the buildings that traded have been smaller, so a price based on last year’s larger deals may not fit this year’s. Rent control also matters: nearly every Koreatown building that sells is rent-controlled, and buyers price in the rents. With about ${ktB.all.sales} sales a year, a few deals can move any number here, so a building-specific opinion is worth more than a neighborhood median.`,
+					'A free [Broker Opinion of Value](/contact/?intent=bov) shows where your building fits today, and our free [value calculator](/property-value/) gives a quick range. This article is general information, not legal, tax or appraisal advice.',
+				],
+			},
+			{
+				heading: 'About the Data',
+				paragraphs: [
+					`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in the Koreatown submarket, inside the City of Los Angeles, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales CoStar had reported by November 30, 2026.`,
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'CoStar sales data, Koreatown submarket, Los Angeles, through November 30, 2026',
+				],
+			},
+		],
+	},
 	{
 		slug: 'la-apartment-market-update-2026-vs-2025-ytd',
 		author: 'troy-lucero',
@@ -115,7 +215,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'What About Buildings of 100 or More Units?',
 				paragraphs: [
-					`We leave buildings of 100 or more units out of the numbers above. They are large, often institutional deals, and the owners we advise typically own smaller buildings. For context, there were ${yf.n0(YTD.large.now.sales)} sales of buildings with 100 or more units this year through November, totaling ${yf.bnWords(YTD.large.now.volume)}, compared with ${yf.n0(YTD.large.last.sales)} sales totaling ${yf.bnWords(YTD.large.last.volume)} a year earlier, down ${yf.pctAbs(YTD.large.last.volume, YTD.large.now.volume)} in dollars. Including them, total apartment dollar volume is down about ${yf.pctAbs(ytdAllVol.last, ytdAllVol.now)}, from ${yf.bnWords(ytdAllVol.last, 1)} to ${yf.bnWords(ytdAllVol.now, 1)}, which is why the market looks weaker in dollars than it does for smaller buildings.`,
+					`We report buildings of 100 or more units separately from the numbers above, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. We are glad to value buildings of any size. For context, there were ${yf.n0(YTD.large.now.sales)} sales of buildings with 100 or more units this year through November, totaling ${yf.bnWords(YTD.large.now.volume)}, compared with ${yf.n0(YTD.large.last.sales)} sales totaling ${yf.bnWords(YTD.large.last.volume)} a year earlier, down ${yf.pctAbs(YTD.large.last.volume, YTD.large.now.volume)} in dollars. Including them, total apartment dollar volume is down about ${yf.pctAbs(ytdAllVol.last, ytdAllVol.now)}, from ${yf.bnWords(ytdAllVol.last, 1)} to ${yf.bnWords(ytdAllVol.now, 1)}, which is why the market looks weaker in dollars than it does for smaller buildings.`,
 				],
 			},
 			{
@@ -2983,6 +3083,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // topic so each article links onward to the ones a reader would want next. Slugs that are not live
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
+	'koreatown-apartment-market-2026-vs-2025': ['la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'la-apartment-market-update-2026-vs-2025-ytd': ['la-apartment-market-report-october-2026', 'la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'how-to-choose-a-multifamily-broker-in-los-angeles': ['how-to-sell-an-apartment-building-in-los-angeles-step-by-step', 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles', 'should-i-sell-my-la-apartment-building'],
 	'how-to-value-an-apartment-building-in-los-angeles': ['should-i-sell-my-la-apartment-building', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026', 'broker-opinion-of-value-vs-appraisal-apartment-building', 'la-apartment-market-update-q3-2026'],
@@ -3022,6 +3123,44 @@ export const relatedPostSlugs: Record<string, string[]> = {
 export type PostFaq = { q: string; a: string };
 
 export const postFaqs: Record<string, PostFaq[]> = {
+	'koreatown-apartment-market-2026-vs-2025': [
+		{
+			q: 'How much do apartment buildings sell for in Koreatown in 2026?',
+			a: `Through November 30, the median price per unit for Koreatown apartment buildings of 5 to 99 units was ${yf.usd(ktB.all.ppu!)}, against ${yf.usd(ktA.all.ppu!)} in the same months of 2025, according to CoStar. ${ktB.all.sales} buildings sold, against ${ktA.all.sales}. The figures are provisional because recent months are still being reported, and prices vary with building age, condition and rents.`,
+		},
+		{
+			q: 'Are Koreatown apartment prices going up or down?',
+			a: `Per unit, they held steady. The median price per unit rose ${yf.pctAbs(ktA.all.ppu!, ktB.all.ppu!)}, to ${yf.usd(ktB.all.ppu!)}. Dollar volume fell ${yf.pctAbs(ktA.all.volume, ktB.all.volume)} because the average building that sold was smaller, ${ktB.all.avgUnits!.toFixed(1)} units against ${ktA.all.avgUnits!.toFixed(1)}. The median cap rate was ${yf.capf(ktB.all.cap!)} against ${yf.capf(ktA.all.cap!)}.`,
+		},
+		{
+			q: 'How many Koreatown apartment buildings are rent-controlled?',
+			a: `Nearly all of the ones that sell. ${ktB.rso.sales} of ${ktB.all.sales} Koreatown sales in 2026 were buildings built before 1978, which are generally covered by the City of Los Angeles Rent Stabilization Ordinance. Only ${ktB.ab.sales} was built in 1978 or later and falls under the statewide AB 1482 cap. See our [RSO guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and [AB 1482 guide](/insights/ab-1482-rent-cap-2026/).`,
+		},
+		{
+			q: 'How did Koreatown apartment sales do in Q3 2026 compared with Q3 2025?',
+			a: `Slower. Koreatown had ${KT.q3Now.all.sales} sales of 5 to 99 unit buildings from July through September 2026, against ${KT.q3Last.all.sales} a year earlier, and dollar volume was ${ktm(KT.q3Now.all.volume)} against ${ktm(KT.q3Last.all.volume)}. The median price per unit was ${yf.usd(KT.q3Now.all.ppu!)} against ${yf.usd(KT.q3Last.all.ppu!)}. These are small samples, so one deal can move a median.`,
+		},
+		{
+			q: 'What is the cap rate for apartment buildings in Koreatown?',
+			a: `The median cap rate for Koreatown buildings of 5 to 99 units was ${yf.capf(ktB.all.cap!)} from January 1 through November 30, 2026, based on ${ktB.all.capN} sales that reported one, against ${yf.capf(ktA.all.cap!)} in the same months of 2025 (${ktA.all.capN} sales). A cap rate is included only when CoStar reports it. For rent-controlled buildings it was ${yf.capf(ktB.rso.cap!)}. Your own building can sit above or below the median depending on its rents, expenses and condition.`,
+		},
+		{
+			q: 'How far below asking price do Koreatown apartment buildings sell?',
+			a: `Among the ${ktB.all.askN} Koreatown sales in 2026 with both an asking and a sale price, the median building sold for ${(ktB.all.ask! * 100).toFixed(1)}% of asking, against ${(ktA.all.ask! * 100).toFixed(1)}% in 2025 (${ktA.all.askN} sales). That is a small sample, so use it as a rough guide rather than a rule.`,
+		},
+		{
+			q: 'Does this Koreatown report include buildings of 100 or more units?',
+			a: `Not in the main numbers, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. Koreatown had ${KT.large.now.sales} sales of 100-plus unit buildings this year through November, totaling ${ktm(KT.large.now.volume)}, against ${KT.large.last.sales} totaling ${ktm(KT.large.last.volume)} a year earlier. We are glad to value buildings of any size: request a free [Broker Opinion of Value](/contact/?intent=bov).`,
+		},
+		{
+			q: 'How much is my Koreatown apartment building worth?',
+			a: `A quick starting point is our free [property value calculator](/property-value/), which gives an instant range from your building’s details and recent sales. For reference, Koreatown buildings of 5 to 99 units sold at a median of ${yf.usd(ktB.all.ppu!)} per unit from January 1 through November 30, 2026, and rent-controlled buildings at ${yf.usd(ktB.rso.ppu!)}. Your building can sit above or below that depending on its rents, condition and unit mix, so for a number tied to your own income and expenses, request a free [Broker Opinion of Value](/contact/?intent=bov).`,
+		},
+		{
+			q: 'How current is this Koreatown data, and when will it be updated?',
+			a: 'The sales run through November 30, 2026, and the report was published December 1, 2026. It is provisional because sales keep being added to CoStar’s records after they close, so we will refresh it as the full November data comes in and show the date of the update.',
+		},
+	],
 	'la-apartment-market-update-2026-vs-2025-ytd': [
 		{
 			q: 'How many apartment buildings sold in LA County in 2026 compared with 2025?',
@@ -3037,7 +3176,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Why does this market update leave out buildings of 100 or more units?',
-			a: `Buildings of 100 or more units are large, often institutional deals, and the owners we advise typically own smaller buildings. They were ${yf.n0(YTD.large.now.sales)} sales totaling ${yf.bnWords(YTD.large.now.volume)} this year through November, against ${yf.n0(YTD.large.last.sales)} sales totaling ${yf.bnWords(YTD.large.last.volume)} a year earlier. Including them, total apartment dollar volume is down about ${yf.pctAbs(ytdAllVol.last, ytdAllVol.now)}.`,
+			a: `We report buildings of 100 or more units separately, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. We are glad to value buildings of any size. They were ${yf.n0(YTD.large.now.sales)} sales totaling ${yf.bnWords(YTD.large.now.volume)} this year through November, against ${yf.n0(YTD.large.last.sales)} sales totaling ${yf.bnWords(YTD.large.last.volume)} a year earlier. Including them, total apartment dollar volume is down about ${yf.pctAbs(ytdAllVol.last, ytdAllVol.now)}.`,
 		},
 		{
 			q: 'Why is this market update provisional?',

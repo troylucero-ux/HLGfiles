@@ -9,6 +9,7 @@ import SubmarketStatsTable from '../../components/SubmarketStatsTable.astro';
 import DepreciationRecaptureExample from '../../components/DepreciationRecaptureExample.astro';
 import MarketUpdateCharts from '../../components/MarketUpdateCharts.astro';
 import MarketYtdCharts from '../../components/MarketYtdCharts.astro';
+import KoreatownCharts from '../../components/KoreatownCharts.astro';
 import ArticleFaq from '../../components/ArticleFaq.astro';
 import InsightVisual from '../../components/InsightVisual.astro';
 import { articleVisuals } from '../../data/articleVisuals';
@@ -156,6 +157,11 @@ const articleSchema = {
 									{s.heading === 'The Year So Far' && <MarketYtdCharts kind="headline" />}
 									{s.heading === 'Month by Month' && <MarketYtdCharts kind="monthly" />}
 									{s.heading === 'Rent-Controlled vs. AB 1482 Buildings' && <MarketYtdCharts kind="groups" />}
+										{s.heading === 'Koreatown, Year to Date' && <KoreatownCharts kind="scoreboard" />}
+										{s.heading === 'Where Koreatown Buildings Sold' && <KoreatownCharts kind="dots" />}
+										{s.heading === 'Rent Control vs. AB 1482 in Koreatown' && <KoreatownCharts kind="groups" />}
+										{s.heading === 'Q3 2026 vs. Q3 2025' && <KoreatownCharts kind="q3" />}
+										{s.heading === 'Koreatown Sales by Quarter' && <KoreatownCharts kind="quarters" />}
 								{s.heading === 'Quarter by Quarter' && <MarketUpdateCharts kind="quarters" />}
 								{s.heading === 'Bigger Buildings Sell for Less Per Unit' && <MarketUpdateCharts kind="sizes" />}
 								{s.heading === 'How Far Below Asking Did Buildings Sell?' && <MarketUpdateCharts kind="asking" />}

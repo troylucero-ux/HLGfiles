@@ -1,0 +1,327 @@
+---
+// Tables, charts and rent control vs AB 1482 cards for the Koreatown market report article. Every number comes from
+// src/data/submarketReportKoreatown.ts, so a refresh only needs that file regenerated. Two series, 2025 (gold) and 2026 (blue),
+// labeled directly and in a legend; the palette was checked for color-blind separation. A data table sits next to each chart.
+import { KOREATOWN_REPORT as D } from '../data/submarketReportKoreatown';
+import { n0, usd, capf, pct, arrow, capDelta, askPts } from '../lib/marketYtdFormat';
+
+// One decimal for dollar volume, because Koreatown volumes are small enough that whole millions lose detail.
+const mm = (x: number) => '$' + (x / 1e6).toFixed(1) + 'M';
+
+interface Props {
+	kind: 'scoreboard' | 'dots' | 'groups' | 'q3' | 'quarters';
+}
+const { kind } = Astro.props;
+const a = D.last.all, b = D.now.all;
+// A change that rounds to zero reads "about flat" instead of "-0%".
+const delta = (x: number, y: number) => (Math.round((y / x - 1) * 100) === 0 ? '≈ flat' : `${arrow(x, y)} ${pct(x, y)}`);
+const dp = (x: number | null) => (x == null ? '–' : usd(x));
+
+// Rows for the year-to-date and Q3 tables.
+const rowsFor = (x: typeof a, y: typeof a) => [
+	{ label: 'Sales', v25: n0(x.sales), v26: n0(y.sales), d: delta(x.sales, y.sales) },
+	{ label: 'Units sold', v25: n0(x.units), v26: n0(y.units), d: delta(x.units, y.units) },
+	{ label: 'Dollar volume', v25: mm(x.volume), v26: mm(y.volume), d: delta(x.volume, y.volume) },
+	{ label: 'Average building size', v25: `${x.avgUnits!.toFixed(1)} units`, v26: `${y.avgUnits!.toFixed(1)} units`, d: delta(x.avgUnits!, y.avgUnits!) },
+	{ label: 'Median price per unit', v25: usd(x.ppu!), v26: usd(y.ppu!), d: delta(x.ppu!, y.ppu!) },
+	{ label: 'Median price per square foot', v25: usd(x.psf!), v26: usd(y.psf!), d: delta(x.psf!, y.psf!) },
+	{ label: `Median cap rate (${x.capN} and ${y.capN} sales reporting one)`, v25: capf(x.cap!), v26: capf(y.cap!), d: `${arrow(x.cap!, y.cap!)} ${capDelta(x.cap!, y.cap!)}` },
+];
+const ytdRows = rowsFor(a, b);
+const q3a = D.q3Last.all, q3b = D.q3Now.all;
+const q3Rows = rowsFor(q3a, q3b).filter((r) => !r.label.startsWith('Median price per square foot'));
+
+// Paired bars for the scoreboard figure. Each row has its own scale, so the longer bar is always 2025 or 2026 at full width.
+const barRows = [
+	{ label: 'Sales', v: [a.sales, b.sales], t: [n0(a.sales), n0(b.sales)] },
+	{ label: 'Dollar volume', v: [a.volume, b.volume], t: [mm(a.volume), mm(b.volume)] },
+	{ label: 'Average building size', v: [a.avgUnits!, b.avgUnits!], t: [`${a.avgUnits!.toFixed(1)} units`, `${b.avgUnits!.toFixed(1)} units`] },
+	{ label: 'Median price per unit', v: [a.ppu!, b.ppu!], t: [usd(a.ppu!), usd(b.ppu!)] },
+].map((r) => ({ ...r, w: r.v.map((x) => Math.round((x / Math.max(...r.v)) * 100)), d: delta(r.v[0], r.v[1]) }));
+
+// Dot plot: one dot per sale, stacked inside $25,000 price bands.
+const DW = 760, DH = 470, DL = 90, DR = 18, bw = (DW - DL - DR) / D.bands.length;
+const dotR = 8.5;
+const xEdge = (v: number) => DL + ((v - 75000) / 25000) * bw;
+const rowBase = [196, 400];
+const dotCircles = (yr: '25' | '26', row: number) => {
+	const out: { x: number; y: number; ab: boolean }[] = [];
+	D.bands.forEach((bd, i) => {
+		const cx = DL + i * bw + bw / 2;
+		const list: boolean[] = [...Array(bd[`rso${yr}` as 'rso25'] as number).fill(false), ...Array(bd[`ab${yr}` as 'ab25'] as number).fill(true)];
+		list.forEach((ab, j) => out.push({ x: cx, y: rowBase[row] - 14 - j * (dotR * 2 + 2), ab }));
+	});
+	return out;
+};
+const dots25 = dotCircles('25', 0), dots26 = dotCircles('26', 1);
+const tickBands = D.bands.slice(1).map((bd) => bd.from).filter((v) => (v - 100000) % 50000 === 0 && v <= 300000);
+
+// Quarterly columns.
+const QW = 760, QH = 380, QL = 54, QT = 20, QB = 52, QMAX = 20;
+const qy = (v: number) => QT + (QH - QT - QB) * (1 - v / QMAX);
+const qGroup = (QW - QL - 10) / D.quarters.length;
+---
+
+{
+	kind === 'scoreboard' && (
+		<>
+			<div class="kt-wrap">
+				<table class="kt-table">
+					<caption>Koreatown apartment sales of 5 to 99 units, January 1 to November 30</caption>
+					<thead>
+						<tr><th scope="col" /><th scope="col">2025</th><th scope="col">2026</th><th scope="col">Change</th></tr>
+					</thead>
+					<tbody>
+						{ytdRows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.v25}</td><td>{r.v26}</td><td>{r.d}</td></tr>)}
+						<tr><th scope="row">Median sale price as a share of asking ({D.last.all.askN} and {D.now.all.askN} sales)</th><td>{(a.ask! * 100).toFixed(1)}%</td><td>{(b.ask! * 100).toFixed(1)}%</td><td>{askPts(a.ask!, b.ask!)}</td></tr>
+					</tbody>
+				</table>
+				<p class="kt-source">Source: CoStar sales data, Koreatown submarket, City of Los Angeles; analysis by Highlight Multifamily Group. Provisional through November 30, 2026.</p>
+			</div>
+			<figure class="kt-fig">
+				<figcaption>The same numbers as bars, 2026 vs 2025</figcaption>
+				<ul class="kt-legend" role="list">
+					<li><span class="kt-key kt-key--25" aria-hidden="true" />2025</li>
+					<li><span class="kt-key kt-key--26" aria-hidden="true" />2026</li>
+				</ul>
+				<div class="kt-bars">
+					{barRows.map((r) => (
+						<div class="kt-bar">
+							<div class="kt-bar__label">{r.label}<span class="kt-bar__delta">{r.d}</span></div>
+							<div class="kt-bar__row"><span class="kt-bar__fill kt-bar__fill--25" style={`width:${r.w[0]}%`} /><span class="kt-bar__txt"><b>2025</b> {r.t[0]}</span></div>
+							<div class="kt-bar__row"><span class="kt-bar__fill kt-bar__fill--26" style={`width:${r.w[1]}%`} /><span class="kt-bar__txt"><b class="b26">2026</b> {r.t[1]}</span></div>
+						</div>
+					))}
+				</div>
+			</figure>
+		</>
+	)
+}
+
+{
+	kind === 'dots' && (
+		<figure class="kt-fig">
+			<figcaption>Where Koreatown buildings sold: price per unit, one dot per sale</figcaption>
+			<ul class="kt-legend" role="list">
+				<li><span class="kt-dot kt-dot--rso" aria-hidden="true" />Rent-controlled (built before 1978)</li>
+				<li><span class="kt-dot kt-dot--ab" aria-hidden="true" />AB 1482 (built 1978 or later)</li>
+				<li class="kt-legend__note"><span class="kt-line" aria-hidden="true" />Median for rent-controlled buildings</li>
+			</ul>
+			<svg viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label={`Dot plot of Koreatown sale prices per unit in 2025 and 2026, grouped in $25,000 bands. The rent-controlled median was ${usd(D.last.rso.ppu!)} in 2025 and ${usd(D.now.rso.ppu!)} in 2026. The table below lists the count in each band.`}>
+				{[0, 1].map((row) => (
+					<>
+						<text x="0" y={rowBase[row] - 150} class={`kt-row kt-row--${row ? '26' : '25'}`}>{row ? '2026' : '2025'}</text>
+						<line x1={DL} x2={DW - DR} y1={rowBase[row]} y2={rowBase[row]} class="kt-axis" />
+					</>
+				))}
+				{tickBands.map((v) => <line x1={xEdge(v)} x2={xEdge(v)} y1="26" y2={rowBase[1] + 6} class="kt-grid" />)}
+				{tickBands.map((v) => <text x={xEdge(v)} y={rowBase[1] + 28} text-anchor="middle" class="kt-tick">{'$' + v / 1000 + 'K'}</text>)}
+				<text x={DL + (D.bands.length - 0.5) * bw} y={rowBase[1] + 28} text-anchor="middle" class="kt-tick">$350K+</text>
+				<line x1={xEdge(D.last.rso.ppu!)} x2={xEdge(D.last.rso.ppu!)} y1="24" y2={rowBase[0]} class="kt-median" />
+				<line x1={xEdge(D.now.rso.ppu!)} x2={xEdge(D.now.rso.ppu!)} y1={rowBase[0] + 36} y2={rowBase[1]} class="kt-median" />
+				<text x={xEdge(D.last.rso.ppu!) + 8} y="42" class="kt-medlabel">Median {usd(D.last.rso.ppu!)}</text>
+				<text x={xEdge(D.now.rso.ppu!) + 8} y={rowBase[0] + 54} class="kt-medlabel">Median {usd(D.now.rso.ppu!)}</text>
+				{[...dots25, ...dots26].map((d) => (
+					d.ab
+						? <path d={`M${d.x} ${d.y - dotR - 2} L${d.x + dotR + 2} ${d.y} L${d.x} ${d.y + dotR + 2} L${d.x - dotR - 2} ${d.y} Z`} class="kt-mark kt-mark--ab" />
+						: <circle cx={d.x} cy={d.y} r={dotR} class="kt-mark kt-mark--rso" />
+				))}
+				<text x={DW / 2} y={DH - 4} text-anchor="middle" class="kt-axislabel">Sale price per unit</text>
+			</svg>
+			<details class="kt-details">
+				<summary>View the sale counts by price band</summary>
+				<div class="kt-wrap">
+					<table class="kt-table">
+						<thead>
+							<tr><th scope="col">Price per unit</th><th scope="col">Rent-controlled 2025</th><th scope="col">AB 1482 2025</th><th scope="col">Rent-controlled 2026</th><th scope="col">AB 1482 2026</th></tr>
+						</thead>
+						<tbody>
+							{D.bands.map((bd) => <tr><th scope="row">{bd.to ? `${usd(bd.from)} to ${usd(bd.to)}` : `${usd(bd.from)} and up`}</th><td>{bd.rso25}</td><td>{bd.ab25}</td><td>{bd.rso26}</td><td>{bd.ab26}</td></tr>)}
+						</tbody>
+					</table>
+				</div>
+			</details>
+			<p class="kt-source">Koreatown apartment buildings of 5 to 99 units, January 1 to November 30. Each band is $25,000 wide. Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
+		</figure>
+	)
+}
+
+{
+	kind === 'groups' && (
+		<figure class="kt-fig">
+			<figcaption>Rent control vs. AB 1482 in Koreatown, January 1 to November 30</figcaption>
+			<div class="kt-cards">
+				<section class="kt-card kt-card--rso">
+					<h4>Rent control (RSO)</h4>
+					<p class="kt-card__sub">Built before 1978</p>
+					{[
+						{ label: 'Sales', n: n0(D.now.rso.sales), w: n0(D.last.rso.sales), d: delta(D.last.rso.sales, D.now.rso.sales) },
+						{ label: 'Dollar volume', n: mm(D.now.rso.volume), w: mm(D.last.rso.volume), d: delta(D.last.rso.volume, D.now.rso.volume) },
+						{ label: 'Median price per unit', n: usd(D.now.rso.ppu!), w: usd(D.last.rso.ppu!), d: delta(D.last.rso.ppu!, D.now.rso.ppu!) },
+						{ label: 'Median cap rate', n: capf(D.now.rso.cap!), w: capf(D.last.rso.cap!), d: `${arrow(D.last.rso.cap!, D.now.rso.cap!)} ${capDelta(D.last.rso.cap!, D.now.rso.cap!)}` },
+					].map((m) => (
+						<div class="kt-metric">
+							<span class="kt-metric__label">{m.label}</span>
+							<span class="kt-metric__value">{m.n}<span class="kt-metric__delta">{m.d}</span></span>
+							<span class="kt-metric__was"><b>2025</b> {m.w}</span>
+						</div>
+					))}
+				</section>
+				<section class="kt-card kt-card--ab">
+					<h4>AB 1482</h4>
+					<p class="kt-card__sub">Built 1978 or later</p>
+					<div class="kt-metric">
+						<span class="kt-metric__label">Sales</span>
+						<span class="kt-metric__value">{n0(D.now.ab.sales)}</span>
+						<span class="kt-metric__was"><b>2025</b> {n0(D.last.ab.sales)}</span>
+					</div>
+					<p class="kt-card__thin">Too few sales to report a fair median price or cap rate. We show the count only rather than let one or two buildings stand in for the group.</p>
+				</section>
+			</div>
+			<p class="kt-source">Each box shows 2026, with 2025 underneath. Year built alone cannot separate buildings from October 1, 1978, so 1978 buildings count under AB 1482. Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
+		</figure>
+	)
+}
+
+{
+	kind === 'q3' && (
+		<div class="kt-wrap">
+			<table class="kt-table">
+				<caption>Koreatown apartment sales of 5 to 99 units, July 1 to September 30</caption>
+				<thead>
+					<tr><th scope="col" /><th scope="col">Q3 2025</th><th scope="col">Q3 2026</th><th scope="col">Change</th></tr>
+				</thead>
+				<tbody>
+					{q3Rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.v25}</td><td>{r.v26}</td><td>{r.d}</td></tr>)}
+					<tr><th scope="row">Rent-controlled sales</th><td>{n0(D.q3Last.rso.sales)}</td><td>{n0(D.q3Now.rso.sales)}</td><td>{delta(D.q3Last.rso.sales, D.q3Now.rso.sales)}</td></tr>
+					<tr><th scope="row">AB 1482 sales</th><td>{n0(D.q3Last.ab.sales)}</td><td>{n0(D.q3Now.ab.sales)}</td><td>{D.q3Now.ab.sales === 0 ? '▼ none' : delta(D.q3Last.ab.sales, D.q3Now.ab.sales)}</td></tr>
+				</tbody>
+			</table>
+			<p class="kt-source">Source: CoStar sales data, Koreatown submarket, City of Los Angeles; analysis by Highlight Multifamily Group. Small samples: {q3a.sales} sales in Q3 2025 and {q3b.sales} in Q3 2026.</p>
+		</div>
+	)
+}
+
+{
+	kind === 'quarters' && (
+		<figure class="kt-fig">
+			<figcaption>Koreatown sales by quarter, 2026 vs 2025</figcaption>
+			<ul class="kt-legend" role="list">
+				<li><span class="kt-key kt-key--25" aria-hidden="true" />2025</li>
+				<li><span class="kt-key kt-key--26" aria-hidden="true" />2026</li>
+				<li class="kt-legend__note">Q4 is October and November only, and still filling in</li>
+			</ul>
+			<svg viewBox={`0 0 ${QW} ${QH}`} role="img" aria-label={`Column chart of Koreatown sales per quarter. 2025: ${D.quarters.map((q) => q.sales25).join(', ')}. 2026: ${D.quarters.map((q) => q.sales26).join(', ')}.`}>
+				{[0, 5, 10, 15, 20].map((v) => (
+					<>
+						<line x1={QL} x2={QW - 10} y1={qy(v)} y2={qy(v)} class="kt-grid" />
+						<text x={QL - 10} y={qy(v) + 6} text-anchor="end" class="kt-tick">{v}</text>
+					</>
+				))}
+				{D.quarters.map((q, i) => {
+					const gx = QL + i * qGroup + qGroup / 2;
+					const partial = i === D.quarters.length - 1;
+					return (
+						<>
+							<rect x={gx - 54} y={qy(q.sales25)} width="50" height={qy(0) - qy(q.sales25)} rx="4" class={`kt-col kt-col--25${partial ? ' kt-col--part' : ''}`} />
+							<rect x={gx + 4} y={qy(q.sales26)} width="50" height={qy(0) - qy(q.sales26)} rx="4" class={`kt-col kt-col--26${partial ? ' kt-col--part' : ''}`} />
+							<text x={gx - 29} y={qy(q.sales25) - 8} text-anchor="middle" class="kt-colval">{q.sales25}</text>
+							<text x={gx + 29} y={qy(q.sales26) - 8} text-anchor="middle" class="kt-colval">{q.sales26}</text>
+							<text x={gx} y={QH - 22} text-anchor="middle" class="kt-qname">{q.name.split(' ')[0]}</text>
+							{partial && <text x={gx} y={QH - 4} text-anchor="middle" class="kt-tick">Oct–Nov only</text>}
+						</>
+					);
+				})}
+			</svg>
+			<details class="kt-details">
+				<summary>View the quarterly numbers</summary>
+				<div class="kt-wrap">
+					<table class="kt-table">
+						<thead>
+							<tr><th scope="col">Quarter</th><th scope="col">Sales 2025</th><th scope="col">Sales 2026</th><th scope="col">Volume 2025</th><th scope="col">Volume 2026</th></tr>
+						</thead>
+						<tbody>
+							{D.quarters.map((q) => <tr><th scope="row">{q.name}</th><td>{q.sales25}</td><td>{q.sales26}</td><td>{mm(q.volume25)}</td><td>{mm(q.volume26)}</td></tr>)}
+						</tbody>
+					</table>
+				</div>
+			</details>
+			<p class="kt-source">Koreatown apartment buildings of 5 to 99 units. Source: CoStar; analysis by Highlight Multifamily Group. Provisional through November 30, 2026.</p>
+		</figure>
+	)
+}
+
+<style>
+	.kt-wrap { margin: 1.6rem 0; overflow-x: auto; }
+	.kt-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.92rem; }
+	.kt-table caption { text-align: left; font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy-dark); margin-bottom: 0.85rem; }
+	.kt-table thead th { text-align: right; background: var(--navy-dark); color: #fff; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; padding: 0.75rem 1rem; }
+	.kt-table thead th:first-child, .kt-table tbody th { text-align: left; }
+	.kt-table tbody th, .kt-table tbody td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); font-weight: 400; font-variant-numeric: tabular-nums; }
+	.kt-table tbody td { text-align: right; white-space: nowrap; }
+	.kt-table tbody th { font-weight: 500; }
+	.kt-table tbody tr:last-child th, .kt-table tbody tr:last-child td { border-bottom: none; }
+	.kt-source { font-size: 0.78rem; line-height: 1.5; color: var(--ink-light); margin: 0.75rem 0 0; }
+	.kt-fig { margin: 2rem 0; }
+	.kt-fig figcaption { font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy-dark); margin-bottom: 0.7rem; }
+	.kt-fig svg { width: 100%; height: auto; display: block; max-width: 760px; }
+
+	.kt-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; list-style: none; padding: 0; margin: 0 0 0.9rem; font-size: 0.9rem; font-weight: 600; color: var(--navy-dark); }
+	.kt-legend__note { font-weight: 400; color: var(--ink-soft); }
+	.kt-key { display: inline-block; width: 1.5rem; height: 0.7rem; border-radius: 2px; vertical-align: middle; margin-right: 0.45rem; }
+	.kt-key--25 { background: #b8892b; }
+	.kt-key--26 { background: #2f6db0; }
+	.kt-dot { display: inline-block; width: 0.8rem; height: 0.8rem; vertical-align: middle; margin-right: 0.45rem; }
+	.kt-dot--rso { border-radius: 50%; background: #2f6db0; }
+	.kt-dot--ab { background: #b8892b; transform: rotate(45deg) scale(0.9); }
+	.kt-line { display: inline-block; width: 0.18rem; height: 1rem; background: var(--navy-dark); vertical-align: middle; margin-right: 0.55rem; }
+
+	/* Paired bars */
+	.kt-bars { display: grid; gap: 1.3rem; max-width: 760px; }
+	.kt-bar__label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.78rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-light); margin-bottom: 0.35rem; }
+	.kt-bar__delta { font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--navy-dark); }
+	.kt-bar__row { display: flex; align-items: center; gap: 0.7rem; min-height: 1.75rem; margin-bottom: 0.25rem; }
+	.kt-bar__fill { height: 1.5rem; border-radius: 4px; flex: 0 0 auto; max-width: 62%; }
+	.kt-bar__fill--25 { background: #b8892b; }
+	.kt-bar__fill--26 { background: #2f6db0; }
+	.kt-bar__txt { font-size: 0.95rem; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
+	.kt-bar__txt b { color: #8a6516; margin-right: 0.3rem; }
+	.kt-bar__txt b.b26 { color: #2f6db0; }
+
+	/* Dot plot and columns */
+	.kt-axis { stroke: #c9d2de; stroke-width: 2; }
+	.kt-grid { stroke: #e3e8f0; stroke-width: 1.5; }
+	.kt-tick { font-size: 15px; fill: #5b6b7d; font-family: var(--font-sans); }
+	.kt-axislabel { font-size: 15px; fill: #5b6b7d; font-family: var(--font-sans); }
+	.kt-row { font-size: 24px; font-weight: 800; font-family: var(--font-sans); }
+	.kt-row--25 { fill: #8a6516; }
+	.kt-row--26 { fill: #2f6db0; }
+	.kt-median { stroke: var(--navy-dark); stroke-width: 3; }
+	.kt-medlabel { font-size: 16px; font-weight: 800; fill: var(--navy-dark); font-family: var(--font-sans); }
+	.kt-mark { stroke: #fff; stroke-width: 2; }
+	.kt-mark--rso { fill: #2f6db0; }
+	.kt-mark--ab { fill: #b8892b; }
+	.kt-col--25 { fill: #b8892b; }
+	.kt-col--26 { fill: #2f6db0; }
+	.kt-col--part { fill-opacity: 0.55; }
+	.kt-colval { font-size: 18px; font-weight: 800; fill: var(--ink); font-family: var(--font-sans); }
+	.kt-qname { font-size: 18px; font-weight: 800; fill: var(--navy-dark); font-family: var(--font-sans); }
+
+	.kt-details { margin-top: 1rem; font-size: 0.92rem; }
+	.kt-details summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+
+	/* Rent control vs AB 1482 cards */
+	.kt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; max-width: 760px; }
+	.kt-card { border: 2px solid var(--navy); border-radius: 14px; overflow: hidden; background: #fff; }
+	.kt-card h4 { margin: 0; padding: 0.8rem 1rem; text-align: center; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.9rem; color: #fff; background: var(--navy); }
+	.kt-card--ab { align-self: start; }
+	.kt-card--ab h4 { background: var(--gold-dark); }
+	.kt-card__sub { margin: 0; padding: 0.6rem 1rem; text-align: center; font-size: 0.82rem; line-height: 1.35; background: var(--paper-alt); color: var(--ink); }
+	.kt-card__thin { margin: 0; padding: 0.8rem 1rem 1rem; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); border-top: 1px solid var(--border); }
+	.kt-metric { display: grid; gap: 0.15rem; padding: 0.8rem 1rem 0.7rem; border-top: 1px solid var(--border); }
+	.kt-metric__label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-light); }
+	.kt-metric__value { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; line-height: 1.15; color: #2f6db0; font-variant-numeric: tabular-nums; }
+	.kt-metric__delta { margin-left: 0.6rem; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--ink); }
+	.kt-metric__was { font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+	.kt-metric__was b { color: #8a6516; margin-right: 0.3rem; }
+</style>
