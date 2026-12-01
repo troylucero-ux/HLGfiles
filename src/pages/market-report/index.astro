@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { MARKET_REPORT_OCT_2026 as R } from '../../data/marketReportOct2026';
-import { TREASURY, COSTAR_OCT_2026 as C } from '../../data/marketReportOct2026Context';
+import { MARKET_REPORT_NOV_2026 as R } from '../../data/marketReportNov2026';
+import { TREASURY, COSTAR_LATEST as C } from '../../data/marketReportNov2026Context';
 import { site } from '../../data/site';
 
-// The newest report. When next month's data is generated (node scripts/market-update.mjs), point this import
-// at the new data file and update `period`, `articleHref` and the dates below.
-const period = 'October 2026';
-const articleHref = '/insights/la-apartment-market-report-october-2026/';
-const updated = 'October 30, 2026';
+// The newest report. When next month's data is generated (node scripts/market-update.mjs), point these imports
+// at the new data files and update the links and dates below. `dataThrough` is the last day of sales in the data; `updated` is the
+// day the page was last refreshed (also sent to Google as dateModified).
+const articleHref = '/insights/la-apartment-market-update-2026-vs-2025-ytd/';
+const q3Href = '/insights/la-apartment-market-update-q3-2026/';
+const octHref = '/insights/la-apartment-market-report-october-2026/';
+const dataThrough = 'November 30, 2026';
+const updated = 'December 1, 2026';
+const updatedIso = '2026-12-01';
 
 const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
 const fmt = (iso: string) => new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
@@ -99,6 +103,14 @@ const faqs = [
 	{ q: 'How often is this updated?', a: 'We refresh it each month with the newest sales data and publish a full written report.' },
 	{ q: 'Is this a valuation of my building?', a: 'No. These are market-wide medians. Your building’s value depends on its own rents, expenses, condition, and location. A free Broker Opinion of Value applies this kind of data to your building.' },
 ];
+const pageSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'WebPage',
+	name: 'Los Angeles Apartment Market Report',
+	url: `${site.url}/market-report/`,
+	description: `Los Angeles apartment sales from January 2 through ${dataThrough}: median price per unit, cap rates, sale prices versus asking, and the 10-year Treasury.`,
+	dateModified: updatedIso,
+};
 const faqSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'FAQPage',
@@ -108,26 +120,31 @@ const faqSchema = {
 
 <BaseLayout
 	title="LA Apartment Market Report: Prices and Cap Rates"
-	description="Los Angeles apartment market report, updated monthly: median price per unit, cap rates, sale prices versus asking, and the 10-year Treasury."
+	description="Los Angeles apartment market report, updated monthly with sales through November 30, 2026: price per unit, cap rates, sale prices versus asking, and the 10-year Treasury."
 >
 	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
+	<script type="application/ld+json" set:html={JSON.stringify(pageSchema)} slot="head" />
 
 	<section class="mr-hero">
 		<div class="container">
 			<span class="eyebrow">Market Report</span>
 			<h1>Los Angeles Apartment Market Report</h1>
 			<p>
-				Prices, cap rates, and how buyers are bidding, from {R.firstSale.slice(0, 4)} sales through {updated}. Free to read, updated every month.
+				Prices, cap rates, and how buyers are bidding, from {R.firstSale.slice(0, 4)} sales through {dataThrough}. Free to read, updated every month.
 			</p>
 			<ul class="mr-hero__chips" role="list">
-				<li><span class="mr-dot" aria-hidden="true"></span>Updated {updated}</li>
+				<li><span class="mr-dot" aria-hidden="true"></span><span>Updated <time datetime={updatedIso}>{updated}</time></span></li>
+					<li>Sales through {dataThrough}</li>
 				<li>{all.sales.toLocaleString('en-US')} sales analyzed</li>
 				<li>${(all.volumeMillions / 1000).toFixed(2)} billion in sales volume</li>
 			</ul>
 			<div class="mr-hero__cta">
 				<a href="/broker-opinion-of-value/" class="btn btn-gold-fill" data-cta="market-report-hero-bov">Get a Free Opinion of Value</a>
-				<a href={articleHref} class="btn btn-outline-light" data-cta="market-report-hero-article">Read the Full {period} Report</a>
+				<a href={articleHref} class="btn btn-outline-light" data-cta="market-report-hero-article">Read the Nov. 30 Market Update</a>
 			</div>
+				<p class="mr-hero__more">
+					Also see our <a href={q3Href} data-cta="market-report-hero-q3">Q3 2026 market update</a> and the <a href={octHref} data-cta="market-report-hero-oct">October 2026 report</a>.
+				</p>
 		</div>
 	</section>
 
@@ -393,7 +410,7 @@ const faqSchema = {
 				<li class="mr-anim">
 					<span class="ctx__n">{TREASURY.close}%</span>
 					<span class="ctx__l">10-year Treasury, {TREASURY.asOf.slice(5).replace('-', '/')}</span>
-					<span class="ctx__s">Down from {TREASURY.septemberClose}% a month earlier; the 2026 low was {TREASURY.februaryLow}% in February.</span>
+					<span class="ctx__s">{Math.abs(TREASURY.close - TREASURY.priorClose) < 0.05 ? 'Little changed' : TREASURY.close < TREASURY.priorClose ? 'Down' : 'Up'} from {TREASURY.priorClose}% a month earlier, after trading between {TREASURY.novemberLow}% and {TREASURY.novemberHigh}% in November; the 2026 low was {TREASURY.februaryLow}% in February.</span>
 				</li>
 				<li class="mr-anim">
 					<span class="ctx__n">{C.vacancy}%</span>
@@ -411,7 +428,7 @@ const faqSchema = {
 					Lenders generally price apartment loans as a spread over Treasury yields, so the 10-year influences what buyers can afford to pay. Vacancy and rent figures are from
 					CoStar's Los Angeles multifamily report of {C.reportDate} (paraphrased), and the Treasury figures come from the U.S. Department of the Treasury.
 				</p>
-				<p><a href={articleHref}>Read our full {period} report for the analysis behind these numbers &rarr;</a></p>
+				<p><a href={articleHref}>Read our market update through {dataThrough} for the analysis behind these numbers &rarr;</a></p>
 			</div>
 		</div>
 	</section>
@@ -519,6 +536,18 @@ const faqSchema = {
 		border-radius: 50%;
 		background: #6fd08c;
 		box-shadow: 0 0 0 3px rgb(111 208 140 / 0.25);
+	}
+
+	.mr-hero__more {
+		margin: 1.1rem 0 0;
+		font-size: 0.92rem;
+		color: #d7e0ea;
+	}
+
+	.mr-hero__more a {
+		color: var(--gold-light);
+		text-decoration: underline;
+		text-underline-offset: 3px;
 	}
 
 	.mr-hero__cta {
