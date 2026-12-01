@@ -41,6 +41,13 @@ const ktA = KT.last, ktB = KT.now;
 const ktm = (x: number) => '$' + (x / 1e6).toFixed(1) + 'M'; // one decimal, so the text matches the charts
 const ktH1 = { last: KT.quarters[0].sales25 + KT.quarters[1].sales25, now: KT.quarters[0].sales26 + KT.quarters[1].sales26 };
 const ktAllVol = { last: ktA.all.volume + KT.large.last.volume, now: ktB.all.volume + KT.large.now.volume };
+// The Hollywood market report reads src/data/submarketReportHollywood.ts, built the same way.
+import { HOLLYWOOD_REPORT as HW } from './submarketReportHollywood';
+const hwA = HW.last, hwB = HW.now;
+const hwm = (x: number) => '$' + (x / 1e6).toFixed(1) + 'M';
+const hwH1 = { last: HW.quarters[0].sales25 + HW.quarters[1].sales25, now: HW.quarters[0].sales26 + HW.quarters[1].sales26 };
+const hwAllVol = { last: hwA.all.volume + HW.large.last.volume, now: hwB.all.volume + HW.large.now.volume };
+const hwCapPts = (x: number, y: number) => Math.abs((y - x) * 100).toFixed(2);
 const muDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 export type Post = {
@@ -54,14 +61,112 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 	toc?: boolean;
 	// Named byline under the title, also sent to Google as the article author.
 	author?: 'troy-lucero';
+	// Set on submarket market reports so the article shows that area's charts (see src/components/SubmarketReportCharts.astro).
+	reportArea?: 'koreatown' | 'hollywood';
 	image?: { src: string; alt: string; width: number; height: number }; // optional graphic shown under the date and used for social sharing
 	sections: { heading: string; paragraphs: string[] }[];
 };
 
 const allPosts: Post[] = [
 	{
+		slug: 'hollywood-apartment-market-2026-vs-2025',
+		author: 'troy-lucero',
+		reportArea: 'hollywood',
+		title: 'Hollywood Apartment Market: 2026 vs 2025 Through November 30',
+		seoTitle: 'Hollywood Apartment Market 2026 vs 2025, Through Nov. 30',
+		description: `Hollywood apartment sales, January 1 to November 30, 2026 vs 2025: ${hwB.all.sales} sales, rent-controlled price per unit ${yf.usd(hwB.rso.ppu!)}, cap rates, split by rent control and AB 1482.`,
+		date: '2026-12-01',
+		toc: true,
+		image: {
+			src: '/images/insights/hollywood-apartment-market-2026-vs-2025.webp',
+			alt: `Graphic: Hollywood sales slipped and rent-controlled prices rose. Hollywood apartment buildings of 5 to 99 units: ${hwB.all.sales} sales against ${hwA.all.sales}, a rent-controlled median of ${yf.usd(hwB.rso.ppu!)} per unit against ${yf.usd(hwA.rso.ppu!)}, and a median cap rate of ${yf.capf(hwB.all.cap!)} against ${yf.capf(hwA.all.cap!)}. Provisional, January 1 to November 30, 2026.`,
+			width: 1200,
+			height: 900,
+		},
+		sections: [
+			{
+				heading: 'Key Takeaways',
+				paragraphs: [
+					`As of November 30, 2026: from January 1 through that date, ${hwB.all.sales} apartment buildings of 5 to 99 units sold in Hollywood, against ${hwA.all.sales} in the same months of 2025 (${yf.pct(hwA.all.sales, hwB.all.sales)}). The median price per unit for all buildings was ${yf.usd(hwB.all.ppu!)}, about flat from ${yf.usd(hwA.all.ppu!)}.`,
+					`Rent-controlled buildings, those built before 1978, did better: their median price per unit rose ${yf.pctAbs(hwA.rso.ppu!, hwB.rso.ppu!)}, to ${yf.usd(hwB.rso.ppu!)} from ${yf.usd(hwA.rso.ppu!)}. ${hwB.rso.sales} of this year’s ${hwB.all.sales} sales were rent-controlled buildings, which fall under the City of Los Angeles rent control ordinance.`,
+					`Cap rates rose. The median cap rate was ${yf.capf(hwB.all.cap!)}, up ${hwCapPts(hwA.all.cap!, hwB.all.cap!)} points from ${yf.capf(hwA.all.cap!)}, and ${yf.capf(hwB.rso.cap!)} for rent-controlled buildings against ${yf.capf(hwA.rso.cap!)}. Fewer units changed hands (${yf.n0(hwB.all.units)} against ${yf.n0(hwA.all.units)}), but dollar volume rose ${yf.pctAbs(hwA.all.volume, hwB.all.volume)}, to ${hwm(hwB.all.volume)}, because of a few larger, newer buildings.`,
+					`Third quarter sales were higher than a year earlier (${HW.q3Now.all.sales} against ${HW.q3Last.all.sales}), while October and November have been quieter so far. The newest months are still being reported, so treat this report as provisional.`,
+					'Want to know where your building fits? Request a free [Broker Opinion of Value](/contact/?intent=bov).',
+				],
+			},
+			{
+				heading: 'Hollywood, Year to Date',
+				paragraphs: [
+					`Through the end of November, the Hollywood market for buildings of 5 to 99 units looks like this compared with the same eleven months of 2025. Hollywood here means the CoStar Hollywood submarket inside the City of Los Angeles, the same area as our [Hollywood page](/submarkets/hollywood/). We leave out the largest buildings, which we explain further down.`,
+				],
+			},
+			{
+				heading: 'Where Hollywood Buildings Sold',
+				paragraphs: [
+					`Medians hide the spread, so here is every sale. Rent-controlled buildings sold from ${yf.usd(hwA.rso.ppuMin!)} to ${yf.usd(hwA.rso.ppuMax!)} per unit in 2025 and from ${yf.usd(hwB.rso.ppuMin!)} to ${yf.usd(hwB.rso.ppuMax!)} in 2026. Their median rose from ${yf.usd(hwA.rso.ppu!)} to ${yf.usd(hwB.rso.ppu!)}.`,
+					`For comparison, the median for rent-controlled buildings across the whole City of Los Angeles was ${yf.usd(HW.cityRsoMedianPpu.now)} this year, so Hollywood rent-controlled buildings sold for more per unit than the citywide median. Newer buildings sold at much higher prices per unit, which is why they sit at the right edge of the chart.`,
+				],
+			},
+			{
+				heading: 'Rent Control vs. AB 1482 in Hollywood',
+				paragraphs: [
+					'Which rent rules cover a building changes what it can earn, so we split sales by those rules. In the City of Los Angeles, buildings first built on or before October 1, 1978 are generally covered by the Rent Stabilization Ordinance (RSO). The Los Angeles Housing Department publishes a 3% yearly increase limit for July 1, 2026 through June 30, 2027. Newer buildings fall under the statewide AB 1482 cap, which is 8.7% in the Los Angeles area for increases effective on or after August 1, 2026. Our guides to the [2026 RSO rent increase](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) explain both.',
+					`Most Hollywood sales are rent-controlled buildings: ${hwA.rso.sales} in 2025 and ${hwB.rso.sales} in 2026, against ${hwA.ab.sales} and ${hwB.ab.sales} built in 1978 or later. Rent-controlled dollar volume was ${hwm(hwB.rso.volume)} against ${hwm(hwA.rso.volume)}, and the median price per unit rose to ${yf.usd(hwB.rso.ppu!)} from ${yf.usd(hwA.rso.ppu!)}. The median cap rate was ${yf.capf(hwB.rso.cap!)} against ${yf.capf(hwA.rso.cap!)}.`,
+					`Buildings built in 1978 or later are a small and mixed group, so we show sales, units and dollar volume but not a median price. They had ${hwB.ab.sales} sales for ${hwm(hwB.ab.volume)} this year, against ${hwA.ab.sales} sales for ${hwm(hwA.ab.volume)}. ${hwB.ab.sales === HW.abNewBuild.now ? 'All' : yf.numWord(HW.abNewBuild.now)} of this year’s ${hwB.ab.sales} were built in 2012 or later, so they are under 15 years old, and AB 1482 does not apply to buildings that new. Our sales data records only the year a building was built, so buildings built in 1978 or later count in this group either way.`,
+				],
+			},
+			{
+				heading: 'Q3 2026 vs. Q3 2025',
+				paragraphs: [
+					`July through September was busier than the same months of 2025: ${HW.q3Now.all.sales} sales against ${HW.q3Last.all.sales}. Dollar volume was ${hwm(HW.q3Now.all.volume)} against ${hwm(HW.q3Last.all.volume)}, but the average building was much smaller, ${HW.q3Now.all.avgUnits!.toFixed(1)} units against ${HW.q3Last.all.avgUnits!.toFixed(1)}. The median price per unit was ${yf.usd(HW.q3Now.all.ppu!)} against ${yf.usd(HW.q3Last.all.ppu!)}.`,
+					`These are small samples. With ${HW.q3Last.all.sales} sales in Q3 2025, one deal can move a median, and ${HW.q3Now.ab.sales} of this year’s ${HW.q3Now.all.sales} were newer buildings of about five units that sold for ${yf.usd(HW.q3Now.ab.ppuMin!)} to ${yf.usd(HW.q3Now.ab.ppuMax!)} per unit, which lifts the all-buildings median. For rent-controlled buildings alone, the median was ${yf.usd(HW.q3Now.rso.ppu!)} against ${yf.usd(HW.q3Last.rso.ppu!)}. Only ${HW.q3Last.all.capN} Q3 2025 sales reported a cap rate, so read that change with care.`,
+				],
+			},
+			{
+				heading: 'Hollywood Sales by Quarter',
+				paragraphs: [
+					`Hollywood tracked last year through the first half, with ${hwH1.now} sales from January through June against ${hwH1.last}. The third quarter was stronger, ${HW.quarters[2].sales26} sales against ${HW.quarters[2].sales25}, while October and November added ${HW.quarters[3].sales26} against ${HW.quarters[3].sales25} for the same two months of 2025. Late-reported sales may still change the fall.`,
+				],
+			},
+			{
+				heading: 'What About Buildings of 100 or More Units?',
+				paragraphs: [
+					`We report buildings of 100 or more units separately from the numbers above, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. We are glad to value buildings of any size. For context, Hollywood had ${HW.large.now.sales} sales of buildings with 100 or more units this year through November, totaling ${hwm(HW.large.now.volume)}, compared with ${HW.large.last.sales} sales totaling ${hwm(HW.large.last.volume)} a year earlier. Including them, total Hollywood apartment dollar volume was down about ${yf.pctAbs(hwAllVol.last, hwAllVol.now)}, from ${hwm(hwAllVol.last)} to ${hwm(hwAllVol.now)}.`,
+				],
+			},
+			{
+				heading: 'Why These Numbers Are Provisional',
+				paragraphs: [
+					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We will refresh this report after the full November data is in. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/), and for a neighboring market, our [Koreatown report](/insights/koreatown-apartment-market-2026-vs-2025/).',
+				],
+			},
+			{
+				heading: 'What This Means If You Own a Hollywood Building',
+				paragraphs: [
+					`For older, rent-controlled Hollywood buildings, price per unit and cap rate both moved up this year, so a price based on last year’s cap rate may need to be checked against this year’s. Newer buildings trade at a different level altogether, so comparing your building with the right group matters. With about ${hwB.all.sales} sales a year in 5 to 99 units, a few deals can move any number here, so a building-specific opinion is worth more than a neighborhood median.`,
+					'A free [Broker Opinion of Value](/contact/?intent=bov) shows where your building fits today, and our free [value calculator](/property-value/) gives a quick range. This article is general information, not legal, tax or appraisal advice.',
+				],
+			},
+			{
+				heading: 'About the Data',
+				paragraphs: [
+					`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in the Hollywood submarket, inside the City of Los Angeles, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales CoStar had reported by November 30, 2026.`,
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[LAHD: Rent Stabilization Ordinance overview](https://housing.lacity.gov/residents/rso-overview)',
+					'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+					'CoStar sales data, Hollywood submarket, Los Angeles, through November 30, 2026',
+				],
+			},
+		],
+	},
+	{
 		slug: 'koreatown-apartment-market-2026-vs-2025',
 		author: 'troy-lucero',
+		reportArea: 'koreatown',
 		title: 'Koreatown Apartment Market: 2026 vs 2025 Through November 30',
 		seoTitle: 'Koreatown Apartment Market 2026 vs 2025, Through Nov. 30',
 		description: `Koreatown apartment sales, January 1 to November 30, 2026 vs 2025: price per unit ${yf.usd(ktB.all.ppu!)}, ${ktB.all.sales} sales, smaller buildings, split by rent control and AB 1482.`,
@@ -3083,6 +3188,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // topic so each article links onward to the ones a reader would want next. Slugs that are not live
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
+	'hollywood-apartment-market-2026-vs-2025': ['koreatown-apartment-market-2026-vs-2025', 'la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	'koreatown-apartment-market-2026-vs-2025': ['la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'la-apartment-market-update-2026-vs-2025-ytd': ['la-apartment-market-report-october-2026', 'la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'how-to-choose-a-multifamily-broker-in-los-angeles': ['how-to-sell-an-apartment-building-in-los-angeles-step-by-step', 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles', 'should-i-sell-my-la-apartment-building'],
@@ -3123,6 +3229,44 @@ export const relatedPostSlugs: Record<string, string[]> = {
 export type PostFaq = { q: string; a: string };
 
 export const postFaqs: Record<string, PostFaq[]> = {
+	'hollywood-apartment-market-2026-vs-2025': [
+		{
+			q: 'How much do apartment buildings sell for in Hollywood in 2026?',
+			a: `Through November 30, the median price per unit for Hollywood apartment buildings of 5 to 99 units was ${yf.usd(hwB.all.ppu!)}, against ${yf.usd(hwA.all.ppu!)} in the same months of 2025, according to CoStar. For rent-controlled buildings it was ${yf.usd(hwB.rso.ppu!)}, up ${yf.pctAbs(hwA.rso.ppu!, hwB.rso.ppu!)}. ${hwB.all.sales} buildings sold, against ${hwA.all.sales}. The figures are provisional because recent months are still being reported.`,
+		},
+		{
+			q: 'Are Hollywood apartment prices going up or down?',
+			a: `It depends on the building. The median price per unit for all Hollywood buildings of 5 to 99 units was about flat (${yf.pct(hwA.all.ppu!, hwB.all.ppu!)}), but for rent-controlled buildings it rose ${yf.pctAbs(hwA.rso.ppu!, hwB.rso.ppu!)}. Dollar volume rose ${yf.pctAbs(hwA.all.volume, hwB.all.volume)}, to ${hwm(hwB.all.volume)}, helped by a few larger, newer buildings, even though ${hwB.all.sales} sold against ${hwA.all.sales}.`,
+		},
+		{
+			q: 'What is the cap rate for apartment buildings in Hollywood?',
+			a: `The median cap rate for Hollywood buildings of 5 to 99 units was ${yf.capf(hwB.all.cap!)} from January 1 through November 30, 2026, based on ${hwB.all.capN} sales that reported one, against ${yf.capf(hwA.all.cap!)} in the same months of 2025 (${hwA.all.capN} sales). For rent-controlled buildings it was ${yf.capf(hwB.rso.cap!)} against ${yf.capf(hwA.rso.cap!)}. A cap rate is included only when CoStar reports it, and your building can sit above or below the median.`,
+		},
+		{
+			q: 'How many Hollywood apartment buildings are rent-controlled?',
+			a: `Most of the ones that sell. ${hwB.rso.sales} of ${hwB.all.sales} Hollywood sales in 2026 were buildings built before 1978, which are generally covered by the City of Los Angeles Rent Stabilization Ordinance. The other ${hwB.ab.sales} were built in 1978 or later, and ${HW.abNewBuild.now} of those were under 15 years old, so AB 1482 does not apply to them. See our [RSO guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and [AB 1482 guide](/insights/ab-1482-rent-cap-2026/).`,
+		},
+		{
+			q: 'How far below asking price do Hollywood apartment buildings sell?',
+			a: `Among the ${hwB.all.askN} Hollywood sales in 2026 with both an asking and a sale price, the median building sold for ${(hwB.all.ask! * 100).toFixed(1)}% of asking, against ${(hwA.all.ask! * 100).toFixed(1)}% in 2025 (${hwA.all.askN} sales). For rent-controlled buildings it was ${(hwB.rso.ask! * 100).toFixed(1)}%. These are small samples, so use them as a rough guide rather than a rule.`,
+		},
+		{
+			q: 'How did Hollywood apartment sales do in Q3 2026 compared with Q3 2025?',
+			a: `Better. Hollywood had ${HW.q3Now.all.sales} sales of 5 to 99 unit buildings from July through September 2026, against ${HW.q3Last.all.sales} a year earlier, though the average building was much smaller (${HW.q3Now.all.avgUnits!.toFixed(1)} units against ${HW.q3Last.all.avgUnits!.toFixed(1)}). The median price per unit was ${yf.usd(HW.q3Now.all.ppu!)} against ${yf.usd(HW.q3Last.all.ppu!)}. These are small samples, so one deal can move a median.`,
+		},
+		{
+			q: 'Does this Hollywood report include buildings of 100 or more units?',
+			a: `Not in the main numbers, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. Hollywood had ${HW.large.now.sales} sales of 100-plus unit buildings this year through November, totaling ${hwm(HW.large.now.volume)}, against ${HW.large.last.sales} totaling ${hwm(HW.large.last.volume)} a year earlier. We are glad to value buildings of any size: request a free [Broker Opinion of Value](/contact/?intent=bov).`,
+		},
+		{
+			q: 'How much is my Hollywood apartment building worth?',
+			a: `A quick starting point is our free [property value calculator](/property-value/), which gives an instant range from your building’s details and recent sales. For reference, Hollywood buildings of 5 to 99 units sold at a median of ${yf.usd(hwB.all.ppu!)} per unit from January 1 through November 30, 2026, and rent-controlled buildings at ${yf.usd(hwB.rso.ppu!)}. Your building can sit above or below that depending on its rents, condition and unit mix, so for a number tied to your own income and expenses, request a free [Broker Opinion of Value](/contact/?intent=bov).`,
+		},
+		{
+			q: 'How current is this Hollywood data, and when will it be updated?',
+			a: 'The sales run through November 30, 2026, and the report was published December 1, 2026. It is provisional because sales keep being added to CoStar’s records after they close, so we will refresh it as the full November data comes in and show the date of the update.',
+		},
+	],
 	'koreatown-apartment-market-2026-vs-2025': [
 		{
 			q: 'How much do apartment buildings sell for in Koreatown in 2026?',

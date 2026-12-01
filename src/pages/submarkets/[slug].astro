@@ -453,6 +453,13 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 				}
 			</div>
 			{
+				sm.slug === 'hollywood' && (
+					<p class="sales-data__cta">
+						New: our <a href="/insights/hollywood-apartment-market-2026-vs-2025/">Hollywood apartment market report</a>, 2026 vs 2025 and Q3 vs Q3, with rent control and AB 1482 broken out.
+					</p>
+				)
+			}
+			{
 				sm.slug === 'koreatown' && (
 					<p class="sales-data__cta">
 						New: our <a href="/insights/koreatown-apartment-market-2026-vs-2025/">Koreatown apartment market report</a>, 2026 vs 2025 and Q3 vs Q3, with rent control and AB 1482 broken out.

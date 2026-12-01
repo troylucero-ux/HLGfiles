@@ -1,7 +1,7 @@
 // GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), Koreatown submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
-// Rebuild after the next CoStar export; do not edit by hand.
+// abNewBuild counts 1978-or-later sales built in 2012 or later (under 15 years old, exempt from AB 1482). Rebuild after the next CoStar export; do not edit by hand.
 export const KOREATOWN_REPORT = {
 	"asOf": "2026-11-30",
 	"name": "Koreatown",
@@ -180,6 +180,12 @@ export const KOREATOWN_REPORT = {
 			"ppuMin": null,
 			"ppuMax": null
 		}
+	},
+	"abNewBuild": {
+		"last": 0,
+		"now": 0,
+		"q3Last": 0,
+		"q3Now": 0
 	},
 	"quarters": [
 		{
