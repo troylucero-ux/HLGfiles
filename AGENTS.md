@@ -8,6 +8,10 @@ astro dev --background
 
 Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
 
+## Lead forms
+
+Before publishing any change in `worker/`, run `npm run test:forms` and do not push if it fails. The build does not catch a missing import there, and the website still tells the visitor "success" when a lead is lost. The test uses a fake Pipedrive, so after changing form code also confirm with one live submission (ask first: it creates test records).
+
 ## Documentation
 
 Full documentation: https://docs.astro.build
