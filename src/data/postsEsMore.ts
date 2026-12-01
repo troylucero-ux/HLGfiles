@@ -305,6 +305,16 @@ export const postsEsMore: PostEs[] = [
 				],
 			},
 			{
+				heading: 'Los cuatro números, lado a lado',
+				visual: 'cuatroNumeros',
+				paragraphs: [
+					'Estas son las cuatro medidas aplicadas a un mismo edificio, para que vea cómo se conectan. Las cifras son inventadas para que las cuentas sean sencillas. No son datos del mercado. Un edificio de 10 unidades y 8,000 pies cuadrados tiene un precio de $2,400,000 y cobra $240,000 de renta al año, sin otros ingresos. Los gastos de operación, incluida una reserva por desocupación, son el 40% de la renta, o sea $96,000, así que el NOI es de $144,000.',
+					'La tasa de capitalización es $144,000 dividido entre $2,400,000: 6.0%. El GRM es $2,400,000 dividido entre $240,000: 10.0. El precio por unidad es $2,400,000 dividido entre 10: $240,000. El precio por pie cuadrado es $2,400,000 dividido entre 8,000: $300.',
+					'Para estimar cuánto vale su propio edificio, use cada medida al revés, con cifras de ventas parecidas: divida su NOI entre la tasa de capitalización de esas ventas, multiplique su renta anual por el GRM, multiplique su número de unidades por el precio por unidad y multiplique sus pies cuadrados por el precio por pie cuadrado. Nuestras [páginas de vecindarios](/submarkets/) (en inglés) muestran tasas de capitalización, precio por unidad y precio por pie cuadrado recientes, con el número de ventas detrás de cada cifra.',
+					'Con ventas reales, los cuatro cálculos casi nunca coinciden. No los promedie sin más. Averigüe por qué son distintos. Si el GRM da un valor más alto que la tasa de capitalización, puede que sus gastos se lleven una parte más grande de la renta que en los edificios con los que compara. Si el precio por unidad da un valor más alto que el precio por pie cuadrado, puede que sus unidades sean más pequeñas que las de esos edificios. Dé más peso al cálculo con la tasa de capitalización, basado en gastos exactos y en ventas realmente parecidas, y use las otras tres medidas para comprobarlo.',
+				],
+			},
+			{
 				heading: '5. Ingreso actual frente a ingreso proyectado (pro forma)',
 				visual: 'pfTabla',
 				paragraphs: [

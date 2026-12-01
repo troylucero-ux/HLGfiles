@@ -13,6 +13,7 @@ import InsightVisual from '../../components/InsightVisual.astro';
 import { articleVisuals } from '../../data/articleVisuals';
 import LanguageSwitch from '../../components/LanguageSwitch.astro';
 import DealStory from '../../components/DealStory.astro';
+import ValuationCompare from '../../components/ValuationCompare.astro';
 import { dealStories } from '../../data/dealStories';
 import { homeTopicFor } from '../../data/ownerGuides';
 import { posts, relatedPostSlugs, postFaqs } from '../../data/posts';
@@ -148,6 +149,7 @@ const articleSchema = {
 							{s.heading === 'Pre-1978 (RSO) Buildings by Neighborhood' && <SubmarketStatsTable group="rso" />}
 							{s.heading === 'Newer Buildings (1978 and Later)' && <SubmarketStatsTable group="post1978" />}
 							{s.heading === 'Depreciation Recapture' && <DepreciationRecaptureExample />}
+							{s.heading === 'The Four Numbers, Side by Side' && <ValuationCompare />}
 								{s.heading === 'The Headline Numbers' && <MarketUpdateCharts kind="headline" />}
 								{s.heading === 'Quarter by Quarter' && <MarketUpdateCharts kind="quarters" />}
 								{s.heading === 'Bigger Buildings Sell for Less Per Unit' && <MarketUpdateCharts kind="sizes" />}

@@ -1,0 +1,228 @@
+---
+// "One building, four measures" graphic for the How to Value article, English and Spanish. The example is made up for
+// illustration. Every figure below is worked out from these five inputs, so the math cannot get out of step. The article text
+// (posts.ts and postsEsMore.ts) states the same example: change them together.
+interface Props {
+	lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+
+const price = 2400000;
+const units = 10;
+const sqft = 8000;
+const rent = 240000;
+const expenses = rent * 0.4;
+const noi = rent - expenses;
+
+const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+const num = (n: number) => n.toLocaleString('en-US');
+const capRate = `${((noi / price) * 100).toFixed(1)}%`;
+const grm = (price / rent).toFixed(1);
+const perUnit = money(price / units);
+const perSf = money(price / sqft);
+
+const t =
+	lang === 'es'
+		? {
+				title: 'Un edificio, cuatro medidas',
+				facts: [
+					['Precio', money(price)],
+					['Unidades', num(units)],
+					['Pies cuadrados', num(sqft)],
+					['Renta anual', money(rent)],
+					['NOI (renta menos gastos)', money(noi)],
+				],
+				how: 'Para estimar el valor',
+				miss: 'Lo que puede no mostrar',
+				cards: [
+					{ name: 'Tasa de capitalización (cap rate)', value: capRate, math: `${money(noi)} de NOI ÷ ${money(price)}`, how: 'NOI ÷ tasa de capitalización', miss: 'Solo es tan confiable como el NOI, y no dice nada sobre su préstamo.' },
+					{ name: 'Multiplicador de renta bruta (GRM)', value: grm, math: `${money(price)} ÷ ${money(rent)} de renta`, how: 'Renta anual × GRM', miss: 'Los gastos. Dos edificios con el mismo GRM pueden dejar ingresos muy distintos.' },
+					{ name: 'Precio por unidad', value: perUnit, math: `${money(price)} ÷ ${units} unidades`, how: 'Unidades × precio por unidad', miss: 'El tamaño y la mezcla de unidades, las rentas y el estado del edificio.' },
+					{ name: 'Precio por pie cuadrado', value: perSf, math: `${money(price)} ÷ ${num(sqft)} pies cuadrados`, how: 'Pies cuadrados × precio por pie cuadrado', miss: 'Las rentas, el ingreso y el estado del edificio.' },
+				],
+				note: 'Cifras inventadas para el ejemplo. No son datos del mercado ni un avalúo.',
+			}
+		: {
+				title: 'One building, four measures',
+				facts: [
+					['Price', money(price)],
+					['Units', num(units)],
+					['Square feet', num(sqft)],
+					['Yearly rent', money(rent)],
+					['NOI (rent minus expenses)', money(noi)],
+				],
+				how: 'To estimate value',
+				miss: 'What it can miss',
+				cards: [
+					{ name: 'Cap rate', value: capRate, math: `${money(noi)} NOI ÷ ${money(price)}`, how: 'NOI ÷ cap rate', miss: 'It is only as reliable as the NOI, and it says nothing about your loan.' },
+					{ name: 'Gross rent multiplier (GRM)', value: grm, math: `${money(price)} ÷ ${money(rent)} rent`, how: 'Yearly rent × GRM', miss: 'Expenses. Two buildings with the same GRM can keep very different income.' },
+					{ name: 'Price per unit', value: perUnit, math: `${money(price)} ÷ ${units} units`, how: 'Units × price per unit', miss: 'Unit size and mix, rents and condition.' },
+					{ name: 'Price per square foot', value: perSf, math: `${money(price)} ÷ ${num(sqft)} square feet`, how: 'Square feet × price per square foot', miss: 'Rents, income and condition.' },
+				],
+				note: 'Made-up numbers for illustration. They are not market data or an appraisal.',
+			};
+---
+
+<figure class="vc">
+	<figcaption>{t.title}</figcaption>
+	<dl class="vc__facts">
+		{t.facts.map(([label, value]) => (
+			<div>
+				<dt>{label}</dt>
+				<dd>{value}</dd>
+			</div>
+		))}
+	</dl>
+	<ul class="vc__cards" role="list">
+		{t.cards.map((c) => (
+			<li>
+				<div class="vc__top">
+					<strong>{c.name}</strong>
+					<span class="vc__value">{c.value}</span>
+					<span class="vc__math">{c.math}</span>
+				</div>
+				<div class="vc__bottom">
+					<p><em>{t.how}</em><b>{c.how}</b></p>
+					<p><em>{t.miss}</em>{c.miss}</p>
+				</div>
+			</li>
+		))}
+	</ul>
+	<p class="vc__note">{t.note}</p>
+</figure>
+
+<style>
+	.vc {
+		margin: 1.75rem 0 2rem;
+		padding: 1.25rem 1.25rem 1rem;
+		background: #fff;
+		border: 1px solid var(--border);
+		border-top: 3px solid var(--gold);
+		font-size: 1rem;
+		line-height: 1.45;
+	}
+
+	.vc figcaption {
+		margin: 0 0 0.9rem;
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--gold-dark);
+	}
+
+	.vc__facts {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 1px;
+		margin: 0 0 0.9rem;
+		background: var(--border);
+		border: 1px solid var(--border);
+	}
+
+	.vc__facts div {
+		flex: 1 1 7.5rem;
+		padding: 0.55rem 0.65rem;
+		background: var(--navy-tint);
+	}
+
+	.vc__facts dt {
+		font-size: 0.72rem;
+		color: var(--ink-light);
+	}
+
+	.vc__facts dd {
+		margin: 0.1rem 0 0;
+		font-weight: 700;
+		color: var(--navy-dark);
+	}
+
+	.vc__cards {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 0.8rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.vc__cards li {
+		display: flex;
+		flex-direction: column;
+		border: 1px solid var(--border);
+		background: var(--paper);
+	}
+
+	.vc__top {
+		padding: 0.85rem 0.9rem 0.8rem;
+		background: var(--navy-dark);
+		color: #fff;
+		text-align: center;
+	}
+
+	.vc__top strong {
+		display: block;
+		font-size: 0.9rem;
+		color: var(--gold-light);
+	}
+
+	.vc__value {
+		display: block;
+		margin: 0.2rem 0;
+		font-family: var(--font-serif);
+		font-size: 2.2rem;
+		line-height: 1.1;
+	}
+
+	.vc__math {
+		display: block;
+		font-size: 0.82rem;
+		color: #d7e0ea;
+	}
+
+	.vc__bottom {
+		padding: 0.75rem 0.9rem 0.8rem;
+	}
+
+	.vc__bottom p {
+		margin: 0;
+		font-size: 0.9rem;
+	}
+
+	.vc__bottom p + p {
+		margin-top: 0.65rem;
+		padding-top: 0.65rem;
+		border-top: 1px solid var(--border-soft);
+	}
+
+	.vc__bottom em {
+		display: block;
+		font-style: normal;
+		font-size: 0.68rem;
+		font-weight: 700;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: var(--ink-light);
+		margin-bottom: 0.2rem;
+	}
+
+	.vc__bottom b {
+		color: var(--navy-dark);
+	}
+
+	.vc .vc__note {
+		margin: 0.75rem 0 0;
+		font-size: 0.8rem;
+		color: var(--ink-light);
+	}
+
+	@media (max-width: 560px) {
+		.vc {
+			padding: 1rem 0.8rem 0.85rem;
+		}
+
+		.vc__cards {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

@@ -261,6 +261,7 @@ const allPosts: Post[] = [
 		description:
 			'How LA apartment buildings are valued: NOI, cap rate, GRM, price per unit, rent control, and condition, with real 2026 sales figures by neighborhood.',
 		date: '2026-10-16',
+		updated: '2026-11-30',
 		image: {
 			src: '/images/insights/how-to-value-apartment-building.webp',
 			alt: "Graphic: income drives the value of an apartment building. Net operating income, cap rate, and real comparable sales.",
@@ -303,6 +304,15 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'Price per unit and price per square foot are the quickest ways to compare a building with recent sales. They are sanity checks, not valuations, because they ignore income, condition, and rent levels.',
 					`They also vary widely by neighborhood. Among rent-stabilized buildings sold so far in 2026, the median price per unit was ${hoodPpu('koreatown')} in Koreatown, ${hoodPpu('north-hollywood')} in North Hollywood, and ${hoodPpu('santa-monica')} in Santa Monica, and the median price per square foot was ${hoodPsf('koreatown')}, ${hoodPsf('north-hollywood')}, and ${hoodPsf('santa-monica')}. A figure from the wrong neighborhood can be off by hundreds of thousands of dollars.`,
+				],
+			},
+			{
+				heading: 'The Four Numbers, Side by Side',
+				paragraphs: [
+					'Here are all four measures on one building, so you can see how they connect. The numbers are made up to keep the math simple. They are not market figures. A 10-unit building with 8,000 square feet is priced at $2,400,000 and collects $240,000 of rent a year, with no other income. Operating expenses, including a vacancy allowance, are 40% of rent, or $96,000, so the NOI is $144,000.',
+					'The cap rate is $144,000 divided by $2,400,000, or 6.0%. The GRM is $2,400,000 divided by $240,000, or 10.0. The price per unit is $2,400,000 divided by 10, or $240,000. The price per square foot is $2,400,000 divided by 8,000, or $300.',
+					'To estimate what your own building is worth, run each measure the other way, using figures from similar sales: divide your NOI by their cap rate, multiply your yearly rent by their GRM, multiply your number of units by their price per unit, and multiply your square footage by their price per square foot. Our [neighborhood pages](/submarkets/) show recent cap rates, price per unit and price per square foot, with the number of sales behind them.',
+					'With real sales, the four estimates will rarely match. Do not just average them. Find out why they differ. If the GRM gives a higher value than the cap rate, your expenses may take a bigger share of rent than at the buildings you are comparing with. If price per unit gives a higher value than price per square foot, your units may be smaller than theirs. Give the most weight to the cap rate approach, built on accurate expenses and truly similar sales, and use the other three as checks.',
 				],
 			},
 			{
@@ -2771,7 +2781,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How much is an apartment building worth per unit in Los Angeles?',
-			a: `No. Price per unit and price per square foot are quick sanity checks, not valuations, because they ignore income, condition, and rent levels. They also vary widely: among rent-stabilized buildings sold so far in 2026, the median price per unit was ${hoodPpu('koreatown')} in Koreatown, ${hoodPpu('north-hollywood')} in North Hollywood, and ${hoodPpu('santa-monica')} in Santa Monica.`,
+			a: `It depends on the neighborhood, the building’s age, its rents and its condition. In 2026 sales through November, the median price per unit for rent-stabilized buildings (built before 1978) was ${hoodPpu('koreatown')} in Koreatown, ${hoodPpu('north-hollywood')} in North Hollywood, and ${hoodPpu('santa-monica')} in Santa Monica. A median does not tell you what your building is worth. Treat price per unit as a quick check, because it ignores income, condition, and rent levels.`,
 		},
 		{
 			q: 'Does rent control lower the value of my apartment building?',
@@ -2793,7 +2803,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'What are my options besides selling my apartment building?',
-			a: 'Yes. Depending on your situation, you could keep the building and bring in better management, refinance, or sell and defer your capital gains tax with a [1031 exchange](/1031-exchanges/). Owners who want to stop managing property but keep the income often look at [triple-net (NNN) and DST investments](/triple-net-dst/).',
+			a: 'Depending on your situation, you could keep the building and bring in better management, refinance, or sell and defer your capital gains tax with a [1031 exchange](/1031-exchanges/). Owners who want to stop managing property but keep the income often look at [triple-net (NNN) and DST investments](/triple-net-dst/).',
 		},
 		{
 			q: 'How long does it take to sell an apartment building in Los Angeles?',
