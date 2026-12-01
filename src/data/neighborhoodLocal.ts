@@ -333,10 +333,6 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 			'We have closed sales in Pico-Union, including the 24-unit [1136 S Alvarado St](/closed-sales/1136-s-alvarado-st-los-angeles-ca-90006/).',
 		source: 'Sources: LA Housing Department RSO Property Search (housing.lacity.gov); Highlight analysis of CoStar sold multifamily comps, January to November 2026. The cap rate range is the middle half of sales that reported one. Checked October 2026.',
 		faqs: [
-			{
-				q: 'What cap rate do Pico-Union apartment buildings sell for?',
-				a: `Older Pico-Union buildings had a typical cap rate range of ${pct(rso('pico-union').capRate!.low)} to ${pct(rso('pico-union').capRate!.high)} in 2026, based on ${rso('pico-union').capRate!.compCount} sales that reported one${highestCapNote ? ', the highest range of the neighborhoods we cover' : ''}. A higher cap rate means a buyer pays less for each dollar of income.`,
-			},
 		],
 	},
 
@@ -400,7 +396,7 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 			},
 			{
 				title: 'A second subway line is on the way',
-				body: 'The E Line already stops at Palms, Westwood/Rancho Park, and Expo/Sepulveda. Metro projects the D Line subway extension’s Westwood/UCLA and Westwood/VA Hospital stations for fall 2027, which is an estimate and not a set date. If your building is a short walk from a station, put the minutes in the offering.',
+				body: 'The E Line already stops at Palms, Westwood/Rancho Park, and Expo/Sepulveda. Metro staff said in November 2026 that they expect the D Line subway extension’s Westwood/UCLA and Westwood/VA Hospital stations around December 2027, which is an estimate and not a set date. If your building is a short walk from a station, put the minutes in the offering.',
 			},
 			{
 				title: 'Check your zoning near the stations',
@@ -413,11 +409,11 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 		faqs: [
 			{
 				q: 'Which Metro lines serve West LA?',
-				a: 'The E Line (Expo) stops at Palms, Westwood/Rancho Park, and Expo/Sepulveda in the area. Metro projects the D Line (Purple) subway extension’s Westwood/UCLA and Westwood/VA Hospital stations for fall 2027, which is an estimate and not a set opening date.',
+				a: 'The E Line (Expo) stops at Palms, Westwood/Rancho Park, and Expo/Sepulveda in the area. Metro staff said in November 2026 that they expect the D Line (Purple) subway extension’s Westwood/UCLA and Westwood/VA Hospital stations around December 2027, which is an estimate and not a set opening date.',
 			},
 			{
 				q: 'How much do apartment buildings cost per unit in Westwood, Palms, and Mar Vista?',
-				a: `In our 2026 data, older buildings sold for a median of ${westList}. Newer buildings sell for more per unit, and a median from only a few sales can move a lot with one deal, so use our [free calculator](/property-value/) or request a [Broker Opinion of Value](/contact/?intent=bov) for a number built on your own building.`,
+				a: `In our 2026 data, older buildings sold for a median of ${westList}. Here “West Los Angeles” means that one neighborhood; for the whole area this page covers, the median was ${money(rso('west-la').pricePerUnit!.median)} across ${rso('west-la').pricePerUnit!.compCount} sales. Newer buildings sell for more per unit, and a median from only a few sales can move a lot with one deal, so use our [free calculator](/property-value/) or request a [Broker Opinion of Value](/contact/?intent=bov) for a number built on your own building.`,
 			},
 		],
 	},
@@ -633,8 +629,8 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 		],
 		cards: [
 			{
-				title: 'The subway is being built, but Metro has no opening date',
-				body: 'Metro’s D Line Extension Section 1 opened in May 2026. Section 3 is in construction in Westwood, including work at the UCLA and VA Hospital stations, and Metro’s project page gives no opening date for Sections 2 and 3. Describe the stations as under construction, not as open.',
+				title: 'The subway is being built, with late 2027 the current estimate',
+				body: 'Metro’s D Line Extension Section 1 opened in May 2026. Section 3 is in construction in Westwood, including work at the UCLA and VA Hospital stations, and Metro staff said in November 2026 that they expect it around December 2027. That is an estimate, not a set date. Describe the stations as under construction, not as open.',
 			},
 			{
 				title: 'Check the specific plans on your parcel',
@@ -650,7 +646,7 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 		faqs: [
 			{
 				q: 'Which Metro stations serve Westwood?',
-				a: 'The E Line’s Westwood/Rancho Park station is south of Wilshire in Rancho Park, not in Westwood Village. The D Line Extension is building Westwood/UCLA and Westwood/VA Hospital stations, and Metro lists no opening date for Sections 2 and 3. Bus lines 2, 4, 20, 720, and 761 serve Westwood.',
+				a: 'The E Line’s Westwood/Rancho Park station is south of Wilshire in Rancho Park, not in Westwood Village. The D Line Extension is building Westwood/UCLA and Westwood/VA Hospital stations, and Metro staff said in November 2026 that they expect them around December 2027, which is an estimate. Bus lines 2, 4, 20, 720, and 761 serve Westwood.',
 			},
 			{
 				q: 'Is Westwood part of the Westside community plan update?',

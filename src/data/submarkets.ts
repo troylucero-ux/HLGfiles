@@ -191,7 +191,7 @@ export const submarkets: Submarket[] = [
 		walkScoreLabel: "Walker's Paradise (West Los Angeles neighborhood)",
 		transit: [
 			'Metro E Line (Expo): Palms, Westwood/Rancho Park, and Expo/Sepulveda stations',
-			'Metro D Line (Purple) subway extension: Westwood/UCLA and Westwood/VA Hospital stations, projected for fall 2027',
+			'Metro D Line (Purple) subway extension: Westwood/UCLA and Westwood/VA Hospital stations, expected around December 2027 (an estimate)',
 			'Metro bus lines along Wilshire Blvd',
 		],
 		retail: ['Westwood Village', 'Sawtelle Blvd restaurants and shops (Sawtelle Japantown)', 'The Santa Monica Blvd and Pico Blvd corridors'],
@@ -292,7 +292,7 @@ export const submarkets: Submarket[] = [
 		bikeScore: 52,
 		walkScoreLabel: 'Very Walkable (city-wide average)',
 		transit: [
-			'Metro D Line (Purple): Wilshire/La Cienega station, opened May 8, 2026, with a second Beverly Hills station projected for spring 2027',
+			'Metro D Line (Purple): Wilshire/La Cienega station, opened May 8, 2026, with a second Beverly Hills station expected around September 2027 (an estimate)',
 			'Metro bus lines along Wilshire Blvd',
 			'A direct subway ride east to Koreatown and Downtown LA',
 		],
@@ -472,7 +472,7 @@ export const submarkets: Submarket[] = [
 		blurb: 'UCLA’s neighborhood, with high prices per unit and a subway extension under construction.',
 		transit: [
 			'Metro E Line: Westwood/Rancho Park Station, south of Wilshire in Rancho Park rather than in Westwood Village',
-			'Metro D Line (Purple) Extension, Section 3: Westwood/UCLA and Westwood/VA Hospital stations under construction (Metro lists no opening date for Sections 2 and 3)',
+			'Metro D Line (Purple) Extension, Section 3: Westwood/UCLA and Westwood/VA Hospital stations under construction (expected around December 2027, an estimate)',
 			'Metro bus lines 2, 4, 20, 720, and 761 serve Westwood',
 		],
 		retail: [
@@ -646,7 +646,7 @@ export const submarkets: Submarket[] = [
 		retail: ['Downtown Inglewood and Market Street', 'The Hollywood Park district around SoFi Stadium', 'The Crenshaw and Century corridors'],
 		employers: ['SoFi Stadium, the Intuit Dome, and the Kia Forum', 'Centinela Hospital Medical Center', 'LAX and aviation-related employers (adjacent)', 'The City of Inglewood and Inglewood Unified School District'],
 		overview:
-			'Inglewood is its own city, with its own rent stabilization program and yearly rental registry, and no city transfer tax or Measure ULA. It sits beside LAX and the SoFi Stadium and Intuit Dome district, has a Metro K Line station downtown, and trades at some of the highest cap rates of the five cities in this group.',
+			'Inglewood is its own city, with its own rent stabilization program and yearly rental registry, and no city transfer tax or Measure ULA. It sits beside LAX and the SoFi Stadium and Intuit Dome district, has a Metro K Line station downtown, and in our 2026 data traded at higher cap rates than Pasadena, Burbank, Glendale and Long Beach.',
 		city: 'inglewood',
 		metaDescription: 'Inglewood multifamily broker: 2026 apartment prices and cap rates, Inglewood rent stabilization and registry explained, no ULA, and a free valuation.',
 	},

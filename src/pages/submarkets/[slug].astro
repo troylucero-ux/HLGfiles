@@ -18,6 +18,7 @@ import { posts } from '../../data/posts';
 import CityGuide from '../../components/CityGuide.astro';
 import { cityGuides } from '../../data/cityGuides';
 import { formatPrice, formatPriceFull } from '../../lib/format';
+import { toParts, stripLinks } from '../../lib/inlineLinks';
 import { SALES_STATS, AGE_GROUP_LABELS, VALUATION_DATA_AS_OF, MIN_PRICE_COMPS_PAGE, MIN_CAP_RATE_COMPS, type AgeGroup } from '../../data/valuationAssumptions';
 
 export function getStaticPaths() {
@@ -92,6 +93,7 @@ const salesGroups = (['rso', 'post1978'] as AgeGroup[]).map((group) => {
 // Highlight's closed sales and listings, and the Walk/Transit scores), so the nine pages differ from
 // each other and nothing is invented.
 const shortName = sm.name.replace(/\s*\(.*\)/, '');
+const possessive = shortName.endsWith('s') ? `${shortName}’` : `${shortName}’s`;
 const closedHere = [...relatedClosings].sort((a, b) => b.price - a.price);
 const activeHere = relatedListings.filter((l) => l.status === 'active');
 const rsoStats = SALES_STATS[sm.slug]?.rso;
@@ -205,7 +207,7 @@ if (isSantaMonica) {
 		},
 		{
 			q: 'Is it cheaper to sell an apartment building in Santa Monica or in the City of Los Angeles?',
-			a: 'Below $8 million, usually yes. On a $6 million sale, transfer taxes are about $42,600 in Santa Monica and $273,600 in the City of LA, where Measure ULA applies. At $8 million and up, Santa Monica’s Measure GS rate of 5.6% makes it costlier: on a $9 million sale, about $513,900 in Santa Monica versus $410,400 in the City of LA. These figures are before commissions and other closing costs.',
+			a: 'Below $8 million, usually yes. The exception is a price from $5 million to $5.4 million, where Santa Monica’s city tax rate is slightly higher than the City of LA’s. On a $6 million sale, transfer taxes are about $42,600 in Santa Monica and $273,600 in the City of LA, where Measure ULA applies. At $8 million and up, Santa Monica’s Measure GS rate of 5.6% makes it costlier: on a $9 million sale, about $513,900 in Santa Monica versus $410,400 in the City of LA. These figures are before commissions and other closing costs.',
 		},
 		{
 			q: 'Do Santa Monica apartment buildings need a seismic retrofit?',
@@ -219,7 +221,7 @@ if (isSantaMonica) {
 }
 
 if (sm.laOwnerGuide) {
-	const ulaUnits = rsoPpu ? Math.ceil(5_400_000 / rsoPpu.median) : null;
+	const ulaUnits = rsoPpu ? Math.floor(5_400_000 / rsoPpu.median) + 1 : null;
 	faqs.push(
 		{
 			q: `How much can landlords raise rent on rent-controlled apartments in ${shortName}?`,
@@ -229,7 +231,7 @@ if (sm.laOwnerGuide) {
 		{
 			q: `Does Measure ULA apply to ${shortName} apartment buildings?`,
 			a: `Yes. ${shortName} is in the City of Los Angeles, so sales above $5.4 million pay a 4% ULA tax on the entire price, and sales at $10.9 million or more pay 5.5%.${
-				ulaUnits ? ` At ${shortName}'s 2026 median of ${formatPriceFull(rsoPpu!.median)} per unit for older buildings, a building of about ${ulaUnits} units or more is likely to cross the $5.4 million line.` : ''
+				ulaUnits ? ` At ${possessive} 2026 median of ${formatPriceFull(rsoPpu!.median)} per unit for older buildings, a building of about ${ulaUnits} units or more is likely to cross the $5.4 million line.` : ''
 			}`,
 			links: [{ label: 'Measure ULA thresholds explained', href: '/insights/measure-ula-2026-thresholds-selling-la-apartment-building/' }],
 		},
@@ -272,9 +274,23 @@ if (closedHere.length > 0) {
 	});
 }
 
+// "Why do investors buy" answer: the reason first, then where the area is, how people get around, and who employs them.
+const regionText = /Valley$/.test(sm.region) ? `the ${sm.region}` : sm.region === 'South Bay and Westside' ? 'the South Bay and Westside area' : sm.region;
+// Skipped when the region label only repeats the name (South LA, "Long Beach and South Bay").
+const where = sm.region.includes(shortName) ? '' : `${shortName} is in ${regionText}.`;
+const scores = sm.walkScore !== undefined ? `It has a Walk Score of ${sm.walkScore} (${walkLabel})${sm.transitScore !== undefined ? ` and a Transit Score of ${sm.transitScore}` : ''}.` : '';
+const transitText = /^No /.test(sm.transit[0]) ? `There is no ${sm.transit[0].slice(3)}.` : `Transit includes ${sm.transit[0]}.`;
+// A few employer entries start with a capital that reads wrong in the middle of a sentence.
+const employerList = joinList(sm.employers.map((e) => e.replace(/^(The|Retail|Entertainment|Creative|Tourism|Proximity)\b/, (w) => w.toLowerCase())));
 faqs.push({
 	q: `Why do investors buy apartment buildings in ${shortName}?`,
-	a: `${[sm.region === shortName ? '' : `${shortName} is in ${sm.region}${sm.walkScore !== undefined ? ',' : '.'}`, sm.walkScore !== undefined ? `${sm.region === shortName ? `${shortName} has` : 'with'} a Walk Score of ${sm.walkScore} (${walkLabel})${sm.transitScore !== undefined ? ` and a Transit Score of ${sm.transitScore}` : ''}.` : ''].filter(Boolean).join(' ')} Transit includes ${sm.transit[0]}. Nearby employers and anchors include ${joinList(sm.employers)}.${sm.walkScore !== undefined && sm.walkScore >= 70 ? ' Walkable, transit-connected neighborhoods with local jobs tend to keep renter demand steady.' : ''}`.trim(),
+	a: [
+		'Two things investors often weigh are transit access and nearby jobs, which can help support renter demand.',
+		where,
+		sm.walkScore !== undefined && !where ? scores.replace(/^It has/, `${shortName} has`) : scores,
+		transitText,
+		`Nearby employers and anchors include ${employerList}.`,
+	].filter(Boolean).join(' '),
 });
 
 faqs.push({
@@ -288,7 +304,7 @@ faqs.push({
 
 faqs.push({
 	q: `What is my ${shortName} apartment building worth?`,
-	a: `Start with our free property value calculator${rsoCap ? `, which prices your building using ${shortName}'s own 2026 sales` : `, which will tell you plainly when there are not enough ${shortName} sales for a reliable range`}. Then request a free Broker Opinion of Value for a number based on your actual rent roll, expenses, and condition.`,
+	a: `Start with our free property value calculator${rsoCap ? `, which prices your building using ${possessive} own 2026 sales` : `, which will tell you plainly when there are not enough ${shortName} sales for a reliable range`}. Then request a free Broker Opinion of Value for a number based on your actual rent roll, expenses, and condition.`,
 	links: [
 		{ label: 'Free property value calculator', href: '/property-value/' },
 		{ label: 'Free Broker Opinion of Value', href: '/contact/?intent=bov' },
@@ -298,7 +314,7 @@ faqs.push({
 const faqSchema = {
 	'@context': 'https://schema.org',
 	'@type': 'FAQPage',
-	mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+	mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: stripLinks(f.a) } })),
 };
 
 // Neighborhoods that border each other, for the "nearby" links.
@@ -548,7 +564,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 					faqs.map((item) => (
 						<details class="faq__item">
 							<summary>{item.q}</summary>
-							<p>{item.a}</p>
+							<p>{toParts(item.a).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
 							{item.links && (
 								<p class="faq__links">
 									{item.links.map((l, i) => (

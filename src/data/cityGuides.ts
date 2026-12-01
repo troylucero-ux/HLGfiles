@@ -366,7 +366,7 @@ export const cityGuides: Record<string, CityGuide> = {
 			{
 				heading: 'What this means when you sell',
 				paragraphs: [
-					'A careful Inglewood buyer will ask for registry confirmation, the rent increase notices, and proof that each increase stayed within the limit for its building size. Our 2026 data also shows Inglewood trading at some of the highest cap rates of the five cities in this group, which is why a clean compliance file matters: the buyer is paying for an income stream that the city’s rules govern.',
+					'A careful Inglewood buyer will ask for registry confirmation, the rent increase notices, and proof that each increase stayed within the limit for its building size. Our 2026 data also shows Inglewood trading at higher cap rates than Pasadena, Burbank, Glendale and Long Beach, which is why a clean compliance file matters: the buyer is paying for an income stream that the city’s rules govern.',
 				],
 			},
 		],
@@ -389,7 +389,7 @@ export const cityGuides: Record<string, CityGuide> = {
 			},
 			{
 				q: 'Why do Inglewood apartment buildings trade at higher cap rates than other cities?',
-				a: 'In our 2026 sales, older Inglewood buildings carried higher cap rates than the other four cities in this group, which can reflect lower prices per unit relative to rents, among other things. Each building’s number depends on its own income and expenses, so a Broker Opinion of Value is the reliable way to see where yours fits.',
+				a: 'In our 2026 sales, older Inglewood buildings carried higher cap rates than those in Pasadena, Burbank, Glendale and Long Beach, which can reflect lower prices per unit relative to rents, among other things. Each building’s number depends on its own income and expenses, so a Broker Opinion of Value is the reliable way to see where yours fits.',
 				links: [{ label: 'Free property value calculator', href: '/property-value/' }],
 			},
 		],

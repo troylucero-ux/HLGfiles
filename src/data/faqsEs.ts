@@ -2,6 +2,10 @@
 // article or on the page it links to, so when one of those changes, edit the English and Spanish answers together.
 // Answers can use [link text](/path/) links. Links to pages that only exist in English say "(en inglés)" after the link.
 import { ES, BOV } from './esSlugs';
+import { submarkets } from './submarkets';
+
+const areaNames = submarkets.map((s) => s.name.replace(/\s*\(.*\)/, '').replace('Santa Monica', 'Santa Mónica')).sort();
+const areaList = `${areaNames.slice(0, -1).join(', ')} y ${areaNames[areaNames.length - 1]}`;
 
 const p = (key: keyof typeof ES) => `/es/insights/${ES[key]}/`;
 
@@ -75,7 +79,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Qué sale del precio de venta antes de que me paguen?',
-				a: `Planee la comisión del corredor, los impuestos de transferencia y, para edificios en la Ciudad de Los Ángeles con un precio superior a $5.4 millones, la [Medida ULA](${p('ula')}). El impuesto federal y el de California sobre las ganancias de capital y la recuperación de la depreciación salen de su declaración de impuestos, no del escrow. Nuestra [calculadora de ingresos netos](/measure-ula-calculator/) (en inglés) muestra la parte del impuesto de transferencia a su precio.`,
+				a: `Planee la comisión del corredor, los impuestos de transferencia y, para edificios en la Ciudad de Los Ángeles con un precio superior a $5.4 millones, la [Medida ULA](${p('ula')}). El impuesto federal y el de California sobre las ganancias de capital y la recuperación de la depreciación se calculan en sus declaraciones de impuestos. California además generalmente exige una retención en el escrow como pago adelantado del impuesto estatal, salvo que usted califique para una exención ([formulario 593 de la FTB](https://www.ftb.ca.gov/pay/withholding/real-estate-withholding.html), en inglés), así que pregunte a su oficial de escrow y a su contador. Nuestra [calculadora de ingresos netos](/measure-ula-calculator/) (en inglés) muestra la parte del impuesto de transferencia a su precio.`,
 			},
 		],
 	},
@@ -146,7 +150,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Cómo funcionan los plazos de un intercambio 1031?',
-				a: 'Cuando cierra la propiedad que usted vende, tiene 45 días para identificar propiedades de reemplazo y 180 días en total para cerrar el intercambio. Empezamos a buscar opciones de reemplazo antes de que cierre su venta para proteger ese plazo.',
+				a: 'Cuando cierra la propiedad que usted vende, tiene 45 días para identificar propiedades de reemplazo y 180 días en total para cerrar el intercambio, o menos si la fecha de su declaración de impuestos llega primero y no pide una prórroga. Empezamos a buscar opciones de reemplazo antes de que cierre su venta para proteger ese plazo.',
 			},
 			{
 				q: '¿Puedo hacer un intercambio hacia una propiedad fuera de California?',
@@ -179,7 +183,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Tengo que pasar por un proceso de sucesión (probate) para vender un edificio heredado?',
-				a: 'Depende de cómo era propietario del edificio. Si estaba en un fideicomiso en vida, el fideicomisario sucesor generalmente puede vender según los términos del fideicomiso, sin probate. Si no, generalmente pasa por probate, porque un edificio de apartamentos vale mucho más que el límite de California para herencias pequeñas.',
+				a: 'Depende de cómo estaba el título. Si el edificio estaba en un fideicomiso en vida, el fideicomisario sucesor generalmente puede vender según los términos del fideicomiso, sin probate. Algunas formas de título, como la tenencia conjunta (joint tenancy) con un copropietario que sigue vivo, también pueden pasar sin probate. Un edificio que el dueño tenía a su propio nombre generalmente pasa por probate, porque vale mucho más que el límite de California para herencias pequeñas. Pregunte a un abogado de sucesiones cómo está el título.',
 			},
 			{
 				q: '¿Pago impuesto sobre las ganancias de capital si vendo un edificio que heredé?',
@@ -204,7 +208,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Tengo que dar aire acondicionado en mis apartamentos?',
-				a: `No encontramos ninguna ley de California ni de la Ciudad de Los Ángeles que exija a un dueño instalar aire acondicionado en todas las unidades. El condado de Los Ángeles tiene una regla de temperatura interior máxima de 82°F para las rentas en áreas no incorporadas, y el Concejo Municipal ha pedido a la Ciudad considerar una norma similar. Vea nuestra [guía sobre aire acondicionado](/es/insights/${ES.aire}/).`,
+				a: `No encontramos ninguna ley de California ni de la Ciudad de Los Ángeles que exija a un dueño instalar aire acondicionado en todas las unidades. El condado de Los Ángeles tiene una regla de temperatura interior máxima de 82°F para las rentas en áreas no incorporadas, y en febrero de 2026 el Concejo Municipal aprobó una moción que ordena a la Ciudad adoptar una norma similar, pero no hemos encontrado una ordenanza ya adoptada. Vea nuestra [guía sobre aire acondicionado](/es/insights/${ES.aire}/).`,
 			},
 			{
 				q: '¿Puedo subir las rentas después de una emergencia declarada?',
@@ -246,7 +250,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Qué vecindarios cubren?',
-				a: 'Koreatown, Mid-Wilshire, Westlake, Pico-Union, Hollywood, East Hollywood, Silver Lake, South LA, North Hollywood, Van Nuys, West LA, Brentwood, Santa Mónica, West Hollywood y Beverly Hills tienen cada uno su propia [página de vecindario](/submarkets/) (en inglés). También vendemos edificios en otras partes del condado de Los Ángeles.',
+				a: `Tenemos una [página de vecindario](/submarkets/) (en inglés) para cada uno de estos vecindarios de Los Ángeles y ciudades cercanas: ${areaList}. También vendemos edificios en otras partes del condado de Los Ángeles.`,
 			},
 			{
 				q: '¿Puedo ver los edificios que realmente han vendido?',

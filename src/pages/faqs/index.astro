@@ -3,6 +3,10 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import ExchangeTimeline from '../../components/ExchangeTimeline.astro';
 import { toParts, stripLinks } from '../../lib/inlineLinks';
 import { site } from '../../data/site';
+import { submarkets } from '../../data/submarkets';
+
+const areaNames = submarkets.map((s) => s.name.replace(/\s*\(.*\)/, '')).sort();
+const areaList = `${areaNames.slice(0, -1).join(', ')}, and ${areaNames[areaNames.length - 1]}`;
 
 // Every answer restates facts already published in one of our Insights articles or on the page it links to,
 // so when one of those changes, edit the answer here too. Answers can use [link text](/path/) links.
@@ -74,7 +78,7 @@ const faqCategories = [
 			},
 			{
 				q: 'What comes out of the sale price before I get paid?',
-				a: 'Plan for the broker’s commission, transfer taxes, and, for buildings in the City of Los Angeles priced above $5.4 million, [Measure ULA](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). Federal and California capital gains tax and depreciation recapture come out of your return, not escrow. Our [net proceeds calculator](/measure-ula-calculator/) shows the transfer-tax part at your price.',
+				a: 'Plan for the broker’s commission, transfer taxes, and, for buildings in the City of Los Angeles priced above $5.4 million, [Measure ULA](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). Federal and California capital gains tax and depreciation recapture are settled on your tax returns. California also generally requires withholding at escrow as a prepayment of state tax unless you qualify for an exemption ([FTB Form 593](https://www.ftb.ca.gov/pay/withholding/real-estate-withholding.html)), so ask your escrow officer and CPA. Our [net proceeds calculator](/measure-ula-calculator/) shows the transfer-tax part at your price.',
 			},
 		],
 	},
@@ -157,7 +161,7 @@ const faqCategories = [
 			},
 			{
 				q: 'How does the 1031 exchange timeline work?',
-				a: 'Once your relinquished property closes, you have 45 days to identify replacement properties and 180 days total to close on the exchange. We start sourcing replacement options before your sale closes to protect that window.',
+				a: 'Once your relinquished property closes, you have 45 days to identify replacement properties and 180 days total to close on the exchange, or less if your tax return is due first and you do not extend it. We start sourcing replacement options before your sale closes to protect that window.',
 			},
 			{
 				q: 'Can I exchange into property outside of California?',
@@ -190,7 +194,7 @@ const faqCategories = [
 			},
 			{
 				q: 'Do I have to go through probate to sell an inherited building?',
-				a: 'It depends on how the building was owned. If it was in a living trust, the successor trustee can generally sell under the trust’s terms without probate. If it was not, it generally goes through probate, because an apartment building is worth far more than California’s small-estate limit.',
+				a: 'It depends on how title was held. If the building was in a living trust, the successor trustee can generally sell under the trust’s terms without probate. Some kinds of title, such as joint tenancy with a surviving co-owner, can also pass without probate. A building the owner held in their own name generally goes through probate, because it is worth far more than California’s small-estate limit. Ask a probate attorney how title is held.',
 			},
 			{
 				q: 'Do I pay capital gains tax if I sell a building I inherited?',
@@ -215,7 +219,7 @@ const faqCategories = [
 			},
 			{
 				q: 'Do I have to provide air conditioning in my apartments?',
-				a: 'We found no law in California or in the City of Los Angeles that requires an owner to install air conditioning in every unit. Los Angeles County has an 82°F maximum indoor temperature rule for rentals in unincorporated areas, and the City Council has directed the City to consider a similar standard. See our [air conditioning guide](/insights/air-conditioning-law-los-angeles-apartment-owners-electrical-panel/).',
+				a: 'We found no law in California or in the City of Los Angeles that requires an owner to install air conditioning in every unit. Los Angeles County has an 82°F maximum indoor temperature rule for rentals in unincorporated areas, and in February 2026 the City Council passed a motion directing the City to adopt a similar standard, but we have not found an adopted city ordinance. See our [air conditioning guide](/insights/air-conditioning-law-los-angeles-apartment-owners-electrical-panel/).',
 			},
 			{
 				q: 'Can I raise rents after a declared emergency?',
@@ -257,7 +261,7 @@ const faqCategories = [
 			},
 			{
 				q: 'Which neighborhoods do you cover?',
-				a: 'Koreatown, Mid-Wilshire, Westlake, Pico-Union, Hollywood, East Hollywood, Silver Lake, South LA, North Hollywood, Van Nuys, West LA, Brentwood, Santa Monica, West Hollywood, and Beverly Hills each have their own [neighborhood page](/submarkets/). We also sell buildings elsewhere in Los Angeles County.',
+				a: `We have a [neighborhood page](/submarkets/) for each of these Los Angeles neighborhoods and nearby cities: ${areaList}. We also sell buildings elsewhere in Los Angeles County.`,
 			},
 			{
 				q: 'Can I see the buildings you have actually sold?',

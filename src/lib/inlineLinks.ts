@@ -1,5 +1,5 @@
 // Article text is plain, with [link text](/internal-path/) or [link text](https://...) links supported.
-const linkPattern = /\[([^\]]+)\]\((\/[^)\s]*|https?:\/\/[^)\s]+)\)/g;
+const linkPattern = /\[([^\]]+)\]\((\/[^)\s]*|https?:\/\/[^)\s]+|#[^)\s]+)\)/g;
 
 export function toParts(paragraph: string) {
 	const parts: { text: string; href?: string }[] = [];

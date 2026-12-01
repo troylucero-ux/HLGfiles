@@ -474,7 +474,7 @@ export const postsEsMore: PostEs[] = [
 			},
 			{
 				q: '¿Quién paga el avalúo cuando se vende un edificio?',
-				a: 'El prestamista del comprador pedirá un avalúo durante el escrow, y el valuador trabaja para el prestamista, no para el vendedor. Un avalúo se paga, por lo general quien lo necesita.',
+				a: 'El prestamista del comprador pedirá un avalúo durante el escrow, y el valuador trabaja para el prestamista, no para el vendedor. Por lo general, un avalúo lo paga quien lo necesita.',
 			},
 			{
 				q: '¿Qué pasa si el avalúo del comprador sale por debajo del precio acordado?',

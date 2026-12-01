@@ -177,7 +177,7 @@ export const postsEsMore2: PostEs[] = [
 			},
 			{
 				q: '¿Cuáles son los plazos de un intercambio 1031?',
-				a: 'Tiene 45 días desde el cierre de su venta para identificar una propiedad de reemplazo y 180 días para cerrar su compra. Los dos son límites firmes que fija el IRS, no pautas.',
+				a: 'Tiene 45 días desde el cierre de su venta para identificar una propiedad de reemplazo y 180 días para cerrar su compra, o menos si la fecha de su declaración de impuestos llega primero y no pide una prórroga. Los dos son límites firmes que fija el IRS, no pautas.',
 			},
 			{
 				q: '¿Puedo tocar el dinero de la venta durante un intercambio 1031?',
@@ -238,7 +238,7 @@ export const postsEsMore2: PostEs[] = [
 				visual: 'fideicomisoProbate',
 				paragraphs: [
 					'Si el edificio estaba en un fideicomiso en vida (living trust), el fideicomisario sucesor generalmente tiene la autoridad para vender, siguiendo los términos del fideicomiso. Una venta de un fideicomiso normalmente no necesita la aprobación de una corte.',
-					'Si el edificio no estaba en un fideicomiso, generalmente pasa por probate. Un edificio de apartamentos vale muchas veces el límite de California para herencias pequeñas, que es de unos $200,000, así que no aplica el proceso simplificado para herencias pequeñas. La corte nombra a un albacea o administrador, y esa persona, no los herederos directamente, maneja la venta.',
+					'Algunas formas de título, como la tenencia conjunta (joint tenancy) con un copropietario que sigue vivo, también pueden pasar sin probate. Si el dueño tenía el edificio a su propio nombre, generalmente pasa por probate. Un edificio de apartamentos vale muchas veces el límite de California para herencias pequeñas, que es de unos $200,000, así que no aplica el proceso simplificado para herencias pequeñas. La corte nombra a un albacea o administrador, y esa persona, no los herederos directamente, maneja la venta.',
 					'Cuánto interviene la corte depende de la autoridad que otorgue. Con autoridad plena bajo la Ley de Administración Independiente de Herencias de California, un albacea generalmente puede vender después de avisar a los herederos de la venta propuesta, y la corte interviene solo si alguien se opone. Con autoridad limitada, la venta normalmente va a la corte para su confirmación, y en esa audiencia otros compradores pueden ofrecer más que el precio aceptado. Su abogado de sucesiones le dirá cuál aplica.',
 					'Por eso la pregunta legal viene antes que la del precio. Un comprador quiere saber que el vendedor puede entregar un título limpio y una fecha de cierre, y un corredor que entiende el proceso puede armar el calendario alrededor de eso. Nuestra página de [ventas de fideicomisos y herencias](/es/ventas-de-fideicomisos-y-herencias/) explica cómo trabajamos con fideicomisarios y albaceas.',
 				],
@@ -308,7 +308,7 @@ export const postsEsMore2: PostEs[] = [
 			},
 			{
 				q: '¿Quién puede vender un edificio heredado, un fideicomiso o un probate?',
-				a: 'Si el edificio estaba en un fideicomiso en vida, el fideicomisario sucesor generalmente puede vender siguiendo los términos del fideicomiso. Si no estaba en un fideicomiso, generalmente pasa por probate, y la corte nombra a un albacea o administrador que maneja la venta. Según la autoridad que otorgue la corte, la venta puede necesitar su confirmación.',
+				a: 'Si el edificio estaba en un fideicomiso en vida, el fideicomisario sucesor generalmente puede vender siguiendo los términos del fideicomiso. Algunas formas de título, como la tenencia conjunta (joint tenancy), también pueden pasar sin probate. Si el dueño lo tenía a su propio nombre, generalmente pasa por probate, y la corte nombra a un albacea o administrador que maneja la venta. Según la autoridad que otorgue la corte, la venta puede necesitar su confirmación.',
 			},
 			{
 				q: '¿Pagaré impuesto sobre las ganancias de capital si vendo un edificio que heredé?',
@@ -354,7 +354,7 @@ export const postsEsMore2: PostEs[] = [
 				visual: 'findeanoPasos',
 				paragraphs: [
 					'Una venta típica de un edificio de apartamentos en Los Ángeles toma de 60 a 90 días desde que se anuncia hasta el cierre: unas semanas de mercadeo y luego de 30 a 45 días de escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta). Cada venta es diferente, y el precio, el financiamiento del comprador y la revisión del comprador pueden mover la fecha, pero ese rango es un número útil para planear.',
-					'Si cuenta hacia atrás desde ahí, el panorama de fin de año se aclara. Si anuncia ahora, un cierre el 31 de diciembre es realista. Si espera hasta noviembre, es probable que cierre en 2027.',
+					'Si cuenta hacia atrás desde ahí, el panorama de fin de año se aclara. Para tener una posibilidad realista de cerrar antes del 31 de diciembre, normalmente hay que anunciar el edificio a principios de octubre. Si lo anuncia en noviembre o después, es probable que cierre el año siguiente.',
 				],
 			},
 			{
@@ -391,7 +391,7 @@ export const postsEsMore2: PostEs[] = [
 			},
 			{
 				q: '¿Si anuncio mi edificio ahora, puedo cerrar antes de fin de año?',
-				a: 'Si anuncia ahora, un cierre el 31 de diciembre es realista. Si espera hasta noviembre, es probable que cierre en 2027.',
+				a: 'Depende de la fecha. Una venta típica toma de 60 a 90 días desde que se anuncia hasta el cierre. Para tener una posibilidad realista de cerrar antes del 31 de diciembre, normalmente hay que anunciar el edificio a principios de octubre. Si lo anuncia en noviembre o después, es probable que cierre el año siguiente.',
 			},
 			{
 				q: '¿Me conviene más cerrar en diciembre o en enero?',

@@ -700,7 +700,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Own a Building in West Hollywood or Santa Monica?',
 				paragraphs: [
-					'Measure ULA stops at the City of Los Angeles line. West Hollywood is a separate city, so ULA does not apply there, and West Hollywood has no city transfer tax of its own. See our [West Hollywood multifamily page](/submarkets/west-hollywood/) for a side-by-side example. Santa Monica is also exempt from ULA but has its own version, Measure GS, which takes 5.6% of the full price at $8 million and up. Our [Santa Monica page](/submarkets/santa-monica/) shows how that line works.',
+					'Measure ULA stops at the City of Los Angeles line. West Hollywood is a separate city, so ULA does not apply there, and West Hollywood has no city transfer tax of its own. See our [West Hollywood multifamily page](/submarkets/west-hollywood/) for a side-by-side example. ULA does not apply in Santa Monica either, but that city has its own version, Measure GS, which takes 5.6% of the full price at $8 million and up. Our [Santa Monica page](/submarkets/santa-monica/) shows how that line works.',
 				],
 			},
 			{
@@ -734,6 +734,7 @@ const allPosts: Post[] = [
 		description:
 			'California and LA County have declared El Niño emergencies. What it means for rent increases, insurance, and your building, plus a prep checklist.',
 		date: '2026-09-28',
+		updated: '2026-11-30',
 		image: {
 			src: '/images/insights/el-nino-owner-alert.webp',
 			alt: 'Illustration of a Spanish-style apartment building in heavy rain, with an El Niño owner checklist: buy flood coverage now, photograph roofs and ceilings, book your roofer and plumber, give tenants one number to report leaks, and fix leaks fast.',
@@ -753,6 +754,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'When a governor declares an emergency, California’s price gouging law (Penal Code section 396) ordinarily kicks in automatically. Among other things, it generally prohibits landlords from raising rents more than 10% above pre-emergency levels. According to the California Apartment Association, the governor’s El Niño proclamation expressly suspends those restrictions “at this time,” so the statewide declaration does not currently impose the 10% cap. The governor could change that later.',
 					'Local emergency declarations are a separate question. The California Apartment Association notes that a local declaration can trigger its own price gouging protections independent of the state proclamation. The news coverage we reviewed of the LA County and Long Beach proclamations did not address rent limits either way, so an owner planning an increase above 10% should confirm the rules for their city with an attorney or apartment association before sending the notice.',
+					'Update, November 30, 2026: the Mayor of Los Angeles [declared a local emergency](https://mayor.lacity.gov/news/mayor-bass-signs-local-emergency-declaration-urges-angelenos-work-home-tuesday-due-dangerous) ahead of a winter storm. The announcement does not mention rent. However, the [California Attorney General](https://oag.ca.gov/consumers/pricegougingduringdisasters) says state price gouging protections apply immediately after a city’s executive officer declares an emergency, generally for 30 days, and officials can extend them. They cover rental housing and generally bar raising the rent by more than 10% above what was previously charged or advertised, for current and prospective tenants. Before raising any City of Los Angeles rent by more than 10%, including on a vacant unit, talk to an attorney.',
 					'Your normal limits still apply regardless. If your building is covered by the LA Rent Stabilization Ordinance or by AB 1482, those caps are unaffected. For the current AB 1482 numbers, see our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/).',
 				],
 			},
@@ -800,6 +802,7 @@ const allPosts: Post[] = [
 		description:
 			'A typical LA apartment sale takes 60 to 90 days. Here is how to time a December or January close, and what it means for a 1031 exchange.',
 		date: '2026-09-25',
+		updated: '2026-11-30',
 		image: {
 			src: '/images/insights/year-end-sale-clock.webp',
 			alt: 'Timeline graphic: list in October, escrow in November, close by December 31. Tax year 2026 or 2027? Timing is your choice.',
@@ -817,7 +820,7 @@ const allPosts: Post[] = [
 				heading: 'How Long an LA Apartment Sale Typically Takes',
 				paragraphs: [
 					'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing: a few weeks of marketing, then 30 to 45 days of escrow. Every deal is different, and pricing, buyer financing, and due diligence can all move the date, but that range is a useful planning number.',
-					'Work backward from that and the year-end picture gets clear. List now and a December 31 closing is realistic. Wait until November and you are likely closing in 2027.',
+					'Work backward from that and the year-end picture gets clear. For a realistic chance of closing by December 31, you generally need to be on the market by early October. List in November or later and you are likely closing in the following year.',
 				],
 			},
 			{
@@ -928,7 +931,7 @@ const allPosts: Post[] = [
 					'When we first put together a Broker Opinion of Value, we work from normalized expenses, a reasonable estimate of what the property should be running. It is not until we actually sign the listing and pull the real bills, water, sewer, trash, insurance, that we get a true picture of how the property has actually been operating.',
 					'This has happened to us more than once. In the last 12 months alone, it happened twice.',
 					'On one property, a 10-unit building in Pico-Union managed by a professional property management company, we noticed a large jump in the water bill that had started roughly a year earlier and never came back down. We recommended bringing in a plumber to check the property for leaks. They found one. Once it was fixed, the water bill normalized almost immediately. That undetected leak cost the owner about $8,000 in extra water expense that could have been avoided if it had been caught when it started.',
-					'On another property, a 7-unit building in Koreatown, the same pattern played out on a smaller scale. We caught the jump, recommended a plumber, and a leak was found and fixed. That one saved the owner roughly $4,000.',
+					'On another property, a 7-unit building in Koreatown, the same pattern played out on a smaller scale. We caught the jump, recommended a plumber, and a leak was found and fixed. Catching that one saved the owner roughly $4,000.',
 				],
 			},
 			{
@@ -1407,7 +1410,7 @@ const allPosts: Post[] = [
 				heading: 'What We Measured',
 				paragraphs: [
 					`This update covers ${MU.headline.all.sales.toLocaleString('en-US')} sales of apartment buildings with 5 to 99 units in Los Angeles County, from January 1 to September 22, 2026, taken from CoStar sales data and analyzed by Highlight Multifamily Group. We left out sales whose price CoStar marks as approximate or allocated, portfolio sales of 100 or more units, and repeated records. Older buildings are those built before 1978, which in the City of Los Angeles are generally rent-controlled.`,
-					'We only have 2026 so far, so this update cannot say how this year compares with last year. The third quarter runs through September 22, so it is not a full quarter. Cap rates come from the sales that reported one, and we use medians throughout so that a few very large or very small sales do not distort the picture.',
+					'This update covers 2026 only, so it does not say how this year compares with last year. The third quarter runs through September 22, so it is not a full quarter. Cap rates come from the sales that reported one, and we use medians throughout so that a few very large or very small sales do not distort the picture.',
 				],
 			},
 			{
@@ -1517,7 +1520,7 @@ const allPosts: Post[] = [
 				heading: 'Trust or Probate: Who Can Sell?',
 				paragraphs: [
 					'If the building was held in a living trust, the successor trustee generally has the authority to sell, following the trust’s terms. A trust sale usually does not need a court’s approval.',
-					'If the building was not in a trust, it generally goes through probate. An apartment building is worth many times California’s small-estate limit, which is about $200,000, so the simplified process for small estates will not apply. The court appoints an executor or administrator, and that person, not the heirs directly, handles the sale.',
+					'Some kinds of title, such as joint tenancy with a surviving co-owner, can also pass without probate. If the owner held the building in their own name, it generally goes through probate. An apartment building is worth many times California’s small-estate limit, which is about $200,000, so the simplified process for small estates will not apply. The court appoints an executor or administrator, and that person, not the heirs directly, handles the sale.',
 					'How much the court is involved depends on the authority it grants. With full authority under California’s Independent Administration of Estates Act, an executor can generally sell after giving the heirs notice of the proposed sale, and the court steps in only if someone objects. With limited authority, the sale usually goes to the court for confirmation, and at that hearing other buyers can offer more than the accepted price. Your probate attorney will tell you which applies.',
 					'That is why the legal question comes before the pricing question. A buyer wants to know the seller can deliver clear title and a closing date, and a broker who understands the process can build the timeline around it. Our page on [trust and estate sales](/trust-and-estate-sales/) explains how we work with trustees and executors.',
 				],
@@ -2879,7 +2882,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How can I defer capital gains tax when I sell my rental property? Does a 1031 exchange work?',
-			a: 'Yes. If you reinvest the proceeds into like-kind investment property, you can defer both the capital gains tax and the depreciation recapture. The rules are strict, including 45 days to identify a replacement property and 180 days to close. See our [1031 exchange guide](/1031-exchanges/).',
+			a: 'Yes. If you reinvest the proceeds into like-kind investment property, you can defer both the capital gains tax and the depreciation recapture. The rules are strict, including 45 days to identify a replacement property and 180 days to close, or less if your tax return is due first and you do not extend it. See our [1031 exchange guide](/1031-exchanges/).',
 		},
 		{
 			q: 'Do I owe capital gains tax if I inherit an apartment building and sell it?',
@@ -2901,7 +2904,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Do I pay Measure ULA if my building is in West Hollywood or Santa Monica?',
-			a: 'No. Measure ULA applies only inside the City of Los Angeles. West Hollywood is a separate city, so ULA does not apply there, and West Hollywood has no city transfer tax of its own. Santa Monica is also exempt from ULA but has its own version, Measure GS, which takes 5.6% of the full price at $8 million and up. See our [West Hollywood](/submarkets/west-hollywood/) and [Santa Monica](/submarkets/santa-monica/) pages.',
+			a: 'No. Measure ULA applies only inside the City of Los Angeles. West Hollywood is a separate city, so ULA does not apply there, and West Hollywood has no city transfer tax of its own. ULA does not apply in Santa Monica either, but that city has its own version, Measure GS, which takes 5.6% of the full price at $8 million and up. See our [West Hollywood](/submarkets/west-hollywood/) and [Santa Monica](/submarkets/santa-monica/) pages.',
 		},
 		{
 			q: 'Is anyone exempt from the LA mansion tax (Measure ULA)?',
@@ -2957,7 +2960,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'What fees and taxes come out of the money when I sell my apartment building?',
-			a: 'Plan for the broker’s commission, transfer taxes, and, for buildings in the City of Los Angeles priced above $5.4 million, [Measure ULA](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). If you are doing a 1031 exchange, you have 45 days to identify and 180 days to close on your replacement property.',
+			a: 'Plan for the broker’s commission, transfer taxes, other closing costs, your loan payoff and, for buildings in the City of Los Angeles priced above $5.4 million, [Measure ULA](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). Capital gains tax and depreciation recapture are settled on your tax returns, but California may have escrow withhold part of the proceeds as a prepayment of state tax (FTB Form 593). A 1031 exchange can defer capital gains tax and recapture if you meet its rules and deadlines.',
 		},
 		{
 			q: 'What can go wrong when selling an apartment building?',
@@ -3001,7 +3004,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Does rent control apply to my duplex, triplex, or fourplex in LA?',
-			a: 'Yes. In the City of Los Angeles, the Rent Stabilization Ordinance generally covers multi-unit buildings with a certificate of occupancy issued before October 1, 1978, including smaller ones, and newer buildings typically fall under the statewide AB 1482 cap unless they are exempt.',
+			a: 'It often does. In the City of Los Angeles, the Rent Stabilization Ordinance generally covers multi-unit buildings with a certificate of occupancy issued before October 1, 1978, including smaller ones, and newer buildings typically fall under the statewide AB 1482 cap unless they are exempt.',
 		},
 		{
 			q: 'How do I get my fourplex ready to sell?',
@@ -3037,7 +3040,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Can I raise rent during a state of emergency in California?',
-			a: 'Not currently at the state level. California’s price gouging law (Penal Code section 396) ordinarily kicks in when an emergency is declared and generally prohibits raising rents more than 10% above pre-emergency levels, but according to the California Apartment Association, the governor’s proclamation expressly suspends those restrictions “at this time.” The governor could change that later, and a local declaration can trigger its own protections, so confirm the rules for your city with an attorney or apartment association before sending an increase above 10%.',
+			a: 'It depends on which declarations are in effect. California’s price gouging law (Penal Code section 396) generally bars raising rent more than 10% after an emergency is declared. According to the California Apartment Association, the governor’s September 21 El Niño proclamation suspends those limits “at this time,” but that does not cover local declarations. On November 30, 2026, the Mayor of Los Angeles declared a local emergency ahead of a storm. The California Attorney General says the protections apply as soon as a city declares an emergency, generally for 30 days, and officials can extend them. Talk to an attorney before raising a City of Los Angeles rent by more than 10%, including for a new tenant. Your usual rent limits still apply.',
 		},
 		{
 			q: 'Does rent control still apply during a state of emergency?',
@@ -3067,7 +3070,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How long does it take to sell an apartment building in LA, and can I still close before the end of the year?',
-			a: 'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing: a few weeks of marketing, then 30 to 45 days of escrow. If you list in October, a December 31 closing is realistic. Wait until November and you are likely closing in 2027. Pricing, buyer financing, and due diligence can all move the date.',
+			a: 'A typical Los Angeles apartment sale takes 60 to 90 days from listing to closing: a few weeks of marketing, then 30 to 45 days of escrow. For a realistic chance of closing by December 31, a building generally needs to be on the market by early October. One listed in November or later is likely to close in the following year. Pricing, buyer financing, and due diligence can all move the date.',
 		},
 		{
 			q: 'How does a 1031 exchange work if I sell my building in December?',
@@ -3081,7 +3084,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 	'ab-1482-rent-cap-2026': [
 		{
 			q: 'How much can I raise rent in Los Angeles in 2026?',
-			a: 'For increases effective on or after August 1, 2026, the Los Angeles-Long Beach-Anaheim region’s CPI change came in at 3.7%, putting the maximum allowable increase at 8.7%, which is the CPI change plus 5%. That is up from the prior year’s cap of 8.0% (3.0% CPI plus 5%).',
+			a: 'It depends on which law covers your building. City of Los Angeles rent-stabilized (RSO) units, generally in buildings first built on or before October 1, 1978, are limited to 3% from July 1, 2026 through June 30, 2027. For units under the statewide AB 1482 cap, the maximum for increases effective on or after August 1, 2026 is 8.7%: the Los Angeles-Long Beach-Anaheim CPI change of 3.7% plus 5%, up from 8.0% (3.0% CPI plus 5%). Some units are exempt, and other cities have their own rules.',
 		},
 		{
 			q: 'How is the California rent cap (AB 1482) calculated?',
@@ -3097,7 +3100,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Where does the 8.7% rent cap number come from, and when does it change?',
-			a: 'They come from the Apartment Association of Greater Los Angeles, citing the U.S. Bureau of Labor Statistics and the California Department of Industrial Relations, and they are updated on the same August 1 cycle every year. Confirm the applicable cap and how it applies to your property with your attorney or property manager before implementing any increase.',
+			a: 'The figures come from the Apartment Association of Greater Los Angeles, citing the U.S. Bureau of Labor Statistics and the California Department of Industrial Relations, and they are updated on the same August 1 cycle every year. Confirm the applicable cap and how it applies to your property with your attorney or property manager before implementing any increase.',
 		},
 		{
 			q: 'How does the rent cap affect what my apartment building is worth when I sell or buy?',
@@ -3119,7 +3122,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How much does a water leak cost an apartment owner? Are there real LA examples?',
-			a: 'On a 10-unit building in Pico-Union managed by a professional property management company, we noticed a jump in the water bill that started about a year earlier and never came back down. A plumber found a leak, and the bill normalized once it was fixed. The undetected leak cost the owner about $8,000 in avoidable water expense. A similar leak at a 7-unit building in Koreatown saved the owner roughly $4,000 once it was caught.',
+			a: 'On a 10-unit building in Pico-Union managed by a professional property management company, we noticed a jump in the water bill that started about a year earlier and never came back down. A plumber found a leak, and the bill normalized once it was fixed. The undetected leak cost the owner about $8,000 in avoidable water expense. At a 7-unit building in Koreatown, catching a similar leak saved the owner roughly $4,000.',
 		},
 		{
 			q: 'Should I track my utility bills if I am not selling my building?',
@@ -3141,7 +3144,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'What are the 45-day and 180-day rules for a 1031 exchange?',
-			a: 'There are two strict IRS deadlines, and both are hard cutoffs, not guidelines: 45 days to identify a replacement property and 180 days to close on it. You can never touch the sale proceeds directly. A Qualified Intermediary holds the funds from your sale and uses them to buy your replacement property on your behalf. See our [1031 exchange guide](/1031-exchanges/).',
+			a: 'There are two strict IRS deadlines, and both are hard cutoffs, not guidelines: 45 days to identify a replacement property and 180 days to close on it, or less if your tax return is due first and you do not extend it. You can never touch the sale proceeds directly. A Qualified Intermediary holds the funds from your sale and uses them to buy your replacement property on your behalf. See our [1031 exchange guide](/1031-exchanges/).',
 		},
 		{
 			q: 'Can I sell my apartment building and buy a triple-net (NNN) property with a 1031 exchange?',
@@ -3185,7 +3188,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 	'la-apartment-market-update-q3-2026': [
 		{
 			q: 'Are apartment prices in Los Angeles going up or down in 2026?',
-			a: `Based on our CoStar data through ${muDate(MU.lastSale)}, prices were steady. Older apartment buildings in LA County sold for a median of ${muMoney(MU.quarters[0].olderPricePerUnit)} per unit in the first quarter, ${muMoney(MU.quarters[1].olderPricePerUnit)} in the second, and ${muMoney(MU.quarters[2].olderPricePerUnit)} in the third so far. We only have 2026, so we cannot compare it with last year.`,
+			a: `Based on our CoStar data through ${muDate(MU.lastSale)}, prices were steady. Older apartment buildings in LA County sold for a median of ${muMoney(MU.quarters[0].olderPricePerUnit)} per unit in the first quarter, ${muMoney(MU.quarters[1].olderPricePerUnit)} in the second, and ${muMoney(MU.quarters[2].olderPricePerUnit)} in the third so far. That update covers 2026 only, so it does not compare with last year.`,
 		},
 		{
 			q: 'How many apartment buildings sold in Los Angeles County in 2026?',
@@ -3215,7 +3218,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Do I have to go through probate to sell an inherited apartment building in California?',
-			a: 'It depends on how the building was owned. If it was in a living trust, the successor trustee can generally sell under the trust’s terms without probate. If it was not, it generally goes through probate, because an apartment building is worth far more than California’s small-estate limit of about $200,000.',
+			a: 'It depends on how title was held. If the building was in a living trust, the successor trustee can generally sell under the trust’s terms without probate. Some kinds of title, such as joint tenancy with a surviving co-owner, can also pass without probate. A building the owner held in their own name generally goes through probate, because it is worth far more than California’s small-estate limit. Ask a probate attorney how title is held.',
 		},
 		{
 			q: 'Do I pay capital gains tax if I sell an apartment building I inherited?',
@@ -3593,7 +3596,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'What if I am buying with a 1031 exchange?',
-			a: 'Your loan has to close inside the exchange timeline: 45 days to identify a replacement property and 180 days to close. Speak to a lender before you identify a property. See our [1031 exchange guide](/1031-exchanges/).',
+			a: 'Your loan has to close inside the exchange timeline: 45 days to identify a replacement property and 180 days to close, or less if your tax return is due first and you do not extend it. Speak to a lender before you identify a property. See our [1031 exchange guide](/1031-exchanges/).',
 		},
 	],
 	'how-to-analyze-an-la-apartment-building-cap-rate-cash-on-cash-grm': [

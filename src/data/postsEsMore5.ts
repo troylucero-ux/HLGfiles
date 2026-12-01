@@ -235,7 +235,7 @@ export const postsEsMore5: PostEs[] = [
 		faqs: [
 			{
 				q: '¿Hay una ley que exija aire acondicionado en cada apartamento de Los Ángeles?',
-				a: 'No. Ninguna ley de California ni de la Ciudad de Los Ángeles exige que un dueño instale aire acondicionado en todas las unidades. El condado de Los Ángeles tiene un límite de temperatura interior de 82°F para las rentas en áreas no incorporadas, y la Ciudad votó a favor de avanzar hacia una norma similar, pero ninguna dice “instale aire acondicionado”.',
+				a: 'No encontramos ninguna ley de California ni de la Ciudad de Los Ángeles que exija a un dueño instalar aire acondicionado en todas las unidades. El condado de Los Ángeles tiene un límite de temperatura interior de 82°F para las rentas en áreas no incorporadas. En febrero de 2026 el Concejo Municipal aprobó una moción que ordena a la Ciudad adoptar una norma similar, pero no hemos encontrado una ordenanza ya adoptada.',
 			},
 			{
 				q: '¿Qué dice la regla de 82 grados del condado de Los Ángeles?',
@@ -515,7 +515,7 @@ export const postsEsMore5: PostEs[] = [
 			{
 				heading: 'La herencia y la sucesión (probate)',
 				paragraphs: [
-					'Si el edificio está en un fideicomiso en vida (living trust), el fideicomisario sucesor generalmente puede vender según los términos del fideicomiso, sin probate. Si no está en un fideicomiso, generalmente pasa por probate, porque un edificio de apartamentos vale mucho más que el límite de California para herencias pequeñas, de unos $200,000, y la corte nombra a un albacea o administrador que maneja la venta.',
+					'Si el edificio está en un fideicomiso en vida (living trust), el fideicomisario sucesor generalmente puede vender según los términos del fideicomiso, sin probate. Algunas formas de título, como la tenencia conjunta (joint tenancy), también pueden evitar el probate. Si usted lo tiene solo a su nombre, generalmente pasa por probate, porque un edificio de apartamentos vale mucho más que el límite de California para herencias pequeñas, de unos $200,000, y la corte nombra a un albacea o administrador que maneja la venta.',
 					`Eso afecta a sus hijos en la práctica: un fideicomiso puede ahorrarles tiempo y trámites. Hable con un abogado de herencias sobre cuál estructura le conviene. Vea también nuestra guía sobre [qué hacer al heredar un edificio](${p('heredado')}) y nuestra página de [ventas de fideicomisos y herencias](${PAGES_ES.fideicomisos}).`,
 				],
 			},
@@ -559,7 +559,7 @@ export const postsEsMore5: PostEs[] = [
 			},
 			{
 				q: '¿Necesita probate el edificio si lo dejo a mis hijos?',
-				a: 'Si está en un fideicomiso en vida, el fideicomisario sucesor generalmente puede vender sin probate. Si no está en un fideicomiso, generalmente pasa por probate, porque un edificio de apartamentos vale mucho más que el límite de California para herencias pequeñas.',
+				a: 'Depende de cómo esté el título. Si está en un fideicomiso en vida, el fideicomisario sucesor generalmente puede vender sin probate, y algunas formas de título, como la tenencia conjunta (joint tenancy), también pueden evitarlo. Si usted lo tiene solo a su nombre, generalmente pasa por probate, porque un edificio de apartamentos vale mucho más que el límite de California para herencias pequeñas. Pregunte a un abogado de sucesiones.',
 			},
 		],
 	},
@@ -595,7 +595,7 @@ export const postsEsMore5: PostEs[] = [
 			{
 				heading: 'Qué pasa con los depósitos de seguridad',
 				paragraphs: [
-					'Los depósitos de seguridad pasan al comprador. Por eso conviene tener un registro claro de cada depósito, junto con el contrato de cada inquilino. Un comprador lo revisará durante el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta), igual que revisa cada renta, la fecha de inicio de cada contrato y cada unidad contra sus registros.',
+					'Normalmente los depósitos de seguridad se transfieren al comprador, o el vendedor los devuelve al inquilino con un desglose. Por eso conviene tener un registro claro de cada depósito, junto con el contrato de cada inquilino. Un comprador lo revisará durante el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta), igual que revisa cada renta, la fecha de inicio de cada contrato y cada unidad contra sus registros.',
 				],
 			},
 			{
@@ -634,7 +634,7 @@ export const postsEsMore5: PostEs[] = [
 			},
 			{
 				q: '¿Qué pasa con el depósito de seguridad de mis inquilinos cuando vendo?',
-				a: 'Los depósitos de seguridad pasan al comprador. Conviene tener un registro claro de cada depósito junto con el contrato de cada inquilino, porque el comprador lo revisará durante el escrow.',
+				a: 'El vendedor normalmente transfiere al comprador cada depósito, y en ese caso hay que avisar al inquilino por escrito, o se lo devuelve al inquilino con un desglose. Conviene tener un registro claro de cada depósito junto con el contrato de cada inquilino, porque el comprador lo revisará durante el escrow.',
 			},
 			{
 				q: '¿Sigue el control de rentas después de vender el edificio?',

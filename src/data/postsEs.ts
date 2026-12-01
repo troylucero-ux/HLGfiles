@@ -120,7 +120,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				q: '¿Qué cuotas e impuestos salen del dinero cuando vendo mi edificio de apartamentos?',
-				a: 'Planee la comisión del corredor, los impuestos de transferencia y, para edificios dentro de la Ciudad de Los Ángeles con un precio superior a $5.4 millones, la Medida ULA. Si va a hacer un intercambio 1031, tiene 45 días para identificar y 180 días para cerrar la propiedad de reemplazo.',
+				a: 'Planee la comisión del corredor, los impuestos de transferencia, los demás costos de cierre, el pago de su préstamo y, para edificios dentro de la Ciudad de Los Ángeles con un precio superior a $5.4 millones, la Medida ULA. El impuesto sobre las ganancias de capital y la recuperación de la depreciación se calculan en sus declaraciones de impuestos, pero California puede hacer que el escrow retenga una parte del dinero como pago adelantado del impuesto estatal (formulario 593 de la FTB). Un intercambio 1031 puede diferir esos impuestos si usted cumple sus reglas y plazos.',
 			},
 			{
 				q: '¿Qué puede salir mal al vender un edificio de apartamentos?',
@@ -227,7 +227,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				q: '¿Qué necesito tener listo antes de vender un edificio con inquilinos?',
-				a: 'Prepare una lista de rentas exacta, reúna el contrato de cada inquilino y un registro claro de los depósitos de seguridad (que pasan al comprador), confirme que su registro de la RSO y sus cuotas estén al día, y espere que los compradores pidan estoppels, en los que los inquilinos confirman por escrito los términos de su renta durante el escrow.',
+				a: 'Prepare una lista de rentas exacta, reúna el contrato de cada inquilino y un registro claro de los depósitos de seguridad (que normalmente se transfieren al comprador), confirme que su registro de la RSO y sus cuotas estén al día, y espere que los compradores pidan estoppels, en los que los inquilinos confirman por escrito los términos de su renta durante el escrow.',
 			},
 			{
 				q: '¿Qué debo decirles a mis inquilinos cuando voy a vender el edificio?',
@@ -332,7 +332,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				q: '¿Cómo puedo diferir el impuesto sobre las ganancias de capital al vender mi propiedad de renta? ¿Sirve un intercambio 1031?',
-				a: 'Sí. Si reinvierte el dinero en una propiedad de inversión del mismo tipo, puede diferir tanto el impuesto sobre las ganancias de capital como la recuperación de la depreciación. Las reglas son estrictas, e incluyen 45 días para identificar una propiedad de reemplazo y 180 días para cerrar. Vea nuestra [guía de intercambios 1031](/es/intercambios-1031/).',
+				a: 'Sí. Si reinvierte el dinero en una propiedad de inversión del mismo tipo, puede diferir tanto el impuesto sobre las ganancias de capital como la recuperación de la depreciación. Las reglas son estrictas, e incluyen 45 días para identificar una propiedad de reemplazo y 180 días para cerrar, o menos si la fecha de su declaración de impuestos llega primero y no pide una prórroga. Vea nuestra [guía de intercambios 1031](/es/intercambios-1031/).',
 			},
 			{
 				q: '¿Debo impuestos sobre las ganancias de capital si heredo un edificio de apartamentos y lo vendo?',
@@ -384,7 +384,7 @@ const postsEsCore: PostEs[] = [
 			{
 				heading: '¿Tiene un edificio en West Hollywood o Santa Mónica?',
 				paragraphs: [
-					'La Medida ULA termina en el límite de la Ciudad de Los Ángeles. West Hollywood es una ciudad aparte, así que ULA no aplica ahí, y West Hollywood no tiene un impuesto de transferencia propio de la ciudad. Vea nuestra [página de edificios multifamiliares en West Hollywood](/submarkets/west-hollywood/) (en inglés) para un ejemplo comparativo. Santa Mónica también está exenta de ULA pero tiene su propia versión, la Medida GS, que cobra 5.6% del precio completo a partir de $8 millones. Nuestra [página de Santa Mónica](/submarkets/santa-monica/) (en inglés) muestra cómo funciona esa línea.',
+					'La Medida ULA termina en el límite de la Ciudad de Los Ángeles. West Hollywood es una ciudad aparte, así que ULA no aplica ahí, y West Hollywood no tiene un impuesto de transferencia propio de la ciudad. Vea nuestra [página de edificios multifamiliares en West Hollywood](/submarkets/west-hollywood/) (en inglés) para un ejemplo comparativo. La ULA tampoco aplica en Santa Mónica, pero esa ciudad tiene su propia versión, la Medida GS, que cobra 5.6% del precio completo a partir de $8 millones. Nuestra [página de Santa Mónica](/submarkets/santa-monica/) (en inglés) muestra cómo funciona esa línea.',
 				],
 			},
 			{
@@ -427,7 +427,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				q: '¿Pago la Medida ULA si mi edificio está en West Hollywood o Santa Mónica?',
-				a: 'No. La Medida ULA aplica solo dentro de la Ciudad de Los Ángeles. West Hollywood es una ciudad aparte, así que ULA no aplica ahí, y West Hollywood no tiene un impuesto de transferencia propio de la ciudad. Santa Mónica también está exenta de ULA pero tiene su propia versión, la Medida GS, que cobra 5.6% del precio completo a partir de $8 millones. Vea nuestras páginas de [West Hollywood](/submarkets/west-hollywood/) y [Santa Mónica](/submarkets/santa-monica/) (en inglés).',
+				a: 'No. La Medida ULA aplica solo dentro de la Ciudad de Los Ángeles. West Hollywood es una ciudad aparte, así que ULA no aplica ahí, y West Hollywood no tiene un impuesto de transferencia propio de la ciudad. La ULA tampoco aplica en Santa Mónica, pero esa ciudad tiene su propia versión, la Medida GS, que cobra 5.6% del precio completo a partir de $8 millones. Vea nuestras páginas de [West Hollywood](/submarkets/west-hollywood/) y [Santa Mónica](/submarkets/santa-monica/) (en inglés).',
 			},
 			{
 				q: '¿Hay alguien exento del impuesto a las mansiones de Los Ángeles (Medida ULA)?',
