@@ -16,6 +16,7 @@ import { SILVER_LAKE_REPORT } from '../data/submarketReportSilverLake';
 import { MID_WILSHIRE_REPORT } from '../data/submarketReportMidWilshire';
 import { SHERMAN_OAKS_REPORT } from '../data/submarketReportShermanOaks';
 import { LONG_BEACH_REPORT } from '../data/submarketReportLongBeach';
+import { MACARTHUR_PARK_PICO_UNION_REPORT } from '../data/submarketReportMacArthurParkPicoUnion';
 import { REPORT_AREAS, type ReportArea } from '../data/submarketReportAreas';
 import { n0, usd, capf, pct, arrow, capDelta, askPts } from '../lib/marketYtdFormat';
 
@@ -41,6 +42,7 @@ const REPORTS = {
 	'mid-wilshire': MID_WILSHIRE_REPORT,
 	'sherman-oaks': SHERMAN_OAKS_REPORT,
 	'long-beach': LONG_BEACH_REPORT,
+	'macarthur-park-pico-union': MACARTHUR_PARK_PICO_UNION_REPORT,
 };
 const D = REPORTS[area] as typeof KOREATOWN_REPORT;
 const R = REPORT_AREAS[area];

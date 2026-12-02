@@ -18,6 +18,7 @@ import { SILVER_LAKE_REPORT } from './submarketReportSilverLake';
 import { MID_WILSHIRE_REPORT } from './submarketReportMidWilshire';
 import { SHERMAN_OAKS_REPORT } from './submarketReportShermanOaks';
 import { LONG_BEACH_REPORT } from './submarketReportLongBeach';
+import { MACARTHUR_PARK_PICO_UNION_REPORT } from './submarketReportMacArthurParkPicoUnion';
 
 type Grp = { sales: number; units: number; volume: number; avgUnits: number | null; ppu: number | null; psf: number | null; cap: number | null; capN: number; ask: number | null; askN: number; ppuMin: number | null; ppuMax: number | null };
 type Period = { all: Grp; rso: Grp; ab: Grp };
@@ -394,6 +395,16 @@ const built = [
 		areaDef: "Sherman Oaks here means the CoStar Sherman Oaks submarket inside the City of Los Angeles, the same area as our [Sherman Oaks page](/submarkets/sherman-oaks/).",
 		imageHook: "Sherman Oaks sales fell 38% and rent-controlled prices rose 16%.",
 		neighbor: { slug: 'van-nuys-apartment-market-report', label: 'Van Nuys' },
+		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
+	}),
+	build({
+		area: 'macarthur-park-pico-union',
+		D: MACARTHUR_PARK_PICO_UNION_REPORT as unknown as ReportData,
+		kind: 'la',
+		pageHref: '/submarkets/westlake/',
+		areaDef: 'MacArthur Park and Pico-Union here means the CoStar MacArthur Park, Westlake North and Pico-Union submarkets inside the City of Los Angeles, the area covered by our [Westlake (MacArthur Park) page](/submarkets/westlake/) and our [Pico-Union page](/submarkets/pico-union/). Pico-Union alone and MacArthur Park alone each had too few sales to report on their own, so we combine them.',
+		imageHook: 'MacArthur Park and Pico-Union sales fell 23% and rent-controlled prices rose 3%.',
+		neighbor: { slug: 'koreatown-apartment-market-report', label: 'Koreatown' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	}),
 	build({

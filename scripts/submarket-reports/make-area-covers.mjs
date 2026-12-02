@@ -26,6 +26,7 @@ const AREAS = {
 	'silver-lake': { rent: 'Rent-controlled', foot: 'Silver Lake, City of Los Angeles' },
 	'mid-wilshire': { rent: 'Rent-controlled', foot: 'Mid-Wilshire, City of Los Angeles' },
 	'sherman-oaks': { rent: 'Rent-controlled', foot: 'Sherman Oaks, City of Los Angeles' },
+	'macarthur-park-pico-union': { eyebrow: 'MACARTHUR PARK + PICO-UNION', rent: 'Rent-controlled', foot: 'MacArthur Park and Pico-Union, City of Los Angeles' },
 	'long-beach': { rent: 'Pre-1978', foot: 'Long Beach (no local rent cap)' },
 };
 const slugs = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(AREAS);
@@ -50,7 +51,7 @@ for (const slug of slugs) {
 		: tile(430, `${C.rent.toUpperCase()} $/UNIT`, GOLD, '#fff', '#fff', usd(rb.ppu), NAVY, `Median, ${move(ra.ppu, rb.ppu, 'from ' + usd(ra.ppu)).toLowerCase().replace(/^about flat from/, 'about flat vs.')}`, '#4a5560');
 	const html = `<!doctype html><html><head><meta charset="utf-8"><style>*{box-sizing:border-box;margin:0;padding:0}html,body{width:${W}px;height:${H}px;background:#fff;font-family:Arial,Helvetica,sans-serif;overflow:hidden}</style></head><body>
 <div style="position:absolute;left:0;top:0;width:100%;height:12px;background:${NAVY}"></div><div style="position:absolute;left:0;top:12px;width:100%;height:7px;background:${GOLD}"></div>
-<div style="position:absolute;left:60px;top:52px;font-weight:800;font-size:24px;letter-spacing:1.2px;color:${NAVY}">${K.area.toUpperCase()} MARKET REPORT, 2026 VS 2025</div><div style="position:absolute;left:60px;top:88px;width:80px;height:5px;background:${GOLD}"></div>
+<div style="position:absolute;left:60px;top:52px;font-weight:800;font-size:24px;letter-spacing:1.2px;color:${NAVY}">${C.eyebrow || K.area.toUpperCase() + ' MARKET REPORT'}, 2026 VS 2025</div><div style="position:absolute;left:60px;top:88px;width:80px;height:5px;background:${GOLD}"></div>
 <div style="position:absolute;right:60px;top:44px;background:${GOLD};color:#fff;font-weight:800;font-size:17px;letter-spacing:2px;padding:8px 16px;border-radius:30px">THROUGH NOV. 30</div>
 <div style="position:absolute;left:60px;top:125px;width:1080px;font-family:'Arial Black',Arial,sans-serif;font-size:${fs1}px;line-height:1.2;white-space:nowrap;color:${NAVY}">${line1}<br>${line2}</div>
 <div style="position:absolute;left:60px;top:425px;font-size:24px;color:${MUTED}">Apartment buildings of 5\u201399 units, January 1 to November 30</div>

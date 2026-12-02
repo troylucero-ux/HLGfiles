@@ -23,6 +23,7 @@ const AREAS = {
 	'mid-wilshire': { name: 'Mid-Wilshire', inCityLA: true, cut: 1978, f: (r) => la(r) && sub(r) === 'Miracle Mile' },
 	'sherman-oaks': { name: 'Sherman Oaks', inCityLA: true, cut: 1978, f: (r) => la(r) && sub(r) === 'Sherman Oaks' },
 	// Long Beach has no local rent cap; the 1978 line is kept only so older and newer buildings compare with the City of Los Angeles areas.
+	'macarthur-park-pico-union': { name:'MacArthur Park and Pico-Union', inCityLA:true, cut:1978, f:(r)=>la(r)&&['MacArthur Park','Westlake North','Pico-Union'].includes(sub(r)) },
 	'long-beach': { name: 'Long Beach', inCityLA: false, cut: 1978, f: (r) => r['Property City'] === 'Long Beach' },
 	// Separate cities with their own rent rules. Santa Monica's rent control covers buildings from before April 1979;
 	// Pasadena's Measure H covers buildings built before February 1, 1995.

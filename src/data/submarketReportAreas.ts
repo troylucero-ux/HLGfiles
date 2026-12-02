@@ -21,6 +21,7 @@ export type ReportArea =
 	| 'silver-lake'
 	| 'mid-wilshire'
 	| 'sherman-oaks'
+	| 'macarthur-park-pico-union'
 	| 'long-beach';
 
 export interface ReportAreaInfo {
@@ -61,6 +62,7 @@ export const REPORT_AREAS: Record<ReportArea, ReportAreaInfo> = {
 	'silver-lake': { name: 'Silver Lake', groupsHeading: 'Rent Control vs. AB 1482 in Silver Lake', source: 'Silver Lake submarket, City of Los Angeles', ...LA_RULES },
 	'mid-wilshire': { name: 'Mid-Wilshire', groupsHeading: 'Rent Control vs. AB 1482 in Mid-Wilshire', source: 'Mid-Wilshire (CoStar Miracle Mile submarket), City of Los Angeles', ...LA_RULES },
 	'sherman-oaks': { name: 'Sherman Oaks', groupsHeading: 'Rent Control vs. AB 1482 in Sherman Oaks', source: 'Sherman Oaks submarket, City of Los Angeles', ...LA_RULES },
+	'macarthur-park-pico-union': { name: 'MacArthur Park and Pico-Union', groupsHeading: 'Rent Control vs. AB 1482 in MacArthur Park and Pico-Union', source: 'MacArthur Park, Westlake North and Pico-Union submarkets, City of Los Angeles', ...LA_RULES },
 	// Long Beach has no rent control of its own, so 1978 is not a legal line there. It is kept only so older and newer buildings compare with the City of Los Angeles reports.
 	'long-beach': {
 		name: 'Long Beach',

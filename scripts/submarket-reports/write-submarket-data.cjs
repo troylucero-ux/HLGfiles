@@ -3,7 +3,7 @@
 // Usage: node write-submarket-data.cjs <jsonName> <Name> <CONST> <bandFrom> <bandTo>
 const fs = require('fs');
 const [, , jsonName, Name, CONST, bandFrom, bandTo] = process.argv;
-const K = JSON.parse(fs.readFileSync(__dirname + '/' + jsonName + '.json', 'utf8'));
+const K = JSON.parse(fs.readFileSync((process.env.REPORT_TMP || __dirname) + '/' + jsonName + '.json', 'utf8'));
 const pick = (s) => ({ sales: s.sales, units: s.units, volume: s.volume, avgUnits: s.avgUnits == null ? null : Math.round(s.avgUnits * 10) / 10, ppu: s.ppu, psf: s.psf == null ? null : Math.round(s.psf), cap: s.cap, capN: s.capN, ask: s.ask == null ? null : Math.round(s.ask * 1000) / 1000, askN: s.askN, ppuMin: s.ppuMin, ppuMax: s.ppuMax });
 const period = (p) => ({ all: pick(p.all), rso: pick(p.rso), ab: pick(p.ab) });
 const STEP = 25000, FROM = Number(bandFrom), TO = Number(bandTo);
