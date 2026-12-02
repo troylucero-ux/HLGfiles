@@ -31,7 +31,7 @@ export const site = {
 		landSqFt: 135000,
 	},
 	social: {
-		linkedin: 'https://www.linkedin.com/in/josh-a-kaplan/',
+		linkedin: 'https://www.linkedin.com/company/highlight-multifamily-group/',
 		instagram: 'https://www.instagram.com/highlightmultifamily/',
 		facebook: 'https://www.facebook.com/LAMultifamily',
 		x: 'https://x.com/HighlightMFG',
