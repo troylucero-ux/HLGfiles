@@ -3,6 +3,11 @@
 // (src/components/SubmarketReportCharts.astro) reads the labels, so each area describes its own rent rules correctly:
 // the City of Los Angeles areas split at 1978, Santa Monica at 1979 and Pasadena at 1995.
 
+// The last day of sales in the submarket reports. Shown on each neighborhood page next to the link to its report, so visitors can see
+// how current it is. Update these two when the monthly data is refreshed (the report data files carry the same date as asOf).
+export const REPORT_THROUGH = 'November 30, 2026';
+export const REPORT_THROUGH_SHORT = 'Nov. 30';
+
 export type ReportArea = 'koreatown' | 'hollywood' | 'west-la' | 'south-la' | 'north-hollywood' | 'van-nuys' | 'santa-monica' | 'pasadena';
 
 export interface ReportAreaInfo {
