@@ -140,6 +140,8 @@ const scoreRings = [
 	sm.transitScore !== undefined && { label: 'Transit Score', n: sm.transitScore, note: '' },
 	sm.bikeScore !== undefined && { label: 'Bike Score', n: sm.bikeScore, note: '' },
 ].filter((s): s is { label: string; n: number; note: string | undefined } => Boolean(s));
+// Build-year line for the older group in the FAQ answers (1978, or the city's own line, such as Pasadena's 1995)
+const olderYear = cityGuide?.ageLabels.rso.match(/\d{4}/)?.[0] ?? '1978';
 const walkLabel = (sm.walkScoreLabel ?? '').replace(/\s*\(/, '; ').replace(/\)$/, '');
 const joinList = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`);
 
@@ -149,7 +151,7 @@ const faqs: Faq[] = [];
 faqs.push({
 	q: `What is the price per unit for an apartment building in ${shortName}?`,
 	a: rsoPpu
-		? `Among buildings built before 1978 sold in ${shortName} so far in 2026, the median price per unit was ${formatPriceFull(rsoPpu.median)} across ${rsoPpu.compCount} sales${rsoPsf ? `, and the median price per square foot was $${rsoPsf.median.toLocaleString('en-US')}` : ''}. Figures are through ${VALUATION_DATA_AS_OF} and move with the market.`
+		? `Among buildings built before ${olderYear} sold in ${shortName} so far in 2026, the median price per unit was ${formatPriceFull(rsoPpu.median)} across ${rsoPpu.compCount} sales${rsoPsf ? `, and the median price per square foot was $${rsoPsf.median.toLocaleString('en-US')}` : ''}. Figures are through ${VALUATION_DATA_AS_OF} and move with the market.`
 		: `There are not yet enough 2026 ${shortName} sales to publish a reliable median price per unit, and we would rather say so than guess. For a number tied to your own building, use our calculator or request a Broker Opinion of Value.`,
 	links: [{ label: 'Free property value calculator', href: '/property-value/' }],
 });
@@ -157,7 +159,7 @@ faqs.push({
 faqs.push({
 	q: `What cap rate do ${shortName} apartment buildings sell for?`,
 	a: rsoCap
-		? `Buildings built before 1978 sold in ${shortName} in 2026 had a typical cap rate range of ${fmtCap(rsoCap)}, based on ${rsoCap.compCount} sales that reported one (the middle half of those sales). Cap rates vary with building age, condition, and rent levels, so your building can sit above or below the range.`
+		? `Buildings built before ${olderYear} sold in ${shortName} in 2026 had a typical cap rate range of ${fmtCap(rsoCap)}, based on ${rsoCap.compCount} sales that reported one (the middle half of those sales). Cap rates vary with building age, condition, and rent levels, so your building can sit above or below the range.`
 		: `Fewer than ${MIN_CAP_RATE_COMPS} ${shortName} sales have reported a cap rate so far in 2026, so we do not publish a range for it. A Broker Opinion of Value will give you a cap rate grounded in your own income and expenses.`,
 	links: [{ label: 'How apartment buildings are valued', href: '/insights/how-to-value-an-apartment-building-in-los-angeles/' }],
 });

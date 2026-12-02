@@ -26,7 +26,7 @@ export type CityGuide = {
 	eyebrow: string;
 	heading: string;
 	intro: string[];
-	// Titles for the two age groups in the 2026 sales data (the same 1978 build-year line as every other page).
+	// Titles for the two age groups in the 2026 sales data (1978 on most pages; Pasadena uses its own 1995 line, which gives the same groups for 2026 sales, so re-check it when the sales data is refreshed).
 	ageLabels: { rso: string; post1978: string };
 	// One sentence shown above the sales cards.
 	salesIntro: string;
@@ -57,9 +57,9 @@ export const cityGuides: Record<string, CityGuide> = {
 		intro: [
 			'Pasadena is its own city, and that changes how a sale works. Voters approved rent stabilization here in December 2022 (Measure H, now Article XVIII of the city charter), the city runs a rental registry with a yearly fee, and neither the City of Los Angeles rent ordinance nor Measure ULA applies. A building a few miles away in LA can face very different rules and very different transfer taxes.',
 		],
-		ageLabels: { rso: 'Built Before 1978', post1978: 'Built 1978 or Later' },
+		ageLabels: { rso: 'Built Before 1995', post1978: 'Built 1995 or Later' },
 		salesIntro:
-			'Pasadena’s rent stabilization covers buildings built before 1995, but we keep the same 1978 build-year line as our other pages so the figures compare across neighborhoods. Almost all of the 2026 Pasadena sales were older buildings.',
+			'Pasadena’s rent stabilization covers buildings built before 1995, so that is the line used here. No 2026 Pasadena sale was built between 1978 and 1994, so the figures are the same as they would be at the 1978 line we use on our other pages. Almost all of the 2026 Pasadena sales were older buildings.',
 		rentFaq:
 			'Yes, under Pasadena’s own rent stabilization law (Measure H, approved by voters in December 2022), not the City of Los Angeles rules. It covers multi-unit rental buildings built before February 1, 1995, with a yearly cap called the Annual General Adjustment, 2.50% for October 1, 2026 through September 30, 2027. Owners must also register covered units with the city every year. Newer buildings generally fall under the statewide AB 1482 cap. Confirm which rules cover your building with the city’s Rent Stabilization Department.',
 		compare: [
