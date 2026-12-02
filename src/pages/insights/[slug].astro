@@ -10,6 +10,7 @@ import DepreciationRecaptureExample from '../../components/DepreciationRecapture
 import MarketUpdateCharts from '../../components/MarketUpdateCharts.astro';
 import MarketYtdCharts from '../../components/MarketYtdCharts.astro';
 import SubmarketReportCharts from '../../components/SubmarketReportCharts.astro';
+import { REPORT_AREAS } from '../../data/submarketReportAreas';
 import ArticleFaq from '../../components/ArticleFaq.astro';
 import InsightVisual from '../../components/InsightVisual.astro';
 import { articleVisuals } from '../../data/articleVisuals';
@@ -65,7 +66,7 @@ const faqSchema = faqs.length
 // previous day in timezones behind UTC.
 const dateFormatted = formatQuarter(post.date);
 // Submarket market reports (Koreatown, Hollywood, ...) name their area here so their headings pick up the matching charts.
-const reportName = post.reportArea ? { koreatown: 'Koreatown', hollywood: 'Hollywood' }[post.reportArea] : null;
+const reportName = post.reportArea ? REPORT_AREAS[post.reportArea].name : null;
 const updatedFormatted = post.updated ? new Date(`${post.updated}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 const visuals = articleVisuals[post.slug] ?? {};
 
@@ -161,7 +162,7 @@ const articleSchema = {
 									{s.heading === 'Rent-Controlled vs. AB 1482 Buildings' && <MarketYtdCharts kind="groups" />}
 										{reportName && s.heading === `${reportName}, Year to Date` && <SubmarketReportCharts area={post.reportArea!} kind="scoreboard" />}
 										{reportName && s.heading === `Where ${reportName} Buildings Sold` && <SubmarketReportCharts area={post.reportArea!} kind="dots" />}
-										{reportName && s.heading === `Rent Control vs. AB 1482 in ${reportName}` && <SubmarketReportCharts area={post.reportArea!} kind="groups" />}
+										{reportName && s.heading === REPORT_AREAS[post.reportArea!].groupsHeading && <SubmarketReportCharts area={post.reportArea!} kind="groups" />}
 										{reportName && s.heading === 'Q3 2026 vs. Q3 2025' && <SubmarketReportCharts area={post.reportArea!} kind="q3" />}
 										{reportName && s.heading === `${reportName} Sales by Quarter` && <SubmarketReportCharts area={post.reportArea!} kind="quarters" />}
 								{s.heading === 'Quarter by Quarter' && <MarketUpdateCharts kind="quarters" />}

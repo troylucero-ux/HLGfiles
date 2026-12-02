@@ -1,27 +1,46 @@
 ---
-// Tables, charts and rent control vs AB 1482 cards for the submarket market report articles (Koreatown, Hollywood, ...). Every number comes from
+// Tables, charts and rent control vs AB 1482 cards for the submarket market report articles (Koreatown, Hollywood, West LA, ...).
+// Labels and the rent-control line (1978, 1979 or 1995) come from src/data/submarketReportAreas.ts, so Santa Monica and Pasadena describe their own rules. Every number comes from
 // src/data/submarketReport<Area>.ts, so a refresh only needs that file regenerated. Two series, 2025 (gold) and 2026 (blue),
 // labeled directly and in a legend; the palette was checked for color-blind separation. A data table sits next to each chart.
 import { KOREATOWN_REPORT } from '../data/submarketReportKoreatown';
 import { HOLLYWOOD_REPORT } from '../data/submarketReportHollywood';
+import { WEST_LA_REPORT } from '../data/submarketReportWestLa';
+import { SOUTH_LA_REPORT } from '../data/submarketReportSouthLa';
+import { NORTH_HOLLYWOOD_REPORT } from '../data/submarketReportNorthHollywood';
+import { VAN_NUYS_REPORT } from '../data/submarketReportVanNuys';
+import { SANTA_MONICA_REPORT } from '../data/submarketReportSantaMonica';
+import { PASADENA_REPORT } from '../data/submarketReportPasadena';
+import { REPORT_AREAS, type ReportArea } from '../data/submarketReportAreas';
 import { n0, usd, capf, pct, arrow, capDelta, askPts } from '../lib/marketYtdFormat';
 
 // One decimal for dollar volume, because these volumes are small enough that whole millions lose detail.
 const mm = (x: number) => '$' + (x / 1e6).toFixed(1) + 'M';
 
 interface Props {
-	area: 'koreatown' | 'hollywood';
+	area: ReportArea;
 	kind: 'scoreboard' | 'dots' | 'groups' | 'q3' | 'quarters';
 }
 const { area, kind } = Astro.props;
-const D = area === 'hollywood' ? HOLLYWOOD_REPORT : KOREATOWN_REPORT;
+const REPORTS = {
+	koreatown: KOREATOWN_REPORT,
+	hollywood: HOLLYWOOD_REPORT,
+	'west-la': WEST_LA_REPORT,
+	'south-la': SOUTH_LA_REPORT,
+	'north-hollywood': NORTH_HOLLYWOOD_REPORT,
+	'van-nuys': VAN_NUYS_REPORT,
+	'santa-monica': SANTA_MONICA_REPORT,
+	pasadena: PASADENA_REPORT,
+};
+const D = REPORTS[area] as typeof KOREATOWN_REPORT;
+const R = REPORT_AREAS[area];
 const NAME = D.name;
 // The AB 1482 side gets a card of sales, units and dollar volume only when both years have at least five sales;
 // below that a median would describe one or two buildings, so it shows the sale count only.
 const abEnough = D.last.ab.sales >= 5 && D.now.ab.sales >= 5;
 const a = D.last.all, b = D.now.all;
 // A change that rounds to zero reads "about flat" instead of "-0%".
-const delta = (x: number, y: number) => (Math.round((y / x - 1) * 100) === 0 ? '≈ flat' : `${arrow(x, y)} ${pct(x, y)}`);
+const delta = (x: number, y: number) => (x === 0 ? (y === 0 ? '–' : 'up from none') : Math.round((y / x - 1) * 100) === 0 ? '≈ flat' : `${arrow(x, y)} ${pct(x, y)}`);
 const dp = (x: number | null) => (x == null ? '–' : usd(x));
 
 // Rows for the year-to-date and Q3 tables.
@@ -48,7 +67,8 @@ const barRows = [
 
 // Dot plot: one dot per sale, stacked inside $25,000 price bands.
 const DW = 760, DH = 470, DL = 90, DR = 18, bw = (DW - DL - DR) / D.bands.length;
-const dotR = 8.5;
+const maxStack = Math.max(1, ...D.bands.flatMap((bd) => [bd.rso25 + bd.ab25, bd.rso26 + bd.ab26]));
+const dotR = Math.max(4, Math.min(8.5, (165 / maxStack - 2) / 2));
 const xEdge = (v: number) => DL + ((v - D.bands[0].from) / 25000) * bw;
 const lastBandFrom = D.bands[D.bands.length - 1].from;
 const rowBase = [196, 400];
@@ -65,7 +85,11 @@ const dots25 = dotCircles('25', 0), dots26 = dotCircles('26', 1);
 const tickBands = D.bands.map((bd) => bd.from).filter((v) => v % 50000 === 0 && v < lastBandFrom);
 
 // Quarterly columns.
-const QW = 760, QH = 380, QL = 54, QT = 20, QB = 52, QMAX = 20;
+const qPeak = Math.max(...D.quarters.flatMap((q) => [q.sales25, q.sales26]));
+const qStep = qPeak > 24 ? 10 : 5;
+const QMAX = Math.max(20, Math.ceil(qPeak / qStep) * qStep);
+const qTicks = Array.from({ length: QMAX / qStep + 1 }, (_, i) => i * qStep);
+const QW = 760, QH = 380, QL = 54, QT = 20, QB = 52;
 const qy = (v: number) => QT + (QH - QT - QB) * (1 - v / QMAX);
 const qGroup = (QW - QL - 10) / D.quarters.length;
 ---
@@ -84,7 +108,7 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 						<tr><th scope="row">Median sale price as a share of asking ({D.last.all.askN} and {D.now.all.askN} sales)</th><td>{(a.ask! * 100).toFixed(1)}%</td><td>{(b.ask! * 100).toFixed(1)}%</td><td>{askPts(a.ask!, b.ask!)}</td></tr>
 					</tbody>
 				</table>
-				<p class="kt-source">Source: CoStar sales data, {NAME} submarket, City of Los Angeles; analysis by Highlight Multifamily Group. Provisional through November 30, 2026.</p>
+				<p class="kt-source">Source: CoStar sales data, {R.source}; analysis by Highlight Multifamily Group. Provisional through November 30, 2026.</p>
 			</div>
 			<figure class="kt-fig">
 				<figcaption>The same numbers as bars, 2026 vs 2025</figcaption>
@@ -111,9 +135,9 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 		<figure class="kt-fig">
 			<figcaption>Where {NAME} buildings sold: price per unit, one dot per sale</figcaption>
 			<ul class="kt-legend" role="list">
-				<li><span class="kt-dot kt-dot--rso" aria-hidden="true" />Rent-controlled (built before 1978)</li>
-				<li><span class="kt-dot kt-dot--ab" aria-hidden="true" />AB 1482 (built 1978 or later)</li>
-				<li class="kt-legend__note"><span class="kt-line" aria-hidden="true" />Median for rent-controlled buildings</li>
+				<li><span class="kt-dot kt-dot--rso" aria-hidden="true" />{R.legendRent}</li>
+				<li><span class="kt-dot kt-dot--ab" aria-hidden="true" />{R.legendAb}</li>
+				<li class="kt-legend__note"><span class="kt-line" aria-hidden="true" />{R.medianLabel}</li>
 			</ul>
 			<svg viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label={`Dot plot of ${NAME} sale prices per unit in 2025 and 2026, grouped in $25,000 bands. The rent-controlled median was ${usd(D.last.rso.ppu!)} in 2025 and ${usd(D.now.rso.ppu!)} in 2026. The table below lists the count in each band.`}>
 				{[0, 1].map((row) => (
@@ -141,7 +165,7 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 				<div class="kt-wrap">
 					<table class="kt-table">
 						<thead>
-							<tr><th scope="col">Price per unit</th><th scope="col">Rent-controlled 2025</th><th scope="col">AB 1482 2025</th><th scope="col">Rent-controlled 2026</th><th scope="col">AB 1482 2026</th></tr>
+							<tr><th scope="col">Price per unit</th><th scope="col">{R.rentShort} 2025</th><th scope="col">{R.abShort} 2025</th><th scope="col">{R.rentShort} 2026</th><th scope="col">{R.abShort} 2026</th></tr>
 						</thead>
 						<tbody>
 							{D.bands.map((bd) => <tr><th scope="row">{bd.to ? `${usd(bd.from)} to ${usd(bd.to)}` : `${usd(bd.from)} and up`}</th><td>{bd.rso25}</td><td>{bd.ab25}</td><td>{bd.rso26}</td><td>{bd.ab26}</td></tr>)}
@@ -157,11 +181,11 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 {
 	kind === 'groups' && (
 		<figure class="kt-fig">
-			<figcaption>Rent control vs. AB 1482 in {NAME}, January 1 to November 30</figcaption>
+			<figcaption>{R.groupsHeading}, January 1 to November 30</figcaption>
 			<div class="kt-cards">
 				<section class="kt-card kt-card--rso">
-					<h4>Rent control (RSO)</h4>
-					<p class="kt-card__sub">Built before 1978</p>
+					<h4>{R.rentCard.title}</h4>
+					<p class="kt-card__sub">{R.rentCard.sub}</p>
 					{[
 						{ label: 'Sales', n: n0(D.now.rso.sales), w: n0(D.last.rso.sales), d: delta(D.last.rso.sales, D.now.rso.sales) },
 						{ label: 'Dollar volume', n: mm(D.now.rso.volume), w: mm(D.last.rso.volume), d: delta(D.last.rso.volume, D.now.rso.volume) },
@@ -176,8 +200,8 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 					))}
 				</section>
 				<section class="kt-card kt-card--ab">
-					<h4>AB 1482</h4>
-					<p class="kt-card__sub">Built 1978 or later</p>
+					<h4>{R.abCard.title}</h4>
+					<p class="kt-card__sub">{R.abCard.sub}</p>
 					{[
 						{ label: 'Sales', n: n0(D.now.ab.sales), w: n0(D.last.ab.sales), d: delta(D.last.ab.sales, D.now.ab.sales), show: true },
 						{ label: 'Units sold', n: n0(D.now.ab.units), w: n0(D.last.ab.units), d: delta(D.last.ab.units, D.now.ab.units), show: abEnough },
@@ -191,12 +215,12 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 					))}
 					<p class="kt-card__thin">
 						{abEnough
-							? `Too few sales, and too different from one another, to report a fair median price or cap rate. ${D.abNewBuild.now} of the ${D.now.ab.sales} sales in 2026 (and ${D.abNewBuild.last} of ${D.last.ab.sales} in 2025) were buildings under 15 years old, which AB 1482 does not cover.`
+							? `Too few sales, and too different from one another, to report a fair median price or cap rate.${D.abNewBuild.now + D.abNewBuild.last > 0 ? ` ${D.abNewBuild.now === 0 ? 'None' : D.abNewBuild.now} of the ${D.now.ab.sales} sales in 2026 (and ${D.abNewBuild.last === 0 ? 'none' : D.abNewBuild.last} of ${D.last.ab.sales} in 2025) were buildings under 15 years old, which AB 1482 does not cover.` : ''}`
 							: 'Too few sales to report a fair median price or cap rate. We show the count only rather than let one or two buildings stand in for the group.'}
 					</p>
 				</section>
 			</div>
-			<p class="kt-source">Each box shows 2026, with 2025 underneath. Year built alone cannot separate buildings from October 1, 1978, so 1978 buildings count under AB 1482. Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
+			<p class="kt-source">Each box shows 2026, with 2025 underneath. {R.cutNote} Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
 		</figure>
 	)
 }
@@ -211,11 +235,11 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 				</thead>
 				<tbody>
 					{q3Rows.map((r) => <tr><th scope="row">{r.label}</th><td>{r.v25}</td><td>{r.v26}</td><td>{r.d}</td></tr>)}
-					<tr><th scope="row">Rent-controlled sales</th><td>{n0(D.q3Last.rso.sales)}</td><td>{n0(D.q3Now.rso.sales)}</td><td>{delta(D.q3Last.rso.sales, D.q3Now.rso.sales)}</td></tr>
-					<tr><th scope="row">AB 1482 sales</th><td>{n0(D.q3Last.ab.sales)}</td><td>{n0(D.q3Now.ab.sales)}</td><td>{D.q3Now.ab.sales === 0 ? '▼ none' : delta(D.q3Last.ab.sales, D.q3Now.ab.sales)}</td></tr>
+					<tr><th scope="row">{R.rentShort} sales</th><td>{n0(D.q3Last.rso.sales)}</td><td>{n0(D.q3Now.rso.sales)}</td><td>{delta(D.q3Last.rso.sales, D.q3Now.rso.sales)}</td></tr>
+					<tr><th scope="row">{R.abShort} sales</th><td>{n0(D.q3Last.ab.sales)}</td><td>{n0(D.q3Now.ab.sales)}</td><td>{D.q3Now.ab.sales === 0 ? '▼ none' : delta(D.q3Last.ab.sales, D.q3Now.ab.sales)}</td></tr>
 				</tbody>
 			</table>
-			<p class="kt-source">Source: CoStar sales data, {NAME} submarket, City of Los Angeles; analysis by Highlight Multifamily Group. Small samples: {q3a.sales} sales in Q3 2025 and {q3b.sales} in Q3 2026.</p>
+			<p class="kt-source">Source: CoStar sales data, {R.source}; analysis by Highlight Multifamily Group. Small samples: {q3a.sales} sales in Q3 2025 and {q3b.sales} in Q3 2026.</p>
 		</div>
 	)
 }
@@ -230,7 +254,7 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 				<li class="kt-legend__note">Q4 is October and November only, and still filling in</li>
 			</ul>
 			<svg viewBox={`0 0 ${QW} ${QH}`} role="img" aria-label={`Column chart of ${NAME} sales per quarter. 2025: ${D.quarters.map((q) => q.sales25).join(', ')}. 2026: ${D.quarters.map((q) => q.sales26).join(', ')}.`}>
-				{[0, 5, 10, 15, 20].map((v) => (
+				{qTicks.map((v) => (
 					<>
 						<line x1={QL} x2={QW - 10} y1={qy(v)} y2={qy(v)} class="kt-grid" />
 						<text x={QL - 10} y={qy(v) + 6} text-anchor="end" class="kt-tick">{v}</text>

@@ -1,4 +1,6 @@
 import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
+import type { ReportArea } from './submarketReportAreas';
+import { submarketReportPosts, submarketReportFaqs, submarketReportRelated } from './submarketReportArticles';
 // Insights / blog posts. Add entries here as content is written — src/pages/insights/[slug].astro
 // renders each one automatically. Good remaining topics per the project brief: RSO updates,
 // Measure ULA, long-tail submarket + process keywords.
@@ -62,12 +64,13 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 	// Named byline under the title, also sent to Google as the article author.
 	author?: 'troy-lucero';
 	// Set on submarket market reports so the article shows that area's charts (see src/components/SubmarketReportCharts.astro).
-	reportArea?: 'koreatown' | 'hollywood';
+	reportArea?: ReportArea;
 	image?: { src: string; alt: string; width: number; height: number }; // optional graphic shown under the date and used for social sharing
 	sections: { heading: string; paragraphs: string[] }[];
 };
 
 const allPosts: Post[] = [
+	...submarketReportPosts, // West LA, South LA, North Hollywood, Van Nuys, Santa Monica, Pasadena market reports
 	{
 		slug: 'hollywood-apartment-market-2026-vs-2025',
 		author: 'troy-lucero',
@@ -3194,6 +3197,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // topic so each article links onward to the ones a reader would want next. Slugs that are not live
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
+	...submarketReportRelated,
 	'hollywood-apartment-market-2026-vs-2025': ['koreatown-apartment-market-2026-vs-2025', 'la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	'koreatown-apartment-market-2026-vs-2025': ['la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'la-apartment-market-update-2026-vs-2025-ytd': ['la-apartment-market-report-october-2026', 'la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
@@ -3235,6 +3239,7 @@ export const relatedPostSlugs: Record<string, string[]> = {
 export type PostFaq = { q: string; a: string };
 
 export const postFaqs: Record<string, PostFaq[]> = {
+	...submarketReportFaqs,
 	'hollywood-apartment-market-2026-vs-2025': [
 		{
 			q: 'How much do apartment buildings sell for in Hollywood in 2026?',
