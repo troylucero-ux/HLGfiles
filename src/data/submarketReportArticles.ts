@@ -1,9 +1,9 @@
 // Market report articles for the submarkets after Koreatown and Hollywood: West LA, South LA, North Hollywood, Van Nuys,
-// Santa Monica and Pasadena. Every number comes from src/data/submarketReport<Area>.ts (aggregates only, regenerated from
+// Santa Monica, Pasadena, East Hollywood, Silver Lake, Mid-Wilshire, Sherman Oaks and Long Beach. Every number comes from src/data/submarketReport<Area>.ts (aggregates only, regenerated from
 // the CoStar export), and the wording that depends on the numbers (rose or fell, busier or slower) is chosen from them,
 // so a refresh only needs the data files regenerated. Charts are drawn by src/components/SubmarketReportCharts.astro.
 // Rent rules differ by area: the City of Los Angeles areas split at 1978, Santa Monica at 1979 and Pasadena at 1995 (see
-// submarketReportAreas.ts). Santa Monica and Pasadena are separate cities, so the LA Rent Stabilization Ordinance does not apply.
+// submarketReportAreas.ts). Long Beach has no rent control, so its 1978 split only compares older and newer buildings. Santa Monica and Pasadena are separate cities, so the LA Rent Stabilization Ordinance does not apply.
 import type { Post, PostFaq } from './posts';
 import * as yf from '../lib/marketYtdFormat';
 import { REPORT_AREAS, type ReportArea } from './submarketReportAreas';
@@ -13,6 +13,11 @@ import { NORTH_HOLLYWOOD_REPORT } from './submarketReportNorthHollywood';
 import { VAN_NUYS_REPORT } from './submarketReportVanNuys';
 import { SANTA_MONICA_REPORT } from './submarketReportSantaMonica';
 import { PASADENA_REPORT } from './submarketReportPasadena';
+import { EAST_HOLLYWOOD_REPORT } from './submarketReportEastHollywood';
+import { SILVER_LAKE_REPORT } from './submarketReportSilverLake';
+import { MID_WILSHIRE_REPORT } from './submarketReportMidWilshire';
+import { SHERMAN_OAKS_REPORT } from './submarketReportShermanOaks';
+import { LONG_BEACH_REPORT } from './submarketReportLongBeach';
 
 type Grp = { sales: number; units: number; volume: number; avgUnits: number | null; ppu: number | null; psf: number | null; cap: number | null; capN: number; ask: number | null; askN: number; ppuMin: number | null; ppuMax: number | null };
 type Period = { all: Grp; rso: Grp; ab: Grp };
@@ -29,7 +34,7 @@ type ReportData = {
 	large: { last: { sales: number; units: number; volume: number }; now: { sales: number; units: number; volume: number } };
 };
 
-type Kind = 'la' | 'sm' | 'pas';
+type Kind = 'la' | 'sm' | 'pas' | 'lb';
 interface Cfg {
 	area: ReportArea;
 	D: ReportData;
@@ -55,16 +60,19 @@ const cmpWord = (a: number, b: number, hi: string, lo: string, same: string) => 
 const capPts = (x: number, y: number) => Math.abs((y - x) * 100).toFixed(2);
 const capDir = (x: number, y: number) => (Math.abs(y - x) < 0.0005 ? 'held steady' : y > x ? 'rose' : 'fell');
 
-const RULES: Record<Kind, { word: string; Word: string; law: string; ruleTitle: string }> = {
-	la: { word: 'rent-controlled', Word: 'Rent-controlled', law: 'the City of Los Angeles rent control ordinance', ruleTitle: 'Rent Control' },
-	sm: { word: 'rent-controlled', Word: 'Rent-controlled', law: 'Santa Monica’s own rent control law', ruleTitle: 'Rent Control' },
-	pas: { word: 'rent-stabilized', Word: 'Rent-stabilized', law: 'Pasadena’s rent stabilization law (Measure H)', ruleTitle: 'Rent Stabilization' },
+// lead: how the older group is introduced in "For ___ buildings"; adj: the same group as a compound for descriptions.
+const RULES: Record<Kind, { word: string; Word: string; law: string; ruleTitle: string; lead: string; adj: string }> = {
+	la: { word: 'rent-controlled', Word: 'Rent-controlled', law: 'the City of Los Angeles rent control ordinance', ruleTitle: 'Rent Control', lead: 'older, rent-controlled', adj: 'rent-controlled' },
+	sm: { word: 'rent-controlled', Word: 'Rent-controlled', law: 'Santa Monica’s own rent control law', ruleTitle: 'Rent Control', lead: 'older, rent-controlled', adj: 'rent-controlled' },
+	pas: { word: 'rent-stabilized', Word: 'Rent-stabilized', law: 'Pasadena’s rent stabilization law (Measure H)', ruleTitle: 'Rent Stabilization', lead: 'older, rent-stabilized', adj: 'rent-stabilized' },
+	lb: { word: 'older', Word: 'Older', law: 'the statewide AB 1482 rent cap, because Long Beach has no rent cap of its own', ruleTitle: 'Rent Rules', lead: 'older', adj: 'older-building' },
 };
 
 const RULE_TEXT: Record<Kind, string> = {
 	la: 'Which rent rules cover a building changes what it can earn, so we split sales by those rules. In the City of Los Angeles, buildings first built on or before October 1, 1978 are generally covered by the Rent Stabilization Ordinance (RSO). The Los Angeles Housing Department publishes a 3% yearly increase limit for July 1, 2026 through June 30, 2027. Newer buildings fall under the statewide AB 1482 cap, which is 8.7% in the Los Angeles area for increases effective on or after August 1, 2026. Our guides to the [2026 RSO rent increase](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/) explain both.',
 	sm: 'Which rent rules cover a building changes what it can earn, so we split sales by those rules. Santa Monica is its own city with its own rent control law, so the City of Los Angeles ordinance does not apply there. Voters passed rent control in April 1979, an elected Rent Control Board runs it, and buildings built before 1979 are covered. The Board sets a yearly General Adjustment, 2.6% with a $70 limit from September 1, 2026. Buildings built in 1979 or later sit outside the city’s rent limits, although the statewide AB 1482 cap generally applies once a building is 15 years old. Confirm your building’s status with the city before you price or sell. Our [Santa Monica page](/submarkets/santa-monica/) explains the local rules, and our [AB 1482 guide](/insights/ab-1482-rent-cap-2026/) explains the statewide cap.',
 	pas: 'Which rent rules cover a building changes what it can earn, so we split sales by those rules. Pasadena is its own city, so the City of Los Angeles ordinance does not apply there. Voters approved rent stabilization in December 2022 (Measure H). It covers multi-unit rental buildings built before February 1, 1995, and the city sets a yearly Annual General Adjustment, 2.50% for October 1, 2026 through September 30, 2027. Owners register covered units with the city every year. Newer buildings generally fall under the statewide AB 1482 cap, which is 8.7% in the Los Angeles area for increases effective on or after August 1, 2026. Because Measure H draws its line at 1995, this report splits Pasadena sales at 1995 rather than the 1978 line used for City of Los Angeles areas (our [Pasadena page](/submarkets/pasadena/) keeps the 1978 line so its figures compare across neighborhoods). Our [AB 1482 guide](/insights/ab-1482-rent-cap-2026/) explains the statewide cap.',
+	lb: 'Which rent rules cover a building changes what it can earn, so we look at older and newer buildings separately. Long Beach is its own city, so the City of Los Angeles ordinance and Measure ULA do not apply there. It has no local rent cap, so the statewide AB 1482 limit applies to covered buildings, which is 8.7% in the Los Angeles area for increases effective on or after August 1, 2026. Buildings less than 15 years old are generally exempt from AB 1482. Long Beach does have its own just cause ordinance (Chapter 8.99 of its municipal code) with set relocation payments for no-fault move-outs. Because Long Beach has no rent control, 1978 is not a legal line here. We use it only so older and newer buildings compare with our City of Los Angeles reports. Our [Long Beach page](/submarkets/long-beach/) explains the local rules, and our [AB 1482 guide](/insights/ab-1482-rent-cap-2026/) explains the statewide cap.',
 };
 
 const SOURCES: Record<Kind, string[]> = {
@@ -78,6 +86,10 @@ const SOURCES: Record<Kind, string[]> = {
 	],
 	pas: [
 		'[City of Pasadena: Rent Stabilization](https://www.cityofpasadena.net/rent-stabilization/)',
+		'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
+	],
+	lb: [
+		'[City of Long Beach: Tenant and Landlord Resources](https://www.longbeach.gov/lbcd/hn/tenant-landlord-resources/)',
 		'[California Civil Code section 1947.12 (AB 1482 rent cap)](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12)',
 	],
 };
@@ -99,12 +111,12 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 	const capMove = capDir(A.rso.cap!, B.rso.cap!);
 
 	const newBuild = (n: number, total: number) =>
-		n === 0 ? '' : n === total ? (total === 1 ? ' That building was built in 2012 or later, so it is under 15 years old, and AB 1482 does not apply to a building that new.' : ` All of this year’s ${total} were built in 2012 or later, so they are under 15 years old, and AB 1482 does not apply to buildings that new.`) : ` ${yf.numWord(n)} of this year’s ${total} were built in 2012 or later, so they are under 15 years old, and AB 1482 does not apply to buildings that new.`;
+		n === 0 ? '' : n === total ? (total === 1 ? ' That building was built in 2012 or later, so it is under 15 years old, and AB 1482 does not apply to a building that new.' : ` All of this year’s ${total} were built in 2012 or later, so they are under 15 years old, and AB 1482 does not apply to buildings that new.`) : ` ${yf.numWord(n)} of this year’s ${total} ${n === 1 ? 'was' : 'were'} built in 2012 or later, so ${n === 1 ? 'it is' : 'they are'} under 15 years old, and AB 1482 does not apply to a building that new.`;
 
 	// What the 100-plus unit sales did to the totals.
 	const largeText = noLarge
 		? `We report buildings of 100 or more units separately, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. We are glad to value buildings of any size. In ${N} there were no sales of buildings with 100 or more units in either year through November, so the numbers above cover the whole market for apartment buildings of 5 or more units.`
-		: `We report buildings of 100 or more units separately from the numbers above, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. We are glad to value buildings of any size. For context, ${N} had ${D.large.now.sales === 0 ? 'no' : D.large.now.sales} sale${D.large.now.sales === 1 ? '' : 's'} of buildings with 100 or more units this year through November${D.large.now.sales ? `, totaling ${m1(D.large.now.volume)}` : ''}, compared with ${D.large.last.sales === 0 ? 'none' : `${D.large.last.sales} sale${D.large.last.sales === 1 ? '' : 's'} totaling ${m1(D.large.last.volume)}`} a year earlier. Including them, total ${N} apartment dollar volume ${allVol.now >= allVol.last ? `was up about ${yf.pctAbs(allVol.last, allVol.now)}` : `was down about ${yf.pctAbs(allVol.last, allVol.now)}`}, from ${m1(allVol.last)} to ${m1(allVol.now)}.`;
+		: `We report buildings of 100 or more units separately from the numbers above, because a single large sale can swamp the figures for smaller buildings and the two are priced differently. We are glad to value buildings of any size. For context, ${N} had ${D.large.now.sales === 0 ? 'no' : D.large.now.sales} sale${D.large.now.sales === 1 ? '' : 's'} of buildings with 100 or more units this year through November${D.large.now.sales ? `, totaling ${m1(D.large.now.volume)}` : ''}, compared with ${D.large.last.sales === 0 ? 'none' : `${D.large.last.sales} sale${D.large.last.sales === 1 ? '' : 's'} totaling ${m1(D.large.last.volume)}`} a year earlier. Including them, total ${N} apartment dollar volume ${allVol.now >= allVol.last * 3 ? `was about ${Math.round(allVol.now / allVol.last)} times last year’s` : allVol.now >= allVol.last ? `was up about ${yf.pctAbs(allVol.last, allVol.now)}` : `was down about ${yf.pctAbs(allVol.last, allVol.now)}`}, from ${m1(allVol.last)} to ${m1(allVol.now)}.`;
 
 	// Cap rate vs price per unit for rent-controlled buildings, in words an owner can use.
 	const ppuClause = rsoPpuMove >= 1 ? 'price per unit rose' : rsoPpuMove <= -1 ? 'price per unit fell' : 'price per unit held steady';
@@ -115,13 +127,13 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 			: capMove === 'fell'
 				? 'so check how your building compares with this year’s sales rather than last year’s.'
 				: 'so last year’s pricing is still a fair starting point, though your building’s own rents and condition matter more than any median.';
-	const meaning1 = `For older, ${rl.word} ${N} buildings, ${ppuClause} and ${capClause} this year, ${capTail}`;
+	const meaning1 = `For ${rl.lead} ${N} buildings, ${ppuClause} and ${capClause} this year, ${capTail}`;
 
 	const sections: Post['sections'] = [
 		{
 			heading: 'Key Takeaways',
 			paragraphs: [
-				`As of November 30, 2026: from January 1 through that date, ${B.all.sales} apartment buildings of 5 to 99 units sold in ${N}, against ${A.all.sales} in the same months of 2025 (${yf.pct(A.all.sales, B.all.sales)}). The median price per unit for all buildings was ${yf.usd(B.all.ppu!)}, ${vs(A.all.ppu!, B.all.ppu!, yf.usd)}.`,
+				`As of November 30, 2026: from January 1 through that date, ${B.all.sales} apartment buildings of 5 to 99 units sold in ${N}, against ${A.all.sales} in the same months of 2025 (${pc(A.all.sales, B.all.sales) === 0 ? 'flat' : yf.pct(A.all.sales, B.all.sales)}). The median price per unit for all buildings was ${yf.usd(B.all.ppu!)}, ${vs(A.all.ppu!, B.all.ppu!, yf.usd)}.`,
 				`${rl.Word} buildings, those built before ${cut}, made up ${B.rso.sales} of this year’s ${B.all.sales} sales and fall under ${rl.law}. Their median price per unit ${mv(A.rso.ppu!, B.rso.ppu!, 'held steady')}${pc(A.rso.ppu!, B.rso.ppu!) === 0 ? ` at ${yf.usd(B.rso.ppu!)}` : `, to ${yf.usd(B.rso.ppu!)} from ${yf.usd(A.rso.ppu!)}`}.`,
 				`Cap rates ${capDir(A.all.cap!, B.all.cap!)}. The median cap rate was ${yf.capf(B.all.cap!)}${Math.abs(B.all.cap! - A.all.cap!) < 0.0005 ? '' : `, ${B.all.cap! > A.all.cap! ? 'up' : 'down'} ${capPts(A.all.cap!, B.all.cap!)} points from ${yf.capf(A.all.cap!)}`}, and ${yf.capf(B.rso.cap!)} for ${rl.word} buildings against ${yf.capf(A.rso.cap!)}. Units sold ${mv(A.all.units, B.all.units, 'held steady')} (${yf.n0(B.all.units)} against ${yf.n0(A.all.units)}), and dollar volume ${mvTo(A.all.volume, B.all.volume, m1)}, with the average building ${B.all.avgUnits! >= A.all.avgUnits! ? 'larger' : 'smaller'} (${B.all.avgUnits!.toFixed(1)} units against ${A.all.avgUnits!.toFixed(1)}).`,
 				`Third quarter sales were ${cmpWord(q3.last.all.sales, q3.now.all.sales, 'higher than', 'lower than', 'about the same as')} a year earlier (${q3.now.all.sales} against ${q3.last.all.sales}), and October and November added ${D.quarters[3].sales26} against ${D.quarters[3].sales25} in the same two months of 2025. The newest months are still being reported, so treat this report as provisional.`,
@@ -194,7 +206,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		},
 	];
 
-	const alt = `Graphic: ${c.imageHook} ${N} apartment buildings of 5 to 99 units: ${B.all.sales} sales against ${A.all.sales}, a ${rl.word} median of ${yf.usd(B.rso.ppu!)} per unit against ${yf.usd(A.rso.ppu!)}, and a median cap rate of ${yf.capf(B.all.cap!)} against ${yf.capf(A.all.cap!)}. Provisional, January 1 to November 30, 2026.`;
+	const alt = `Graphic: ${c.imageHook} ${N} apartment buildings of 5 to 99 units: ${B.all.sales} sales against ${A.all.sales}, a median of ${yf.usd(B.rso.ppu!)} per unit for ${rl.word} buildings against ${yf.usd(A.rso.ppu!)}, and a median cap rate of ${yf.capf(B.all.cap!)} against ${yf.capf(A.all.cap!)}. Provisional, January 1 to November 30, 2026.`;
 	const title = `${N} Apartment Market: 2026 vs 2025 Through November 30`;
 	const seoLong = `${N} Apartment Market 2026 vs 2025, Through Nov. 30`;
 	const post: Post = {
@@ -203,7 +215,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		reportArea: c.area,
 		title,
 		seoTitle: seoLong.length <= 60 ? seoLong : `${N} Apartment Market 2026 vs 2025`,
-		description: `${N} apartment sales, January 1 to November 30, 2026 vs 2025: ${B.all.sales} sales, ${rl.word} price per unit ${yf.usd(B.rso.ppu!)}, cap rates, split by rent rules.`,
+		description: `${N} apartment sales, January 1 to November 30, 2026 vs 2025: ${B.all.sales} sales, ${rl.adj} price per unit ${yf.usd(B.rso.ppu!)}, cap rates, split by rent rules.`,
 		date: '2026-12-01',
 		toc: true,
 		image: { src: `/images/insights/${slug}.webp`, alt, width: 1200, height: 900 },
@@ -217,6 +229,11 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 					q: `How many ${N} apartment buildings are rent-controlled?`,
 					a: `${B.rso.sales / B.all.sales >= 0.9 ? 'Nearly all' : 'Most'} of the ones that sell. ${B.rso.sales} of ${B.all.sales} ${N} sales in 2026 were buildings built before 1978, which are generally covered by the City of Los Angeles Rent Stabilization Ordinance. The other ${B.ab.sales} were built in 1978 or later${D.abNewBuild.now ? `, and ${D.abNewBuild.now} of those ${D.abNewBuild.now === 1 ? 'was' : 'were'} under 15 years old, so AB 1482 does not apply ${D.abNewBuild.now === 1 ? 'to it' : 'to them'}` : ''}. See our [RSO guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) and [AB 1482 guide](/insights/ab-1482-rent-cap-2026/).`,
 				}
+			: kind === 'lb'
+				? {
+						q: 'Does rent control apply to apartment buildings in Long Beach?',
+						a: `Not locally. Long Beach has no rent cap of its own, so the statewide AB 1482 limit applies to covered buildings (8.7% for increases effective on or after August 1, 2026 in the Los Angeles region), and buildings less than 15 years old are generally exempt. Long Beach does have its own just cause ordinance, Chapter 8.99, with set relocation payments for no-fault terminations. The City of Los Angeles rent control ordinance does not apply. ${B.rso.sales} of ${B.all.sales} Long Beach sales in 2026 were buildings built before 1978. We use that line only so the figures compare with our other reports, because it is not a legal line in Long Beach. See our [Long Beach page](/submarkets/long-beach/) and [AB 1482 guide](/insights/ab-1482-rent-cap-2026/).`,
+					}
 			: kind === 'sm'
 				? {
 						q: 'Does rent control apply to apartment buildings in Santa Monica?',
@@ -331,6 +348,62 @@ const built = [
 		areaDef: 'Pasadena here means every sale CoStar lists in the city of Pasadena (South Pasadena and Altadena are not included), the same area as our [Pasadena page](/submarkets/pasadena/). It is a separate city with its own rent stabilization law, so the split below follows Pasadena’s rules, not the City of Los Angeles ordinance.',
 		imageHook: 'Pasadena sold more buildings at lower prices per unit.',
 		neighbor: { slug: 'hollywood-apartment-market-report', label: 'Hollywood' },
+		related: ['ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
+	}),
+	build({
+		area: 'east-hollywood',
+		D: EAST_HOLLYWOOD_REPORT as unknown as ReportData,
+		kind: 'la',
+		pageHref: '/submarkets/east-hollywood/',
+		areaDef: "East Hollywood here means the CoStar East Hollywood, Little Armenia and Thai Town submarkets inside the City of Los Angeles, the same area as our [East Hollywood page](/submarkets/east-hollywood/).",
+		imageHook: "East Hollywood sales rose 71% and rent-controlled prices fell 19%.",
+		neighbor: { slug: 'hollywood-apartment-market-report', label: 'Hollywood' },
+		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
+	}),
+	build({
+		area: 'silver-lake',
+		D: SILVER_LAKE_REPORT as unknown as ReportData,
+		kind: 'la',
+		pageHref: '/submarkets/silver-lake/',
+		areaDef: "Silver Lake here means the CoStar Silver Lake submarket inside the City of Los Angeles, the same area as our [Silver Lake page](/submarkets/silver-lake/).",
+		imageHook: "Silver Lake sales rose 67% and rent-controlled prices rose 22%.",
+		neighbor: { slug: 'east-hollywood-apartment-market-report', label: 'East Hollywood' },
+		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
+		soldExtra: [
+			"Silver Lake is a small market for buildings of 5 to 99 units, with 9 sales last year and 15 this year, so one or two deals can move a median. Treat the changes above as a sketch of where prices sit, not a trend, and use the price range for each sale to see where a particular building would fall.",
+		],
+	}),
+	build({
+		area: 'mid-wilshire',
+		D: MID_WILSHIRE_REPORT as unknown as ReportData,
+		kind: 'la',
+		pageHref: '/submarkets/mid-wilshire/',
+		areaDef: "Mid-Wilshire here means the CoStar Miracle Mile submarket inside the City of Los Angeles, the same area as our [Mid-Wilshire page](/submarkets/mid-wilshire/).",
+		imageHook: "Mid-Wilshire sales held steady and rent-controlled prices fell 17%.",
+		neighbor: { slug: 'koreatown-apartment-market-report', label: 'Koreatown' },
+		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
+		soldExtra: [
+			"Mid-Wilshire is a small market for buildings of 5 to 99 units, with 9 sales in each year, so one or two deals can move a median. Treat the changes above as a sketch of where prices sit, not a trend, and use the price range for each sale to see where a particular building would fall.",
+		],
+	}),
+	build({
+		area: 'sherman-oaks',
+		D: SHERMAN_OAKS_REPORT as unknown as ReportData,
+		kind: 'la',
+		pageHref: '/submarkets/sherman-oaks/',
+		areaDef: "Sherman Oaks here means the CoStar Sherman Oaks submarket inside the City of Los Angeles, the same area as our [Sherman Oaks page](/submarkets/sherman-oaks/).",
+		imageHook: "Sherman Oaks sales fell 38% and rent-controlled prices rose 16%.",
+		neighbor: { slug: 'van-nuys-apartment-market-report', label: 'Van Nuys' },
+		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
+	}),
+	build({
+		area: 'long-beach',
+		D: LONG_BEACH_REPORT as unknown as ReportData,
+		kind: 'lb',
+		pageHref: '/submarkets/long-beach/',
+		areaDef: "Long Beach here means every sale CoStar lists in the city of Long Beach, the same area as our [Long Beach page](/submarkets/long-beach/). It is a separate city, so the City of Los Angeles rent control ordinance and Measure ULA do not apply.",
+		imageHook: "Long Beach sales held steady and pre-1978 prices fell 7%.",
+		neighbor: { slug: 'pasadena-apartment-market-report', label: 'Pasadena' },
 		related: ['ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	}),
 ];

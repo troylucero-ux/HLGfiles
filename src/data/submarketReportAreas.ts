@@ -8,7 +8,20 @@
 export const REPORT_THROUGH = 'November 30, 2026';
 export const REPORT_THROUGH_SHORT = 'Nov. 30';
 
-export type ReportArea = 'koreatown' | 'hollywood' | 'west-la' | 'south-la' | 'north-hollywood' | 'van-nuys' | 'santa-monica' | 'pasadena';
+export type ReportArea =
+	| 'koreatown'
+	| 'hollywood'
+	| 'west-la'
+	| 'south-la'
+	| 'north-hollywood'
+	| 'van-nuys'
+	| 'santa-monica'
+	| 'pasadena'
+	| 'east-hollywood'
+	| 'silver-lake'
+	| 'mid-wilshire'
+	| 'sherman-oaks'
+	| 'long-beach';
 
 export interface ReportAreaInfo {
 	name: string;
@@ -44,6 +57,25 @@ export const REPORT_AREAS: Record<ReportArea, ReportAreaInfo> = {
 	'south-la': { name: 'South LA', groupsHeading: 'Rent Control vs. AB 1482 in South LA', source: 'South LA (South Central LA and Crenshaw submarkets), City of Los Angeles', ...LA_RULES },
 	'north-hollywood': { name: 'North Hollywood', groupsHeading: 'Rent Control vs. AB 1482 in North Hollywood', source: 'North Hollywood submarket, City of Los Angeles', ...LA_RULES },
 	'van-nuys': { name: 'Van Nuys', groupsHeading: 'Rent Control vs. AB 1482 in Van Nuys', source: 'Van Nuys submarket, City of Los Angeles', ...LA_RULES },
+	'east-hollywood': { name: 'East Hollywood', groupsHeading: 'Rent Control vs. AB 1482 in East Hollywood', source: 'East Hollywood, Little Armenia and Thai Town submarkets, City of Los Angeles', ...LA_RULES },
+	'silver-lake': { name: 'Silver Lake', groupsHeading: 'Rent Control vs. AB 1482 in Silver Lake', source: 'Silver Lake submarket, City of Los Angeles', ...LA_RULES },
+	'mid-wilshire': { name: 'Mid-Wilshire', groupsHeading: 'Rent Control vs. AB 1482 in Mid-Wilshire', source: 'Mid-Wilshire (CoStar Miracle Mile submarket), City of Los Angeles', ...LA_RULES },
+	'sherman-oaks': { name: 'Sherman Oaks', groupsHeading: 'Rent Control vs. AB 1482 in Sherman Oaks', source: 'Sherman Oaks submarket, City of Los Angeles', ...LA_RULES },
+	// Long Beach has no rent control of its own, so 1978 is not a legal line there. It is kept only so older and newer buildings compare with the City of Los Angeles reports.
+	'long-beach': {
+		name: 'Long Beach',
+		groupsHeading: 'Older vs. Newer Buildings in Long Beach',
+		source: 'Long Beach',
+		cut: 1978,
+		rentCard: { title: 'Older buildings', sub: 'Built before 1978' },
+		abCard: { title: 'Newer buildings', sub: 'Built 1978 or later' },
+		legendRent: 'Older (built before 1978)',
+		legendAb: 'Newer (built 1978 or later)',
+		rentShort: 'Older',
+		abShort: 'Newer',
+		medianLabel: 'Median for older buildings',
+		cutNote: 'Long Beach has no rent control of its own, so 1978 is not a legal line here. We use it so older and newer buildings compare with our City of Los Angeles reports.',
+	},
 	'santa-monica': {
 		name: 'Santa Monica',
 		groupsHeading: 'Santa Monica Rent Control vs. Newer Buildings',

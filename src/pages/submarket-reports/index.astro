@@ -5,7 +5,21 @@ import { REPORT_AREAS, REPORT_THROUGH, REPORT_THROUGH_SHORT, type ReportArea } f
 
 // One card per submarket report, in the order we want them shown. Each card reads its article, so the summary line and image stay current
 // when a report is refreshed.
-const order: ReportArea[] = ['koreatown', 'hollywood', 'west-la', 'south-la', 'north-hollywood', 'van-nuys', 'santa-monica', 'pasadena'];
+const order: ReportArea[] = [
+	'koreatown',
+	'hollywood',
+	'east-hollywood',
+	'silver-lake',
+	'mid-wilshire',
+	'west-la',
+	'south-la',
+	'north-hollywood',
+	'van-nuys',
+	'sherman-oaks',
+	'santa-monica',
+	'pasadena',
+	'long-beach',
+];
 const cards = order
 	.map((area) => ({ area, name: REPORT_AREAS[area].name, post: posts.find((p) => p.reportArea === area) }))
 	.filter((c): c is { area: ReportArea; name: string; post: NonNullable<typeof c.post> } => Boolean(c.post));
@@ -13,14 +27,14 @@ const cards = order
 
 <BaseLayout
 	title="LA Submarket Apartment Market Reports | Highlight Multifamily Group"
-	description={`Apartment sales reports for eight LA submarkets, 2026 vs 2025 through ${REPORT_THROUGH_SHORT}: sales, price per unit and cap rates, split by rent control.`}
+	description={`Apartment sales reports for 13 LA-area submarkets, 2026 vs 2025 through ${REPORT_THROUGH_SHORT}: sales, price per unit and cap rates, split by rent control or building age.`}
 >
 	<section class="page-hero">
 		<div class="container">
 			<span class="eyebrow">Submarket Reports</span>
 			<h1>LA Submarket Apartment Market Reports</h1>
 			<p>
-				Eight neighborhood reports, each comparing 2026 apartment sales with 2025 through {REPORT_THROUGH}. Sales, price per unit, and cap rates are split by
+				Thirteen neighborhood reports, each comparing 2026 apartment sales with 2025 through {REPORT_THROUGH}. Sales, price per unit, and cap rates are split by
 				rent control, so you can see how older and newer buildings are trading in your area. We update them monthly.
 			</p>
 			<p class="page-hero__more">

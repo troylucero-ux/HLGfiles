@@ -40,6 +40,11 @@ const marketReports: Record<string, { href: string; label: string }> = {
 	'pasadena': { href: '/insights/pasadena-apartment-market-report/', label: 'Pasadena apartment market report' },
 	koreatown: { href: '/insights/koreatown-apartment-market-report/', label: 'Koreatown apartment market report' },
 	hollywood: { href: '/insights/hollywood-apartment-market-report/', label: 'Hollywood apartment market report' },
+	'east-hollywood': { href: '/insights/east-hollywood-apartment-market-report/', label: 'East Hollywood apartment market report' },
+	'silver-lake': { href: '/insights/silver-lake-apartment-market-report/', label: 'Silver Lake apartment market report' },
+	'mid-wilshire': { href: '/insights/mid-wilshire-apartment-market-report/', label: 'Mid-Wilshire apartment market report' },
+	'sherman-oaks': { href: '/insights/sherman-oaks-apartment-market-report/', label: 'Sherman Oaks apartment market report' },
+	'long-beach': { href: '/insights/long-beach-apartment-market-report/', label: 'Long Beach apartment market report' },
 };
 const marketReport = marketReports[sm.slug];
 const relatedClosings = closings.filter((c) => c.submarket === sm.slug);

@@ -11,6 +11,11 @@ import { NORTH_HOLLYWOOD_REPORT } from '../data/submarketReportNorthHollywood';
 import { VAN_NUYS_REPORT } from '../data/submarketReportVanNuys';
 import { SANTA_MONICA_REPORT } from '../data/submarketReportSantaMonica';
 import { PASADENA_REPORT } from '../data/submarketReportPasadena';
+import { EAST_HOLLYWOOD_REPORT } from '../data/submarketReportEastHollywood';
+import { SILVER_LAKE_REPORT } from '../data/submarketReportSilverLake';
+import { MID_WILSHIRE_REPORT } from '../data/submarketReportMidWilshire';
+import { SHERMAN_OAKS_REPORT } from '../data/submarketReportShermanOaks';
+import { LONG_BEACH_REPORT } from '../data/submarketReportLongBeach';
 import { REPORT_AREAS, type ReportArea } from '../data/submarketReportAreas';
 import { n0, usd, capf, pct, arrow, capDelta, askPts } from '../lib/marketYtdFormat';
 
@@ -31,6 +36,11 @@ const REPORTS = {
 	'van-nuys': VAN_NUYS_REPORT,
 	'santa-monica': SANTA_MONICA_REPORT,
 	pasadena: PASADENA_REPORT,
+	'east-hollywood': EAST_HOLLYWOOD_REPORT,
+	'silver-lake': SILVER_LAKE_REPORT,
+	'mid-wilshire': MID_WILSHIRE_REPORT,
+	'sherman-oaks': SHERMAN_OAKS_REPORT,
+	'long-beach': LONG_BEACH_REPORT,
 };
 const D = REPORTS[area] as typeof KOREATOWN_REPORT;
 const R = REPORT_AREAS[area];
@@ -139,7 +149,7 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 				<li><span class="kt-dot kt-dot--ab" aria-hidden="true" />{R.legendAb}</li>
 				<li class="kt-legend__note"><span class="kt-line" aria-hidden="true" />{R.medianLabel}</li>
 			</ul>
-			<svg viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label={`Dot plot of ${NAME} sale prices per unit in 2025 and 2026, grouped in $25,000 bands. The rent-controlled median was ${usd(D.last.rso.ppu!)} in 2025 and ${usd(D.now.rso.ppu!)} in 2026. The table below lists the count in each band.`}>
+			<svg viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label={`Dot plot of ${NAME} sale prices per unit in 2025 and 2026, grouped in $25,000 bands. The ${R.medianLabel.toLowerCase()} was ${usd(D.last.rso.ppu!)} in 2025 and ${usd(D.now.rso.ppu!)} in 2026. The table below lists the count in each band.`}>
 				{[0, 1].map((row) => (
 					<>
 						<text x="0" y={rowBase[row] - 150} class={`kt-row kt-row--${row ? '26' : '25'}`}>{row ? '2026' : '2025'}</text>
