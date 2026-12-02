@@ -72,7 +72,7 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 const allPosts: Post[] = [
 	...submarketReportPosts, // West LA, South LA, North Hollywood, Van Nuys, Santa Monica, Pasadena market reports
 	{
-		slug: 'hollywood-apartment-market-2026-vs-2025',
+		slug: 'hollywood-apartment-market-report',
 		author: 'troy-lucero',
 		reportArea: 'hollywood',
 		title: 'Hollywood Apartment Market: 2026 vs 2025 Through November 30',
@@ -81,7 +81,7 @@ const allPosts: Post[] = [
 		date: '2026-12-01',
 		toc: true,
 		image: {
-			src: '/images/insights/hollywood-apartment-market-2026-vs-2025.webp',
+			src: '/images/insights/hollywood-apartment-market-report.webp',
 			alt: `Graphic: Hollywood sales slipped and rent-controlled prices rose. Hollywood apartment buildings of 5 to 99 units: ${hwB.all.sales} sales against ${hwA.all.sales}, a rent-controlled median of ${yf.usd(hwB.rso.ppu!)} per unit against ${yf.usd(hwA.rso.ppu!)}, and a median cap rate of ${yf.capf(hwB.all.cap!)} against ${yf.capf(hwA.all.cap!)}. Provisional, January 1 to November 30, 2026.`,
 			width: 1200,
 			height: 900,
@@ -140,7 +140,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Why These Numbers Are Provisional',
 				paragraphs: [
-					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We will refresh this report after the full November data is in. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/), and for a neighboring market, our [Koreatown report](/insights/koreatown-apartment-market-2026-vs-2025/).',
+					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We will refresh this report after the full November data is in. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/), and for a neighboring market, our [Koreatown report](/insights/koreatown-apartment-market-report/).',
 				],
 			},
 			{
@@ -167,7 +167,7 @@ const allPosts: Post[] = [
 		],
 	},
 	{
-		slug: 'koreatown-apartment-market-2026-vs-2025',
+		slug: 'koreatown-apartment-market-report',
 		author: 'troy-lucero',
 		reportArea: 'koreatown',
 		title: 'Koreatown Apartment Market: 2026 vs 2025 Through November 30',
@@ -176,7 +176,7 @@ const allPosts: Post[] = [
 		date: '2026-12-01',
 		toc: true,
 		image: {
-			src: '/images/insights/koreatown-apartment-market-2026-vs-2025.webp',
+			src: '/images/insights/koreatown-apartment-market-report.webp',
 			alt: `Graphic: Koreatown prices held steady and buildings got smaller. Koreatown apartment buildings of 5 to 99 units: ${ktB.all.sales} sales against ${ktA.all.sales}, a median ${yf.usd(ktB.all.ppu!)} per unit against ${yf.usd(ktA.all.ppu!)}, and an average building of ${ktB.all.avgUnits!.toFixed(1)} units against ${ktA.all.avgUnits!.toFixed(1)}. Provisional, January 1 to November 30, 2026.`,
 			width: 1200,
 			height: 900,
@@ -3198,8 +3198,8 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
 	...submarketReportRelated,
-	'hollywood-apartment-market-2026-vs-2025': ['koreatown-apartment-market-2026-vs-2025', 'la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
-	'koreatown-apartment-market-2026-vs-2025': ['la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
+	'hollywood-apartment-market-report': ['koreatown-apartment-market-report', 'la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
+	'koreatown-apartment-market-report': ['la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'la-apartment-market-update-2026-vs-2025-ytd': ['la-apartment-market-report-october-2026', 'la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'how-to-choose-a-multifamily-broker-in-los-angeles': ['how-to-sell-an-apartment-building-in-los-angeles-step-by-step', 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles', 'should-i-sell-my-la-apartment-building'],
 	'how-to-value-an-apartment-building-in-los-angeles': ['should-i-sell-my-la-apartment-building', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026', 'broker-opinion-of-value-vs-appraisal-apartment-building', 'la-apartment-market-update-q3-2026'],
@@ -3240,7 +3240,7 @@ export type PostFaq = { q: string; a: string };
 
 export const postFaqs: Record<string, PostFaq[]> = {
 	...submarketReportFaqs,
-	'hollywood-apartment-market-2026-vs-2025': [
+	'hollywood-apartment-market-report': [
 		{
 			q: 'How much do apartment buildings sell for in Hollywood in 2026?',
 			a: `Through November 30, the median price per unit for Hollywood apartment buildings of 5 to 99 units was ${yf.usd(hwB.all.ppu!)}, against ${yf.usd(hwA.all.ppu!)} in the same months of 2025, according to CoStar. For rent-controlled buildings it was ${yf.usd(hwB.rso.ppu!)}, up ${yf.pctAbs(hwA.rso.ppu!, hwB.rso.ppu!)}. ${hwB.all.sales} buildings sold, against ${hwA.all.sales}. The figures are provisional because recent months are still being reported.`,
@@ -3278,7 +3278,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 			a: 'The sales run through November 30, 2026, and the report was published December 1, 2026. It is provisional because sales keep being added to CoStar’s records after they close, so we will refresh it as the full November data comes in and show the date of the update.',
 		},
 	],
-	'koreatown-apartment-market-2026-vs-2025': [
+	'koreatown-apartment-market-report': [
 		{
 			q: 'How much do apartment buildings sell for in Koreatown in 2026?',
 			a: `Through November 30, the median price per unit for Koreatown apartment buildings of 5 to 99 units was ${yf.usd(ktB.all.ppu!)}, against ${yf.usd(ktA.all.ppu!)} in the same months of 2025, according to CoStar. ${ktB.all.sales} buildings sold, against ${ktA.all.sales}. The figures are provisional because recent months are still being reported, and prices vary with building age, condition and rents.`,

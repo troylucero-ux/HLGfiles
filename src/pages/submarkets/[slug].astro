@@ -31,14 +31,14 @@ export function getStaticPaths() {
 const { sm } = Astro.props;
 // Submarket reports published as articles; linked from the top of the page.
 const marketReports: Record<string, { href: string; label: string }> = {
-	'west-la': { href: '/insights/west-la-apartment-market-2026-vs-2025/', label: 'West LA apartment market report' },
-	'south-la': { href: '/insights/south-la-apartment-market-2026-vs-2025/', label: 'South LA apartment market report' },
-	'north-hollywood': { href: '/insights/north-hollywood-apartment-market-2026-vs-2025/', label: 'North Hollywood apartment market report' },
-	'van-nuys': { href: '/insights/van-nuys-apartment-market-2026-vs-2025/', label: 'Van Nuys apartment market report' },
-	'santa-monica': { href: '/insights/santa-monica-apartment-market-2026-vs-2025/', label: 'Santa Monica apartment market report' },
-	'pasadena': { href: '/insights/pasadena-apartment-market-2026-vs-2025/', label: 'Pasadena apartment market report' },
-	koreatown: { href: '/insights/koreatown-apartment-market-2026-vs-2025/', label: 'Koreatown apartment market report' },
-	hollywood: { href: '/insights/hollywood-apartment-market-2026-vs-2025/', label: 'Hollywood apartment market report' },
+	'west-la': { href: '/insights/west-la-apartment-market-report/', label: 'West LA apartment market report' },
+	'south-la': { href: '/insights/south-la-apartment-market-report/', label: 'South LA apartment market report' },
+	'north-hollywood': { href: '/insights/north-hollywood-apartment-market-report/', label: 'North Hollywood apartment market report' },
+	'van-nuys': { href: '/insights/van-nuys-apartment-market-report/', label: 'Van Nuys apartment market report' },
+	'santa-monica': { href: '/insights/santa-monica-apartment-market-report/', label: 'Santa Monica apartment market report' },
+	'pasadena': { href: '/insights/pasadena-apartment-market-report/', label: 'Pasadena apartment market report' },
+	koreatown: { href: '/insights/koreatown-apartment-market-report/', label: 'Koreatown apartment market report' },
+	hollywood: { href: '/insights/hollywood-apartment-market-report/', label: 'Hollywood apartment market report' },
 };
 const marketReport = marketReports[sm.slug];
 const relatedClosings = closings.filter((c) => c.submarket === sm.slug);

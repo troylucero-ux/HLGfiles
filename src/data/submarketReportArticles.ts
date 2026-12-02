@@ -89,7 +89,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 	const A = D.last, B = D.now;
 	const rl = RULES[kind];
 	const cut = D.cut;
-	const slug = `${c.area}-apartment-market-2026-vs-2025`;
+	const slug = `${c.area}-apartment-market-report`;
 	const H1 = { last: D.quarters[0].sales25 + D.quarters[1].sales25, now: D.quarters[0].sales26 + D.quarters[1].sales26 };
 	const noLarge = D.large.now.sales === 0 && D.large.last.sales === 0;
 	const allVol = { last: A.all.volume + D.large.last.volume, now: B.all.volume + D.large.now.volume };
@@ -277,7 +277,7 @@ const built = [
 		pageHref: '/submarkets/west-la/',
 		areaDef: 'West LA here means the City of Los Angeles ZIP codes 90024 (Westwood), 90025 and 90064 (West Los Angeles), 90034 (Palms) and 90066 (Mar Vista), the same area as our [West LA page](/submarkets/west-la/). Brentwood has its own page, and Santa Monica and Culver City are separate cities, so they are left out.',
 		imageHook: 'West LA sales rose and rent-controlled prices per unit fell.',
-		neighbor: { slug: 'santa-monica-apartment-market-2026-vs-2025', label: 'Santa Monica' },
+		neighbor: { slug: 'santa-monica-apartment-market-report', label: 'Santa Monica' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	}),
 	build({
@@ -287,7 +287,7 @@ const built = [
 		pageHref: '/submarkets/south-la/',
 		areaDef: 'South LA here means the CoStar South Central LA and Crenshaw submarkets inside the City of Los Angeles, the same area as our [South LA page](/submarkets/south-la/).',
 		imageHook: 'South LA sales more than doubled and prices per unit fell.',
-		neighbor: { slug: 'koreatown-apartment-market-2026-vs-2025', label: 'Koreatown' },
+		neighbor: { slug: 'koreatown-apartment-market-report', label: 'Koreatown' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 		soldExtra: [
 			'Two things help explain the jump in sales. Seven of this year’s South LA sales were buildings (190 units, $24.6M) that sold on one day in November from one seller to one buyer, which looks like a single portfolio, and CoStar records each building as its own sale, so they add seven to the count. Without them there were 53 sales, still well above last year’s 29, and the median price per unit was $145,833 against $142,440 with them. One other seller also sold eight buildings between January and June. The rise is real, but part of it comes from owners selling several buildings at once.',
@@ -300,7 +300,7 @@ const built = [
 		pageHref: '/submarkets/north-hollywood/',
 		areaDef: 'North Hollywood here means the CoStar North Hollywood submarket inside the City of Los Angeles, the same area as our [North Hollywood page](/submarkets/north-hollywood/).',
 		imageHook: 'North Hollywood sold more older buildings at steady prices.',
-		neighbor: { slug: 'van-nuys-apartment-market-2026-vs-2025', label: 'Van Nuys' },
+		neighbor: { slug: 'van-nuys-apartment-market-report', label: 'Van Nuys' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	}),
 	build({
@@ -310,7 +310,7 @@ const built = [
 		pageHref: '/submarkets/van-nuys/',
 		areaDef: 'Van Nuys here means the CoStar Van Nuys submarket inside the City of Los Angeles, the same area as our [Van Nuys page](/submarkets/van-nuys/).',
 		imageHook: 'Van Nuys had fewer sales, higher prices per unit and two large deals.',
-		neighbor: { slug: 'north-hollywood-apartment-market-2026-vs-2025', label: 'North Hollywood' },
+		neighbor: { slug: 'north-hollywood-apartment-market-report', label: 'North Hollywood' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	}),
 	build({
@@ -320,7 +320,7 @@ const built = [
 		pageHref: '/submarkets/santa-monica/',
 		areaDef: 'Santa Monica here means every sale CoStar lists in the city of Santa Monica, the same area as our [Santa Monica page](/submarkets/santa-monica/). It is a separate city with its own rent control law, so the split below follows Santa Monica’s rules, not the City of Los Angeles ordinance.',
 		imageHook: 'Santa Monica sold about as many buildings, for more money.',
-		neighbor: { slug: 'west-la-apartment-market-2026-vs-2025', label: 'West LA' },
+		neighbor: { slug: 'west-la-apartment-market-report', label: 'West LA' },
 		related: ['ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	}),
 	build({
@@ -330,7 +330,7 @@ const built = [
 		pageHref: '/submarkets/pasadena/',
 		areaDef: 'Pasadena here means every sale CoStar lists in the city of Pasadena (South Pasadena and Altadena are not included), the same area as our [Pasadena page](/submarkets/pasadena/). It is a separate city with its own rent stabilization law, so the split below follows Pasadena’s rules, not the City of Los Angeles ordinance.',
 		imageHook: 'Pasadena sold more buildings at lower prices per unit.',
-		neighbor: { slug: 'hollywood-apartment-market-2026-vs-2025', label: 'Hollywood' },
+		neighbor: { slug: 'hollywood-apartment-market-report', label: 'Hollywood' },
 		related: ['ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	}),
 ];
