@@ -125,6 +125,21 @@ const rsoStats = SALES_STATS[sm.slug]?.rso;
 const rsoPpu = rsoStats?.pricePerUnit && rsoStats.pricePerUnit.compCount >= MIN_PRICE_COMPS_PAGE ? rsoStats.pricePerUnit : null;
 const rsoPsf = rsoStats?.pricePerSf && rsoStats.pricePerSf.compCount >= MIN_PRICE_COMPS_PAGE ? rsoStats.pricePerSf : null;
 const rsoCap = rsoStats?.capRate && rsoStats.capRate.compCount >= MIN_CAP_RATE_COMPS ? rsoStats.capRate : null;
+// Numbers shown in the strip at the bottom of the hero: the older (rent-controlled) buildings, only where there are enough sales.
+const heroStats = [
+	rsoPpu && { num: String(rsoPpu.compCount), label: rsoPpu.compCount === 1 ? 'Sale so far in 2026' : 'Sales so far in 2026' },
+	rsoPpu && { num: formatPriceFull(rsoPpu.median), label: 'Median price per unit' },
+	rsoCap && { num: fmtCap(rsoCap).replace(' – ', '–'), label: 'Typical cap rate' },
+].filter((s): s is { num: string; label: string } => Boolean(s));
+const heroStatsGroup = salesGroups[0].title;
+// Score rings: circumference of a circle with r = 26
+const RING = 2 * Math.PI * 26;
+const ringDash = (n: number) => `${((Math.min(100, Math.max(0, n)) / 100) * RING).toFixed(1)} ${RING.toFixed(1)}`;
+const scoreRings = [
+	sm.walkScore !== undefined && { label: 'Walk Score', n: sm.walkScore, note: sm.walkScoreLabel },
+	sm.transitScore !== undefined && { label: 'Transit Score', n: sm.transitScore, note: '' },
+	sm.bikeScore !== undefined && { label: 'Bike Score', n: sm.bikeScore, note: '' },
+].filter((s): s is { label: string; n: number; note: string | undefined } => Boolean(s));
 const walkLabel = (sm.walkScoreLabel ?? '').replace(/\s*\(/, '; ').replace(/\)$/, '');
 const joinList = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`);
 
@@ -400,52 +415,60 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 				)
 			}
 			<a href="/contact/?intent=bov" class="btn btn-gold">Get a Free Broker Opinion of Value in {sm.name}</a>
+			{
+				heroStats.length > 0 && (
+					<div class="hero-stats">
+						<div class="hero-stats__row">
+							{heroStats.map((s) => (
+								<div class="hero-stats__item">
+									<span class="hero-stats__num">{s.num}</span>
+									<span class="hero-stats__label">{s.label}</span>
+								</div>
+							))}
+						</div>
+						<p class="hero-stats__note">{heroStatsGroup}. Confirmed {sm.name} sales through {VALUATION_DATA_AS_OF}.</p>
+					</div>
+				)
+			}
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section section-alt">
+		{scoreRings.length > 0 && (
 		<div class="container score-grid">
 			{
-				sm.walkScore !== undefined && (
+				scoreRings.map((s) => (
 					<div class="score-card">
-						<span class="score-card__num">{sm.walkScore}</span>
-						<span class="score-card__label">Walk Score</span>
-						<span class="score-card__note">{sm.walkScoreLabel}</span>
+						<svg class="score-card__ring" viewBox="0 0 64 64" role="img" aria-label={`${s.label} ${s.n} out of 100`}>
+							<circle cx="32" cy="32" r="26" class="score-card__track" />
+							<circle cx="32" cy="32" r="26" class="score-card__arc" stroke-dasharray={ringDash(s.n)} transform="rotate(-90 32 32)" />
+							<text x="32" y="39" text-anchor="middle" class="score-card__num">{s.n}</text>
+						</svg>
+						<span class="score-card__label">{s.label}</span>
+						{s.note && <span class="score-card__note">{s.note}</span>}
 					</div>
-				)
-			}
-			{
-				sm.transitScore !== undefined && (
-					<div class="score-card">
-						<span class="score-card__num">{sm.transitScore}</span>
-						<span class="score-card__label">Transit Score</span>
-					</div>
-				)
-			}
-			{
-				sm.bikeScore !== undefined && (
-					<div class="score-card">
-						<span class="score-card__num">{sm.bikeScore}</span>
-						<span class="score-card__label">Bike Score</span>
-					</div>
-				)
+				))
 			}
 		</div>
+		)}
 
 		<div class="container detail-grid">
-			<div>
+			<div class="detail-card">
+				<svg class="detail-card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3" /><path d="M5 11h14M8 21l2-4M16 21l-2-4" /><circle cx="9" cy="14" r="0.6" /><circle cx="15" cy="14" r="0.6" /></svg>
 				<h2>Transit Access</h2>
 				<ul>
 					{sm.transit.map((t) => <li>{t}</li>)}
 				</ul>
 			</div>
-			<div>
+			<div class="detail-card">
+				<svg class="detail-card__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9l1.5-5h13L20 9a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-6 0 2.5 2.5 0 0 1-5 0zM5 12v8h14v-8" /></svg>
 				<h2>Local Retail</h2>
 				<ul>
 					{sm.retail.map((t) => <li>{t}</li>)}
 				</ul>
 			</div>
-			<div>
+			<div class="detail-card">
+				<svg class="detail-card__icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2" /><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18" /></svg>
 				<h2>Major Employers</h2>
 				<ul>
 					{sm.employers.map((t) => <li>{t}</li>)}
@@ -703,32 +726,100 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		text-transform: uppercase;
 	}
 
-	.score-grid {
-		display: flex;
-		gap: 1.5rem;
-		flex-wrap: wrap;
-		margin-bottom: 2.5rem;
+	.page-hero {
+		padding-bottom: 0;
 	}
 
-	.score-card {
-		background: var(--paper-alt);
-		border-top: 3px solid var(--gold);
-		border-radius: 1px;
-		padding: 1.75rem 2rem;
-		text-align: center;
-		flex: 1;
-		min-width: 160px;
+	.hero-stats {
+		margin-top: 2.5rem;
+		background: #fff;
+		border-radius: 6px 6px 0 0;
+		color: var(--navy-dark);
+		padding: 0.4rem 0 0.9rem;
 	}
 
-	.score-card__num {
+	.hero-stats__row {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+	}
+
+	.hero-stats__item {
+		padding: 1rem 1.5rem 0.5rem;
+		border-right: 1px solid var(--border);
+	}
+
+	.hero-stats__item:last-child {
+		border-right: 0;
+	}
+
+	.hero-stats__num {
 		display: block;
 		font-family: var(--font-serif);
-		font-size: 2.5rem;
-		font-weight: 400;
+		font-size: clamp(1.5rem, 3vw, 2rem);
+		line-height: 1.15;
 		color: var(--navy-dark);
 	}
 
+	.hero-stats__label {
+		display: block;
+		margin-top: 0.2rem;
+		font-size: 0.72rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-weight: 600;
+		color: var(--gold-dark);
+	}
+
+	.page-hero .hero-stats__note {
+		margin: 0.5rem 0 0;
+		padding: 0 1.5rem;
+		max-width: none;
+		font-size: 0.8rem;
+		color: var(--ink-light);
+	}
+
+	.score-grid {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 1.25rem;
+		margin-bottom: 1.25rem;
+	}
+
+	.score-card {
+		background: var(--paper);
+		border-top: 3px solid var(--gold);
+		border-radius: 1px;
+		padding: 1.5rem 1.5rem 1.4rem;
+		text-align: center;
+	}
+
+	.score-card__ring {
+		width: 96px;
+		height: 96px;
+	}
+
+	.score-card__track {
+		fill: none;
+		stroke: var(--border);
+		stroke-width: 6;
+	}
+
+	.score-card__arc {
+		fill: none;
+		stroke: var(--navy);
+		stroke-width: 6;
+		stroke-linecap: round;
+	}
+
+	.score-card__num {
+		font-family: var(--font-serif);
+		font-size: 19px;
+		fill: var(--navy-dark);
+	}
+
 	.score-card__label {
+		display: block;
+		margin-top: 0.4rem;
 		font-size: 0.72rem;
 		text-transform: uppercase;
 		letter-spacing: 0.05em;
@@ -739,8 +830,8 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	.score-card__note {
 		display: block;
 		font-size: 0.8rem;
-		margin-top: 0.4rem;
-		color: var(--ink-light);
+		margin-top: 0.3rem;
+		color: var(--navy-dark);
 	}
 
 	.sales-data h2 {
@@ -872,16 +963,43 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 
 	.detail-grid {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 2rem;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1.25rem;
 	}
 
-	.detail-grid ul {
+	.detail-card {
+		background: var(--paper);
+		border-radius: 1px;
+		padding: 1.5rem 1.5rem 1.25rem;
+	}
+
+	.detail-card h2 {
+		font-size: 1.2rem;
+		margin: 0.5rem 0 0.75rem;
+	}
+
+	.detail-card__icon {
+		width: 28px;
+		height: 28px;
+		fill: none;
+		stroke: var(--gold-dark);
+		stroke-width: 1.6;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.detail-card ul {
 		padding-left: 1.1rem;
+		margin: 0;
 	}
 
-	.detail-grid li {
-		margin-bottom: 0.4rem;
+	.detail-card li {
+		margin-bottom: 0.5rem;
+		line-height: 1.5;
+	}
+
+	.detail-card li::marker {
+		color: var(--gold);
 	}
 
 	.closing-grid {
@@ -932,9 +1050,20 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		color: var(--ink-light);
 	}
 
-	@media (max-width: 860px) {
-		.detail-grid {
+	@media (max-width: 700px) {
+		.score-grid {
 			grid-template-columns: 1fr;
+		}
+	}
+
+	@media (max-width: 560px) {
+		.hero-stats__item {
+			border-right: 0;
+			border-bottom: 1px solid var(--border);
+			padding: 0.8rem 1.25rem 0.6rem;
+		}
+		.hero-stats__item:last-child {
+			border-bottom: 0;
 		}
 	}
 </style>
