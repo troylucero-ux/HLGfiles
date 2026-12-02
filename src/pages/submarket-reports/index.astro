@@ -44,6 +44,23 @@ const cards = order
 		</div>
 	</section>
 
+	<nav class="report-jump" aria-label="Jump to a submarket report">
+		<div class="container">
+			<span class="report-jump__label">Find your neighborhood:</span>
+			<ul>
+				{
+					cards.map(({ area, name, post }) => (
+						<li>
+							<a href={`/insights/${post.slug}/`} data-cta={`submarket-reports-jump-${area}`}>
+								{name}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</nav>
+
 	<section class="section">
 		<div class="container report-grid">
 			{
@@ -84,6 +101,54 @@ const cards = order
 
 	.page-hero .page-hero__more {
 		font-weight: 600;
+	}
+
+	.report-jump {
+		background: var(--paper);
+		border-bottom: 1px solid var(--border);
+		padding-block: 1.25rem;
+	}
+
+	.report-jump .container {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1rem;
+	}
+
+	.report-jump__label {
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-weight: 700;
+		color: var(--gold-dark);
+	}
+
+	.report-jump ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.report-jump a {
+		display: inline-block;
+		padding: 0.4rem 0.85rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--navy-dark);
+		text-decoration: none;
+		transition: border-color 0.2s ease, background 0.2s ease;
+	}
+
+	.report-jump a:hover,
+	.report-jump a:focus-visible {
+		border-color: var(--gold);
+		background: var(--paper-alt);
 	}
 
 	.report-grid {
