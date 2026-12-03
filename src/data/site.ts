@@ -18,7 +18,6 @@ export const site = {
 		unitsSold: '1,370+', // Troy chose this Dec 1, 2026: the closed sales list adds up to 1,379
 		closedSalesVolume: '$350M+', // the closed sales list adds up to $350.18M
 		landSqFtSold: '135,000+', // matches statsPrecise.landSqFt (135,000 SF of land for development), rounded
-		listToSaleRatio: '97.2%',
 		exchangeSuccessRate: '100%',
 		// The year the track-record figures start (Josh Kaplan's multifamily production, which began at a previous firm). Troy said
 		// "2014 or 2015" on Nov 12, 2026; 2015 is used until Josh confirms, because a later year cannot overstate the record.

@@ -35,7 +35,6 @@ const stats = [
 	{ num: site.stats.unitsSold, label: 'Unidades vendidas' },
 	{ num: site.stats.closedSalesVolume, label: 'En ventas cerradas' },
 	{ num: site.stats.landSqFtSold, label: 'Pies cuadrados de terreno para desarrollo vendidos' },
-	{ num: site.stats.listToSaleRatio, label: 'Precio de venta como porcentaje del precio pedido' },
 ];
 
 // Line icons (24x24, drawn with a stroke) for the service cards.
@@ -393,7 +392,7 @@ const webPageSchema = {
 
 	.stat-bar__grid {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
+		grid-template-columns: repeat(3, 1fr);
 		gap: 1.5rem;
 		text-align: center;
 	}
@@ -1038,6 +1037,10 @@ const webPageSchema = {
 	@media (max-width: 800px) {
 		.stat-bar__grid {
 			grid-template-columns: repeat(2, 1fr);
+		}
+
+		.stat-bar__item:last-child:nth-child(odd) {
+			grid-column: 1 / -1;
 		}
 
 		.who-we-are,

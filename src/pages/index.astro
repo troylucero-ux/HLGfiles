@@ -207,15 +207,6 @@ const services = [
 			</div>
 			<div class="stat-bar__item">
 				<svg class="stat-bar__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-					<circle cx="16" cy="16" r="10" />
-					<circle cx="16" cy="16" r="6" />
-					<circle cx="16" cy="16" r="1.5" fill="currentColor" stroke="none" />
-				</svg>
-				<span class="stat-bar__num" data-count>{site.stats.listToSaleRatio}</span>
-				<span class="stat-bar__label">List-to-Sale Price Ratio</span>
-			</div>
-			<div class="stat-bar__item">
-				<svg class="stat-bar__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
 					<path d="M8 12 H24 M20 8 L24 12 L20 16" stroke-linecap="round" stroke-linejoin="round" />
 					<path d="M24 20 H8 M12 16 L8 20 L12 24" stroke-linecap="round" stroke-linejoin="round" />
 				</svg>
@@ -730,7 +721,7 @@ const services = [
 
 	.stat-bar__grid {
 		display: grid;
-		grid-template-columns: repeat(5, 1fr);
+		grid-template-columns: repeat(4, 1fr);
 		text-align: center;
 	}
 
@@ -1717,7 +1708,7 @@ const services = [
 			border-left: none;
 		}
 
-		/* With five stats, the last one sits centered on its own row. */
+		/* With an odd number of stats, the last one sits centered on its own row. */
 		.stat-bar__item:last-child:nth-child(odd) {
 			grid-column: 1 / -1;
 		}
