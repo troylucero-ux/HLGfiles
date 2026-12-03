@@ -33,6 +33,7 @@ export const site = {
 	social: {
 		linkedin: 'https://www.linkedin.com/company/highlight-multifamily-group/',
 		instagram: 'https://www.instagram.com/highlightmultifamily/',
+		threads: 'https://www.threads.com/@highlightmultifamily',
 		facebook: 'https://www.facebook.com/LAMultifamily',
 		x: 'https://x.com/HighlightMFG',
 	},
