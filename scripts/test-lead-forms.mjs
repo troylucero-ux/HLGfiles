@@ -20,7 +20,8 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const workerDir = resolve(process.argv[2] ?? join(root, 'worker'));
 
 // Routes that do not create leads, so they are not tested here. A new route must be tested or added to this list.
-const NOT_LEAD_FORMS = ['/api/chat', '/api/newsletter', '/api/verify-address'];
+// (/api/om-open is the link inside the OM email, not a form. The emailed-OM case below clicks it.)
+const NOT_LEAD_FORMS = ['/api/chat', '/api/newsletter', '/api/verify-address', '/api/om-open'];
 
 const source = { landing: '/start/', page: '/form-page/', referrer: '', utm_source: 'facebook', utm_medium: 'social', utm_campaign: 'test-campaign', utm_content: '', utm_term: '', click_id: '', click_id_type: '', cta: '', ctaPage: '' };
 const SOURCE_LINES = ['Lead source: facebook / social / campaign test-campaign', 'First page visited: /start/'];
@@ -38,6 +39,18 @@ const cases = [
 	{ label: 'Valuation request, Google address', route: '/api/bov-lead', body: { ...valuationRequest, addressSource: 'google', language: 'Spanish' }, title: 'BOV Request - Test Person', note: [address, 'test@example.com', 'Monthly Gross Rents: 15000', 'Preferred language: Spanish'] },
 	{ label: 'Valuation request, typed address', route: '/api/bov-lead', body: valuationRequest, title: 'BOV Request - Test Person', note: [address, 'test@example.com', 'Monthly Gross Rents: 15000'] },
 	{ label: 'Offering memorandum download', route: '/api/om-lead', body: { firstName: 'Test', lastName: 'Person', email: 'test@example.com', property: saticoy, privacyConsent: true, source }, title: 'OM Download: ', note: ['test@example.com', 'Property: '], reply: (r) => (r.omUrl ? null : 'the visitor got no memorandum link') },
+	// With RESEND_API_KEY set the memorandum is emailed (no link on the page). The email must carry the fact box, the photo and the
+	// tracked PDF link, and clicking that link must note "EMAIL CONFIRMED" on the lead and redirect to the PDF.
+	{
+		label: 'Offering memorandum download, emailed',
+		route: '/api/om-lead',
+		env: { RESEND_API_KEY: 'fake-key' },
+		body: { firstName: 'Test', lastName: 'Person', email: 'test@example.com', property: saticoy, privacyConsent: true, source },
+		title: 'OM Download: ',
+		note: ['test@example.com', 'Property: '],
+		reply: (r) => (r.emailed && !r.omUrl ? null : 'the visitor should be told to check their email and get no download link'),
+		followUp: true,
+	},
 	{ label: 'Offering memorandum request', route: '/api/om-lead', body: { ...contact, message: 'Please send the memorandum.' }, title: 'OM Request: Test Person', note: ['test@example.com', 'Please send the memorandum.'] },
 	{ label: '1031 consult', route: '/api/1031-lead', body: { ...contact, stage: 'Just exploring', interest: 'Apartments', timing: 'Not sure yet' }, title: '1031 Consult: Test Person', note: ['test@example.com', 'Just exploring', 'Apartments', 'Not sure yet'] },
 	{ label: 'Buyer list', route: '/api/buyer-list', body: contact, title: 'Buyer List: Test Person', note: ['test@example.com', 'Consent given'] },
@@ -59,13 +72,13 @@ try {
 	}
 
 	// Sends one submission with a fake Pipedrive. rejectLead imitates Pipedrive refusing to create the lead.
-	async function submit(testCase, rejectLead) {
+	function fakeNetwork(rejectLead) {
 		const posts = [];
 		const errors = [];
 		globalThis.fetch = async (url, options = {}) => {
-			const { pathname } = new URL(url);
+			const { pathname, host } = new URL(url);
 			const method = options.method ?? 'GET';
-			if (method === 'POST') posts.push({ path: pathname, body: JSON.parse(options.body) });
+			if (method === 'POST') posts.push({ path: pathname, host, body: JSON.parse(options.body) });
 			if (pathname.endsWith('/search')) return new Response(JSON.stringify({ data: { items: [] } }));
 			if (pathname.endsWith('/persons')) return new Response(JSON.stringify({ data: { id: 5 } }), { status: 201 });
 			if (pathname.endsWith('/leads') && rejectLead) return new Response(JSON.stringify({ error: 'test rejection' }), { status: 400 });
@@ -73,13 +86,47 @@ try {
 		};
 		console.log = () => {};
 		console.error = (...parts) => errors.push(parts.map((p) => (p instanceof Error ? String(p) : typeof p === 'object' ? JSON.stringify(p) : String(p))).join(' '));
+		return { posts, errors };
+	}
+
+	const envFor = (testCase) => ({ PIPEDRIVE_API_TOKEN: 'fake', PIPEDRIVE_DOMAIN: 'fake', ...(testCase.env ?? {}) });
+
+	async function submit(testCase, rejectLead) {
+		const { posts, errors } = fakeNetwork(rejectLead);
 		try {
 			const request = new Request(`https://test.invalid${testCase.route}`, { method: 'POST', body: JSON.stringify(testCase.body) });
-			const response = await worker.fetch(request, { PIPEDRIVE_API_TOKEN: 'fake', PIPEDRIVE_DOMAIN: 'fake' });
+			const response = await worker.fetch(request, envFor(testCase));
 			return { status: response.status, reply: await response.json(), posts, errors };
 		} finally {
 			Object.assign(console, realConsole);
 		}
+	}
+
+	// For the emailed memorandum: checks the email that went out, then clicks its link.
+	async function checkEmail(testCase, normal) {
+		const problems = [];
+		const email = normal.posts.find((p) => p.host === 'api.resend.com');
+		if (!email) return ['no email was sent'];
+		const html = email.body.html ?? '';
+		if (email.body.to?.[0] !== 'test@example.com') problems.push(`the email went to ${JSON.stringify(email.body.to)}`);
+		for (const text of ['Open the Offering Memorandum', '15835-15837 Saticoy St', '$6,400,000', '7.43%', '/images/listings/', 'email.jpg', '/listings/15835']) {
+			if (!html.includes(text)) problems.push(`the email is missing: ${text}`);
+		}
+		const link = html.match(/https:\/\/highlightreg\.com\/api\/om-open\?t=[\w.-]+/)?.[0];
+		if (!link) return [...problems, 'the email has no tracked PDF link'];
+
+		const { posts } = fakeNetwork(false);
+		try {
+			const click = await worker.fetch(new Request(link), envFor(testCase));
+			if (click.status !== 302 || !(click.headers.get('location') ?? '').includes('/om/15835-15837-saticoy-st-om-')) problems.push(`the link did not lead to the PDF (${click.status})`);
+			const note = posts.find((p) => p.path.endsWith('/notes'));
+			if (!note || note.body.lead_id !== 'test-lead-id' || !note.body.content.includes('EMAIL CONFIRMED')) problems.push('opening the link did not add an EMAIL CONFIRMED note to the lead');
+			const forged = await worker.fetch(new Request(link.slice(0, -3) + 'abc'), envFor(testCase));
+			if (forged.status !== 410) problems.push(`a tampered link was accepted (${forged.status})`);
+		} finally {
+			Object.assign(console, realConsole);
+		}
+		return problems;
 	}
 
 	for (const testCase of cases) {
@@ -98,6 +145,7 @@ try {
 		if (!note) problems.push('no note was added to the lead');
 		else if (missingFrom(note.body.content).length) problems.push(`the note is missing: ${missingFrom(note.body.content).join(' | ')}`);
 		if (testCase.reply?.(normal.reply)) problems.push(testCase.reply(normal.reply));
+		if (testCase.followUp) problems.push(...(await checkEmail(testCase, normal)));
 		for (const error of normal.errors) problems.push(`the code logged an error: ${error}`);
 
 		const rejected = await submit(testCase, true);

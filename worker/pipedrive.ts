@@ -86,22 +86,37 @@ async function saveBackupNote(env: PipedriveEnv, input: LeadInput, problem: stri
 }
 
 export async function createLead(env: PipedriveEnv, input: LeadInput): Promise<boolean> {
+	return (await createLeadWithId(env, input)).ok;
+}
+
+// Same as createLead, but also returns the new lead's ID (when Pipedrive gave one) so a later event can add a note to it.
+export async function createLeadWithId(env: PipedriveEnv, input: LeadInput): Promise<{ ok: boolean; leadId?: string }> {
 	const lead = await post(env, '/v1/leads', { title: input.title, person_id: input.personId });
 	if (!lead.res) {
 		await saveBackupNote(env, input, `The lead was not created. Pipedrive said: ${lead.error}`);
-		return false;
+		return { ok: false };
 	}
-	if (!input.note) return true;
 
 	const json = (await lead.res.json().catch(() => ({}))) as { data?: { id: string } };
 	const leadId = json.data?.id;
+	if (!input.note) return { ok: true, leadId };
 	if (!leadId) {
 		await saveBackupNote(env, input, 'The lead was created, but Pipedrive returned no lead ID for its note.');
-		return true;
+		return { ok: true };
 	}
 
 	const note = await post(env, '/v1/notes', { content: input.note, lead_id: leadId });
 	if (note.error) await saveBackupNote(env, input, `The lead was created, but its note failed. Pipedrive said: ${note.error}`);
 
-	return true;
+	return { ok: true, leadId };
+}
+
+// Adds a plain note to a lead (or, when there is no lead ID, to the contact). Failures are logged, never thrown.
+export async function addNote(env: PipedriveEnv, target: { leadId?: string; personId?: number }, content: string): Promise<void> {
+	const body: Record<string, unknown> = { content };
+	if (target.leadId) body.lead_id = target.leadId;
+	else if (target.personId) body.person_id = target.personId;
+	else return;
+	const result = await post(env, '/v1/notes', body);
+	if (result.error) console.error('Pipedrive note failed:', { target, error: result.error });
 }

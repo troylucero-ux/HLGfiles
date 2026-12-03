@@ -29,9 +29,9 @@ const phoneHref = `tel:+1${site.phone.replace(/\D/g, '')}`;
 		</span>
 		<span class="om-gate__badge">Offering Memorandum</span>
 		<h2>Get the Offering Memorandum</h2>
-		<p class="om-gate__sub">Enter your details to download the full Offering Memorandum for {propertyName}.</p>
+		<p class="om-gate__sub">Enter your details to receive the full Offering Memorandum for {propertyName}.</p>
 		<ul class="om-gate__perks" role="list">
-			<li>Instant PDF download</li>
+			<li>Delivered right away</li>
 			<li>No signed agreement required</li>
 			<li>Just your name and email to start</li>
 		</ul>
@@ -66,7 +66,7 @@ const phoneHref = `tel:+1${site.phone.replace(/\D/g, '')}`;
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<path d="M10 3v9.5M6 9l4 4 4-4M4 16.5h12" />
 				</svg>
-				<span>Download Offering Memorandum</span>
+				<span>Get the Offering Memorandum</span>
 			</button>
 			<p class="om-gate__status" role="status" hidden></p>
 		</form>
@@ -74,7 +74,7 @@ const phoneHref = `tel:+1${site.phone.replace(/\D/g, '')}`;
 			<span class="om-gate__check" aria-hidden="true">
 				<svg viewBox="0 0 20 20"><path d="M4.5 10.5l3.7 3.7 7.3-8" /></svg>
 			</span>
-			<p><strong>Thank you.</strong> Your Offering Memorandum is ready.</p>
+			<p class="js-om-done-text"><strong>Thank you.</strong> Your Offering Memorandum is ready.</p>
 			<a class="om-gate__submit js-om-link" href="#" target="_blank" rel="noopener">
 				<svg viewBox="0 0 20 20" aria-hidden="true">
 					<path d="M10 3v9.5M6 9l4 4 4-4M4 16.5h12" />
@@ -92,6 +92,7 @@ const phoneHref = `tel:+1${site.phone.replace(/\D/g, '')}`;
 		const status = box.querySelector<HTMLParagraphElement>('.om-gate__status')!;
 		const done = box.querySelector<HTMLElement>('.om-gate__done')!;
 		const link = box.querySelector<HTMLAnchorElement>('.js-om-link')!;
+		const doneText = box.querySelector<HTMLParagraphElement>('.js-om-done-text')!;
 		const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
 
 		form.addEventListener('submit', async (e) => {
@@ -126,7 +127,19 @@ const phoneHref = `tel:+1${site.phone.replace(/\D/g, '')}`;
 						property: String(box.dataset.property ?? ''),
 					});
 				}
-				if (res.ok && result.omUrl) {
+				if (res.ok && result.emailed) {
+					// The memorandum was emailed to the address typed in. Show where it went, with no download link.
+					doneText.replaceChildren();
+					const strong = document.createElement('strong');
+					strong.textContent = 'Check your email.';
+					doneText.append(
+						strong,
+						` We just sent the Offering Memorandum, with the deal highlights, to ${String(data.email ?? '')}. If it is not in your inbox in a minute or two, check your spam folder or call us.`,
+					);
+					link.hidden = true;
+					form.hidden = true;
+					done.hidden = false;
+				} else if (res.ok && result.omUrl) {
 					link.href = result.omUrl;
 					form.hidden = true;
 					done.hidden = false;
