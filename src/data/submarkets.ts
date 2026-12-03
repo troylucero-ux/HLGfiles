@@ -266,7 +266,7 @@ export const submarkets: Submarket[] = [
 		],
 		employers: ['Cedars-Sinai Medical Center (next door)', 'Pacific Design Center and the Design District', 'Sunset Strip hospitality, music, and entertainment employers'],
 		overview:
-			'West Hollywood is its own city, with its own rent control law and no Measure ULA transfer tax, which makes it one of the most distinctive apartment markets in Los Angeles County. Older rent-controlled buildings in the Norma Triangle, West Hollywood West, and the Eastside near Fairfax trade at some of the highest prices per unit in the region. Highlight sold 925 N San Vicente Blvd, a 9-unit rent-controlled building facing a mandatory seismic retrofit, and had it under contract in less than a week.',
+			'West Hollywood is its own city, with its own rent control law and no Measure ULA transfer tax, which makes it one of the most distinctive apartment markets in Los Angeles County. Older rent-controlled buildings here sell for more per unit than in many central LA neighborhoods. Highlight sold 925 N San Vicente Blvd, a 9-unit rent-controlled building facing a mandatory seismic retrofit, and had it under contract in less than a week.',
 		city: 'west-hollywood',
 		metaDescription:
 			'West Hollywood multifamily broker: 2026 apartment prices and cap rates, WeHo rent control explained, why Measure ULA does not apply, and a free valuation.',
