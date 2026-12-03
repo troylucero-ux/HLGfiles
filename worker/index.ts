@@ -10,9 +10,26 @@ import { handleVerifyAddress } from './verify-address';
 import { redirects } from './redirects';
 import type { Env } from './env';
 
+// Form endpoints only accept POST. Google picks these addresses out of page scripts and reports
+// a plain visit as a 4xx error, so a GET goes to the page the form lives on instead.
+const formPages: Record<string, string> = {
+	'/api/bov-lead': '/broker-opinion-of-value/',
+	'/api/om-lead': '/listings/',
+	'/api/1031-lead': '/1031-exchanges/',
+	'/api/valuation-lead': '/property-value/',
+	'/api/newsletter': '/',
+	'/api/buyer-list': '/listings/',
+	'/api/chat': '/contact/',
+};
+
 export default {
 	async fetch(request: Request, env: Env): Promise<Response> {
 		const url = new URL(request.url);
+
+		const formPage = formPages[url.pathname];
+		if (formPage && (request.method === 'GET' || request.method === 'HEAD')) {
+			return Response.redirect(new URL(formPage, url).toString(), 301);
+		}
 
 		if (url.pathname === '/api/chat') return handleChat(request, env);
 		if (url.pathname === '/api/bov-lead') return handleBovLead(request, env);

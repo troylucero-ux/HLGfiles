@@ -71,6 +71,12 @@ try {
 		if (!NOT_LEAD_FORMS.includes(route) && !cases.some((c) => c.route === route)) failures.push(`${route} is a new route with no test. Add one to scripts/test-lead-forms.mjs.`);
 	}
 
+	// A plain visit to a form address (what Google does) goes to the form's page, not an error.
+	for (const route of new Set(cases.map((c) => c.route))) {
+		const visit = await worker.fetch(new Request(`https://test.invalid${route}`), {});
+		if (visit.status !== 301) failures.push(`visiting ${route} answered ${visit.status} instead of redirecting`);
+	}
+
 	// Sends one submission with a fake Pipedrive. rejectLead imitates Pipedrive refusing to create the lead.
 	function fakeNetwork(rejectLead) {
 		const posts = [];
