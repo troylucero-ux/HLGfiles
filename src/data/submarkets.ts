@@ -550,7 +550,7 @@ export const submarkets: Submarket[] = [
 			'Jet Propulsion Laboratory (adjacent, in La Cañada Flintridge) and the City of Pasadena',
 		],
 		overview:
-			'Pasadena is its own city, with its own voter-approved rent stabilization for buildings built before February 1, 1995, a yearly rental registry and fee, and no city transfer tax or Measure ULA. Its older apartment buildings sit near Old Pasadena, Lake Avenue, Caltech,, and a six-station Metro A Line corridor.',
+			'Pasadena is its own city, with its own voter-approved rent stabilization for buildings built before February 1, 1995, a yearly rental registry and fee, and no city transfer tax or Measure ULA. Its older apartment buildings sit near Old Pasadena, Lake Avenue, Caltech, and a six-station Metro A Line corridor.',
 		city: 'pasadena',
 		metaDescription: 'Pasadena multifamily broker: 2026 apartment prices and cap rates, Pasadena rent stabilization and registry explained, no ULA, and a free valuation.',
 	},

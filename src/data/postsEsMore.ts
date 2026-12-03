@@ -549,7 +549,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: 'Por qué esto importa especialmente a los edificios posteriores a 1978 en Los Ángeles',
 				paragraphs: [
-					'La Ordenanza de Estabilización de Rentas (RSO) de la propia Ciudad de Los Ángeles cubre los edificios de apartamentos con certificado de ocupación emitido el 1 de octubre de 1978 o antes, y fija su propio límite de aumento anual, que generalmente es más bajo. Los edificios construidos en esa fecha o después normalmente quedan fuera de la RSO local.',
+					'La Ordenanza de Estabilización de Rentas (RSO) de la propia Ciudad de Los Ángeles cubre los edificios de apartamentos con certificado de ocupación emitido el 1 de octubre de 1978 o antes, y fija su propio límite de aumento anual, que generalmente es más bajo. Los edificios construidos después de esa fecha normalmente quedan fuera de la RSO local.',
 					'Para esos edificios sin RSO, una vez que pasan la exención de 15 años de la propia AB 1482 para la construcción nueva, la fórmula estatal de la AB 1482, y no la ordenanza de la Ciudad, es la que realmente limita cuánto se puede subir la renta cada año. Para una gran parte de los edificios de apartamentos posteriores a 1978 en Los Ángeles, este número basado en el CPI es el verdadero techo dentro del cual trabajan los dueños.',
 				],
 			},

@@ -154,7 +154,7 @@ export const postsEsMore4: PostEs[] = [
 				visual: 'fugaFormula',
 				paragraphs: [
 					'$8,000 o $4,000 al año no suenan a mucho dinero por sí solos. Pero un edificio de apartamentos no se valora por sus gastos de forma aislada: se valora por su ingreso operativo neto, capitalizado a una tasa de capitalización de mercado. Con una tasa aproximada de 7%, esos $8,000 extra al año de gasto de agua equivalen a unos $114,000 de valor suprimido de la propiedad. El sobrecosto de $4,000 equivale a unos $57,000.',
-					'Eso es lo que toma por sorpresa a la mayoría de los dueños. Una fuga que parece un dolor de cabeza de mantenimiento en realidad es un problema de valor, y con las tasas de capitalización a las que se venden los edificios de apartamentos, un sobrecosto mensual relativamente pequeño tiene un efecto desproporcionado, casi exponencial, en lo que la propiedad vale al final.',
+					'Eso es lo que toma por sorpresa a la mayoría de los dueños. Una fuga que parece un dolor de cabeza de mantenimiento en realidad es un problema de valor, y con las tasas de capitalización a las que se venden los edificios de apartamentos, un sobrecosto mensual relativamente pequeño tiene un efecto desproporcionado en lo que la propiedad vale al final.',
 				],
 			},
 			{

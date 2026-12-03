@@ -148,7 +148,7 @@ const scoreRings = [
 	sm.bikeScore !== undefined && { label: 'Bike Score', n: sm.bikeScore, note: '' },
 ].filter((s): s is { label: string; n: number; note: string | undefined } => Boolean(s));
 // Build-year line for the older group in the FAQ answers (1978, or the city's own line, such as Pasadena's 1995)
-const olderYear = cityGuide?.ageLabels.rso.match(/\d{4}/)?.[0] ?? '1978';
+const olderYear = cityGuide?.ageLabels.rso.match(/\d{4}/)?.[0] ?? (isWestHollywood ? '1979' : '1978');
 const walkLabel = (sm.walkScoreLabel ?? '').replace(/\s*\(/, '; ').replace(/\)$/, '');
 const joinList = (items: string[]) => (items.length <= 1 ? items.join('') : `${items.slice(0, -1).join(', ')}, and ${items[items.length - 1]}`);
 
@@ -497,6 +497,8 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 					? "Buildings first occupied before July 1, 1979 fall under West Hollywood's own rent control law and trade differently than newer buildings, so we break them out separately."
 					: isSantaMonica
 						? "Buildings built before 1978 are generally under rent control and trade differently than newer buildings, so we break them out separately."
+						: isBeverlyHills
+						? "Beverly Hills has its own rent stabilization rules, separate from the City of Los Angeles. Older and newer buildings trade differently, so we break out those built before 1978."
 						: "Buildings built before 1978 fall under the LA Rent Stabilization Ordinance (RSO) and trade differently than newer buildings under AB 1482, so we break them out separately."} Confirmed {sm.name} sales through {VALUATION_DATA_AS_OF}. Figures are shown only when there are enough sales to be meaningful.
 			</p>
 			<div class="sales-data__groups">

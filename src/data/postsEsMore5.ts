@@ -1,3 +1,4 @@
+import { RENT_EMERGENCY_SHORT_ES } from './emergencyRentNote';
 // Spanish Insights articles, part 6 (see postsEs.ts for the format). The first two mirror English posts in posts.ts;
 // the last four were written in Spanish first, from facts already published in our English articles, and have no `enSlug`.
 import type { PostEs } from './postsEs';
@@ -75,6 +76,7 @@ export const postsEsMore5: PostEs[] = [
 				heading: '¿Y la emergencia de El Niño?',
 				paragraphs: [
 					'El 21 de septiembre de 2026, el gobernador proclamó un estado de emergencia en todo el estado ante un El Niño fuerte que se pronostica, lo que describimos en nuestra [lista de verificación de El Niño para dueños de apartamentos](/insights/el-nino-2026-la-apartment-owners-checklist/) (en inglés). Como señalamos ahí, la Asociación de Apartamentos de California (California Apartment Association) informó que la proclamación suspende expresamente las restricciones contra el abuso de precios “en este momento”. La SB 1365 entra en vigor el 1 de enero de 2027, así que no rige lo que usted haga hoy. Pregunte a su abogado cómo aplica si todavía hay una emergencia vigente cuando entre en vigor.',
+					RENT_EMERGENCY_SHORT_ES,
 				],
 			},
 			{
@@ -631,6 +633,7 @@ export const postsEsMore5: PostEs[] = [
 			{
 				heading: 'Unidades vacías y acuerdos para que un inquilino se mude',
 				paragraphs: [
+					RENT_EMERGENCY_SHORT_ES,
 					'Una unidad vacía por lo general sí puede volver al precio de mercado. En un edificio bajo la RSO, en los casos más comunes la renta del siguiente inquilino puede subir al precio de mercado, aunque hay excepciones. Según el boletín del Departamento de Vivienda de Los Ángeles (LAHD), la renta puede fijarse en cualquier cantidad si el inquilino anterior se fue voluntariamente, fue desalojado por no pagar la renta legal, fue desalojado por violar el contrato de renta y no corregirlo, o firmó el aviso de divulgación de la Ciudad y luego un acuerdo de “cash for keys” (pago por desocupar) bajo el programa de notificación de esos acuerdos. Cuando la unidad quedó vacía por otras razones, incluido un desalojo para que el dueño o un familiar se mudara, la renta del nuevo inquilino debe seguir igual. Las unidades retiradas del mercado bajo la Ley Ellis y rentadas de nuevo dentro de cinco años también pueden tener límites de renta. Cualquier acuerdo para que un inquilino se mude voluntariamente tiene que seguir las reglas del estado y de la Ciudad, así que hable con un abogado especializado en leyes de propietarios e inquilinos antes de ofrecer o firmar uno. No presione a un inquilino para que se vaya antes de una venta.',
 				],
 			},

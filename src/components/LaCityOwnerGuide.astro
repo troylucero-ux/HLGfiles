@@ -28,10 +28,11 @@ const ppu = stats?.pricePerUnit?.median ?? null;
 const midCap = stats?.capRate ? (stats.capRate.low + stats.capRate.high) / 2 : null;
 
 // ---- Measure ULA by building size, at this neighborhood's median price per unit.
+const article = /^[AEIOU]/.test(name) ? 'an' : 'a';
 const ULA_LOWER = 5_400_000;
 const ULA_UPPER = 10_900_000;
 const ulaRate = (price: number) => (price > ULA_LOWER ? (price >= ULA_UPPER ? 0.055 : 0.04) : 0);
-const unitsToLower = ppu ? Math.ceil(ULA_LOWER / ppu) : null;
+const unitsToLower = ppu ? Math.floor(ULA_LOWER / ppu) + 1 : null;
 const unitsToUpper = ppu ? Math.ceil(ULA_UPPER / ppu) : null;
 const sizeRows =
 	ppu && unitsToLower && unitsToUpper
@@ -119,7 +120,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 		<section class="section lag">
 			<div class="container lag__narrow">
 				<span class="eyebrow">Measure ULA</span>
-				<h2>How Many Units Before Measure ULA Hits a {name} Building?</h2>
+				<h2>How Many Units Before Measure ULA Hits {article} {name} Building?</h2>
 				<p>
 					Measure ULA, the City of LA&rsquo;s &ldquo;mansion tax,&rdquo; takes 4% of the <em>entire</em> price once a sale goes over $5.4 million, and
 					5.5% at $10.9 million or more. At {name}&rsquo;s median of {money(ppu)} per unit for older buildings, that line arrives at about{' '}
@@ -177,7 +178,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 <section class="section section-alt lag">
 	<div class="container lag__narrow">
 		<span class="eyebrow">Fresh Advice for Owners</span>
-		<h2>Three Moves to Make Before You List a {name} Building</h2>
+		<h2>Three Moves to Make Before You List {article} {name} Building</h2>
 	</div>
 
 	<div class="container lag-moves">
@@ -250,7 +251,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 <section class="section section-alt lag">
 	<div class="container lag__narrow">
 		<span class="eyebrow">Seller Checklist</span>
-		<h2>What to Gather Before Selling a {name} Apartment Building</h2>
+		<h2>What to Gather Before Selling {article} {name} Apartment Building</h2>
 		<ul class="lag-check">
 			<li>Current rent roll with each tenant&rsquo;s move-in date and current rent</li>
 			<li>This year&rsquo;s LA Housing Department registration and proof the fees are paid</li>

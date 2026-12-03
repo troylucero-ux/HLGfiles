@@ -171,7 +171,7 @@ export const postsEsMore3: PostEs[] = [
 				paragraphs: [
 					'La Medida ULA se cobra sobre el precio de venta, no sobre su ganancia. Se debe tanto si usted ganó dinero con el edificio como si lo perdió.',
 					'Esperar no hace que el impuesto desaparezca. Es un costo de vender en cualquier momento, así que para la mayoría de los dueños afecta cuándo y a qué precio venden más que si venden o no.',
-					'El impuesto importa más cuando un precio cae cerca de $5.4 millones o de $10.9 millones. Entre esas líneas, unos puntos porcentuales sobre todo el precio pueden costar más que un año del ingreso del edificio.',
+					'El impuesto importa más cuando un precio cae cerca de $5.4 millones o de $10.9 millones. Entre esas líneas, unos puntos porcentuales sobre todo el precio pueden costar casi un año del ingreso del edificio.',
 					'Decida primero sus metas y luego calcule el impuesto. Nuestra calculadora gratuita de la Medida ULA muestra cuánto se quedaría usted a cualquier precio.',
 				],
 			},
@@ -267,7 +267,7 @@ export const postsEsMore3: PostEs[] = [
 			},
 			{
 				q: '¿Cuándo importa más la Medida ULA para mi decisión de vender?',
-				a: 'Cuando un precio cae cerca de $5.4 millones o de $10.9 millones. Entre esas líneas, unos puntos porcentuales sobre todo el precio pueden costar más que un año del ingreso del edificio, y un precio más alto puede dejarle menos dinero en el bolsillo.',
+				a: 'Cuando un precio cae cerca de $5.4 millones o de $10.9 millones. Entre esas líneas, unos puntos porcentuales sobre todo el precio pueden costar casi un año del ingreso del edificio, y un precio más alto puede dejarle menos dinero en el bolsillo.',
 			},
 			{
 				q: '¿Puedo evitar la Medida ULA conservando el edificio y pasándolo a mis hijos?',

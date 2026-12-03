@@ -11,7 +11,7 @@ import { MARKET_UPDATE as MU } from './marketUpdate';
 // The monthly report (October 2026) reads src/data/marketReportOct2026.ts, generated the same way from the CoStar export, plus the
 // Treasury and CoStar market-report figures in src/data/marketReportOct2026Context.ts.
 import { MARKET_REPORT_OCT_2026 as OCT } from './marketReportOct2026';
-import { TREASURY, COSTAR_OCT_2026 } from './marketReportOct2026Context';
+import { TREASURY, COSTAR_OCT_2026, HOOD_PPU_OCT_2026 } from './marketReportOct2026Context';
 import { SALES_STATS } from './valuationAssumptions';
 import { listings } from './listings';
 // The year-to-date market update (2026 vs 2025) reads src/data/marketYtd.ts, which scripts/market-ytd.mjs generates from the CoStar sales
@@ -415,9 +415,9 @@ const allPosts: Post[] = [
 			{
 				heading: 'Neighborhood Notes',
 				paragraphs: [
-					`Santa Monica. CoStar lists Santa Monica among the weakest submarkets for vacancy at ${COSTAR_OCT_2026.vacancySantaMonica}%, behind a wave of new buildings, with landlords offering extra months of free rent. Older buildings in our sales data are a different story. They sold for a median of ${muMoney(SALES_STATS['santa-monica'].rso.pricePerUnit!.median)} per unit, among the highest in our neighborhood data. See our [Santa Monica market page](/submarkets/santa-monica/).`,
-					`Koreatown. CoStar ranks Koreatown second in the county for units under construction, so competition from new buildings is a factor there. Older Koreatown buildings sold for a median of ${muMoney(SALES_STATS.koreatown.rso.pricePerUnit!.median)} per unit in our data. See our [Koreatown market page](/submarkets/koreatown/).`,
-					`South LA. CoStar shows the tightest vacancy in the county in South Los Angeles (${COSTAR_OCT_2026.vacancySouthLa}%) and Southeast Los Angeles (${COSTAR_OCT_2026.vacancySoutheastLa}%), where there is little new construction. Older South LA buildings sold for a median of ${muMoney(SALES_STATS['south-la'].rso.pricePerUnit!.median)} per unit. See our [South LA market page](/submarkets/south-la/).`,
+					`Santa Monica. CoStar lists Santa Monica among the weakest submarkets for vacancy at ${COSTAR_OCT_2026.vacancySantaMonica}%, behind a wave of new buildings, with landlords offering extra months of free rent. Older buildings in our sales data are a different story. They sold for a median of ${muMoney(HOOD_PPU_OCT_2026.santaMonica)} per unit, among the highest in our neighborhood data. See our [Santa Monica market page](/submarkets/santa-monica/).`,
+					`Koreatown. CoStar ranks Koreatown second in the county for units under construction, so competition from new buildings is a factor there. Older Koreatown buildings sold for a median of ${muMoney(HOOD_PPU_OCT_2026.koreatown)} per unit in our data. See our [Koreatown market page](/submarkets/koreatown/).`,
+					`South LA. CoStar shows the tightest vacancy in the county in South Los Angeles (${COSTAR_OCT_2026.vacancySouthLa}%) and Southeast Los Angeles (${COSTAR_OCT_2026.vacancySoutheastLa}%), where there is little new construction. Older South LA buildings sold for a median of ${muMoney(HOOD_PPU_OCT_2026.southLa)} per unit. See our [South LA market page](/submarkets/south-la/).`,
 					'For every neighborhood, see our guide to [LA apartment cap rates and prices by neighborhood](/insights/la-apartment-cap-rates-and-prices-by-neighborhood-2026/).',
 				],
 			},
@@ -426,7 +426,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'The market is split by building type, and older buildings sit on the steadier side. CoStar’s numbers show demand holding up for lower-priced units while new buildings fight for renters. That helps explain why older-building prices have been so stable this year. It does not mean rents will jump. With rent growth near zero, the income side of a valuation is not going to carry prices higher on its own.',
 					'Rates matter more than rents right now. If the 10-year stays below 5%, the financing math improves for buyers and gives cap rates room to hold. If it climbs back, we would expect buyers to push harder on price, since the gap over the Treasury is already thin. Either way, a seller should be ready for buyers to negotiate.',
-					`Price from income, not hope. With the median sale closing at ${OCT.asking.medianPct}% of asking, an asking price that your rents and recent sales do not support usually comes down, and the weeks lost cost more than a realistic starting price would. Use our [free property value calculator](/property-value/), which now includes sales through October 30, and ask for a [Broker Opinion of Value](/contact/?intent=bov) for a number built on your own rent roll.`,
+					`Price from income, not hope. With the median sale closing at ${OCT.asking.medianPct}% of asking, an asking price that your rents and recent sales do not support usually comes down, and the weeks lost cost more than a realistic starting price would. Use our [free property value calculator](/property-value/), which we update as new sales close, and ask for a [Broker Opinion of Value](/contact/?intent=bov) for a number built on your own rent roll.`,
 					`Know where the tax lines fall. About ${Math.round(OCT.bands[2].sharePct + OCT.bands[3].sharePct + OCT.bands[4].sharePct)}% of sales this year closed above $5.4 million, the point where the City of Los Angeles’s Measure ULA transfer tax begins. CoStar notes that efforts to revise the measure did not make the November ballot. If your building is near a threshold, read our guide to [Measure ULA](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/) before you set a price.`,
 					'Think about year-end early. If you want to close in 2026 for tax reasons, a sale that starts in November is already tight. See our guides to [selling before year-end](/insights/selling-la-apartment-building-before-year-end/) and [1031 exchanges](/1031-exchanges/).',
 				],
@@ -1227,7 +1227,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Why This Matters Specifically for Post-1978 LA Buildings',
 				paragraphs: [
-					"Los Angeles' own Rent Stabilization Ordinance (RSO) covers apartment buildings with a certificate of occupancy issued on or before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built on or after that date typically fall outside the local RSO entirely.",
+					"Los Angeles' own Rent Stabilization Ordinance (RSO) covers apartment buildings with a certificate of occupancy issued on or before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built after that date typically fall outside the local RSO entirely.",
 					"For those non-RSO buildings, once they age past AB 1482's own 15-year exemption for new construction, the statewide AB 1482 formula, not the city's ordinance, is what actually limits how much you can raise rent each year. For a large share of LA's post-1978 apartment stock, this CPI-based number is the real ceiling owners are working within.",
 				],
 			},
@@ -1305,7 +1305,7 @@ const allPosts: Post[] = [
 				heading: 'Translating an $8,000 Water Bill Into $114,000 of Lost Value',
 				paragraphs: [
 					'$8,000 or $4,000 a year does not sound like a lot of money on its own. But an apartment building is not valued on its expenses in isolation, it is valued on its net operating income, capitalized at a market cap rate. Using a rough 7% cap rate, that extra $8,000 a year in water expense translates to roughly $114,000 in suppressed property value. The $4,000 overspend translates to roughly $57,000.',
-					'That is the part that catches most owners off guard. A leak that seems like a maintenance headache is actually a value problem, and at the cap rates apartment buildings trade at, a fairly small monthly overspend has an outsized, almost exponential effect on what the property is ultimately worth.',
+					'That is the part that catches most owners off guard. A leak that seems like a maintenance headache is actually a value problem, and at the cap rates apartment buildings trade at, a fairly small monthly overspend has an outsized effect on what the property is ultimately worth.',
 				],
 			},
 			{
@@ -2417,7 +2417,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'Measure ULA is charged on the sale price, not on your gain. It is owed whether you made money on the building or lost it.',
 					'Waiting does not make the tax go away. It is a cost of selling at any time, so for most owners it affects when and at what price they sell more than whether they sell.',
-					'The tax matters most when a price lands near $5.4 million or $10.9 million. Between those lines, a few percent on the whole price can cost more than a year of the building’s income.',
+					'The tax matters most when a price lands near $5.4 million or $10.9 million. Between those lines, a few percent on the whole price can cost most of a year of the building’s income.',
 					'Decide on your goals first, then model the tax. Our free Measure ULA calculator shows what you would keep at any price.',
 				],
 			},
@@ -2564,6 +2564,7 @@ const allPosts: Post[] = [
 				heading: 'What About the El Niño Emergency?',
 				paragraphs: [
 					'On September 21, 2026, the Governor proclaimed a statewide state of emergency ahead of a forecast strong El Niño, which we describe in our [El Niño checklist for apartment owners](/insights/el-nino-2026-la-apartment-owners-checklist/). As we note there, the California Apartment Association reported that the proclamation expressly suspends the price gouging restrictions “at this time.” SB 1365 takes effect January 1, 2027, so it does not govern what you do today. Ask your attorney how it applies if an emergency is still in effect when it begins.',
+					RENT_EMERGENCY_SHORT,
 				],
 			},
 			{
@@ -3263,7 +3264,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How did Hollywood apartment sales do in Q3 2026 compared with Q3 2025?',
-			a: `Better. Hollywood had ${HW.q3Now.all.sales} sales of 5 to 99 unit buildings from July through September 2026, against ${HW.q3Last.all.sales} a year earlier, though the average building was much smaller (${HW.q3Now.all.avgUnits!.toFixed(1)} units against ${HW.q3Last.all.avgUnits!.toFixed(1)}). The median price per unit was ${yf.usd(HW.q3Now.all.ppu!)} against ${yf.usd(HW.q3Last.all.ppu!)}. These are small samples, so one deal can move a median.`,
+			a: `There were more sales. Hollywood had ${HW.q3Now.all.sales} sales of 5 to 99 unit buildings from July through September 2026, against ${HW.q3Last.all.sales} a year earlier, though the average building was much smaller (${HW.q3Now.all.avgUnits!.toFixed(1)} units against ${HW.q3Last.all.avgUnits!.toFixed(1)}). The median price per unit was ${yf.usd(HW.q3Now.all.ppu!)} against ${yf.usd(HW.q3Last.all.ppu!)}. These are small samples, so one deal can move a median.`,
 		},
 		{
 			q: 'Does this Hollywood report include buildings of 100 or more units?',
@@ -3293,7 +3294,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How did Koreatown apartment sales do in Q3 2026 compared with Q3 2025?',
-			a: `Slower. Koreatown had ${KT.q3Now.all.sales} sales of 5 to 99 unit buildings from July through September 2026, against ${KT.q3Last.all.sales} a year earlier, and dollar volume was ${ktm(KT.q3Now.all.volume)} against ${ktm(KT.q3Last.all.volume)}. The median price per unit was ${yf.usd(KT.q3Now.all.ppu!)} against ${yf.usd(KT.q3Last.all.ppu!)}. These are small samples, so one deal can move a median.`,
+			a: `There were fewer sales. Koreatown had ${KT.q3Now.all.sales} sales of 5 to 99 unit buildings from July through September 2026, against ${KT.q3Last.all.sales} a year earlier, and dollar volume was ${ktm(KT.q3Now.all.volume)} against ${ktm(KT.q3Last.all.volume)}. The median price per unit was ${yf.usd(KT.q3Now.all.ppu!)} against ${yf.usd(KT.q3Last.all.ppu!)}. These are small samples, so one deal can move a median.`,
 		},
 		{
 			q: 'What is the cap rate for apartment buildings in Koreatown?',
@@ -3687,7 +3688,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Does my LA apartment building have rent control, and does the AB 1482 rent cap apply to it?',
-			a: 'Los Angeles’ Rent Stabilization Ordinance (RSO) covers buildings with a certificate of occupancy issued on or before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built on or after that date typically fall outside the RSO, and once they age past AB 1482’s own 15-year exemption for new construction, the statewide formula is what limits how much rent can rise each year.',
+			a: 'Los Angeles’ Rent Stabilization Ordinance (RSO) covers buildings with a certificate of occupancy issued on or before October 1, 1978, and sets its own, generally lower annual increase limit. Buildings built after that date typically fall outside the RSO, and once they age past AB 1482’s own 15-year exemption for new construction, the statewide formula is what limits how much rent can rise each year.',
 		},
 		{
 			q: 'Which rent cap applies if I raise rent before or after August 1, 2026?',

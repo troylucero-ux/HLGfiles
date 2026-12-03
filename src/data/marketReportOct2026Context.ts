@@ -16,6 +16,9 @@ export const TREASURY = {
 	monthlyAverage: { 1: 4.21, 2: 4.13, 3: 4.25, 4: 4.32, 5: 4.48, 6: 4.47, 7: 4.6, 8: 4.68, 9: 4.99, 10: 5.13 } as Record<number, number>,
 } as const;
 
+// Median price per unit, buildings built before 1978, as of the October 30 data. Frozen so later data refreshes don't change this report.
+export const HOOD_PPU_OCT_2026 = { santaMonica: 387500, koreatown: 161875, southLa: 146354 } as const;
+
 export const COSTAR_OCT_2026 = {
 	reportDate: 'October 30, 2026',
 	vacancy: 5.5,

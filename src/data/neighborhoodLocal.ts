@@ -306,7 +306,7 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 		eyebrow: 'What’s Local in Pico-Union',
 		heading: 'Pico-Union Apartment Owners: Higher Cap Rates, Larger Buildings, and Knowing Your RSO Status',
 		intro: [
-			'Pico-Union is a dense neighborhood west of Downtown LA, and its apartment stock is predominantly older, rent-controlled housing. That shapes how buildings here are priced. Buyers in Pico-Union accept a higher return than they do in most of the neighborhoods we cover, so the same net income is worth less here than it would be in, say, Santa Monica.',
+			'Pico-Union is a dense neighborhood west of Downtown LA, and its apartment stock is predominantly older, rent-controlled housing. That shapes how buildings here are priced. Buyers in Pico-Union expect a higher return than they do in most of the neighborhoods we cover, so the same net income is worth less here than it would be in, say, Santa Monica.',
 		],
 		facts: [
 			{ value: `${pct(rso('pico-union').capRate!.low)} to ${pct(rso('pico-union').capRate!.high)}`, label: `typical cap rate for older Pico-Union buildings in 2026 (${rso('pico-union').capRate!.compCount} reported)` },
