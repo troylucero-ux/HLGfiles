@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), Pasadena.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), Pasadena.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1995 (the area's own rent-control line); "ab" = built 1995 or later.
@@ -53,12 +53,12 @@ export const PASADENA_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 33,
-			"units": 465,
-			"volume": 141339500,
-			"avgUnits": 14.1,
-			"ppu": 260000,
-			"psf": 346,
+			"sales": 34,
+			"units": 471,
+			"volume": 144139500,
+			"avgUnits": 13.9,
+			"ppu": 266750,
+			"psf": 354,
 			"cap": 0.05585,
 			"capN": 24,
 			"ask": 0.925,
@@ -67,12 +67,12 @@ export const PASADENA_REPORT = {
 			"ppuMax": 466667
 		},
 		"rso": {
-			"sales": 32,
-			"units": 415,
-			"volume": 119339500,
-			"avgUnits": 13,
-			"ppu": 259000,
-			"psf": 334,
+			"sales": 33,
+			"units": 421,
+			"volume": 122139500,
+			"avgUnits": 12.8,
+			"ppu": 260000,
+			"psf": 346,
 			"cap": 0.0567,
 			"capN": 23,
 			"ask": 0.928,
@@ -214,14 +214,14 @@ export const PASADENA_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 7,
-			"sales26": 6,
+			"sales26": 7,
 			"volume25": 22568000,
-			"volume26": 13430000
+			"volume26": 16230000
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -341,7 +341,7 @@ export const PASADENA_REPORT = {
 			"to": null,
 			"rso25": 2,
 			"ab25": 0,
-			"rso26": 2,
+			"rso26": 3,
 			"ab26": 0
 		}
 	],

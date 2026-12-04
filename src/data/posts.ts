@@ -75,6 +75,7 @@ const allPosts: Post[] = [
 		slug: 'hollywood-apartment-market-report',
 		author: 'troy-lucero',
 		reportArea: 'hollywood',
+		updated: '2026-12-04',
 		title: 'Hollywood Apartment Market: 2026 vs 2025 Through November 30',
 		seoTitle: 'Hollywood Apartment Market 2026 vs 2025, Through Nov. 30',
 		description: `Hollywood apartment sales, January 1 to November 30, 2026 vs 2025: ${hwB.all.sales} sales, rent-controlled price per unit ${yf.usd(hwB.rso.ppu!)}, cap rates, split by rent control and AB 1482.`,
@@ -140,7 +141,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Why These Numbers Are Provisional',
 				paragraphs: [
-					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We will refresh this report after the full November data is in. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/), and for a neighboring market, our [Koreatown report](/insights/koreatown-apartment-market-report/).',
+					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We updated this report on December 4, 2026, and will refresh it again as more sales are reported. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/), and for a neighboring market, our [Koreatown report](/insights/koreatown-apartment-market-report/).',
 				],
 			},
 			{
@@ -153,7 +154,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'About the Data',
 				paragraphs: [
-					`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in the Hollywood submarket, inside the City of Los Angeles, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales CoStar had reported by November 30, 2026.`,
+					`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in the Hollywood submarket, inside the City of Los Angeles, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales dated through November 30, 2026 that CoStar had reported by December 4, 2026.`,
 				],
 			},
 			{
@@ -170,6 +171,7 @@ const allPosts: Post[] = [
 		slug: 'koreatown-apartment-market-report',
 		author: 'troy-lucero',
 		reportArea: 'koreatown',
+		updated: '2026-12-04',
 		title: 'Koreatown Apartment Market: 2026 vs 2025 Through November 30',
 		seoTitle: 'Koreatown Apartment Market 2026 vs 2025, Through Nov. 30',
 		description: `Koreatown apartment sales, January 1 to November 30, 2026 vs 2025: price per unit ${yf.usd(ktB.all.ppu!)}, ${ktB.all.sales} sales, smaller buildings, split by rent control and AB 1482.`,
@@ -235,7 +237,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Why These Numbers Are Provisional',
 				paragraphs: [
-					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We will refresh this report after the full November data is in. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/).',
+					'Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We updated this report on December 4, 2026, and will refresh it again as more sales are reported. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/).',
 				],
 			},
 			{
@@ -248,7 +250,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'About the Data',
 				paragraphs: [
-					`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in the Koreatown submarket, inside the City of Los Angeles, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales CoStar had reported by November 30, 2026.`,
+					`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in the Koreatown submarket, inside the City of Los Angeles, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales dated through November 30, 2026 that CoStar had reported by December 4, 2026.`,
 				],
 			},
 			{
@@ -266,6 +268,7 @@ const allPosts: Post[] = [
 		author: 'troy-lucero',
 		title: 'LA Apartment Market Update: 2026 vs 2025 Through November',
 		seoTitle: 'LA Apartment Market Update: 2026 vs 2025 Through November',
+		updated: '2026-12-04',
 		description: `LA apartment sales through November 2026 vs 2025: ${yf.n0(ytdB.all.sales)} sales, ${yf.bnWords(ytdB.all.volume)} in volume, price per unit down ${yf.pctAbs(ytdA.all.ppu, ytdB.all.ppu)}, split by rent control and AB 1482.`,
 		date: '2026-12-01',
 		toc: true,
@@ -301,7 +304,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Why This Update Is Provisional',
 				paragraphs: [
-					`Sales keep getting added to CoStar's records after they close, so the newest months look light at first. In the last few days before this update, CoStar added ${YTD.late.added} sales dated between October 27 and November 27 that were not in our earlier data, about ${ytdLateGain}% more for that stretch. The 2026 counts, especially for the fall, are likely to rise, and the slowdown may be smaller than it looks today.`,
+					`Sales keep getting added to CoStar's records after they close, so the newest months look light at first. Between our December 1 version and this December 4 update, CoStar added ${YTD.late.added} sales dated September 22 through November 30 that were not in our earlier data, about ${ytdLateGain}% more for that stretch. The 2026 counts, especially for the fall, are likely to rise, and the slowdown may be smaller than it looks today.`,
 					'We will refresh this update as more sales are reported. For the longer view, see our [October market report](/insights/la-apartment-market-report-october-2026/) and our [Q3 market update](/insights/la-apartment-market-update-q3-2026/).',
 				],
 			},
@@ -336,7 +339,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'About the Data',
 				paragraphs: [
-					`These figures come from CoStar sales data for Los Angeles County apartment buildings of 5 to 99 units sold from January 1 through November 30 of each year. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. We treat a sale as inside the City of Los Angeles using CoStar's city and neighborhood names, so a few sales near the city line may be grouped differently than the City would. This update is provisional: it covers sales CoStar had reported by November 30, 2026.`,
+					`These figures come from CoStar sales data for Los Angeles County apartment buildings of 5 to 99 units sold from January 1 through November 30 of each year. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. We treat a sale as inside the City of Los Angeles using CoStar's city and neighborhood names, so a few sales near the city line may be grouped differently than the City would. This update is provisional: it covers sales dated through November 30, 2026 that CoStar had reported by December 4, 2026.`,
 				],
 			},
 			{
@@ -3276,7 +3279,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How current is this Hollywood data, and when will it be updated?',
-			a: 'The sales run through November 30, 2026, and the report was published December 1, 2026. It is provisional because sales keep being added to CoStar’s records after they close, so we will refresh it as the full November data comes in and show the date of the update.',
+			a: 'The sales run through November 30, 2026. The report was published December 1, 2026 and updated December 4, 2026 with the sales CoStar had added since. It is still provisional because sales keep being added to CoStar’s records after they close, so we will refresh it again as more are reported and show the date of the update.',
 		},
 	],
 	'koreatown-apartment-market-report': [
@@ -3314,7 +3317,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'How current is this Koreatown data, and when will it be updated?',
-			a: 'The sales run through November 30, 2026, and the report was published December 1, 2026. It is provisional because sales keep being added to CoStar’s records after they close, so we will refresh it as the full November data comes in and show the date of the update.',
+			a: 'The sales run through November 30, 2026. The report was published December 1, 2026 and updated December 4, 2026 with the sales CoStar had added since. It is still provisional because sales keep being added to CoStar’s records after they close, so we will refresh it again as more are reported and show the date of the update.',
 		},
 	],
 	'la-apartment-market-update-2026-vs-2025-ytd': [
@@ -3336,7 +3339,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Why is this market update provisional?',
-			a: `Sales keep being added to CoStar's records after they close, so the newest months look light at first. Shortly before this update, ${YTD.late.added} sales dated October 27 to November 27 were added, about ${ytdLateGain}% more for that stretch. Expect the 2026 counts, especially for the fall, to rise as more sales are reported.`,
+			a: `Sales keep being added to CoStar's records after they close, so the newest months look light at first. Between December 1 and December 4, ${YTD.late.added} sales dated September 22 through November 30 were added, about ${ytdLateGain}% more for that stretch. Expect the 2026 counts, especially for the fall, to rise as more sales are reported.`,
 		},
 	],
 	'how-to-choose-a-multifamily-broker-in-los-angeles': [

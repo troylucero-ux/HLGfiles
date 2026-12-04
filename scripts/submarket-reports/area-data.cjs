@@ -1,19 +1,20 @@
-// Submarket report data for one area (node area-data.cjs <slug>): 5-99 unit priced sales, 2026 vs 2025 for Jan 1 to Nov 30 and Q3, split at the area's own rent-control line. Read only; writes <slug>.json.
+// Submarket report data for one area (node area-data.cjs <slug> [master.xlsx]): 5-99 unit priced sales, 2026 vs 2025 for Jan 1 to Nov 30 and Q3, split at the area's own rent-control line. Read only; writes <slug>.json.
 const fs = require('fs');
 const slug = process.argv[2];
 const zipOf = (r) => String(r['Property ZIP Code'] ?? r['Property Zip Code'] ?? '').slice(0, 5);
 const XLSX = require(require.resolve('xlsx', { paths: ['C:/Users/Troy Lucero/OneDrive/Claude Code/highlightreg'] }));
 const read = (f) => { const wb = XLSX.readFile(f, { cellDates: true }); return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null }); };
-const master = read('C:/Users/Troy Lucero/OneDrive/Claude Code/sales-data/LA County Multifamily Sales Master 2024-2026 YTD.xlsx');
-const ex53 = read('C:/Users/Troy Lucero/Downloads/CostarExport (53).xlsx');
+// The master workbook already holds every CoStar export, newest on top, so it is the only input.
+const rows = read(process.argv[3] || 'C:/Users/Troy Lucero/OneDrive/Claude Code/sales-data/LA County Multifamily Sales Master 2024-2026 YTD.xlsx');
 const day = (d) => new Date(new Date(d).getTime() + 12 * 3600e3).toISOString().slice(0, 10);
-const key = (r) => [String(r['Property Address']).toLowerCase().replace(/[^a-z0-9]/g, ''), r['Sale Price'], day(r['Sale Date'])].join('|');
-const rows = [...master.filter((r) => !(day(r['Sale Date']).startsWith('2026') && day(r['Sale Date']) >= '2026-10-27')), ...ex53];
+const key = (r) => [String(r['Property Address']).toLowerCase().replace(/\(part of[^)]*\)/g, '').replace(/[^a-z0-9]/g, ''), r['Sale Price'], day(r['Sale Date'])].join('|');
 const CITY_OF_LA = new Set(['Los Angeles', 'North Hollywood', 'Van Nuys', 'Sherman Oaks', 'Venice', 'Studio City', 'Valley Village', 'Canoga Park', 'Reseda', 'Harbor City', 'Northridge', 'San Pedro', 'Wilmington', 'Panorama City', 'Playa del Rey', 'Sun Valley', 'Tujunga', 'Tarzana', 'Lake Balboa', 'North Hills', 'Woodland Hills', 'Sunland', 'Pacoima', 'Granada Hills', 'Pacific Palisades', 'Hollywood', 'West Hills', 'Highland Park', 'Chatsworth', 'Sepulveda', 'Mission Hills', 'Eagle Rock', 'West Toluca Lake', 'Toluca Lake', 'Encino', 'Sylmar', 'Winnetka']);
 const la = (r) => CITY_OF_LA.has(r['Property City']);
 const sub = (r) => r['Submarket Name'];
 const zip = (r) => String(r['Property Zip Code'] ?? '').slice(0, 5);
 const AREAS = {
+	koreatown: { name: 'Koreatown', inCityLA: true, cut: 1978, f: (r) => la(r) && sub(r) === 'Koreatown' },
+	hollywood: { name: 'Hollywood', inCityLA: true, cut: 1978, f: (r) => la(r) && sub(r) === 'Hollywood' },
 	'west-la': { name: 'West LA', inCityLA: true, cut: 1978, f: (r) => la(r) && ['90024', '90025', '90064', '90034', '90066'].includes(zip(r)) },
 	'south-la': { name: 'South LA', inCityLA: true, cut: 1978, f: (r) => la(r) && ['South Central LA', 'Crenshaw'].includes(sub(r)) },
 	'north-hollywood': { name: 'North Hollywood', inCityLA: true, cut: 1978, f: (r) => la(r) && sub(r) === 'North Hollywood' },

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts } from '../../data/posts';
+import { REPORTS_UPDATED } from '../../data/reportsUpdated';
 import { REPORT_AREAS, REPORT_THROUGH, REPORT_THROUGH_SHORT, type ReportArea } from '../../data/submarketReportAreas';
 
 // One card per submarket report, in the order we want them shown. Each card reads its article, so the summary line and image stay current
@@ -36,7 +37,7 @@ const cards = order
 			<h1>LA Submarket Apartment Market Reports</h1>
 			<p>
 				Fourteen neighborhood reports, each comparing 2026 apartment sales with 2025 through {REPORT_THROUGH}. Sales, price per unit, and cap rates are split by
-				rent control, so you can see how older and newer buildings are trading in your area. We update them monthly.
+				rent control, so you can see how older and newer buildings are trading in your area. We update them monthly. Last updated {REPORTS_UPDATED}.
 			</p>
 			<p class="page-hero__more">
 				Looking for the big picture? Read the <a href="/market-report/">LA market report</a> or browse our <a href="/submarkets/">submarkets</a>.

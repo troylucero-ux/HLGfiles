@@ -185,7 +185,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		{
 			heading: 'Why These Numbers Are Provisional',
 			paragraphs: [
-				`Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We will refresh this report after the full November data is in. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/), and for another market, our [${c.neighbor.label} report](/insights/${c.neighbor.slug}/).`,
+				`Sales keep getting added to CoStar’s records after they close, so the newest months look light at first. The 2026 counts, especially for the fall, are likely to rise. We updated this report on December 4, 2026, and will refresh it again as more sales are reported. For the countywide picture, see our [LA apartment market update for 2026 vs 2025](/insights/la-apartment-market-update-2026-vs-2025-ytd/), and for another market, our [${c.neighbor.label} report](/insights/${c.neighbor.slug}/).`,
 			],
 		},
 		{
@@ -198,7 +198,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		{
 			heading: 'About the Data',
 			paragraphs: [
-				`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in ${R.source}, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Each building is counted as its own sale, including buildings that sold together in a portfolio. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales CoStar had reported by November 30, 2026.`,
+				`These figures come from CoStar sales data for apartment buildings of 5 to 99 units in ${R.source}, sold from January 1 through November 30 of each year, and for July 1 through September 30 in the Q3 comparison. We leave out sales whose price is marked approximate or allocated, and count repeated records once. Each building is counted as its own sale, including buildings that sold together in a portfolio. Medians are used for price and cap rate, and a cap rate is included only when CoStar reports one. This report is provisional: it covers sales dated through November 30, 2026 that CoStar had reported by December 4, 2026.`,
 			],
 		},
 		{
@@ -218,6 +218,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		seoTitle: seoLong.length <= 60 ? seoLong : `${N} Apartment Market 2026 vs 2025`,
 		description: `${N} apartment sales, January 1 to November 30, 2026 vs 2025: ${B.all.sales} sales, ${rl.adj} price per unit ${yf.usd(B.rso.ppu!)}, cap rates, split by rent rules.`,
 		date: '2026-12-01',
+		updated: '2026-12-04',
 		toc: true,
 		image: { src: `/images/insights/${slug}.webp`, alt, width: 1200, height: 900 },
 		sections,
@@ -279,7 +280,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		},
 		{
 			q: `How current is this ${N} data, and when will it be updated?`,
-			a: 'The sales run through November 30, 2026, and the report was published December 1, 2026. It is provisional because sales keep being added to CoStar’s records after they close, so we will refresh it as the full November data comes in and show the date of the update.',
+			a: 'The sales run through November 30, 2026. The report was published December 1, 2026 and updated December 4, 2026 with the sales CoStar had added since. It is still provisional because sales keep being added to CoStar’s records after they close, so we will refresh it again as more are reported and show the date of the update.',
 		},
 	];
 
@@ -304,11 +305,11 @@ const built = [
 		kind: 'la',
 		pageHref: '/submarkets/south-la/',
 		areaDef: 'South LA here means the CoStar South Central LA and Crenshaw submarkets inside the City of Los Angeles, the same area as our [South LA page](/submarkets/south-la/).',
-		imageHook: 'South LA sales more than doubled and prices per unit fell.',
+		imageHook: 'South LA sales doubled and prices per unit fell.',
 		neighbor: { slug: 'koreatown-apartment-market-report', label: 'Koreatown' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 		soldExtra: [
-			'Two things help explain the jump in sales. Seven of this year’s South LA sales were buildings (190 units, $24.6M) that sold on one day in November from one seller to one buyer, which looks like a single portfolio, and CoStar records each building as its own sale, so they add seven to the count. Without them there were 53 sales, still well above last year’s 29, and the median price per unit was $145,833 against $142,440 with them. One other seller also sold eight buildings between January and June. The rise is real, but part of it comes from owners selling several buildings at once.',
+			'Two things help explain the jump in sales. Four of this year’s South LA sales were buildings (105 units, $13.6M) that sold on one day in November from one seller to one buyer, which looks like part of a single portfolio, and CoStar records each building as its own sale, so they add four to the count. Without them there were 54 sales, still well above last year’s 29, and the median price per unit was $146,354 against $143,499 with them. One other seller also sold eight buildings between January and June. The rise is real, but part of it comes from owners selling several buildings at once.',
 		],
 	}),
 	build({
@@ -393,7 +394,7 @@ const built = [
 		kind: 'la',
 		pageHref: '/submarkets/sherman-oaks/',
 		areaDef: "Sherman Oaks here means the CoStar Sherman Oaks submarket inside the City of Los Angeles, the same area as our [Sherman Oaks page](/submarkets/sherman-oaks/).",
-		imageHook: "Sherman Oaks sales fell 38% and rent-controlled prices rose 16%.",
+		imageHook: "Sherman Oaks sales fell 34% and rent-controlled prices rose 13%.",
 		neighbor: { slug: 'van-nuys-apartment-market-report', label: 'Van Nuys' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	}),
@@ -403,7 +404,7 @@ const built = [
 		kind: 'la',
 		pageHref: '/submarkets/westlake/',
 		areaDef: 'MacArthur Park and Pico-Union here means the CoStar MacArthur Park, Westlake North and Pico-Union submarkets inside the City of Los Angeles, the area covered by our [Westlake (MacArthur Park) page](/submarkets/westlake/) and our [Pico-Union page](/submarkets/pico-union/). Pico-Union alone and MacArthur Park alone each had too few sales to report on their own, so we combine them.',
-		imageHook: 'MacArthur Park and Pico-Union sales fell 23% and rent-controlled prices rose 3%.',
+		imageHook: 'MacArthur Park and Pico-Union sales fell 19% and rent-controlled prices rose 3%.',
 		neighbor: { slug: 'koreatown-apartment-market-report', label: 'Koreatown' },
 		related: ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	}),
@@ -413,7 +414,7 @@ const built = [
 		kind: 'lb',
 		pageHref: '/submarkets/long-beach/',
 		areaDef: "Long Beach here means every sale CoStar lists in the city of Long Beach, the same area as our [Long Beach page](/submarkets/long-beach/). It is a separate city, so the City of Los Angeles rent control ordinance and Measure ULA do not apply.",
-		imageHook: "Long Beach sales held steady and pre-1978 prices fell 7%.",
+		imageHook: "Long Beach sales rose 2% and pre-1978 prices fell 6%.",
 		neighbor: { slug: 'pasadena-apartment-market-report', label: 'Pasadena' },
 		related: ['ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	}),

@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), Sherman Oaks submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), Sherman Oaks submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -53,31 +53,31 @@ export const SHERMAN_OAKS_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 18,
-			"units": 248,
-			"volume": 89030000,
-			"avgUnits": 13.8,
-			"ppu": 317291.5,
-			"psf": 311,
-			"cap": 0.05814999999999999,
-			"capN": 14,
+			"sales": 19,
+			"units": 258,
+			"volume": 90762500,
+			"avgUnits": 13.6,
+			"ppu": 316250,
+			"psf": 305,
+			"cap": 0.057999999999999996,
+			"capN": 15,
 			"ask": 0.925,
 			"askN": 11,
-			"ppuMin": 233333,
+			"ppuMin": 173250,
 			"ppuMax": 621212
 		},
 		"rso": {
-			"sales": 8,
-			"units": 96,
-			"volume": 29935000,
-			"avgUnits": 12,
-			"ppu": 300000,
-			"psf": 304,
+			"sales": 9,
+			"units": 106,
+			"volume": 31667500,
+			"avgUnits": 11.8,
+			"ppu": 291667,
+			"psf": 303,
 			"cap": 0.056499999999999995,
 			"capN": 6,
 			"ask": 0.934,
 			"askN": 5,
-			"ppuMin": 237500,
+			"ppuMin": 173250,
 			"ppuMax": 400000
 		},
 		"ab": {
@@ -87,8 +87,8 @@ export const SHERMAN_OAKS_REPORT = {
 			"avgUnits": 15.2,
 			"ppu": 325357,
 			"psf": 323,
-			"cap": 0.061149999999999996,
-			"capN": 8,
+			"cap": 0.0583,
+			"capN": 9,
 			"ask": 0.895,
 			"askN": 6,
 			"ppuMin": 233333,
@@ -214,14 +214,14 @@ export const SHERMAN_OAKS_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 7,
-			"sales26": 2,
+			"sales26": 3,
 			"volume25": 25020000,
-			"volume26": 25275000
+			"volume26": 27007500
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -253,7 +253,7 @@ export const SHERMAN_OAKS_REPORT = {
 			"to": 175000,
 			"rso25": 2,
 			"ab25": 0,
-			"rso26": 0,
+			"rso26": 1,
 			"ab26": 0
 		},
 		{

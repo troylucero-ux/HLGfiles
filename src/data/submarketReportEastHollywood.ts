@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), East Hollywood submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), East Hollywood submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -59,7 +59,7 @@ export const EAST_HOLLYWOOD_REPORT = {
 			"avgUnits": 13.7,
 			"ppu": 180952,
 			"psf": 230,
-			"cap": 0.0638,
+			"cap": 0.06465,
 			"capN": 26,
 			"ask": 0.932,
 			"askN": 20,
@@ -73,7 +73,7 @@ export const EAST_HOLLYWOOD_REPORT = {
 			"avgUnits": 14.8,
 			"ppu": 168333,
 			"psf": 215,
-			"cap": 0.06465,
+			"cap": 0.06575,
 			"capN": 20,
 			"ask": 0.928,
 			"askN": 15,
@@ -221,7 +221,7 @@ export const EAST_HOLLYWOOD_REPORT = {
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{

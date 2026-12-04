@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), Van Nuys submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), Van Nuys submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -53,12 +53,12 @@ export const VAN_NUYS_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 27,
-			"units": 319,
-			"volume": 64228018,
-			"avgUnits": 11.8,
-			"ppu": 196667,
-			"psf": 230,
+			"sales": 28,
+			"units": 335,
+			"volume": 66328018,
+			"avgUnits": 12,
+			"ppu": 196250,
+			"psf": 241,
 			"cap": 0.057300000000000004,
 			"capN": 18,
 			"ask": 0.923,
@@ -67,12 +67,12 @@ export const VAN_NUYS_REPORT = {
 			"ppuMax": 564286
 		},
 		"rso": {
-			"sales": 21,
-			"units": 264,
-			"volume": 46975518,
-			"avgUnits": 12.6,
-			"ppu": 192500,
-			"psf": 216,
+			"sales": 22,
+			"units": 280,
+			"volume": 49075518,
+			"avgUnits": 12.7,
+			"ppu": 190694.5,
+			"psf": 223,
 			"cap": 0.055650000000000005,
 			"capN": 14,
 			"ask": 0.921,
@@ -214,14 +214,14 @@ export const VAN_NUYS_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 3,
-			"sales26": 3,
+			"sales26": 4,
 			"volume25": 9094000,
-			"volume26": 7365000
+			"volume26": 9465000
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -245,7 +245,7 @@ export const VAN_NUYS_REPORT = {
 			"to": 150000,
 			"rso25": 4,
 			"ab25": 0,
-			"rso26": 3,
+			"rso26": 4,
 			"ab26": 0
 		},
 		{

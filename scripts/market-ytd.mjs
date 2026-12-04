@@ -23,9 +23,10 @@ const read = (f) => {
 	return XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], { defval: null });
 };
 const day = (d) => new Date(new Date(d).getTime() + 12 * 3600e3).toISOString().slice(0, 10);
-const key = (r) => [String(r['Property Address']).toLowerCase().replace(/[^a-z0-9]/g, ''), r['Sale Price'], day(r['Sale Date'])].join('|');
+const key = (r) => [String(r['Property Address']).toLowerCase().replace(/\(part of[^)]*\)/g, '').replace(/[^a-z0-9]/g, ''), r['Sale Price'], day(r['Sale Date'])].join('|');
 const master = read(masterFile);
-const fresh = read(newFile);
+// A newer export can carry listings that are only in escrow or under contract; only closed sales on or after its first day count.
+const fresh = read(newFile).filter((r) => r['Sale Status'] === 'Sold' && day(r['Sale Date']) >= newFrom);
 const year = Number(through.slice(0, 4));
 const mmdd = through.slice(5);
 
@@ -35,7 +36,11 @@ const oldTail = master.filter((r) => day(r['Sale Date']).startsWith(String(year)
 const oldKeys = new Set(oldTail.map(key));
 // Sales dated inside the stretch the older data already covered, but missing from it: they were reported late.
 const lastOldDay = oldTail.map((x) => day(x['Sale Date'])).sort().at(-1);
-const lateAdded = fresh.filter((r) => !oldKeys.has(key(r)) && day(r['Sale Date']) <= lastOldDay);
+// Matched by address, so a sale whose price or date CoStar merely revised is not counted as new.
+const addrKey = (r) => String(r['Property Address']).toLowerCase().replace(/\(part of[^)]*\)/g, '').replace(/[^a-z0-9]/g, '') + '|' + r['Property City'];
+const oldAddr = new Set(oldTail.map(addrKey));
+const lateKeys = new Set();
+const lateAdded = fresh.filter((r) => !oldKeys.has(key(r)) && !oldAddr.has(addrKey(r)) && day(r['Sale Date']) <= lastOldDay && !lateKeys.has(key(r)) && lateKeys.add(key(r)));
 const rowsNow = [...keepNow, ...fresh];
 const rowsLast = master.filter((r) => day(r['Sale Date']).startsWith(String(year - 1)));
 

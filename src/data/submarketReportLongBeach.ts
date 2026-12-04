@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), Long Beach.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), Long Beach.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -53,40 +53,40 @@ export const LONG_BEACH_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 125,
-			"units": 1425,
-			"volume": 340614240,
+			"sales": 127,
+			"units": 1447,
+			"volume": 345477365,
 			"avgUnits": 11.4,
 			"ppu": 226500,
 			"psf": 320,
-			"cap": 0.0619,
-			"capN": 96,
-			"ask": 0.975,
-			"askN": 72,
+			"cap": 0.061799999999999994,
+			"capN": 99,
+			"ask": 0.967,
+			"askN": 77,
 			"ppuMin": 88889,
 			"ppuMax": 516667
 		},
 		"rso": {
-			"sales": 108,
-			"units": 1210,
-			"volume": 281149240,
+			"sales": 111,
+			"units": 1240,
+			"volume": 288662365,
 			"avgUnits": 11.2,
-			"ppu": 216036,
-			"psf": 317,
+			"ppu": 217786,
+			"psf": 318,
 			"cap": 0.063,
-			"capN": 84,
-			"ask": 0.975,
-			"askN": 66,
+			"capN": 87,
+			"ask": 0.967,
+			"askN": 71,
 			"ppuMin": 88889,
 			"ppuMax": 516667
 		},
 		"ab": {
-			"sales": 16,
-			"units": 209,
-			"volume": 57755000,
-			"avgUnits": 13.1,
-			"ppu": 287500,
-			"psf": 363,
+			"sales": 15,
+			"units": 201,
+			"volume": 55105000,
+			"avgUnits": 13.4,
+			"ppu": 284375,
+			"psf": 361,
 			"cap": 0.05615,
 			"capN": 12,
 			"ask": 0.949,
@@ -214,14 +214,14 @@ export const LONG_BEACH_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 32,
-			"sales26": 21,
+			"sales26": 23,
 			"volume25": 80744749,
-			"volume26": 44815740
+			"volume26": 49678865
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -269,7 +269,7 @@ export const LONG_BEACH_REPORT = {
 			"to": 225000,
 			"rso25": 16,
 			"ab25": 0,
-			"rso26": 15,
+			"rso26": 16,
 			"ab26": 1
 		},
 		{
@@ -285,7 +285,7 @@ export const LONG_BEACH_REPORT = {
 			"to": 275000,
 			"rso25": 23,
 			"ab25": 2,
-			"rso26": 8,
+			"rso26": 9,
 			"ab26": 2
 		},
 		{
@@ -301,7 +301,7 @@ export const LONG_BEACH_REPORT = {
 			"to": 325000,
 			"rso25": 6,
 			"ab25": 2,
-			"rso26": 5,
+			"rso26": 6,
 			"ab26": 4
 		},
 		{
@@ -310,7 +310,7 @@ export const LONG_BEACH_REPORT = {
 			"rso25": 4,
 			"ab25": 0,
 			"rso26": 4,
-			"ab26": 1
+			"ab26": 0
 		},
 		{
 			"from": 350000,

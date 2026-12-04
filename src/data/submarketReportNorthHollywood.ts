@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), North Hollywood submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), North Hollywood submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -53,12 +53,12 @@ export const NORTH_HOLLYWOOD_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 37,
-			"units": 391,
-			"volume": 95960000,
-			"avgUnits": 10.6,
-			"ppu": 200000,
-			"psf": 271,
+			"sales": 38,
+			"units": 400,
+			"volume": 97310000,
+			"avgUnits": 10.5,
+			"ppu": 197500,
+			"psf": 267,
 			"cap": 0.0599,
 			"capN": 29,
 			"ask": 0.938,
@@ -81,12 +81,12 @@ export const NORTH_HOLLYWOOD_REPORT = {
 			"ppuMax": 337500
 		},
 		"ab": {
-			"sales": 6,
-			"units": 116,
-			"volume": 40500000,
-			"avgUnits": 19.3,
-			"ppu": 233214.5,
-			"psf": 285,
+			"sales": 7,
+			"units": 125,
+			"volume": 41850000,
+			"avgUnits": 17.9,
+			"ppu": 195000,
+			"psf": 250,
 			"cap": 0.0543,
 			"capN": 4,
 			"ask": 0.937,
@@ -214,14 +214,14 @@ export const NORTH_HOLLYWOOD_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 7,
-			"sales26": 3,
+			"sales26": 4,
 			"volume25": 28725000,
-			"volume26": 3750000
+			"volume26": 5100000
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -246,7 +246,7 @@ export const NORTH_HOLLYWOOD_REPORT = {
 			"rso25": 3,
 			"ab25": 0,
 			"rso26": 4,
-			"ab26": 0
+			"ab26": 1
 		},
 		{
 			"from": 175000,

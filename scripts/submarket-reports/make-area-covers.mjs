@@ -40,7 +40,7 @@ for (const slug of slugs) {
 	const C = AREAS[slug];
 	const a = K.ytd25.all, b = K.ytd26.all, ra = K.ytd25.rso, rb = K.ytd26.rso;
 	const salesPc = pc(a.sales, b.sales);
-	const line1 = salesPc >= 100 ? `${K.area} sales more than doubled.` : salesPc >= 1 ? `${K.area} sales rose ${salesPc}%.` : salesPc <= -1 ? `${K.area} sales fell ${-salesPc}%.` : `${K.area} sales held steady.`;
+	const line1 = salesPc > 100 ? `${K.area} sales more than doubled.` : salesPc === 100 ? `${K.area} sales doubled.` : salesPc >= 1 ? `${K.area} sales rose ${salesPc}%.` : salesPc <= -1 ? `${K.area} sales fell ${-salesPc}%.` : `${K.area} sales held steady.`;
 	const rp = pc(ra.ppu, rb.ppu);
 	const line2 = C.volumeTile ? `Dollar volume ${pc(a.volume, b.volume) >= 0 ? 'rose' : 'fell'} ${Math.abs(pc(a.volume, b.volume))}%.` : rp >= 1 ? `${C.rent} prices rose ${rp}%.` : rp <= -1 ? `${C.rent} prices fell ${-rp}%.` : `${C.rent} prices held steady.`;
 	const longest = Math.max(line1.length, line2.length);

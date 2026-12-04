@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), South LA submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), South LA submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -53,26 +53,26 @@ export const SOUTH_LA_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 60,
-			"units": 967,
-			"volume": 154793500,
-			"avgUnits": 16.1,
-			"ppu": 142440,
-			"psf": 187,
+			"sales": 58,
+			"units": 887,
+			"volume": 144833500,
+			"avgUnits": 15.3,
+			"ppu": 143498.5,
+			"psf": 193,
 			"cap": 0.075,
 			"capN": 31,
-			"ask": 0.928,
-			"askN": 18,
+			"ask": 0.929,
+			"askN": 19,
 			"ppuMin": 90909,
 			"ppuMax": 466667
 		},
 		"rso": {
-			"sales": 55,
-			"units": 808,
-			"volume": 112808500,
-			"avgUnits": 14.7,
-			"ppu": 142188,
-			"psf": 186,
+			"sales": 52,
+			"units": 723,
+			"volume": 101833500,
+			"avgUnits": 13.9,
+			"ppu": 142785.5,
+			"psf": 190,
 			"cap": 0.07635,
 			"capN": 28,
 			"ask": 0.929,
@@ -81,16 +81,16 @@ export const SOUTH_LA_REPORT = {
 			"ppuMax": 337500
 		},
 		"ab": {
-			"sales": 3,
-			"units": 143,
-			"volume": 39650000,
-			"avgUnits": 47.7,
-			"ppu": 335443,
-			"psf": 467,
+			"sales": 4,
+			"units": 148,
+			"volume": 40665000,
+			"avgUnits": 37,
+			"ppu": 269221.5,
+			"psf": 364,
 			"cap": 0.0736,
 			"capN": 2,
-			"ask": 0.881,
-			"askN": 1,
+			"ask": 0.935,
+			"askN": 2,
 			"ppuMin": 125510,
 			"ppuMax": 466667
 		}
@@ -214,14 +214,14 @@ export const SOUTH_LA_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 7,
-			"sales26": 11,
+			"sales26": 9,
 			"volume25": 16865000,
-			"volume26": 34930000
+			"volume26": 24970000
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -237,7 +237,7 @@ export const SOUTH_LA_REPORT = {
 			"to": 125000,
 			"rso25": 4,
 			"ab25": 0,
-			"rso26": 13,
+			"rso26": 12,
 			"ab26": 0
 		},
 		{
@@ -245,7 +245,7 @@ export const SOUTH_LA_REPORT = {
 			"to": 150000,
 			"rso25": 4,
 			"ab25": 0,
-			"rso26": 19,
+			"rso26": 17,
 			"ab26": 1
 		},
 		{
@@ -270,7 +270,7 @@ export const SOUTH_LA_REPORT = {
 			"rso25": 1,
 			"ab25": 0,
 			"rso26": 4,
-			"ab26": 0
+			"ab26": 1
 		},
 		{
 			"from": 225000,

@@ -1,10 +1,12 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), Hollywood submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), Hollywood submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
-// abNewBuild counts 1978-or-later sales built in 2012 or later (under 15 years old, exempt from AB 1482). Rebuild after the next CoStar export; do not edit by hand.
+// "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
+// abNewBuild counts "ab" sales built in 2012 or later (under 15 years old, exempt from AB 1482). Rebuild after the next CoStar export; do not edit by hand.
 export const HOLLYWOOD_REPORT = {
 	"asOf": "2026-11-30",
 	"name": "Hollywood",
+	"cut": 1978,
 	"last": {
 		"all": {
 			"sales": 38,
@@ -51,14 +53,14 @@ export const HOLLYWOOD_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 35,
-			"units": 633,
-			"volume": 179547502,
-			"avgUnits": 18.1,
-			"ppu": 223571,
-			"psf": 309,
-			"cap": 0.0634,
-			"capN": 27,
+			"sales": 36,
+			"units": 641,
+			"volume": 181747502,
+			"avgUnits": 17.8,
+			"ppu": 224285.5,
+			"psf": 311,
+			"cap": 0.06359999999999999,
+			"capN": 28,
 			"ask": 0.933,
 			"askN": 20,
 			"ppuMin": 140278,
@@ -71,25 +73,25 @@ export const HOLLYWOOD_REPORT = {
 			"avgUnits": 14.6,
 			"ppu": 211538,
 			"psf": 273,
-			"cap": 0.06359999999999999,
-			"capN": 22,
+			"cap": 0.0638,
+			"capN": 23,
 			"ask": 0.94,
 			"askN": 16,
 			"ppuMin": 140278,
 			"ppuMax": 373000
 		},
 		"ab": {
-			"sales": 6,
-			"units": 211,
-			"volume": 91268000,
-			"avgUnits": 35.2,
-			"ppu": 708928.5,
-			"psf": 395,
+			"sales": 7,
+			"units": 219,
+			"volume": 93468000,
+			"avgUnits": 31.3,
+			"ppu": 567857,
+			"psf": 394,
 			"cap": 0.055,
 			"capN": 5,
 			"ask": 0.873,
 			"askN": 4,
-			"ppuMin": 338220,
+			"ppuMin": 275000,
 			"ppuMax": 950000
 		}
 	},
@@ -212,14 +214,14 @@ export const HOLLYWOOD_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 10,
-			"sales26": 3,
+			"sales26": 4,
 			"volume25": 24380000,
-			"volume26": 4847500
+			"volume26": 7047500
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -284,7 +286,7 @@ export const HOLLYWOOD_REPORT = {
 			"rso25": 1,
 			"ab25": 0,
 			"rso26": 1,
-			"ab26": 0
+			"ab26": 1
 		},
 		{
 			"from": 300000,

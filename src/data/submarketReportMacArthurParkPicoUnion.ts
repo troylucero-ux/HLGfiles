@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), MacArthur Park and Pico-Union submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), MacArthur Park and Pico-Union submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -53,30 +53,30 @@ export const MACARTHUR_PARK_PICO_UNION_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 20,
-			"units": 245,
-			"volume": 34572720,
-			"avgUnits": 12.3,
-			"ppu": 138312.5,
-			"psf": 222,
-			"cap": 0.06709999999999999,
-			"capN": 15,
-			"ask": 0.895,
-			"askN": 13,
+			"sales": 21,
+			"units": 257,
+			"volume": 35872720,
+			"avgUnits": 12.2,
+			"ppu": 136000,
+			"psf": 216,
+			"cap": 0.06814999999999999,
+			"capN": 16,
+			"ask": 0.889,
+			"askN": 14,
 			"ppuMin": 82143,
 			"ppuMax": 202500
 		},
 		"rso": {
-			"sales": 19,
-			"units": 209,
-			"volume": 27422720,
-			"avgUnits": 11,
-			"ppu": 136000,
-			"psf": 216,
-			"cap": 0.06855,
-			"capN": 14,
-			"ask": 0.895,
-			"askN": 13,
+			"sales": 20,
+			"units": 221,
+			"volume": 28722720,
+			"avgUnits": 11.1,
+			"ppu": 135857,
+			"psf": 209,
+			"cap": 0.0692,
+			"capN": 15,
+			"ask": 0.889,
+			"askN": 14,
 			"ppuMin": 82143,
 			"ppuMax": 202500
 		},
@@ -214,14 +214,14 @@ export const MACARTHUR_PARK_PICO_UNION_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 7,
-			"sales26": 4,
+			"sales26": 5,
 			"volume25": 11380000,
-			"volume26": 6730000
+			"volume26": 8030000
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -237,7 +237,7 @@ export const MACARTHUR_PARK_PICO_UNION_REPORT = {
 			"to": 125000,
 			"rso25": 3,
 			"ab25": 0,
-			"rso26": 4,
+			"rso26": 5,
 			"ab26": 0
 		},
 		{

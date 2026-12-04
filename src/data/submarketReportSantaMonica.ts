@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), Santa Monica.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), Santa Monica.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1979 (the area's own rent-control line); "ab" = built 1979 or later.
@@ -221,7 +221,7 @@ export const SANTA_MONICA_REPORT = {
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{

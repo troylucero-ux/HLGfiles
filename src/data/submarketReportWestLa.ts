@@ -1,4 +1,4 @@
-// GENERATED from the CoStar master workbook plus the newest export (CostarExport (53).xlsx), West LA submarket inside the City of Los Angeles.
+// GENERATED from the CoStar master workbook (last updated from the December 4, 2026 export), West LA submarket inside the City of Los Angeles.
 // Apartment buildings of 5 to 99 units, January 1 through 2026-11-30, 2025 (last) vs 2026 (now). PROVISIONAL: recent months keep filling in.
 // Prices marked approximate or allocated are left out; repeated rows count once. Price bands hold counts only, never individual sales.
 // "rso" = built before 1978 (the area's own rent-control line); "ab" = built 1978 or later.
@@ -53,12 +53,12 @@ export const WEST_LA_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 99,
-			"units": 1529,
-			"volume": 552901600,
-			"avgUnits": 15.4,
-			"ppu": 287500,
-			"psf": 319,
+			"sales": 98,
+			"units": 1521,
+			"volume": 550901600,
+			"avgUnits": 15.5,
+			"ppu": 288028,
+			"psf": 321,
 			"cap": 0.0548,
 			"capN": 74,
 			"ask": 0.926,
@@ -67,12 +67,12 @@ export const WEST_LA_REPORT = {
 			"ppuMax": 688000
 		},
 		"rso": {
-			"sales": 77,
-			"units": 869,
-			"volume": 225860600,
+			"sales": 76,
+			"units": 861,
+			"volume": 223860600,
 			"avgUnits": 11.3,
-			"ppu": 250083,
-			"psf": 308,
+			"ppu": 250875,
+			"psf": 309,
 			"cap": 0.0559,
 			"capN": 59,
 			"ask": 0.926,
@@ -214,14 +214,14 @@ export const WEST_LA_REPORT = {
 		{
 			"name": "Q4 (Oct-Nov)",
 			"sales25": 23,
-			"sales26": 23,
+			"sales26": 22,
 			"volume25": 142634000,
-			"volume26": 75704000
+			"volume26": 73704000
 		}
 	],
 	"cityRsoMedianPpu": {
 		"last": 198987.5,
-		"now": 191396.5
+		"now": 190625
 	},
 	"bands": [
 		{
@@ -285,7 +285,7 @@ export const WEST_LA_REPORT = {
 			"to": 275000,
 			"rso25": 12,
 			"ab25": 0,
-			"rso26": 11,
+			"rso26": 10,
 			"ab26": 0
 		},
 		{
