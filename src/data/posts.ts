@@ -1398,6 +1398,7 @@ const allPosts: Post[] = [
 	{
 		slug: 'la-apartment-cap-rates-and-prices-by-neighborhood-2026',
 		author: 'troy-lucero',
+		updated: '2026-12-04',
 		title: 'LA Apartment Cap Rates and Prices Per Unit by Neighborhood, 2026',
 		seoTitle: 'LA Apartment Cap Rates and Price Per Unit by Neighborhood',
 		description:

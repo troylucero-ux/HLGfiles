@@ -1,14 +1,14 @@
 // Sales statistics and valuation assumptions for the free property value calculator
 // (/property-value/) and the "2026 Sales Data" section on each submarket page.
 //
-// Source: the LA County multifamily sales master built from the user's CoStar exports. The 2026 rows are the Sep 23 export
-// (January 2 to August 31) and the Nov 30 export (September 1 to November 27), plus a few older September and October rows
-// that the Nov 30 export no longer shows. Updated November 30, 2026: 1,489 sold comps of 5 to 99 units remain after these rules:
-// Sale Status = Sold, Property Type = Multifamily, sales whose price is marked Approximate or Allocated left out, sales of
-// 100 or more units left out, rows marked No under "Include in Reports" left out, and repeated rows (same address, price,
-// and date) counted once. Price per unit and per SF are CoStar's columns. "City of Los Angeles" means the Property City is
-// not one of the nearby independent cities. These rules reproduced the previous (October) comp total exactly (1,369) and
-// nearly all of its figures. January to August comes from the older export, so late-recorded sales may be missing.
+// Source: the LA County multifamily sales master built from the user's CoStar exports (last updated from the December 4,
+// 2026 export). Updated December 4, 2026: 1,513 sold comps of 5 to 99 units, January 2 to November 30, remain after these
+// rules: Sale Status = Sold, Property Type = Multifamily, sales whose price is marked Approximate or Allocated left out,
+// sales of 100 or more units left out, rows marked No under "Include in Reports" left out, and repeated rows (same address,
+// price, and date, ignoring a "(Part of a ... Portfolio)" note) counted once. Price per unit and per SF are CoStar's
+// columns. "City of Los Angeles" means the Property City is not one of the nearby independent cities. January to
+// September 21 comes from older exports, so late-recorded sales from those months may be missing.
+// Rebuild with: node scripts/calculator-stats.cjs (add --write to save).
 //
 // RSO buildings (built before 1978, under the LA Rent Stabilization Ordinance) trade differently
 // than buildings built 1978 or later (AB 1482), so every figure is computed separately for each
@@ -68,9 +68,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'pico-union': {
 		rso: {
-			pricePerUnit: { median: 173945, compCount: 14 },
-			pricePerSf: { median: 233, compCount: 14 },
-			capRate: { low: 0.0501, high: 0.0771, compCount: 7 },
+			pricePerUnit: { median: 163889, compCount: 15 },
+			pricePerSf: { median: 216, compCount: 15 },
+			capRate: { low: 0.0502, high: 0.0736, compCount: 8 },
 		},
 		post1978: {
 			pricePerUnit: null,
@@ -94,7 +94,7 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 		rso: {
 			pricePerUnit: { median: 168333, compCount: 23 },
 			pricePerSf: { median: 215, compCount: 23 },
-			capRate: { low: 0.0603, high: 0.068, compCount: 20 },
+			capRate: { low: 0.0609, high: 0.068, compCount: 20 },
 		},
 		post1978: {
 			pricePerUnit: { median: 259722, compCount: 6 },
@@ -145,15 +145,15 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 			capRate: { low: 0.0541, high: 0.0664, compCount: 25 },
 		},
 		post1978: {
-			pricePerUnit: { median: 233215, compCount: 6 },
-			pricePerSf: { median: 285, compCount: 6 },
+			pricePerUnit: { median: 195000, compCount: 7 },
+			pricePerSf: { median: 250, compCount: 7 },
 			capRate: null,
 		},
 	},
 	'van-nuys': {
 		rso: {
-			pricePerUnit: { median: 192500, compCount: 21 },
-			pricePerSf: { median: 216, compCount: 21 },
+			pricePerUnit: { median: 190695, compCount: 22 },
+			pricePerSf: { median: 223, compCount: 22 },
 			capRate: { low: 0.0524, high: 0.0636, compCount: 14 },
 		},
 		post1978: {
@@ -196,7 +196,7 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// Multifamily, sales whose price is marked Approximate or Allocated left out, portfolio sales of 100 or more
 	// units left out, and repeated rows (same address, price, and date) counted once. The older/newer split is
 	// the same 1978 line as everywhere else, though Beverly Hills' rent control follows its own rules.
-	// Beverly Hills is the export's Property City = Beverly Hills (16 sales after the rules above).
+	// Beverly Hills is the export's Property City = Beverly Hills.
 	'beverly-hills': {
 		rso: {
 			pricePerUnit: { median: 457500, compCount: 17 },
@@ -210,13 +210,13 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 		},
 	},
 	// West LA combines the City of LA ZIP codes 90024 (Westwood), 90025 and 90064 (West Los Angeles), 90034
-	// (Palms), and 90066 (Mar Vista), 92 sales after the rules above. Brentwood (90049) is its own page and
+	// (Palms), and 90066 (Mar Vista). Brentwood (90049) is its own page and
 	// Culver City is a separate city, so both are left out. WEST_LA_AREAS below splits the same sales by area.
 	'west-la': {
 		rso: {
-			pricePerUnit: { median: 250083, compCount: 77 },
-			pricePerSf: { median: 308, compCount: 77 },
-			capRate: { low: 0.05, high: 0.0633, compCount: 58 },
+			pricePerUnit: { median: 250875, compCount: 76 },
+			pricePerSf: { median: 309, compCount: 76 },
+			capRate: { low: 0.05, high: 0.0633, compCount: 59 },
 		},
 		post1978: {
 			pricePerUnit: { median: 409524, compCount: 22 },
@@ -227,22 +227,21 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// Added October 27, 2026 from the same CoStar export and the same rules as Beverly Hills above (Sale Status = Sold,
 	// Property Type = Multifamily, Approximate or Allocated prices and portfolios of 100 or more units left out, repeated
 	// rows counted once, price per unit = sale price divided by units, cap rates the 25th to 75th percentile).
-	// Hollywood is the export's Hollywood submarket in the City of Los Angeles (31 sales; ZIPs 90028, 90038, 90046).
+	// Hollywood is the export's Hollywood submarket in the City of Los Angeles (ZIPs 90028, 90038, 90046).
 	hollywood: {
 		rso: {
-			pricePerUnit: { median: 211325, compCount: 28 },
-			pricePerSf: { median: 277, compCount: 28 },
-			capRate: { low: 0.0583, high: 0.0693, compCount: 22 },
+			pricePerUnit: { median: 211538, compCount: 29 },
+			pricePerSf: { median: 273, compCount: 29 },
+			capRate: { low: 0.0594, high: 0.0703, compCount: 23 },
 		},
 		post1978: {
-			pricePerUnit: { median: 708929, compCount: 6 },
-			pricePerSf: { median: 395, compCount: 6 },
+			pricePerUnit: { median: 567857, compCount: 7 },
+			pricePerSf: { median: 394, compCount: 7 },
 			capRate: { low: 0.0534, high: 0.0663, compCount: 5 },
 		},
 	},
-	// South LA combines the export's South Central LA and Crenshaw submarkets in the City of Los Angeles (53 sales;
-	// ZIPs 90003, 90007, 90008, 90018, 90037, 90044, 90047, 90062). Only 2 were built in 1978 or later, so that group
-	// shows "not enough data".
+	// South LA combines the export's South Central LA and Crenshaw submarkets in the City of Los Angeles (ZIPs
+	// 90003, 90007, 90008, 90018, 90037, 90044, 90047, 90062). Few were built in 1978 or later.
 	'south-la': {
 		rso: {
 			pricePerUnit: { median: 142786, compCount: 52 },
@@ -250,8 +249,8 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 			capRate: { low: 0.068, high: 0.0812, compCount: 28 },
 		},
 		post1978: {
-			pricePerUnit: { median: 335443, compCount: 3 },
-			pricePerSf: { median: 467, compCount: 3 },
+			pricePerUnit: { median: 269222, compCount: 4 },
+			pricePerSf: { median: 364, compCount: 4 },
 			capRate: null,
 		},
 	},
@@ -260,25 +259,25 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// or Van Nuys inside that submarket), Studio City, Reseda, Palms, Mar Vista, Westwood, and Venice. Older = built before 1978.
 	'sherman-oaks': {
 		rso: {
-			pricePerUnit: { median: 300000, compCount: 8 },
-			pricePerSf: { median: 304, compCount: 8 },
+			pricePerUnit: { median: 291667, compCount: 9 },
+			pricePerSf: { median: 303, compCount: 9 },
 			capRate: { low: 0.0486, high: 0.0593, compCount: 6 },
 		},
 		post1978: {
 			pricePerUnit: { median: 325357, compCount: 10 },
 			pricePerSf: { median: 323, compCount: 10 },
-			capRate: { low: 0.054, high: 0.0656, compCount: 8 },
+			capRate: { low: 0.0526, high: 0.0645, compCount: 9 },
 		},
 	},
 	'studio-city': {
 		rso: {
-			pricePerUnit: { median: 323333, compCount: 7 },
-			pricePerSf: { median: 326, compCount: 7 },
-			capRate: { low: 0.0523, high: 0.0611, compCount: 7 },
+			pricePerUnit: { median: 319917, compCount: 6 },
+			pricePerSf: { median: 330, compCount: 6 },
+			capRate: { low: 0.0519, high: 0.0619, compCount: 6 },
 		},
 		post1978: {
-			pricePerUnit: { median: 320000, compCount: 2 },
-			pricePerSf: { median: 362, compCount: 2 },
+			pricePerUnit: { median: 375000, compCount: 3 },
+			pricePerSf: { median: 326, compCount: 3 },
 			capRate: null,
 		},
 	},
@@ -348,8 +347,8 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// apply; "older" is still built before 1978 so the figures line up with the other pages. The export holds buildings of 5 or more units.
 	'pasadena': {
 		rso: {
-			pricePerUnit: { median: 259000, compCount: 32 },
-			pricePerSf: { median: 334, compCount: 32 },
+			pricePerUnit: { median: 260000, compCount: 33 },
+			pricePerSf: { median: 346, compCount: 33 },
 			capRate: { low: 0.0499, high: 0.0602, compCount: 23 },
 		},
 		post1978: {
@@ -362,7 +361,7 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 		rso: {
 			pricePerUnit: { median: 322000, compCount: 19 },
 			pricePerSf: { median: 395, compCount: 19 },
-			capRate: { low: 0.051, high: 0.0585, compCount: 13 },
+			capRate: { low: 0.0512, high: 0.0608, compCount: 15 },
 		},
 		post1978: {
 			pricePerUnit: { median: 446188, compCount: 6 },
@@ -379,25 +378,25 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 		post1978: {
 			pricePerUnit: { median: 400000, compCount: 17 },
 			pricePerSf: { median: 326, compCount: 17 },
-			capRate: { low: 0.0459, high: 0.0574, compCount: 12 },
+			capRate: { low: 0.0462, high: 0.0568, compCount: 13 },
 		},
 	},
 	'long-beach': {
 		rso: {
-			pricePerUnit: { median: 214286, compCount: 107 },
-			pricePerSf: { median: 317, compCount: 107 },
-			capRate: { low: 0.0539, high: 0.0685, compCount: 84 },
+			pricePerUnit: { median: 217786, compCount: 111 },
+			pricePerSf: { median: 318, compCount: 111 },
+			capRate: { low: 0.0538, high: 0.0685, compCount: 87 },
 		},
 		post1978: {
-			pricePerUnit: { median: 287500, compCount: 16 },
-			pricePerSf: { median: 363, compCount: 16 },
+			pricePerUnit: { median: 284375, compCount: 15 },
+			pricePerSf: { median: 361, compCount: 15 },
 			capRate: { low: 0.0481, high: 0.0626, compCount: 12 },
 		},
 	},
 	'inglewood': {
 		rso: {
-			pricePerUnit: { median: 227083, compCount: 37 },
-			pricePerSf: { median: 264, compCount: 37 },
+			pricePerUnit: { median: 230208, compCount: 38 },
+			pricePerSf: { median: 266, compCount: 38 },
 			capRate: { low: 0.0597, high: 0.07, compCount: 25 },
 		},
 		post1978: {
@@ -412,7 +411,7 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 // sales. Shown on the West LA page, which only prints an area when it has at least MIN_PRICE_COMPS_PAGE sales.
 export const WEST_LA_AREAS: { name: string; zips: string; pricePerUnit: { median: number; compCount: number } }[] = [
 	{ name: 'Westwood', zips: '90024', pricePerUnit: { median: 441000, compCount: 9 } },
-	{ name: 'West Los Angeles', zips: '90025 and 90064', pricePerUnit: { median: 306250, compCount: 27 } },
+	{ name: 'West Los Angeles', zips: '90025 and 90064', pricePerUnit: { median: 310000, compCount: 26 } },
 	{ name: 'Palms', zips: '90034', pricePerUnit: { median: 238889, compCount: 24 } },
 	{ name: 'Mar Vista', zips: '90066', pricePerUnit: { median: 236111, compCount: 9 } },
 ];

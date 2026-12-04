@@ -167,8 +167,8 @@ export const neighborhoodLocal: Record<string, LocalSection> = {
 				body: 'LA requires older wood-frame apartment buildings with weak ground floors (think tuck-under parking) to be retrofitted, and buyers and lenders ask for the certificate of compliance. We sold [6938 Coldwater Canyon Ave](/case-studies/6938-coldwater-canyon-ave-north-hollywood-apartments/), a soft-story retrofit property, and we know what buyers want to see.',
 			},
 			{
-				title: 'Older and newer buildings sell differently here',
-				body: 'North Hollywood has enough sales of buildings built in 1978 or later that we show them separately from older rent-controlled buildings in the sales data above. If your building is newer, the statewide AB 1482 rent cap applies, not LA’s Rent Stabilization Ordinance, and buyers price the two differently.',
+				title: 'Older and newer buildings follow different rent rules',
+				body: 'North Hollywood has enough sales of buildings built in 1978 or later that we show them separately from older rent-controlled buildings in the sales data above. If your building is newer, the statewide AB 1482 rent cap generally applies, not LA’s Rent Stabilization Ordinance, and buyers weigh that when they price it.',
 			},
 		],
 		proof:
