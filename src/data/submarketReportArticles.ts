@@ -58,7 +58,7 @@ const fromTo = (a: number, b: number, fmt: (x: number) => string) => (pc(a, b) =
 // "rose 74% to $552.9M", or "was about flat at $552.9M".
 const mvTo = (a: number, b: number, fmt: (x: number) => string) => (pc(a, b) === 0 ? `was about flat at ${fmt(b)}` : `${pc(a, b) > 0 ? 'rose' : 'fell'} ${Math.abs(pc(a, b))}% to ${fmt(b)}`);
 const cmpWord = (a: number, b: number, hi: string, lo: string, same: string) => (pc(a, b) >= 5 ? hi : pc(a, b) <= -5 ? lo : same);
-const capPts = (x: number, y: number) => Math.abs((y - x) * 100).toFixed(2);
+const capPts = (x: number, y: number) => Math.abs(yf.capDiff(x, y)).toFixed(2);
 const capDir = (x: number, y: number) => (Math.abs(y - x) < 0.0005 ? 'held steady' : y > x ? 'rose' : 'fell');
 
 // lead: how the older group is introduced in "For ___ buildings"; adj: the same group as a compound for descriptions.
@@ -169,7 +169,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 			heading: 'Q3 2026 vs. Q3 2025',
 			paragraphs: [
 				`July through September was ${cmpWord(q3.last.all.sales, q3.now.all.sales, 'busier than', 'slower than', 'about as busy as')} the same months of 2025: ${q3.now.all.sales} sales against ${q3.last.all.sales}. Dollar volume was ${m1(q3.now.all.volume)} against ${m1(q3.last.all.volume)}, and the average building was ${q3.now.all.avgUnits! >= q3.last.all.avgUnits! ? 'larger' : 'smaller'}, ${q3.now.all.avgUnits!.toFixed(1)} units against ${q3.last.all.avgUnits!.toFixed(1)}. The median price per unit was ${yf.usd(q3.now.all.ppu!)} against ${yf.usd(q3.last.all.ppu!)}.`,
-				`These are small samples. With ${q3.last.all.sales} sales in Q3 2025, one deal can move a median. ${q3.last.rso.sales >= 3 && q3.now.rso.sales >= 3 ? `For ${rl.word} buildings alone, the median was ${yf.usd(q3.now.rso.ppu!)} against ${yf.usd(q3.last.rso.ppu!)}.` : `Only ${q3.last.rso.sales < 3 ? q3.last.rso.sales : q3.now.rso.sales} of the Q3 ${q3.last.rso.sales < 3 ? 2025 : 2026} sales ${(q3.last.rso.sales < 3 ? q3.last.rso.sales : q3.now.rso.sales) === 1 ? 'was a' : 'were'} ${rl.word} building${(q3.last.rso.sales < 3 ? q3.last.rso.sales : q3.now.rso.sales) === 1 ? '' : 's'}, too few for a fair median, so read the change in the all-buildings median with care.`} ${q3.last.all.capN < 8 ? `Only ${q3.last.all.capN} Q3 2025 sales reported a cap rate, so read that change with care.` : ''}`.trim(),
+				`These are small samples. With ${q3.last.all.sales} sales in Q3 2025, one deal can move a median. ${q3.last.rso.sales >= 3 && q3.now.rso.sales >= 3 ? `For ${rl.word} buildings alone, the median was ${yf.usd(q3.now.rso.ppu!)} against ${yf.usd(q3.last.rso.ppu!)}.` : `${(q3.last.rso.sales < 3 ? q3.last.rso.sales : q3.now.rso.sales) === 0 ? 'None' : `Only ${q3.last.rso.sales < 3 ? q3.last.rso.sales : q3.now.rso.sales}`} of the Q3 ${q3.last.rso.sales < 3 ? 2025 : 2026} sales ${(q3.last.rso.sales < 3 ? q3.last.rso.sales : q3.now.rso.sales) === 1 ? 'was a' : 'were'} ${rl.word} building${(q3.last.rso.sales < 3 ? q3.last.rso.sales : q3.now.rso.sales) === 1 ? '' : 's'}, too few for a fair median, so read the change in the all-buildings median with care.`} ${q3.last.all.capN < 8 ? `Only ${q3.last.all.capN} Q3 2025 sales reported a cap rate, so read that change with care.` : ''}`.trim(),
 			],
 		},
 		{

@@ -49,7 +49,7 @@ const hwA = HW.last, hwB = HW.now;
 const hwm = (x: number) => '$' + (x / 1e6).toFixed(1) + 'M';
 const hwH1 = { last: HW.quarters[0].sales25 + HW.quarters[1].sales25, now: HW.quarters[0].sales26 + HW.quarters[1].sales26 };
 const hwAllVol = { last: hwA.all.volume + HW.large.last.volume, now: hwB.all.volume + HW.large.now.volume };
-const hwCapPts = (x: number, y: number) => Math.abs((y - x) * 100).toFixed(2);
+const hwCapPts = (x: number, y: number) => Math.abs(yf.capDiff(x, y)).toFixed(2);
 const muDate = (iso: string) => new Date(`${iso}T00:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
 
 export type Post = {
@@ -203,7 +203,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Where Koreatown Buildings Sold',
 				paragraphs: [
-					`Medians hide the spread, so here is every sale. Rent-controlled buildings were priced in a wide band, from ${yf.usd(ktA.rso.ppuMin!)} to more than $350,000 per unit in 2025 and from ${yf.usd(ktB.rso.ppuMin!)} to ${yf.usd(ktB.rso.ppuMax!)} in 2026. The median for rent-controlled buildings barely moved: ${yf.usd(ktA.rso.ppu!)} in 2025 and ${yf.usd(ktB.rso.ppu!)} in 2026.`,
+					`Medians hide the spread, so here is every sale. Rent-controlled buildings were priced in a wide band, from ${yf.usd(ktA.rso.ppuMin!)} to ${yf.usd(ktA.rso.ppuMax!)} per unit in 2025 and from ${yf.usd(ktB.rso.ppuMin!)} to ${yf.usd(ktB.rso.ppuMax!)} in 2026. The median for rent-controlled buildings barely moved: ${yf.usd(ktA.rso.ppu!)} in 2025 and ${yf.usd(ktB.rso.ppu!)} in 2026.`,
 					`For comparison, the median for rent-controlled buildings across the whole City of Los Angeles was ${yf.usd(KT.cityRsoMedianPpu.now)} this year, so Koreatown buildings sold for less per unit than the citywide median.`,
 				],
 			},

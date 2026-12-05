@@ -19,8 +19,10 @@ export const pct = (from: number, to: number) => {
 /** The size of a change without its sign, for sentences like "up 2%". */
 export const pctAbs = (from: number, to: number) => Math.abs(Math.round((to / from - 1) * 100)) + '%';
 export const arrow = (from: number, to: number) => (to >= from ? '▲' : '▼');
+/** Change in percentage points between two cap rates as printed, so 5.92% to 5.99% reads 0.07 and not 0.08. */
+export const capDiff = (from: number, to: number) => Number((to * 100).toFixed(2)) - Number((from * 100).toFixed(2));
 export const capDelta = (from: number, to: number) => {
-	const d = (to - from) * 100;
+	const d = capDiff(from, to);
 	return (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2) + ' pts';
 };
 export const askPts = (from: number, to: number) => {
