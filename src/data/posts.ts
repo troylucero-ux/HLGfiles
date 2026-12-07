@@ -1211,7 +1211,7 @@ const allPosts: Post[] = [
 	{
 		slug: 'ab-1482-rent-cap-2026',
 		author: 'troy-lucero',
-		title: "AB 1482's Rent Cap Just Reset: What It Means for Post-1978 LA Apartment Buildings",
+		title: "AB 1482's 8.7% Rent Cap: What It Means for Post-1978 LA Apartment Buildings",
 		seoTitle: 'AB 1482 Rent Cap 2026: What LA Apartment Owners Need to Know',
 		description:
 			'The AB 1482 rent cap reset on August 1, 2026. See the new 8.7% LA maximum, which buildings it covers, and why it matters when you buy or sell.',
