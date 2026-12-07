@@ -367,6 +367,7 @@ const postsEsCore: PostEs[] = [
 		seoTitle: 'Medida ULA 2026: Umbrales y lo que Pagan los Vendedores',
 		description: 'Los umbrales de la Medida ULA subieron a $5.4M y $10.9M. Vea cómo un precio apenas arriba de la línea reduce lo que usted recibe, y qué puede hacer.',
 		date: '2026-11-03',
+		updated: '2026-12-07',
 		image: { src: '/images/insights/es/medida-ula-umbrales.webp', alt: 'Gráfica: un edificio que se vende en $5,400,000 no paga el impuesto de la Medida ULA, pero a $5,400,001 se aplica el 4% a todo el precio, unos $216,000.', width: 1200, height: 900 },
 		related: [ES.impuestos, ES.paso, ES.inquilinos],
 		sections: [
@@ -386,6 +387,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				heading: 'La zona muerta arriba de cada umbral',
+				visual: 'ulaLinea',
 				paragraphs: [
 					'Eso crea un tramo de precios donde un número más alto deja menos dinero en su bolsillo. Con $5.5 millones, el vendedor se queda con $120,000 menos después de ULA que con $5.4 millones, y hace falta un precio de aproximadamente $5.625 millones para recibir lo mismo. El patrón se repite en el umbral superior: una venta en $10.9 millones deja unos $67,500 menos que una venta en $10.8 millones, y el precio tiene que llegar a unos $10.97 millones para igualarla.',
 					'Las cifras anteriores son antes de comisiones, del impuesto de transferencia regular y de otros costos de cierre, así que sus números reales serán distintos, pero la forma del problema es la misma. Tenga en cuenta también que el impuesto se calcula sobre el valor bruto de la venta, incluido cualquier préstamo que el comprador asuma, así que asumir deuda no reduce la cantidad sujeta al impuesto.',
@@ -393,6 +395,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				heading: 'Qué pueden hacer los vendedores cerca de un umbral',
+				visual: 'ulaOpciones',
 				paragraphs: [
 					'Si el precio de su edificio está cerca de cualquiera de los dos números, vale la pena considerar varias cosas antes de anunciarlo.',
 					'Fije el precio teniendo en cuenta el umbral. A veces un ajuste modesto del precio le deja más dinero que un precio más alto que cruza la línea. Calculamos lo que usted recibiría neto con varios precios antes de anunciar el edificio, no después de estar en contrato.',

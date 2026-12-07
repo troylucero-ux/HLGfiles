@@ -158,6 +158,7 @@ export const postsEsMore3: PostEs[] = [
 		seoTitle: 'Medida ULA: ¿Conservar o Vender su Edificio en Los Ángeles?',
 		description: 'La Medida ULA grava todo el precio de venta, no su ganancia. Cómo cambia la decisión de conservar o vender, con ejemplos numéricos.',
 		date: '2026-11-03',
+		updated: '2026-12-07',
 		image: {
 			src: '/images/insights/es/medida-ula-conservar-o-vender.webp',
 			alt: 'Gráfica: el impuesto de la Medida ULA se cobra sobre el precio de venta, no sobre su ganancia, con tasas de 0%, 4% o 5.5% según el precio. Esperar no lo elimina, así que haga los números con la calculadora gratuita.',
@@ -202,6 +203,7 @@ export const postsEsMore3: PostEs[] = [
 			},
 			{
 				heading: 'Razones por las que algunos dueños deciden conservar',
+				visual: 'ulaRazones',
 				paragraphs: [
 					'El ingreso continúa. Cada año que conserva el edificio, sigue cobrando su ingreso operativo neto, y el impuesto no vence hasta que usted venda.',
 					'Los umbrales suben. La Ciudad ajusta las dos líneas cada año por inflación, así que un edificio que hoy está apenas arriba de una línea podría quedar por debajo después de un ajuste futuro, si su valor no sube más rápido. Confirmamos las cifras vigentes con la Ciudad antes de fijar el precio, porque cambian cada julio.',
@@ -217,6 +219,7 @@ export const postsEsMore3: PostEs[] = [
 			},
 			{
 				heading: 'Preguntas que hacerse antes de decidir',
+				visual: 'ulaPreguntas',
 				paragraphs: [
 					'¿Cuánto recibiría neto al precio de hoy, y a un precio apenas por debajo de la línea más cercana? Pruebe los dos en la [calculadora](/measure-ula-calculator/) (en inglés).',
 					'¿Cuánto produce el edificio después de gastos, y qué reparaciones o costos de cumplimiento vienen?',
@@ -227,8 +230,9 @@ export const postsEsMore3: PostEs[] = [
 			},
 			{
 				heading: 'Si su edificio está cerca de una línea',
+				visual: 'ulaLinea',
 				paragraphs: [
-					`Un edificio con un precio apenas por encima de $5.4 millones o de $10.9 millones está en un tramo donde un precio más alto puede dejarle menos dinero en el bolsillo, lo que describimos en nuestra guía sobre la [zona muerta arriba de cada umbral](${p('ula')}). La calculadora lo señala y muestra el precio que tendría que alcanzar para quedar a mano. Si su edificio está en ese rango, la decisión no es solo conservar o vender. También es a qué precio vender.`,
+					`Un edificio con un precio apenas por encima de $5.4 millones o de $10.9 millones está en un tramo donde un precio más alto puede dejarle menos dinero en el bolsillo, lo que describimos en nuestra guía sobre la [zona muerta arriba de cada umbral](${p('ula')}). La calculadora lo señala y muestra el precio que tendría que alcanzar para quedar a mano. Con la línea de $5.4 millones, ese precio es de unos $5.625 millones. Si su edificio está en ese rango, la decisión no es solo conservar o vender. También es a qué precio vender.`,
 					'Tenga cuidado con cualquier plan para reestructurar una venta y evitar el impuesto. La Ciudad revisa los pagos con su propio proceso de cumplimiento, y cobrará la diferencia si encuentra un pago insuficiente. Lleve cualquier idea de ese tipo primero a un abogado de impuestos.',
 				],
 			},

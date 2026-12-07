@@ -17,6 +17,18 @@ export type Visual =
 	  }
 	| { type: 'columns'; title: string; columns: { heading: string; tone: Tone; items: string[] }[]; note?: string }
 	| { type: 'split'; title: string; intro?: string; segments: { label: string; amount: string; pct: number; tone: Tone; desc: string }[]; note?: string }
+	// Line chart of what a seller keeps after a transfer tax charged on the whole price once it passes `line` (prices in $M).
+	| {
+			type: 'netLine';
+			title: string;
+			line: number;
+			rate: number;
+			from: number;
+			to: number;
+			decimals?: number;
+			labels: { full: string; drop: string; even: string; x: string; y: string; alt: string };
+			note?: string;
+	  }
 	| { type: 'timeline1031' };
 
 export const visuals: Record<string, Visual> = {
@@ -126,6 +138,54 @@ export const visuals: Record<string, Visual> = {
 			{ label: 'Medida ULA (4% o 5.5%)', tone: 'navy' },
 		],
 		note: 'Son cifras antes de la comisión, otros costos de cierre e impuestos sobre la renta.',
+	},
+	ulaLinea: {
+		type: 'netLine',
+		title: 'Lo que recibe el vendedor al cruzar la línea de $5.4 millones',
+		line: 5.4,
+		rate: 0.04,
+		from: 4.9,
+		to: 6.2,
+		decimals: 3,
+		labels: {
+			full: 'Línea de $5.4M: recibe todo',
+			drop: 'Un dólar más: unos $216,000 menos',
+			even: 'Se iguala en unos $5.625M',
+			x: 'Precio de venta',
+			y: 'Lo que recibe después de ULA',
+			alt: 'Hasta un precio de $5.4 millones, el vendedor se queda con todo el precio. Un dólar arriba, el impuesto de 4% sobre todo el precio le deja unos $216,000 menos, y recibe menos que con $5.4 millones hasta que el precio llega a unos $5.625 millones.',
+		},
+		note: 'El impuesto de 4% es sobre todo el precio, antes de comisiones, del impuesto de transferencia regular y de otros costos de cierre.',
+	},
+	ulaOpciones: {
+		type: 'steps',
+		title: 'Cuatro cosas que considerar antes de anunciar',
+		steps: [
+			{ label: 'Fije el precio teniendo en cuenta el umbral', desc: 'Calcule lo que recibiría neto con varios precios antes de anunciar.' },
+			{ label: 'Observe el calendario', desc: 'Los umbrales se ajustan cada año por inflación.' },
+			{ label: 'No cuente con un intercambio 1031', desc: 'Difiere el impuesto sobre ganancias de capital, pero no exime una venta de la Medida ULA.' },
+			{ label: 'Sepa quién es el comprador', desc: 'En casos limitados, las ventas a ciertas organizaciones de vivienda asequible y a agencias de gobierno están exentas.' },
+		],
+	},
+	ulaRazones: {
+		type: 'columns',
+		title: 'Tres razones para conservar',
+		columns: [
+			{ heading: 'El ingreso continúa', tone: 'navy', items: ['Sigue cobrando el ingreso operativo neto', 'El impuesto no vence hasta que usted venda'] },
+			{ heading: 'Los umbrales suben', tone: 'gold', items: ['La Ciudad ajusta las dos líneas cada año por inflación'] },
+			{ heading: 'Un traspaso planeado', tone: 'navy', items: ['El impuesto sobre la renta de un heredero suele ser pequeño', 'Consulte a su contador y a su abogado'] },
+		],
+	},
+	ulaPreguntas: {
+		type: 'steps',
+		title: 'Cinco preguntas',
+		steps: [
+			{ label: '¿Cuánto recibiría neto al precio de hoy, y a un precio apenas por debajo de la línea más cercana?' },
+			{ label: '¿Cuánto produce el edificio, y qué reparaciones o costos de cumplimiento vienen?' },
+			{ label: '¿Qué haré con el dinero?' },
+			{ label: '¿Mi precio está lo bastante cerca de una línea como para que un cambio modesto me deje más dinero?' },
+			{ label: '¿Qué asesor de impuestos y qué abogado confirmarán cómo me aplican la ULA y mis impuestos sobre la renta?' },
+		],
 	},
 	ula87: {
 		type: 'formula',
