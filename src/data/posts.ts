@@ -1044,7 +1044,7 @@ const allPosts: Post[] = [
 					'Price with the threshold in mind. Sometimes a modest price adjustment leaves you with more money than a higher price that crosses the line. We model your net proceeds at several price points before you list, not after you are under contract.',
 					'Watch the calendar. The thresholds are adjusted each year for inflation, so a building priced just above a line today may fall under it after the next adjustment. If you are close, ask us how your closing date interacts with the adjustment.',
 					'Do not count on a 1031 exchange to reduce the tax. A 1031 exchange can defer your capital gains tax, but it does not exempt a sale from Measure ULA, and exchanges are not among the exemptions the City lists. The tax is calculated on the sale of your building either way. An exchange is still a powerful tool for the gain, and you can read more in our guide to [1031 exchanges](/1031-exchanges/), but it solves a different problem.',
-					'Know who the buyer is. In narrow cases the buyer matters. Sales to certain qualified affordable housing nonprofits and to government agencies are exempt from ULA, and the exemption for qualified affordable housing organizations has to be requested through the Los Angeles Housing Department. For most private sales it will not apply, but it is worth asking.',
+					'Know who the buyer is. In narrow cases the buyer matters. Sales to certain qualified affordable housing nonprofits and to government agencies are exempt from ULA, and the exemption for qualified affordable housing organizations has to be requested through the Los Angeles Housing Department. For most private sales it will not apply, but it is worth asking. A new, narrow exemption for residential property damaged or destroyed in the January 2025 Palisades Fire also exists if the sale qualifies, as the Where Things Stand section below explains.',
 				],
 			},
 			{
@@ -1056,7 +1056,9 @@ const allPosts: Post[] = [
 			{
 				heading: 'Where Things Stand Today',
 				paragraphs: [
-					'There has been a lot of talk about changing Measure ULA, but as of this writing in October 2026, the rates and thresholds above are the current rules. In July, the Los Angeles City Council shelved a proposal to put an exemption for new multifamily construction on the November ballot, so that measure will not go before voters this fall. Rules like this can change, so we confirm the current thresholds and exemptions with the City\u2019s Office of Finance before we price any building near a line.',
+					'There has been a lot of talk about changing Measure ULA, but the rates and thresholds above are still the current rules. In July 2026, the Los Angeles City Council shelved a proposal to put an exemption for new multifamily construction on the November ballot, so that measure did not go before voters.',
+						'One narrow change did go to voters. On November 3, 2026, City of Los Angeles voters considered Measure TE (shown on the ballot as Proposition TE), a one-time exemption from the ULA tax for residential property damaged or destroyed in the January 2025 Palisades Fire. Unofficial results showed it passing with a clear majority. As the City\u2019s voter pamphlet describes it, the exemption applies only if the damage is verified by the Department of Building and Safety, the seller owned the property on January 7, 2025, and the sale closes between January 7, 2025 and January 6, 2030. Sales that already paid the tax can apply for a refund. It does not change the 4% and 5.5% rates or the $5.4 million and $10.9 million lines for any other sale, so for a building outside that group nothing above changes.',
+						'Rules like this can change, so we confirm the current thresholds and exemptions with the City\u2019s Office of Finance before we price any building near a line.',
 				],
 			},
 			{
@@ -1073,6 +1075,7 @@ const allPosts: Post[] = [
 					'[City of Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
 					'[Apartment Association of Greater Los Angeles: Measure ULA update on the July 2025 thresholds](https://members.aagla.org/news/city-of-la-measure-ula-update--increased-thresholds-eff-july-1st-)',
 					'[Bisnow: LA City Council kills ballot measure for ULA multifamily exemption](https://www.bisnow.com/los-angeles/news/construction-development/ballot-measure-to-exempt-new-housing-construction-from-ula-dead-after-council-vote-135271)',
+						'[City of Los Angeles Clerk: Proposition TE, November 2026 voter information pamphlet](https://cityclerk.lacity.org/election/Measure_TE.pdf)',
 				],
 			},
 		],
@@ -2456,7 +2459,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'Here is an example with round numbers, not a real property. An owner buys an apartment building in the City of Los Angeles for $10,000,000. A few years later the building is worth $7,000,000 after losing 30% of its value. The owner decides to sell.',
 					'For a closing after June 30, 2026, $7,000,000 is above $5.4 million and below $10.9 million, so the ULA tax is 4% of the full price: $280,000. The City’s regular transfer tax of 0.45% adds $31,500 and the LA County tax of $1.10 per $1,000 adds $7,700, for $319,200 in transfer taxes in all.',
-					'The owner has already lost $3,000,000 of value and the tax is charged anyway, before the loan payoff, the commission, and other closing costs. The City’s Office of Finance says the tax is calculated on the value of the property interest conveyed. We found no exemption in its FAQ that depends on whether the seller made or lost money. The exemptions it lists turn on who the buyer is, such as qualified affordable housing organizations and government agencies.',
+					'The owner has already lost $3,000,000 of value and the tax is charged anyway, before the loan payoff, the commission, and other closing costs. The City’s Office of Finance says the tax is calculated on the value of the property interest conveyed. We found no exemption in its FAQ that depends on whether the seller made or lost money. The exemptions it lists turn on who the buyer is, such as qualified affordable housing organizations and government agencies. The one new exception, Measure TE for Palisades Fire properties, turns on fire damage and who owned the property on January 7, 2025, not on whether the owner made or lost money.',
 				],
 			},
 			{
@@ -3602,7 +3605,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Is anyone exempt from the LA mansion tax (Measure ULA)?',
-			a: 'In narrow cases. Sales to certain qualified affordable housing nonprofits and to government agencies are exempt, and the exemption for qualified affordable housing organizations has to be requested through the Los Angeles Housing Department. For most private sales it will not apply.',
+			a: 'In narrow cases. Sales to certain qualified affordable housing nonprofits and to government agencies are exempt, and the exemption for qualified affordable housing organizations has to be requested through the Los Angeles Housing Department. In November 2026, City voters also considered Measure TE, a one-time exemption for residential property damaged or destroyed in the January 2025 Palisades Fire, sold by the owner of record on January 7, 2025 between January 7, 2025 and January 6, 2030. Unofficial results showed it passing. For most other private sales no exemption will apply.',
 		},
 		{
 			q: 'What should I do if my building is priced right around $5.4 million?',

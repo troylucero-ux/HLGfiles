@@ -402,7 +402,7 @@ const postsEsCore: PostEs[] = [
 					'Fije el precio teniendo en cuenta el umbral. A veces un ajuste modesto del precio le deja más dinero que un precio más alto que cruza la línea. Calculamos lo que usted recibiría neto con varios precios antes de anunciar el edificio, no después de estar en contrato.',
 					'Observe el calendario. Los umbrales se ajustan cada año por inflación, así que un edificio con un precio apenas arriba de una línea hoy podría quedar por debajo después del siguiente ajuste. Si está cerca, pregúntenos cómo interactúa su fecha de cierre con el ajuste.',
 					'No cuente con un intercambio 1031 para reducir el impuesto. Un intercambio 1031 puede diferir su impuesto sobre las ganancias de capital, pero no exime una venta de la Medida ULA, y los intercambios no están entre las exenciones que enumera la Ciudad. El impuesto se calcula sobre la venta de su edificio de cualquier manera. Un intercambio sigue siendo una herramienta poderosa para la ganancia, y puede leer más en nuestra guía de [intercambios 1031](/es/intercambios-1031/), pero resuelve un problema distinto.',
-					'Sepa quién es el comprador. En casos limitados, el comprador importa. Las ventas a ciertas organizaciones sin fines de lucro de vivienda asequible que califiquen, y a agencias de gobierno, están exentas de ULA, y la exención para las organizaciones de vivienda asequible calificadas hay que solicitarla por medio del Departamento de Vivienda de Los Ángeles. En la mayoría de las ventas privadas no aplicará, pero vale la pena preguntar.',
+					'Sepa quién es el comprador. En casos limitados, el comprador importa. Las ventas a ciertas organizaciones sin fines de lucro de vivienda asequible que califiquen, y a agencias de gobierno, están exentas de ULA, y la exención para las organizaciones de vivienda asequible calificadas hay que solicitarla por medio del Departamento de Vivienda de Los Ángeles. En la mayoría de las ventas privadas no aplicará, pero vale la pena preguntar. También existe una nueva exención limitada para propiedades residenciales dañadas o destruidas en el incendio de Palisades de enero de 2025, si la venta califica, como explica la sección «Dónde están las cosas hoy» más abajo.',
 				],
 			},
 			{
@@ -414,7 +414,9 @@ const postsEsCore: PostEs[] = [
 			{
 				heading: 'Dónde están las cosas hoy',
 				paragraphs: [
-					'Se ha hablado mucho de cambiar la Medida ULA, pero al momento de escribir esto, en octubre de 2026, las tasas y los umbrales anteriores son las reglas vigentes. En julio, el Concejo Municipal de Los Ángeles dejó de lado una propuesta para poner en la boleta de noviembre una exención para la construcción nueva de edificios multifamiliares, así que esa medida no irá a votación este otoño. Reglas como esta pueden cambiar, por lo que confirmamos los umbrales y las exenciones vigentes con la Oficina de Finanzas de la Ciudad antes de fijar el precio de cualquier edificio cercano a una línea.',
+					'Se ha hablado mucho de cambiar la Medida ULA, pero las tasas y los umbrales anteriores siguen siendo las reglas vigentes. En julio de 2026, el Concejo Municipal de Los Ángeles dejó de lado una propuesta para poner en la boleta de noviembre una exención para la construcción nueva de edificios multifamiliares, así que esa medida no fue a votación.',
+						'Un cambio limitado sí fue a votación. El 3 de noviembre de 2026, los votantes de la Ciudad de Los Ángeles consideraron la Medida TE (en la boleta aparece como Proposición TE), una exención única del impuesto ULA para propiedades residenciales dañadas o destruidas en el incendio de Palisades de enero de 2025. Los resultados no oficiales mostraron que pasaba con una mayoría clara. Según describe el folleto para votantes de la Ciudad, la exención aplica solo si el Departamento de Edificios y Seguridad verifica el daño, si el vendedor era dueño de la propiedad el 7 de enero de 2025 y si la venta cierra entre el 7 de enero de 2025 y el 6 de enero de 2030. Las ventas que ya pagaron el impuesto pueden solicitar un reembolso. No cambia las tasas de 4% y 5.5% ni las líneas de $5.4 millones y $10.9 millones para ninguna otra venta, así que para un edificio fuera de ese grupo nada de lo anterior cambia.',
+						'Reglas como esta pueden cambiar, por lo que confirmamos los umbrales y las exenciones vigentes con la Oficina de Finanzas de la Ciudad antes de fijar el precio de cualquier edificio cercano a una línea.',
 				],
 			},
 			{
@@ -433,6 +435,7 @@ const postsEsCore: PostEs[] = [
 					'[Oficina de Finanzas de la Ciudad de Los Ángeles: Impuesto de transferencia de bienes raíces y preguntas frecuentes sobre la Medida ULA](https://finance.lacity.gov/faq/measure-ula) (en inglés)',
 					'[Apartment Association of Greater Los Angeles: Actualización de la Medida ULA sobre los umbrales de julio de 2025](https://members.aagla.org/news/city-of-la-measure-ula-update--increased-thresholds-eff-july-1st-) (en inglés)',
 					'[Bisnow: El Concejo de Los Ángeles descarta la medida electoral para la exención de ULA en multifamiliares](https://www.bisnow.com/los-angeles/news/construction-development/ballot-measure-to-exempt-new-housing-construction-from-ula-dead-after-council-vote-135271) (en inglés)',
+					'[Secretaría de la Ciudad de Los Ángeles: Proposición TE, folleto para votantes de noviembre de 2026](https://cityclerk.lacity.org/election/Measure_TE.pdf) (en inglés)',
 				],
 			},
 		],
@@ -455,7 +458,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				q: '¿Hay alguien exento del impuesto a las mansiones de Los Ángeles (Medida ULA)?',
-				a: 'En casos limitados. Las ventas a ciertas organizaciones sin fines de lucro de vivienda asequible que califiquen, y a agencias de gobierno, están exentas, y la exención para las organizaciones de vivienda asequible calificadas hay que solicitarla por medio del Departamento de Vivienda de Los Ángeles. En la mayoría de las ventas privadas no aplicará.',
+				a: 'En casos limitados. Las ventas a ciertas organizaciones sin fines de lucro de vivienda asequible que califiquen, y a agencias de gobierno, están exentas, y la exención para las organizaciones de vivienda asequible calificadas hay que solicitarla por medio del Departamento de Vivienda de Los Ángeles. En noviembre de 2026, los votantes de la Ciudad también consideraron la Medida TE, una exención única para propiedades residenciales dañadas o destruidas en el incendio de Palisades de enero de 2025, vendidas por quien era dueño el 7 de enero de 2025 entre el 7 de enero de 2025 y el 6 de enero de 2030. Los resultados no oficiales mostraron que pasaba. En la mayoría de las demás ventas privadas no aplicará ninguna exención.',
 			},
 			{
 				q: '¿Qué debo hacer si el precio de mi edificio está justo alrededor de $5.4 millones?',
