@@ -2402,6 +2402,97 @@ const allPosts: Post[] = [
 		],
 	},
 	{
+		slug: 'measure-ula-price-line-la-apartment-sales-what-to-change',
+		author: 'troy-lucero',
+		title: 'LA Apartment Sales Pile Up Just Under the Measure ULA Line, and What I Would Change',
+		seoTitle: 'Measure ULA: Apartment Sales Bunch Under the Line',
+		description:
+			'In 12 months, 17 City of LA apartment sales closed just under the Measure ULA line and none just over it. What the data shows, and what I would change about the tax.',
+		date: '2026-12-07',
+		toc: true,
+		image: {
+			src: '/images/insights/measure-ula-price-line.webp',
+			alt: 'Graphic: from July 2025 to June 2026, 17 City of Los Angeles apartment sales closed from $5.1 million to $5.3 million, just under the Measure ULA line, and none closed from $5.3 million to $5.52 million, just over it. Source: CoStar.',
+			width: 1200,
+			height: 900,
+		},
+		sections: [
+			{
+				heading: 'Key Takeaways',
+				paragraphs: [
+					'From July 2025 to June 2026, 17 City of Los Angeles apartment sales (5+ units) closed at prices from about $5.1 million to $5.3 million, just under the Measure ULA line. None closed from $5.3 million to about $5.52 million, the stretch just over it. In the rest of LA County, where ULA does not apply, the same two ranges had 10 sales under and 7 over.',
+					'This is a pattern, not proof. It is one year of CoStar data and the numbers are small, but it is what you would expect if sellers are pricing to stay under the tax.',
+					'Measure ULA is charged on the sale price, not on your profit. An owner who bought at $10 million and sells at $7 million still owes about $280,000.',
+					'My view: the tax should be repealed. If it stays, it should be charged on the gain, not on the whole price. The reasons are below, and they are my opinion, not a legal or tax opinion.',
+				],
+			},
+			{
+				heading: 'What Measure ULA Charges',
+				paragraphs: [
+					'Measure ULA is a City of Los Angeles transfer tax on sales above a set price, paid in addition to the City’s regular 0.45% transfer tax. It was approved by city voters in 2022 and funds affordable housing and tenant resources, according to the City’s Office of Finance. The tax applies to the whole sale price, not just the part above the line, so one dollar over the line can cost a seller about $212,000 when the line is $5.3 million.',
+					'For closings from July 1, 2025 through June 30, 2026, the first line was $5.3 million (4%) and the second was $10.6 million (5.5%). For closings after June 30, 2026, they are $5.4 million and $10.9 million. Our [Measure ULA guide](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/) explains the thresholds, and the [calculator](/measure-ula-calculator/) shows what a seller keeps at any price.',
+					'Because the tax is on the whole price, there is a stretch of prices just above the line where a higher price leaves the seller with less money than a sale at the line. With a $5.3 million line, that stretch runs from $5.3 million to about $5.52 million.',
+				],
+			},
+			{
+				heading: 'What the Sales Show',
+				paragraphs: [
+					'We looked at CoStar sales records for apartment buildings of five or more units that closed from July 1, 2025 to June 30, 2026. That is the 12 months when the first line stayed at $5.3 million the whole time.',
+					'In the City of Los Angeles, 17 buildings sold at prices from about $5.1 million to $5.3 million, just under the line. None sold from $5.3 million to $5.52 million, just over it. Outside the city, where ULA does not apply, the same two price ranges had 10 sales under and 7 over. A gap as large as the City’s would be unlikely if sellers ignored the line.',
+					'Buildings do sell above the line. In those 12 months 121 City of Los Angeles sales closed above $5.3 million, but 119 of them closed more than 10% above it, at roughly $5.8 million or more, where a higher price nets the seller more again. They are not in the stretch where the tax takes the most.',
+					'The upper line shows the same lean, with far fewer sales. Within 10% of the $10.6 million line, 9 City of Los Angeles sales closed under it and none at or over it, against 7 and 7 in the rest of the County. That sample is small, so treat it as a hint.',
+				],
+			},
+			{
+				heading: 'How to Read This Data',
+				paragraphs: [
+					'This is a pattern, not proof. It covers one year, the counts are small, and CoStar is still adding late-reported sales. We cannot tell why any single building sold at the price it did.',
+					'How we counted: five or more units, closed Jul 1, 2025 to Jun 30, 2026, duplicate records and sales flagged as approximate or allocated prices removed, and properties in ZIP codes that straddle the City line left out. The comparison group is every other LA County city, except Santa Monica and Culver City, which have their own transfer taxes.',
+				],
+			},
+			{
+				heading: 'A Loss Still Gets Taxed: An Example',
+				paragraphs: [
+					'Here is an example with round numbers, not a real property. An owner buys an apartment building in the City of Los Angeles for $10,000,000. A few years later the building is worth $7,000,000 after losing 30% of its value. The owner decides to sell.',
+					'For a closing after June 30, 2026, $7,000,000 is above $5.4 million and below $10.9 million, so the ULA tax is 4% of the full price: $280,000. The City’s regular transfer tax of 0.45% adds $31,500 and the LA County tax of $1.10 per $1,000 adds $7,700, for $319,200 in transfer taxes in all.',
+					'The owner has already lost $3,000,000 of value and the tax is charged anyway, before the loan payoff, the commission, and other closing costs. The City’s Office of Finance says the tax is calculated on the value of the property interest conveyed. We found no exemption in its FAQ that depends on whether the seller made or lost money. The exemptions it lists turn on who the buyer is, such as qualified affordable housing organizations and government agencies.',
+				],
+			},
+			{
+				heading: 'My First Recommendation: Repeal the Tax',
+				paragraphs: [
+					'These next sections are my opinion, as an LA apartment broker.',
+					'The tax changes what owners do. Before a sale, an owner has to weigh a very large additional tax on top of the loan payoff, the commission, and closing costs. For some owners the math says do not sell. Where they need cash from the building, it can make more sense to keep it and refinance, which does not trigger a transfer tax.',
+					'I also think the tax can cost Los Angeles revenue over time, because of Proposition 13. Under Proposition 13, a property’s assessed value is reset to its current market value when it changes hands, and otherwise it can rise by no more than 2% a year (see the [State Board of Equalization](https://www.boe.ca.gov/proptaxes/supplemental-assessment/)). A building held for many years often carries an assessed value far below what it would sell for. Every sale that does not happen is a reassessment that does not happen, and the extra property tax it would have raised is missed every year until the building eventually changes hands. Property tax is shared among the County, schools, the City and other local agencies.',
+					'I have not modeled how large this effect is, and the tax does raise money for housing programs that many people value. But a tax that discourages sales may collect once and lose revenue every year after, and I think lawmakers and voters should weigh that. For that reason, my first recommendation is to repeal Measure ULA.',
+				],
+			},
+			{
+				heading: 'At the Very Least, Tax the Gain, Not the Price',
+				paragraphs: [
+					'If repeal is not realistic, my second recommendation is that the tax apply only to the profit on a sale, not the entire price. That is how a capital gains tax works.',
+					'Go back to the example. The owner who bought at $10,000,000 and sells at $7,000,000 has no gain, so the tax would be zero. Under the current rule the same owner pays $280,000 on top of a $3,000,000 loss. A tax on the gain would reach owners who sold for more than they paid and leave alone the owners who did not.',
+					'Measure ULA was approved by voters, so a change this large would likely need to go back to voters. That is a reason to start the conversation now, not a reason to leave the rule as it is.',
+				],
+			},
+			{
+				heading: 'What to Do Today',
+				paragraphs: [
+					'The law as it stands is what matters for a sale you are planning. If your building could price near $5.4 million or $10.9 million, run your price through the [Measure ULA calculator](/measure-ula-calculator/) before you list, and read our guide to [holding or selling under Measure ULA](/insights/measure-ula-hold-or-sell-la-apartment-building/).',
+					'A free [Broker Opinion of Value](/contact/?intent=bov) shows what you would net at several prices and closing dates. This article is general information, not tax or legal advice. Please confirm how Measure ULA applies to your sale with your CPA or tax attorney.',
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'CoStar sales data, analysis by Highlight Multifamily Group, apartment sales of 5+ units closed July 1, 2025 to June 30, 2026.',
+					'[City of Los Angeles Office of Finance: Real Property Transfer Tax and Measure ULA FAQ](https://finance.lacity.gov/faq/measure-ula)',
+					'[California State Board of Equalization: Supplemental assessments (reassessment at a change in ownership)](https://www.boe.ca.gov/proptaxes/supplemental-assessment/)',
+				],
+			},
+		],
+	},
+	{
 		slug: 'measure-ula-hold-or-sell-la-apartment-building',
 		author: 'troy-lucero',
 		title: 'Measure ULA: Should You Hold or Sell Your LA Apartment Building?',
@@ -3211,7 +3302,8 @@ export const relatedPostSlugs: Record<string, string[]> = {
 	'should-i-sell-my-la-apartment-building': ['how-to-sell-an-apartment-building-in-los-angeles-step-by-step', 'capital-gains-depreciation-recapture-selling-la-apartment-building', 'how-to-choose-a-multifamily-broker-in-los-angeles', 'la-apartment-market-update-q3-2026'],
 	'selling-la-apartment-building-with-tenants-rent-control': ['ab-1482-rent-cap-2026', 'how-to-choose-a-multifamily-broker-in-los-angeles', 'selling-a-fourplex-or-small-apartment-building-in-los-angeles'],
 	'capital-gains-depreciation-recapture-selling-la-apartment-building': ['1031-exchange-into-triple-net-properties', 'measure-ula-2026-thresholds-selling-la-apartment-building', 'selling-la-apartment-building-before-year-end'],
-	'measure-ula-2026-thresholds-selling-la-apartment-building': ['measure-ula-hold-or-sell-la-apartment-building', 'capital-gains-depreciation-recapture-selling-la-apartment-building', 'selling-la-apartment-building-before-year-end'],
+	'measure-ula-2026-thresholds-selling-la-apartment-building': ['measure-ula-hold-or-sell-la-apartment-building', 'measure-ula-price-line-la-apartment-sales-what-to-change', 'capital-gains-depreciation-recapture-selling-la-apartment-building', 'selling-la-apartment-building-before-year-end'],
+	'measure-ula-price-line-la-apartment-sales-what-to-change': ['measure-ula-2026-thresholds-selling-la-apartment-building', 'measure-ula-hold-or-sell-la-apartment-building', 'capital-gains-depreciation-recapture-selling-la-apartment-building'],
 	'el-nino-2026-la-apartment-owners-checklist': ['ab-1482-rent-cap-2026', 'selling-la-apartment-building-with-tenants-rent-control', 'utility-bill-diligence-la-apartment-owners', 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel'],
 	'selling-la-apartment-building-before-year-end': ['capital-gains-depreciation-recapture-selling-la-apartment-building', '1031-exchange-into-triple-net-properties', 'should-i-sell-my-la-apartment-building', 'la-apartment-market-update-q3-2026'],
 	'ab-1482-rent-cap-2026': ['la-rso-rent-increase-rules-2026-apartment-owners', 'selling-la-apartment-building-with-tenants-rent-control', 'sb-1365-emergency-rent-cap-la-apartment-owners', 'sb-721-balcony-inspection-los-angeles-apartment-owners'],
@@ -4017,6 +4109,24 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		{
 			q: 'What is a Federal Pacific or Zinsco electrical panel, and should I worry?',
 			a: 'These are older panel brands that inspectors often flag because their breakers may not trip when they should. They are common in older apartment buildings. We are not engineers, so have a licensed electrician inspect the panel, and ask your insurance agent whether the panel type affects your coverage. Buyers and their inspectors also look closely at them.',
+		},
+	],
+	'measure-ula-price-line-la-apartment-sales-what-to-change': [
+		{
+			q: 'Do LA apartment sales really bunch just under the Measure ULA line?',
+			a: 'In the 12 months from July 2025 to June 2026, CoStar recorded 17 City of Los Angeles apartment sales (5+ units) at about $5.1 million to $5.3 million, just under the $5.3 million line, and none at $5.3 million to about $5.52 million, just over it. In the rest of LA County, where ULA does not apply, the same ranges had 10 and 7. It is a pattern, not proof: one year, small counts.',
+		},
+		{
+			q: 'Is Measure ULA charged on profit or on the whole sale price?',
+			a: 'On the whole sale price. The City’s Office of Finance says the tax is calculated on the value of the property interest conveyed, so an owner who sells at a loss still owes it. For example, a sale at $7,000,000 after a $10,000,000 purchase owes about $280,000 in ULA tax, at the 4% rate.',
+		},
+		{
+			q: 'Why do you recommend repealing Measure ULA, or taxing only the gain?',
+			a: 'It is Troy Lucero’s opinion, not legal or tax advice. A large tax on the whole price discourages sales, and each sale that does not happen is a Proposition 13 reassessment that does not happen. If the tax stays, he would charge it on the gain, not the price, so an owner with a loss would not owe it.',
+		},
+		{
+			q: 'How do I find out what I would keep after Measure ULA?',
+			a: 'Use our [Measure ULA calculator](/measure-ula-calculator/) for transfer taxes and net proceeds at any price, and request a free [Broker Opinion of Value](/contact/?intent=bov) to see the numbers on your actual building.',
 		},
 	],
 	'measure-ula-hold-or-sell-la-apartment-building': [
