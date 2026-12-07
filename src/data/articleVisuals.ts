@@ -10,6 +10,10 @@ export type Visual =
 	| { kind: 'cards'; caption?: string; tone?: 'warn'; items: { icon: IconName; title: string; text?: string }[] }
 	| { kind: 'steps'; caption?: string; tone?: 'warn'; items: { icon: IconName; title: string; text?: string }[] }
 	| { kind: 'compare'; caption?: string; yes: { title: string; items: string[] }; no: { title: string; items: string[] } }
+	// Line chart of what a seller keeps after a flat transfer tax charged on the whole price once it passes `line` (prices in $M).
+	| { kind: 'netLine'; caption: string; line: number; rate: number; from: number; to: number; note?: string }
+	// Horizontal bars, one panel per group. A bar's `tone` picks its color; the value is printed at the end of the bar.
+	| { kind: 'bars'; caption?: string; groups: { title: string; rows: { label: string; value: number; tone: 'navy' | 'gold' }[] }[]; note?: string }
 	| { kind: 'balcony' }
 	| { kind: 'lot' }
 	| { kind: 'table'; caption?: string; head: string[]; rows: string[][]; note?: string }
@@ -456,6 +460,97 @@ export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 					{ icon: 'clipboard', title: 'Plans and fee estimate in hand', text: 'Easier to price than an open question.' },
 					{ icon: 'warning', title: 'Potential on paper', text: 'An option the buyer has to verify for zoning, utilities, parking, tenants, cost, and timing.' },
 				],
+			},
+		],
+	},
+	'measure-ula-price-line-la-apartment-sales-what-to-change': {
+		'Key Takeaways': [
+			{
+				kind: 'stats',
+				caption: 'July 2025 to June 2026, 5+ unit apartments (CoStar)',
+				items: [
+					{ value: '17', label: 'City of LA sales just under the line ($5.1M to $5.3M)' },
+					{ value: '0', label: 'City of LA sales just over it ($5.3M to $5.52M)' },
+					{ value: '10 and 7', label: 'Same ranges, rest of LA County (no ULA)' },
+				],
+			},
+		],
+		'What Measure ULA Charges': [
+			{
+				kind: 'netLine',
+				caption: 'What a seller keeps as the price crosses the $5.3 million line',
+				line: 5.3,
+				rate: 0.04,
+				from: 4.9,
+				to: 6.1,
+				note: 'The 4% tax is on the full price, before commissions, the regular transfer tax and other closing costs. The line was $5.3 million from July 2025 to June 2026 and is $5.4 million now.',
+			},
+		],
+		'What the Sales Show': [
+			{
+				kind: 'bars',
+				caption: 'Sales just under the line vs just over it',
+				groups: [
+					{
+						title: 'Around the $5.3M line',
+						rows: [
+							{ label: 'City of LA, under', value: 17, tone: 'navy' },
+							{ label: 'City of LA, over', value: 0, tone: 'gold' },
+							{ label: 'Rest of County, under', value: 10, tone: 'navy' },
+							{ label: 'Rest of County, over', value: 7, tone: 'gold' },
+						],
+					},
+					{
+						title: 'Within 10% of the $10.6M line',
+						rows: [
+							{ label: 'City of LA, under', value: 9, tone: 'navy' },
+							{ label: 'City of LA, at or over', value: 0, tone: 'gold' },
+							{ label: 'Rest of County, under', value: 7, tone: 'navy' },
+							{ label: 'Rest of County, at or over', value: 7, tone: 'gold' },
+						],
+					},
+				],
+				note: 'Rest of County = other LA County cities where ULA does not apply. One year of CoStar data and small counts: a pattern, not proof.',
+			},
+			{
+				kind: 'stats',
+				caption: 'Sales above the $5.3M line, July 2025 to June 2026',
+				items: [
+					{ value: '121', label: 'City of LA sales closed above $5.3 million' },
+					{ value: '119', label: 'of them closed more than 10% above it (about $5.8 million or more)' },
+				],
+			},
+		],
+		'A Loss Still Gets Taxed: An Example': [
+			{
+				kind: 'stats',
+				caption: 'Example only: bought at $10,000,000, worth $7,000,000 today',
+				items: [
+					{ value: '-$3,000,000', label: 'Value already lost (30%)' },
+					{ value: '$280,000', label: 'Measure ULA tax at 4% of $7,000,000' },
+					{ value: '$319,200', label: 'Total transfer taxes with the City and County taxes' },
+				],
+			},
+		],
+		'My First Recommendation: Repeal the Tax': [
+			{
+				kind: 'steps',
+				caption: 'How a sale that does not happen costs revenue (my view)',
+				tone: 'warn',
+				items: [
+					{ icon: 'key', title: 'The owner decides to hold', text: 'The tax makes selling too expensive, or a refinance gets the cash instead.' },
+					{ icon: 'shield', title: 'No change of ownership', text: 'Under Proposition 13 the building is not reassessed.' },
+					{ icon: 'clock', title: 'Assessed value stays low', text: 'It can rise by no more than 2% a year.' },
+					{ icon: 'warning', title: 'Revenue is missed every year', text: 'The extra property tax from a reassessment is not collected until the building changes hands.' },
+				],
+			},
+		],
+		'At the Very Least, Tax the Gain, Not the Price': [
+			{
+				kind: 'compare',
+				caption: 'The same example, two ways to charge the tax',
+				yes: { title: 'Tax on the gain (my proposal)', items: ['Bought at $10,000,000, sold at $7,000,000: no gain, so no tax', 'Reaches owners who sold for more than they paid', 'Leaves alone owners who sold at a loss'] },
+				no: { title: 'Tax on the whole price (today)', items: ['$280,000 owed on top of a $3,000,000 loss', 'Owed whether the owner made or lost money', 'Charged before the loan payoff, commission and closing costs'] },
 			},
 		],
 	},

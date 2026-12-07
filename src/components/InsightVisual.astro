@@ -24,7 +24,89 @@ const ICON: Record<IconName, string> = {
 	home: '<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',
 	key: '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3M14 9l2 2"/>',
 };
+
+// Net-proceeds chart: what the seller keeps (price minus the tax) as the price rises past the line.
+const nl: any = visual.kind === 'netLine' ? (() => {
+	const v = visual;
+	const W = 680, H = 330, L = 78, R = 28, T = 24, B = 62;
+	const net = (p: number) => (p > v.line ? p * (1 - v.rate) : p);
+	const yMin = Math.floor((v.from - 0.1) * 5) / 5, yMax = Math.ceil(net(v.to) * 5) / 5 + 0.0;
+	const x = (p: number) => L + ((p - v.from) / (v.to - v.from)) * (W - L - R);
+	const y = (n: number) => T + (1 - (n - yMin) / (yMax - yMin)) * (H - T - B);
+	const even = v.line / (1 - v.rate);
+	const m = (n: number) => '$' + +n.toFixed(2) + 'M';
+	const yTicks: number[] = [];
+	for (let t = Math.ceil(yMin * 2) / 2; t <= yMax + 1e-9; t += 0.5) yTicks.push(+t.toFixed(2));
+	const xTicks = [v.from, v.line, +even.toFixed(2), v.to].map((n) => +n.toFixed(2));
+	return { W, H, L, R, T, B, x, y, even, m, yTicks, xTicks, net, drop: v.line * v.rate * 1e6 };
+})() : null;
 ---
+
+{
+	visual.kind === 'netLine' && nl && (
+		<figure class="av av-netline">
+			<figcaption>{visual.caption}</figcaption>
+			<svg viewBox={`0 0 ${nl.W} ${nl.H}`} role="img" aria-labelledby="av-netline-title av-netline-desc">
+				<title id="av-netline-title">What a seller keeps after the Measure ULA tax, by sale price</title>
+				<desc id="av-netline-desc">
+					Up to a ${nl.m(visual.line)} price the seller keeps the whole price. One dollar over, the {Math.round(visual.rate * 100)}% tax on the full price leaves about ${Math.round(nl.drop).toLocaleString('en-US')} less, and the seller keeps less than at ${nl.m(visual.line)} until the price reaches about ${nl.m(nl.even)}.
+				</desc>
+				{nl.yTicks.map((t: number) => (
+					<g>
+						<line x1={nl.L} x2={nl.W - nl.R} y1={nl.y(t)} y2={nl.y(t)} class="av-netline__grid" />
+						<text x={nl.L - 8} y={nl.y(t) + 4} text-anchor="end" class="av-netline__t">{nl.m(t)}</text>
+					</g>
+				))}
+				{nl.xTicks.map((t: number) => (
+					<text x={nl.x(t)} y={nl.H - nl.B + 20} text-anchor="middle" class="av-netline__t">{nl.m(t)}</text>
+				))}
+				<rect x={nl.x(visual.line)} y={nl.T} width={nl.x(nl.even) - nl.x(visual.line)} height={nl.H - nl.T - nl.B} class="av-netline__zone" />
+				<line x1={nl.x(visual.from)} y1={nl.y(visual.from)} x2={nl.x(visual.line)} y2={nl.y(visual.line)} class="av-netline__line" />
+				<line x1={nl.x(visual.line)} y1={nl.y(visual.line)} x2={nl.x(visual.line)} y2={nl.y(nl.net(visual.line + 0.0001))} class="av-netline__drop" />
+				<line x1={nl.x(visual.line)} y1={nl.y(nl.net(visual.line + 0.0001))} x2={nl.x(visual.to)} y2={nl.y(nl.net(visual.to))} class="av-netline__line" />
+				<line x1={nl.x(visual.line)} x2={nl.x(nl.even)} y1={nl.y(visual.line)} y2={nl.y(visual.line)} class="av-netline__ref" />
+				<circle cx={nl.x(visual.line)} cy={nl.y(visual.line)} r="5" class="av-netline__pt" />
+				<circle cx={nl.x(nl.even)} cy={nl.y(visual.line)} r="5" class="av-netline__pt av-netline__pt--gold" />
+				<text x={nl.x(visual.line) - 10} y={nl.y(visual.line) - 12} text-anchor="end" class="av-netline__t av-netline__t--b">{nl.m(visual.line)} line: keeps the full {nl.m(visual.line)}</text>
+				<text x={nl.x(visual.line) + 10} y={nl.y(nl.net(visual.line + 0.0001)) + 34} class="av-netline__t av-netline__t--red">One dollar over: about ${Math.round(nl.drop).toLocaleString('en-US')} less</text>
+				<text x={nl.x(nl.even) + 12} y={nl.y(visual.line) + 26} class="av-netline__t av-netline__t--b">Back to even at about {nl.m(nl.even)}</text>
+				<text x={(nl.L + nl.W - nl.R) / 2} y={nl.H - 10} text-anchor="middle" class="av-netline__t av-netline__t--s">Sale price</text>
+				<text x="14" y={(nl.T + nl.H - nl.B) / 2} text-anchor="middle" transform={`rotate(-90 14 ${(nl.T + nl.H - nl.B) / 2})`} class="av-netline__t av-netline__t--s">Seller keeps after ULA</text>
+			</svg>
+			{visual.note && <p class="av-netline__note">{visual.note}</p>}
+		</figure>
+	)
+}
+
+{
+	visual.kind === 'bars' && (
+		<figure class="av av-bars">
+			{visual.caption && <figcaption>{visual.caption}</figcaption>}
+			<div class="av-bars__grid">
+				{visual.groups.map((g) => {
+					const max = Math.max(...visual.groups.flatMap((x) => x.rows.map((r) => r.value)), 1);
+					return (
+						<div class="av-bars__panel">
+							<h3>{g.title}</h3>
+							<ul role="list">
+								{g.rows.map((r) => (
+									<li>
+										<span class="av-bars__label">{r.label}</span>
+										<span class="av-bars__track">
+											<span class={`av-bars__bar av-bars__bar--${r.tone}`} style={`width:${(r.value / max) * 78}%`} />
+											<strong>{r.value}</strong>
+										</span>
+									</li>
+								))}
+							</ul>
+						</div>
+					);
+				})}
+			</div>
+			{visual.note && <p class="av-bars__note">{visual.note}</p>}
+		</figure>
+	)
+}
 
 {
 	visual.kind === 'stats' && (
@@ -744,6 +826,131 @@ const ICON: Record<IconName, string> = {
 		margin: 0.75rem 0 0;
 		font-size: 0.8rem;
 		color: var(--ink-light);
+	}
+
+	/* Net-proceeds line chart */
+	.av-netline svg {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+
+	.av-netline__t {
+		font-family: var(--font-sans);
+		font-size: 12.5px;
+		fill: #0c2e50;
+	}
+
+	.av-netline__t--b {
+		font-weight: 700;
+	}
+
+	.av-netline__t--s {
+		fill: #5b6b7d;
+		font-size: 12px;
+	}
+
+	.av-netline__t--red {
+		fill: #a32d2d;
+		font-weight: 700;
+	}
+
+	.av-netline__grid {
+		stroke: #e3e7ee;
+		stroke-width: 1;
+	}
+
+	.av-netline__zone {
+		fill: #b6944a;
+		opacity: 0.16;
+	}
+
+	.av-netline__line {
+		stroke: #14467a;
+		stroke-width: 3;
+		stroke-linecap: round;
+	}
+
+	.av-netline__drop {
+		stroke: #a32d2d;
+		stroke-width: 2.5;
+		stroke-dasharray: 5 4;
+	}
+
+	.av-netline__ref {
+		stroke: #8a97a6;
+		stroke-width: 1.5;
+		stroke-dasharray: 4 4;
+	}
+
+	.av-netline__pt {
+		fill: #14467a;
+		stroke: #fff;
+		stroke-width: 2;
+	}
+
+	.av-netline__pt--gold {
+		fill: #b6944a;
+	}
+
+	.av-netline__note,
+	.av-bars__note {
+		margin: 0.75rem 0 0;
+		font-size: 0.8rem;
+		color: var(--ink-light);
+	}
+
+	/* Horizontal bars */
+	.av-bars__grid {
+		display: grid;
+		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+		gap: 1.25rem;
+	}
+
+	.av-bars__panel h3 {
+		margin: 0 0 0.6rem;
+		font-family: var(--font-sans);
+		font-size: 0.95rem;
+		color: var(--navy-dark);
+	}
+
+	.av-bars__panel li {
+		display: grid;
+		grid-template-columns: 7.5rem 1fr;
+		align-items: center;
+		gap: 0.6rem;
+		margin-bottom: 0.5rem;
+		font-size: 0.85rem;
+		color: var(--ink);
+	}
+
+	.av-bars__track {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		background: var(--navy-tint);
+		min-height: 1.9rem;
+	}
+
+	.av-bars__bar {
+		display: block;
+		height: 1.9rem;
+		flex: none;
+	}
+
+	.av-bars__bar--navy {
+		background: var(--navy);
+	}
+
+	.av-bars__bar--gold {
+		background: var(--gold);
+	}
+
+	.av-bars__track strong {
+		font-family: var(--font-serif);
+		font-size: 1.1rem;
+		color: var(--navy-dark);
+		padding-left: 0.1rem;
 	}
 
 	/* Balcony diagram */
