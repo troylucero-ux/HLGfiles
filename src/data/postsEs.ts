@@ -8,6 +8,7 @@ import { postsEsMore2 } from './postsEsMore2';
 import { postsEsMore3 } from './postsEsMore3';
 import { postsEsMore4 } from './postsEsMore4';
 import { postsEsMore5 } from './postsEsMore5';
+import { postsEsMore6 } from './postsEsMore6';
 
 export type PostEs = {
 	slug: string;
@@ -464,7 +465,7 @@ const postsEsCore: PostEs[] = [
 	},
 ];
 
-export const postsEs: PostEs[] = [...postsEsCore, ...postsEsMore, ...postsEsMore2, ...postsEsMore3, ...postsEsMore4, ...postsEsMore5];
+export const postsEs: PostEs[] = [...postsEsCore, ...postsEsMore, ...postsEsMore2, ...postsEsMore3, ...postsEsMore4, ...postsEsMore5, ...postsEsMore6];
 
 // English slug -> Spanish slug, so an English article can point to its Spanish version.
 export const esSlugFor: Record<string, string> = Object.fromEntries(postsEs.filter((p) => p.enSlug).map((p) => [p.enSlug as string, p.slug]));
