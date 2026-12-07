@@ -5,10 +5,10 @@ export const MARKET_YTD = {
 	"asOf": "2026-11-30",
 	"last": {
 		"all": {
-			"sales": 1479,
-			"units": 18862,
-			"volume": 4824004271,
-			"ppu": 245000,
+			"sales": 1478,
+			"units": 18854,
+			"volume": 4822904271,
+			"ppu": 245334,
 			"psf": 306,
 			"cap": 0.0558,
 			"capN": 1035,
@@ -35,10 +35,10 @@ export const MARKET_YTD = {
 			"ask": 0.9502
 		},
 		"rest": {
-			"sales": 732,
-			"units": 8510,
-			"volume": 2406908169,
-			"ppu": 269950,
+			"sales": 731,
+			"units": 8502,
+			"volume": 2405808169,
+			"ppu": 270000,
 			"psf": 339,
 			"cap": 0.0533,
 			"capN": 498,
@@ -57,23 +57,23 @@ export const MARKET_YTD = {
 	},
 	"now": {
 		"all": {
-			"sales": 1513,
-			"units": 19774,
-			"volume": 5043168412,
-			"ppu": 230556,
+			"sales": 1506,
+			"units": 19720,
+			"volume": 5029636412,
+			"ppu": 230278,
 			"psf": 292,
 			"cap": 0.0593,
-			"capN": 1057,
+			"capN": 1054,
 			"ask": 0.9397
 		},
 		"rc": {
-			"sales": 647,
-			"units": 7863,
-			"volume": 1525551394,
+			"sales": 644,
+			"units": 7838,
+			"volume": 1518576394,
 			"ppu": 190625,
 			"psf": 253,
-			"cap": 0.06185,
-			"capN": 462,
+			"cap": 0.062,
+			"capN": 461,
 			"ask": 0.9315
 		},
 		"ab": {
@@ -87,13 +87,13 @@ export const MARKET_YTD = {
 			"ask": 0.9318
 		},
 		"rest": {
-			"sales": 713,
-			"units": 8797,
-			"volume": 2363237768,
-			"ppu": 259375,
+			"sales": 709,
+			"units": 8768,
+			"volume": 2356680768,
+			"ppu": 259722,
 			"psf": 326,
 			"cap": 0.0573,
-			"capN": 485,
+			"capN": 483,
 			"ask": 0.9496
 		},
 		"laNoYear": {
@@ -110,9 +110,9 @@ export const MARKET_YTD = {
 	"monthly": [
 		{
 			"month": 1,
-			"sales25": 90,
+			"sales25": 89,
 			"sales26": 126,
-			"volume25": 283721599,
+			"volume25": 282621599,
 			"volume26": 489778027
 		},
 		{
@@ -153,23 +153,23 @@ export const MARKET_YTD = {
 		{
 			"month": 7,
 			"sales25": 158,
-			"sales26": 142,
+			"sales26": 140,
 			"volume25": 532985703,
-			"volume26": 439225002
+			"volume26": 434918002
 		},
 		{
 			"month": 8,
 			"sales25": 156,
-			"sales26": 129,
+			"sales26": 128,
 			"volume25": 496164198,
-			"volume26": 374179251
+			"volume26": 372929251
 		},
 		{
 			"month": 9,
 			"sales25": 130,
-			"sales26": 145,
+			"sales26": 141,
 			"volume25": 455059927,
-			"volume26": 451399169
+			"volume26": 443424169
 		},
 		{
 			"month": 10,

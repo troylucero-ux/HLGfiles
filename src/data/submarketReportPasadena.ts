@@ -9,29 +9,29 @@ export const PASADENA_REPORT = {
 	"cut": 1995,
 	"last": {
 		"all": {
-			"sales": 28,
-			"units": 318,
-			"volume": 95843000,
-			"avgUnits": 11.4,
-			"ppu": 288750,
-			"psf": 393,
+			"sales": 27,
+			"units": 310,
+			"volume": 94743000,
+			"avgUnits": 11.5,
+			"ppu": 294167,
+			"psf": 399,
 			"cap": 0.05,
 			"capN": 17,
-			"ask": 0.953,
+			"ask": 0.956,
 			"askN": 13,
 			"ppuMin": 111750,
 			"ppuMax": 646800
 		},
 		"rso": {
-			"sales": 28,
-			"units": 318,
-			"volume": 95843000,
-			"avgUnits": 11.4,
-			"ppu": 288750,
-			"psf": 393,
+			"sales": 27,
+			"units": 310,
+			"volume": 94743000,
+			"avgUnits": 11.5,
+			"ppu": 294167,
+			"psf": 399,
 			"cap": 0.05,
 			"capN": 17,
-			"ask": 0.953,
+			"ask": 0.956,
 			"askN": 13,
 			"ppuMin": 111750,
 			"ppuMax": 646800
@@ -53,30 +53,30 @@ export const PASADENA_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 34,
-			"units": 471,
-			"volume": 144139500,
-			"avgUnits": 13.9,
+			"sales": 32,
+			"units": 456,
+			"volume": 140032500,
+			"avgUnits": 14.3,
 			"ppu": 266750,
 			"psf": 354,
 			"cap": 0.05585,
-			"capN": 24,
-			"ask": 0.925,
-			"askN": 17,
+			"capN": 22,
+			"ask": 0.919,
+			"askN": 16,
 			"ppuMin": 167857,
 			"ppuMax": 466667
 		},
 		"rso": {
-			"sales": 33,
-			"units": 421,
-			"volume": 122139500,
-			"avgUnits": 12.8,
+			"sales": 31,
+			"units": 406,
+			"volume": 118032500,
+			"avgUnits": 13.1,
 			"ppu": 260000,
 			"psf": 346,
 			"cap": 0.0567,
-			"capN": 23,
-			"ask": 0.928,
-			"askN": 16,
+			"capN": 21,
+			"ask": 0.925,
+			"askN": 15,
 			"ppuMin": 167857,
 			"ppuMax": 466667
 		},
@@ -141,32 +141,32 @@ export const PASADENA_REPORT = {
 	},
 	"q3Now": {
 		"all": {
-			"sales": 8,
-			"units": 142,
-			"volume": 47207000,
-			"avgUnits": 17.8,
+			"sales": 6,
+			"units": 127,
+			"volume": 43100000,
+			"avgUnits": 21.2,
 			"ppu": 271562.5,
-			"psf": 367,
+			"psf": 373,
 			"cap": 0.05,
-			"capN": 7,
-			"ask": 0.896,
-			"askN": 6,
+			"capN": 5,
+			"ask": 0.88,
+			"askN": 5,
 			"ppuMin": 225000,
 			"ppuMax": 440000
 		},
 		"rso": {
-			"sales": 7,
-			"units": 92,
-			"volume": 25207000,
-			"avgUnits": 13.1,
+			"sales": 5,
+			"units": 77,
+			"volume": 21100000,
+			"avgUnits": 15.4,
 			"ppu": 260000,
-			"psf": 370,
+			"psf": 381,
 			"cap": 0.047850000000000004,
-			"capN": 6,
-			"ask": 0.912,
-			"askN": 5,
+			"capN": 4,
+			"ask": 0.896,
+			"askN": 4,
 			"ppuMin": 225000,
-			"ppuMax": 294444
+			"ppuMax": 289474
 		},
 		"ab": {
 			"sales": 1,
@@ -192,9 +192,9 @@ export const PASADENA_REPORT = {
 	"quarters": [
 		{
 			"name": "Q1",
-			"sales25": 6,
+			"sales25": 5,
 			"sales26": 7,
-			"volume25": 14141000,
+			"volume25": 13041000,
 			"volume26": 26925000
 		},
 		{
@@ -207,9 +207,9 @@ export const PASADENA_REPORT = {
 		{
 			"name": "Q3",
 			"sales25": 11,
-			"sales26": 8,
+			"sales26": 6,
 			"volume25": 52434000,
-			"volume26": 47207000
+			"volume26": 43100000
 		},
 		{
 			"name": "Q4 (Oct-Nov)",
@@ -235,7 +235,7 @@ export const PASADENA_REPORT = {
 		{
 			"from": 125000,
 			"to": 150000,
-			"rso25": 1,
+			"rso25": 0,
 			"ab25": 0,
 			"rso26": 0,
 			"ab26": 0
@@ -269,7 +269,7 @@ export const PASADENA_REPORT = {
 			"to": 250000,
 			"rso25": 2,
 			"ab25": 0,
-			"rso26": 5,
+			"rso26": 4,
 			"ab26": 0
 		},
 		{
@@ -285,7 +285,7 @@ export const PASADENA_REPORT = {
 			"to": 300000,
 			"rso25": 3,
 			"ab25": 0,
-			"rso26": 3,
+			"rso26": 2,
 			"ab26": 0
 		},
 		{

@@ -6,6 +6,7 @@
 // submarketReportAreas.ts). Long Beach has no rent control, so its 1978 split only compares older and newer buildings. Santa Monica and Pasadena are separate cities, so the LA Rent Stabilization Ordinance does not apply.
 import type { Post, PostFaq } from './posts';
 import * as yf from '../lib/marketYtdFormat';
+import { REPORTS_CHANGED_DEC7 } from './reportsUpdated';
 import { REPORT_AREAS, type ReportArea } from './submarketReportAreas';
 import { WEST_LA_REPORT } from './submarketReportWestLa';
 import { SOUTH_LA_REPORT } from './submarketReportSouthLa';
@@ -218,7 +219,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		seoTitle: seoLong.length <= 60 ? seoLong : `${N} Apartment Market 2026 vs 2025`,
 		description: `${N} apartment sales, January 1 to November 30, 2026 vs 2025: ${B.all.sales} sales, ${rl.adj} price per unit ${yf.usd(B.rso.ppu!)}, cap rates, split by rent rules.`,
 		date: '2026-12-01',
-		updated: '2026-12-04',
+		updated: REPORTS_CHANGED_DEC7.includes(`/insights/${slug}/`) ? '2026-12-07' : '2026-12-04',
 		toc: true,
 		image: { src: `/images/insights/${slug}.webp`, alt, width: 1200, height: 900 },
 		sections,

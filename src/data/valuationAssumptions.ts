@@ -2,7 +2,7 @@
 // (/property-value/) and the "2026 Sales Data" section on each submarket page.
 //
 // Source: the LA County multifamily sales master built from the user's CoStar exports (last updated from the December 4,
-// 2026 export). Updated December 4, 2026: 1,513 sold comps of 5 to 99 units, January 2 to November 30, remain after these
+// 2026 export). Updated December 7, 2026: 1,506 sold comps of 5 to 99 units, January 2 to November 30, remain after these
 // rules: Sale Status = Sold, Property Type = Multifamily, sales whose price is marked Approximate or Allocated left out,
 // sales of 100 or more units left out, rows marked No under "Include in Reports" left out, and repeated rows (same address,
 // price, and date, ignoring a "(Part of a ... Portfolio)" note) counted once. Price per unit and per SF are CoStar's
@@ -140,8 +140,8 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	},
 	'north-hollywood': {
 		rso: {
-			pricePerUnit: { median: 200000, compCount: 31 },
-			pricePerSf: { median: 271, compCount: 31 },
+			pricePerUnit: { median: 200000, compCount: 30 },
+			pricePerSf: { median: 274, compCount: 30 },
 			capRate: { low: 0.0541, high: 0.0664, compCount: 25 },
 		},
 		post1978: {
@@ -214,8 +214,8 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// Culver City is a separate city, so both are left out. WEST_LA_AREAS below splits the same sales by area.
 	'west-la': {
 		rso: {
-			pricePerUnit: { median: 250875, compCount: 76 },
-			pricePerSf: { median: 309, compCount: 76 },
+			pricePerUnit: { median: 250083, compCount: 75 },
+			pricePerSf: { median: 308, compCount: 75 },
 			capRate: { low: 0.05, high: 0.0633, compCount: 59 },
 		},
 		post1978: {
@@ -347,9 +347,9 @@ export const SALES_STATS: Record<string, Record<AgeGroup, GroupStats>> = {
 	// apply; "older" is still built before 1978 so the figures line up with the other pages. The export holds buildings of 5 or more units.
 	'pasadena': {
 		rso: {
-			pricePerUnit: { median: 260000, compCount: 33 },
-			pricePerSf: { median: 346, compCount: 33 },
-			capRate: { low: 0.0499, high: 0.0602, compCount: 23 },
+			pricePerUnit: { median: 260000, compCount: 31 },
+			pricePerSf: { median: 346, compCount: 31 },
+			capRate: { low: 0.05, high: 0.06, compCount: 21 },
 		},
 		post1978: {
 			pricePerUnit: { median: 440000, compCount: 1 },

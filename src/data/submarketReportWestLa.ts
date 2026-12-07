@@ -53,12 +53,12 @@ export const WEST_LA_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 98,
-			"units": 1521,
-			"volume": 550901600,
-			"avgUnits": 15.5,
-			"ppu": 288028,
-			"psf": 321,
+			"sales": 97,
+			"units": 1511,
+			"volume": 548026600,
+			"avgUnits": 15.6,
+			"ppu": 288556,
+			"psf": 319,
 			"cap": 0.0548,
 			"capN": 74,
 			"ask": 0.926,
@@ -67,12 +67,12 @@ export const WEST_LA_REPORT = {
 			"ppuMax": 688000
 		},
 		"rso": {
-			"sales": 76,
-			"units": 861,
-			"volume": 223860600,
+			"sales": 75,
+			"units": 851,
+			"volume": 220985600,
 			"avgUnits": 11.3,
-			"ppu": 250875,
-			"psf": 309,
+			"ppu": 250083,
+			"psf": 308,
 			"cap": 0.0559,
 			"capN": 59,
 			"ask": 0.926,
@@ -141,12 +141,12 @@ export const WEST_LA_REPORT = {
 	},
 	"q3Now": {
 		"all": {
-			"sales": 25,
-			"units": 334,
-			"volume": 97024000,
-			"avgUnits": 13.4,
-			"ppu": 267857,
-			"psf": 298,
+			"sales": 24,
+			"units": 324,
+			"volume": 94149000,
+			"avgUnits": 13.5,
+			"ppu": 264285.5,
+			"psf": 293,
 			"cap": 0.054299999999999994,
 			"capN": 21,
 			"ask": 0.931,
@@ -155,12 +155,12 @@ export const WEST_LA_REPORT = {
 			"ppuMax": 596429
 		},
 		"rso": {
-			"sales": 20,
-			"units": 254,
-			"volume": 62529000,
-			"avgUnits": 12.7,
-			"ppu": 259523.5,
-			"psf": 284,
+			"sales": 19,
+			"units": 244,
+			"volume": 59654000,
+			"avgUnits": 12.8,
+			"ppu": 258333,
+			"psf": 280,
 			"cap": 0.05765000000000001,
 			"capN": 16,
 			"ask": 0.931,
@@ -207,9 +207,9 @@ export const WEST_LA_REPORT = {
 		{
 			"name": "Q3",
 			"sales25": 22,
-			"sales26": 25,
+			"sales26": 24,
 			"volume25": 71085000,
-			"volume26": 97024000
+			"volume26": 94149000
 		},
 		{
 			"name": "Q4 (Oct-Nov)",
@@ -293,7 +293,7 @@ export const WEST_LA_REPORT = {
 			"to": 300000,
 			"rso25": 7,
 			"ab25": 2,
-			"rso26": 5,
+			"rso26": 4,
 			"ab26": 0
 		},
 		{

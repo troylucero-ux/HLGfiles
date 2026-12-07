@@ -53,12 +53,12 @@ export const NORTH_HOLLYWOOD_REPORT = {
 	},
 	"now": {
 		"all": {
-			"sales": 38,
-			"units": 400,
-			"volume": 97310000,
-			"avgUnits": 10.5,
-			"ppu": 197500,
-			"psf": 267,
+			"sales": 37,
+			"units": 393,
+			"volume": 96060000,
+			"avgUnits": 10.6,
+			"ppu": 200000,
+			"psf": 271,
 			"cap": 0.0599,
 			"capN": 29,
 			"ask": 0.938,
@@ -67,12 +67,12 @@ export const NORTH_HOLLYWOOD_REPORT = {
 			"ppuMax": 451538
 		},
 		"rso": {
-			"sales": 31,
-			"units": 275,
-			"volume": 55460000,
+			"sales": 30,
+			"units": 268,
+			"volume": 54210000,
 			"avgUnits": 8.9,
 			"ppu": 200000,
-			"psf": 271,
+			"psf": 274,
 			"cap": 0.06,
 			"capN": 25,
 			"ask": 0.938,
@@ -141,12 +141,12 @@ export const NORTH_HOLLYWOOD_REPORT = {
 	},
 	"q3Now": {
 		"all": {
-			"sales": 12,
-			"units": 91,
-			"volume": 19490000,
+			"sales": 11,
+			"units": 84,
+			"volume": 18240000,
 			"avgUnits": 7.6,
-			"ppu": 203125,
-			"psf": 248,
+			"ppu": 206250,
+			"psf": 250,
 			"cap": 0.0621,
 			"capN": 8,
 			"ask": 0.938,
@@ -155,12 +155,12 @@ export const NORTH_HOLLYWOOD_REPORT = {
 			"ppuMax": 337500
 		},
 		"rso": {
-			"sales": 11,
-			"units": 77,
-			"volume": 15690000,
+			"sales": 10,
+			"units": 70,
+			"volume": 14440000,
 			"avgUnits": 7,
-			"ppu": 200000,
-			"psf": 245,
+			"ppu": 203125,
+			"psf": 257,
 			"cap": 0.0643,
 			"capN": 7,
 			"ask": 0.933,
@@ -207,9 +207,9 @@ export const NORTH_HOLLYWOOD_REPORT = {
 		{
 			"name": "Q3",
 			"sales25": 7,
-			"sales26": 12,
+			"sales26": 11,
 			"volume25": 25952775,
-			"volume26": 19490000
+			"volume26": 18240000
 		},
 		{
 			"name": "Q4 (Oct-Nov)",
@@ -253,7 +253,7 @@ export const NORTH_HOLLYWOOD_REPORT = {
 			"to": 200000,
 			"rso25": 3,
 			"ab25": 1,
-			"rso26": 9,
+			"rso26": 8,
 			"ab26": 2
 		},
 		{

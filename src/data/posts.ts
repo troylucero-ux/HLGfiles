@@ -268,7 +268,7 @@ const allPosts: Post[] = [
 		author: 'troy-lucero',
 		title: 'LA Apartment Market Update: 2026 vs 2025 Through November',
 		seoTitle: 'LA Apartment Market Update: 2026 vs 2025 Through November',
-		updated: '2026-12-04',
+		updated: '2026-12-07',
 		description: `LA apartment sales through November 2026 vs 2025: ${yf.n0(ytdB.all.sales)} sales, ${yf.bnWords(ytdB.all.volume)} in volume, price per unit down ${yf.pctAbs(ytdA.all.ppu, ytdB.all.ppu)}, split by rent control and AB 1482.`,
 		date: '2026-12-01',
 		toc: true,
@@ -1398,7 +1398,7 @@ const allPosts: Post[] = [
 	{
 		slug: 'la-apartment-cap-rates-and-prices-by-neighborhood-2026',
 		author: 'troy-lucero',
-		updated: '2026-12-04',
+		updated: '2026-12-07',
 		title: 'LA Apartment Cap Rates and Prices Per Unit by Neighborhood, 2026',
 		seoTitle: 'LA Apartment Cap Rates and Price Per Unit by Neighborhood',
 		description:
