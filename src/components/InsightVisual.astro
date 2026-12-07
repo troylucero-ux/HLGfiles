@@ -34,10 +34,11 @@ const nl: any = visual.kind === 'netLine' ? (() => {
 	const x = (p: number) => L + ((p - v.from) / (v.to - v.from)) * (W - L - R);
 	const y = (n: number) => T + (1 - (n - yMin) / (yMax - yMin)) * (H - T - B);
 	const even = v.line / (1 - v.rate);
-	const m = (n: number) => '$' + +n.toFixed(2) + 'M';
+	const dec = v.decimals ?? 2;
+	const m = (n: number) => '$' + +n.toFixed(dec) + 'M';
 	const yTicks: number[] = [];
 	for (let t = Math.ceil(yMin * 2) / 2; t <= yMax + 1e-9; t += 0.5) yTicks.push(+t.toFixed(2));
-	const xTicks = [v.from, v.line, +even.toFixed(2), v.to].map((n) => +n.toFixed(2));
+	const xTicks = [v.from, v.line, even, v.to].map((n) => +n.toFixed(dec));
 	return { W, H, L, R, T, B, x, y, even, m, yTicks, xTicks, net, drop: v.line * v.rate * 1e6 };
 })() : null;
 ---

@@ -1009,6 +1009,7 @@ const allPosts: Post[] = [
 		description:
 			'Measure ULA thresholds rose to $5.4M and $10.9M. See how a price just over the line can cut your net proceeds, and what LA apartment sellers can do.',
 		date: '2026-10-15',
+		updated: '2026-12-07',
 		image: {
 			src: '/images/insights/measure-ula-thresholds.webp',
 			alt: "Graphic: a building sold for $5,400,000 owes no Measure ULA tax, but at $5,400,001 the 4% tax applies to the full price, about $216,000.",
@@ -2500,6 +2501,7 @@ const allPosts: Post[] = [
 		description:
 			'Measure ULA taxes the whole sale price, not your profit. How the tax changes the hold-or-sell decision for LA apartment owners, with worked examples.',
 		date: '2026-10-27',
+		updated: '2026-12-07',
 		image: {
 			src: '/images/insights/measure-ula-hold-or-sell.webp',
 			alt: 'Graphic: the Measure ULA tax is charged on the sale price, not your profit, at 0%, 4%, or 5.5% depending on price. Waiting does not remove it, so model it with the free calculator.',
@@ -2567,7 +2569,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'If Your Building Is Near a Line',
 				paragraphs: [
-					'A building priced just over $5.4 million or $10.9 million is in a stretch where a higher price can put less money in your pocket, which we describe in our guide to the [dead zone above each threshold](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). The calculator flags it and shows the price you would need to reach to come out even. If your building sits in that range, the decision is not only hold versus sell. It is also what price to sell at.',
+					'A building priced just over $5.4 million or $10.9 million is in a stretch where a higher price can put less money in your pocket, which we describe in our guide to the [dead zone above each threshold](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/). The calculator flags it and shows the price you would need to reach to come out even. At the $5.4 million line, that price is about $5.625 million. If your building sits in that range, the decision is not only hold versus sell. It is also what price to sell at.',
 					'Be careful with any plan to restructure a sale to avoid the tax. The City reviews payments through its own compliance process, and it will invoice the difference if it finds an underpayment. Take any such idea to a tax attorney first.',
 				],
 			},

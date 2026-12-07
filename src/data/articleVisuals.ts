@@ -11,7 +11,7 @@ export type Visual =
 	| { kind: 'steps'; caption?: string; tone?: 'warn'; items: { icon: IconName; title: string; text?: string }[] }
 	| { kind: 'compare'; caption?: string; yes: { title: string; items: string[] }; no: { title: string; items: string[] } }
 	// Line chart of what a seller keeps after a flat transfer tax charged on the whole price once it passes `line` (prices in $M).
-	| { kind: 'netLine'; caption: string; line: number; rate: number; from: number; to: number; note?: string }
+	| { kind: 'netLine'; caption: string; line: number; rate: number; from: number; to: number; decimals?: number; note?: string }
 	// Horizontal bars, one panel per group. A bar's `tone` picks its color; the value is printed at the end of the bar.
 	| { kind: 'bars'; caption?: string; groups: { title: string; rows: { label: string; value: number; tone: 'navy' | 'gold' }[] }[]; note?: string }
 	| { kind: 'balcony' }
@@ -460,6 +460,103 @@ export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 					{ icon: 'clipboard', title: 'Plans and fee estimate in hand', text: 'Easier to price than an open question.' },
 					{ icon: 'warning', title: 'Potential on paper', text: 'An option the buyer has to verify for zoning, utilities, parking, tenants, cost, and timing.' },
 				],
+			},
+		],
+	},
+	'measure-ula-2026-thresholds-selling-la-apartment-building': {
+		'The Dead Zone Above Each Threshold': [
+			{
+				kind: 'netLine',
+				caption: 'What a seller keeps as the price crosses the $5.4 million line',
+				line: 5.4,
+				rate: 0.04,
+				from: 4.9,
+				to: 6.2,
+				decimals: 3,
+				note: 'The 4% tax is on the full price, before commissions, the regular transfer tax and other closing costs. The same shape repeats at $10.9 million.',
+			},
+			{
+				kind: 'stats',
+				caption: 'The numbers behind the dead zone',
+				items: [
+					{ value: '$216,000', label: 'ULA tax on a $5,400,001 sale (4% of the full price)' },
+					{ value: '$120,000', label: 'less kept at $5.5 million than at $5.4 million' },
+					{ value: '$5.625M', label: 'price needed to net the same as $5.4 million' },
+					{ value: '$67,500', label: 'less kept at $10.9 million than at $10.8 million' },
+				],
+			},
+		],
+		'What Sellers Near a Threshold Can Do': [
+			{
+				kind: 'steps',
+				caption: 'Four things to weigh before you list',
+				items: [
+					{ icon: 'ruler', title: 'Price with the threshold in mind', text: 'Model your net proceeds at several prices before you list.' },
+					{ icon: 'clock', title: 'Watch the calendar', text: 'The thresholds adjust every year for inflation.' },
+					{ icon: 'warning', title: 'Do not count on a 1031 exchange', text: 'It can defer capital gains tax, but it does not exempt a sale from ULA.' },
+					{ icon: 'users', title: 'Know who the buyer is', text: 'In narrow cases, sales to qualified affordable housing nonprofits and government agencies are exempt.' },
+				],
+			},
+		],
+	},
+	'measure-ula-hold-or-sell-la-apartment-building': {
+		'What the Tax Costs at Different Prices': [
+			{
+				kind: 'table',
+				caption: 'Transfer taxes on a City of Los Angeles sale, closing after June 30, 2026',
+				head: ['Sale price', 'ULA tax', 'All transfer taxes', 'Share of price'],
+				rows: [
+					['$6,000,000', '$240,000', '$273,600', '4.56%'],
+					['$12,000,000', '$660,000', '$727,200', '6.06%'],
+				],
+				note: 'Before commissions, other closing costs and income taxes. All transfer taxes = ULA, the City 0.45% tax and the LA County tax.',
+			},
+		],
+		'The Tax in Terms of Income': [
+			{
+				kind: 'stats',
+				caption: 'A $6,000,000 building at a 5.5% cap rate',
+				items: [
+					{ value: '$330,000', label: 'Net operating income a year' },
+					{ value: '$240,000', label: 'ULA tax, paid once at the sale' },
+					{ value: '8.7 months', label: 'of the building’s income' },
+				],
+			},
+		],
+		'Reasons Owners Choose to Hold': [
+			{
+				kind: 'cards',
+				caption: 'Three reasons to hold',
+				items: [
+					{ icon: 'home', title: 'The income continues', text: 'You keep collecting net operating income, and the tax is not due until you sell.' },
+					{ icon: 'arrow', title: 'The thresholds move up', text: 'The City adjusts both lines every year for inflation.' },
+					{ icon: 'users', title: 'A planned handoff', text: 'An heir’s income tax on a sale soon after inheriting is often small. Ask your CPA and attorney.' },
+				],
+			},
+		],
+		'Questions to Ask Before You Decide': [
+			{
+				kind: 'steps',
+				caption: 'Five questions',
+				items: [
+					{ icon: 'ruler', title: 'What would I net at today’s price, and just under the nearest line?' },
+					{ icon: 'wrench', title: 'What does the building earn, and what repairs or compliance costs are coming?' },
+					{ icon: 'key', title: 'What will I do with the money?' },
+					{ icon: 'search', title: 'Is my price close enough to a line that a modest change would leave me with more?' },
+					{ icon: 'users', title: 'Which tax advisor and attorney will confirm how ULA and my income taxes apply?' },
+				],
+			},
+		],
+		'If Your Building Is Near a Line': [
+			{
+				kind: 'netLine',
+				caption: 'What a seller keeps as the price crosses the $5.4 million line',
+				line: 5.4,
+				rate: 0.04,
+				from: 4.9,
+				to: 6.2,
+				decimals: 3,
+				note: 'The 4% tax is on the full price, before commissions, the regular transfer tax and other closing costs.',
 			},
 		],
 	},
