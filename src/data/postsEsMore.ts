@@ -311,7 +311,7 @@ export const postsEsMore: PostEs[] = [
 				heading: '3. Multiplicador de renta bruta (GRM)',
 				paragraphs: [
 					'El multiplicador de renta bruta es el precio dividido entre la renta bruta anual. Es un filtro rápido que compradores y corredores usan para comparar edificios de un vistazo, pero ignora los gastos, así que dos edificios con el mismo GRM pueden tener un NOI muy diferente.',
-					`Un ejemplo real: nuestro listado en [3815 Don Tomaso Dr](/listings/3815-don-tomaso-dr-los-angeles-ca-90008/) (en inglés) tiene un precio de ${money(donTomaso.askingPrice!)}, que equivale a un GRM de ${donTomaso.grm} y a una tasa de capitalización de ${donTomaso.capRate}% sobre las rentas actuales. Los dos números cuentan partes distintas de la historia, y por eso miramos ambos.`,
+					`Un ejemplo real: un edificio de seis unidades que anunciamos en 3815 Don Tomaso Dr tuvo como último precio ${money(donTomaso.askingPrice!)}, que equivalía a un GRM de ${donTomaso.grm} y a una tasa de capitalización de ${donTomaso.capRate}% sobre las rentas actuales. Los dos números cuentan partes distintas de la historia, y por eso miramos ambos.`,
 				],
 			},
 			{
@@ -336,7 +336,7 @@ export const postsEsMore: PostEs[] = [
 				visual: 'pfTabla',
 				paragraphs: [
 					'Los compradores miran dos conjuntos de números: lo que el edificio produce hoy (ingreso actual) y lo que podría producir con rentas de mercado (pro forma). La diferencia entre ambos se llama loss to lease (la brecha entre la renta actual y la de mercado), y ahí ocurre buena parte de la negociación.',
-					`En 3815 Don Tomaso, las rentas actuales están alrededor de 47% por debajo del mercado, una brecha de $4,904 al mes. Llegar a las rentas de mercado con la rotación normal subiría el NOI de $79,148 a $129,826 y la tasa de capitalización de 6.33% a 10.39%. Los compradores pagarán por ese potencial, pero solo en parte, porque con control de rentas no pueden aprovecharlo hasta que las unidades se desocupen. Explicamos cómo en nuestra guía sobre [vender con inquilinos bajo control de rentas](${p('inquilinos')}).`,
+					`En 3815 Don Tomaso, las rentas actuales estaban alrededor de 47% por debajo del mercado, una brecha de $4,904 al mes. Llegar a las rentas de mercado con la rotación normal subiría el NOI de $79,148 a $129,826 y la tasa de capitalización de 6.33% a 10.39%. Los compradores pagarán por ese potencial, pero solo en parte, porque con control de rentas no pueden aprovecharlo hasta que las unidades se desocupen. Explicamos cómo en nuestra guía sobre [vender con inquilinos bajo control de rentas](${p('inquilinos')}).`,
 				],
 			},
 			{

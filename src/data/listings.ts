@@ -487,7 +487,8 @@ export const listings: Listing[] = [
 		sqft: 4556,
 		acres: null,
 		askingPrice: 1250000,
-		status: 'active',
+		// Archived Dec 7, 2026: the listing expired. No page is built for off-market listings (see getStaticPaths in pages/listings/[slug].astro) and public/_redirects sends the old address to /listings/.
+		status: 'off-market',
 		type: 'apartment',
 		submarket: 'south-la',
 		description:

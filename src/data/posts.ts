@@ -619,7 +619,7 @@ const allPosts: Post[] = [
 				heading: '3. Gross Rent Multiplier (GRM)',
 				paragraphs: [
 					'The gross rent multiplier is price divided by annual gross rent. It is a fast screen, and buyers and brokers use it to compare buildings at a glance, but it ignores expenses, so two buildings with the same GRM can have very different NOI.',
-					`A real example: our listing at [3815 Don Tomaso Dr](/listings/3815-don-tomaso-dr-los-angeles-ca-90008/) is priced at ${muMoney(donTomaso.askingPrice!)}, which is a ${donTomaso.grm} GRM and a ${donTomaso.capRate}% cap rate on in-place rents. The two numbers tell different parts of the story, which is why we look at both.`,
+					`A real example: a six-unit building we listed at 3815 Don Tomaso Dr was last priced at ${muMoney(donTomaso.askingPrice!)}, which was a ${donTomaso.grm} GRM and a ${donTomaso.capRate}% cap rate on in-place rents. The two numbers tell different parts of the story, which is why we look at both.`,
 				],
 			},
 			{
@@ -642,7 +642,7 @@ const allPosts: Post[] = [
 				heading: '5. In-Place Income Versus Pro Forma',
 				paragraphs: [
 					'Buyers look at two sets of numbers: what the building earns today (in-place) and what it could earn at market rents (pro forma). The gap between them is called loss to lease, and it is where much of the negotiation happens.',
-					'At 3815 Don Tomaso, in-place rents sit about 47% below market, a loss to lease of $4,904 per month. Reaching market rents through normal turnover would lift NOI from $79,148 to $129,826 and the cap rate from 6.33% to 10.39%. Buyers will pay for that upside, but only partly, because under rent control they cannot capture it until units turn over. We explain how in our guide to [selling with tenants under rent control](/insights/selling-la-apartment-building-with-tenants-rent-control/).',
+					'At 3815 Don Tomaso, in-place rents sat about 47% below market, a loss to lease of $4,904 per month. Reaching market rents through normal turnover would lift NOI from $79,148 to $129,826 and the cap rate from 6.33% to 10.39%. Buyers will pay for that upside, but only partly, because under rent control they cannot capture it until units turn over. We explain how in our guide to [selling with tenants under rent control](/insights/selling-la-apartment-building-with-tenants-rent-control/).',
 				],
 			},
 			{
@@ -825,7 +825,7 @@ const allPosts: Post[] = [
 					'Buyers start with the net operating income (NOI), which is the rent you actually collect minus operating expenses. They divide it by the cap rate they want to earn. Our guide to [how to value an apartment building](/insights/how-to-value-an-apartment-building-in-los-angeles/) walks through the math.',
 					'Then they look at the loss to lease, the gap between your current rents and what vacant units would rent for today. They give some credit for that upside, but not all of it, because they cannot count on when a unit will turn over. They also build in the City’s yearly limit on increases, covered in our [2026 RSO rent increase guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/).',
 					'The mix of tenants matters too. At 453 S Gramercy Pl, most tenants were long-term occupants paying well below market, and we found an off-market buyer experienced with exactly that kind of property, as our [case study](/case-studies/453-s-gramercy-pl-koreatown-apartments/) describes. At 1513 Arlington Ave, vacant units gave buyers a clear way to see the opportunity, which we cover in that [case study](/case-studies/1513-arlington-ave-arlington-heights-apartments/).',
-					'Here is how large the gap can be on one of our current listings. At [3815 Don Tomaso Dr](/listings/3815-don-tomaso-dr-los-angeles-ca-90008/), a six-unit building, in-place rents sit roughly 47% below market, a loss to lease of $4,904 a month. On the income in place, NOI is $79,148 and the cap rate is 6.33%. If the units reached market rents through turnover, NOI would be $129,826 and the cap rate 10.39% at the same price. Those market figures are a projection that depends on turnover, not income a buyer receives on day one, and each buyer must verify them.',
+					'Here is how large the gap can be on one of our recent listings. At 3815 Don Tomaso Dr, a six-unit building, in-place rents sat roughly 47% below market, a loss to lease of $4,904 a month. On the income in place, NOI was $79,148 and the cap rate was 6.33%. If the units reached market rents through turnover, NOI would be $129,826 and the cap rate 10.39% at the same price. Those market figures are a projection that depends on turnover, not income a buyer receives on day one, and each buyer must verify them.',
 				],
 			},
 			{

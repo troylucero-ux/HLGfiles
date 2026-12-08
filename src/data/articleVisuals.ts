@@ -37,7 +37,7 @@ export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 		'How Buyers Price a Rent-Controlled Building': [
 			{
 				kind: 'table',
-				caption: 'One listing, two income pictures: 3815 Don Tomaso Dr (6 units)',
+				caption: 'One building, two income pictures: 3815 Don Tomaso Dr (6 units)',
 				head: ['', 'Rents in place', 'If units reach market rent'],
 				rows: [
 					['Net operating income', '$79,148', '$129,826'],

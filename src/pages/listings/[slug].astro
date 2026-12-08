@@ -11,7 +11,8 @@ import { youtubeMeta } from '../../data/youtubeMeta';
 import { formatPrice, formatPriceFull } from '../../lib/format';
 
 export function getStaticPaths() {
-	return listings.map((listing) => ({
+	// Off-market (expired or withdrawn) listings are archived: no page is built, so they drop out of the site and sitemap.
+	return listings.filter((l) => l.status !== 'off-market').map((listing) => ({
 		params: { slug: listing.slug },
 		props: { listing },
 	}));
