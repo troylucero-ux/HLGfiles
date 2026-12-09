@@ -36,7 +36,7 @@ type ReportData = {
 	large: { last: { sales: number; units: number; volume: number }; now: { sales: number; units: number; volume: number } };
 };
 
-type Kind = 'la' | 'sm' | 'pas' | 'lb';
+export type Kind = 'la' | 'sm' | 'pas' | 'lb';
 interface Cfg {
 	area: ReportArea;
 	D: ReportData;
@@ -61,6 +61,18 @@ const mvTo = (a: number, b: number, fmt: (x: number) => string) => (pc(a, b) ===
 const cmpWord = (a: number, b: number, hi: string, lo: string, same: string) => (pc(a, b) >= 5 ? hi : pc(a, b) <= -5 ? lo : same);
 const capPts = (x: number, y: number) => Math.abs(yf.capDiff(x, y)).toFixed(2);
 const capDir = (x: number, y: number) => (Math.abs(y - x) < 0.0005 ? 'held steady' : y > x ? 'rose' : 'fell');
+
+// "The Highlights" box at the top of each report: four short bullets built from the same data, so a refresh keeps them right.
+export function reportHighlights(D: { name: string; cut: number; last: { all: { sales: number; ppu: number | null; cap: number | null }; rso: { ppu: number | null } }; now: { all: { sales: number; ppu: number | null; cap: number | null }; rso: { ppu: number | null } } }, kind: Kind): string[] {
+	const A = D.last, B = D.now, rl = RULES[kind];
+	const out = [
+		`${B.all.sales} apartment buildings of 5 to 99 units sold in ${D.name} from January 1 through November 30, 2026, against ${A.all.sales} in the same months of 2025.`,
+		`The median price per unit was ${yf.usd(B.all.ppu!)}, ${vs(A.all.ppu!, B.all.ppu!, yf.usd)}.`,
+		`${rl.Word} buildings, those built before ${D.cut}, had a median of ${yf.usd(B.rso.ppu!)} per unit, ${vs(A.rso.ppu!, B.rso.ppu!, yf.usd)}.`,
+	];
+	if (A.all.cap != null && B.all.cap != null) out.push(`The median cap rate was ${yf.capf(B.all.cap)}, against ${yf.capf(A.all.cap)} a year earlier. The figures come from CoStar and are provisional while recent sales are still being reported.`);
+	return out;
+}
 
 // lead: how the older group is introduced in "For ___ buildings"; adj: the same group as a compound for descriptions.
 const RULES: Record<Kind, { word: string; Word: string; law: string; ruleTitle: string; lead: string; adj: string }> = {
@@ -215,6 +227,7 @@ function build(c: Cfg): { post: Post; faqs: PostFaq[]; related: string[] } {
 		slug,
 		author: 'troy-lucero',
 		reportArea: c.area,
+		highlights: reportHighlights(D, kind),
 		title,
 		seoTitle: seoLong.length <= 60 ? seoLong : `${N} Apartment Market 2026 vs 2025`,
 		description: `${N} apartment sales, January 1 to November 30, 2026 vs 2025: ${B.all.sales} sales, ${rl.adj} price per unit ${yf.usd(B.rso.ppu!)}, cap rates, split by rent rules.`,

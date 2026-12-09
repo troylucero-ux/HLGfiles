@@ -1,6 +1,6 @@
 import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 import type { ReportArea } from './submarketReportAreas';
-import { submarketReportPosts, submarketReportFaqs, submarketReportRelated } from './submarketReportArticles';
+import { submarketReportPosts, submarketReportFaqs, submarketReportRelated, reportHighlights } from './submarketReportArticles';
 // Insights / blog posts. Add entries here as content is written — src/pages/insights/[slug].astro
 // renders each one automatically. Good remaining topics per the project brief: RSO updates,
 // Measure ULA, long-tail submarket + process keywords.
@@ -77,6 +77,7 @@ const allPosts: Post[] = [
 		slug: 'hollywood-apartment-market-report',
 		author: 'troy-lucero',
 		reportArea: 'hollywood',
+		highlights: reportHighlights(HW, 'la'),
 		updated: '2026-12-04',
 		title: 'Hollywood Apartment Market: 2026 vs 2025 Through November 30',
 		seoTitle: 'Hollywood Apartment Market 2026 vs 2025, Through Nov. 30',
@@ -173,6 +174,7 @@ const allPosts: Post[] = [
 		slug: 'koreatown-apartment-market-report',
 		author: 'troy-lucero',
 		reportArea: 'koreatown',
+		highlights: reportHighlights(KT, 'la'),
 		updated: '2026-12-04',
 		title: 'Koreatown Apartment Market: 2026 vs 2025 Through November 30',
 		seoTitle: 'Koreatown Apartment Market 2026 vs 2025, Through Nov. 30',
