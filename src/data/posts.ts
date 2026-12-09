@@ -2406,6 +2406,64 @@ const allPosts: Post[] = [
 		],
 	},
 	{
+		"slug": "sola-impact-jpmorgan-foreclosure-what-it-means-la-apartments",
+		"author": "troy-lucero",
+		"title": "JPMorgan Moves to Foreclose on SoLa Impact's LA Apartments: What It Means for Owners",
+		"seoTitle": "SoLa Impact Foreclosure: What It Means for LA Owners",
+		"description": "JPMorgan sued SoLa Impact's Fund II over 72 defaulted loans on about 60 LA County apartment buildings. What happened, and what it means for LA owners in 2027.",
+		"date": "2026-12-09",
+		"toc": true,
+		"sections": [
+			{
+				"heading": "Key Takeaways",
+				"paragraphs": [
+					"JPMorgan Chase sued SoLa Impact's Fund II on Dec. 1, 2026, in Los Angeles County Superior Court, alleging defaults on 72 loans tied to about 60 apartment buildings in LA County, [The Real Deal reported](https://therealdeal.com/la/2026/12/09/jpmorgan-launches-74-million-foreclosure-on-sola-impact/).",
+					"The bank is seeking more than $74 million in principal plus interest and fees. It wants to foreclose, have a court-appointed receiver take over, and collect the rents paid since May.",
+					"SoLa blames the City of Los Angeles eviction threshold rule. It says many of its tenants, most of whom receive government rent help, have stopped paying.",
+					"What it means: lenders are losing patience with small, subsidy-heavy buildings that don't collect their rent. Expect more lender-driven sales in South LA in 2027, and tighter underwriting of rent collections on every deal."
+				]
+			},
+			{
+				"heading": "What Happened",
+				"paragraphs": [
+					"According to the lawsuit, as reported by The Real Deal, SoLa Impact Fund II stopped making monthly payments on 70 of its 72 loans in May 2026 and on another loan in June. JPMorgan sent default notices in August, demanded full repayment on 71 loans in September, and sent a default notice on the last loan in October.",
+					"The loans were made by First Republic Bank between 2019 and 2022. JPMorgan took them over when it bought the failed bank in 2023.",
+					"The fund's properties are mostly small buildings, from four to about a dozen units, in South LA, Florence and East LA. The suit covers 68 parcels. If JPMorgan wins, they could be sold and the fund's investors could lose their stake. JPMorgan is also asking for an accounting of how the rent money was spent.",
+					"SoLa says it offered several ways to restructure the debt and asked for time to refinance, and that JPMorgan turned them down. JPMorgan declined to comment to The Real Deal. These are claims in a lawsuit that has just been filed. A court has not ruled on them.",
+					"The trouble didn't start this year. In emails The Real Deal obtained, the company said that as of September 2024, Fund II had stopped paying investor distributions and was selling properties at a negative 7.4% return."
+				]
+			},
+			{
+				"heading": "Why Unpaid Rent Is at the Center",
+				"paragraphs": [
+					"Since March 27, 2023, landlords in the City of Los Angeles cannot evict a tenant for unpaid rent until the tenant owes more than one month of fair market rent, the figure HUD sets every year. This is the city's Eviction Threshold Ordinance.",
+					"For a tenant with a Section 8 voucher, the housing authority pays most of the rent and the tenant pays a smaller share. If that share is small, it can take many months of missed payments to pass the threshold. Hypothetical example: a tenant whose share is $400 a month, in a unit where one month of fair market rent is $2,900, would have to miss more than seven months before the owner could file for eviction for nonpayment. On a small building, a few tenants like that can wipe out the cash flow that pays the mortgage.",
+					"The rule is being challenged. A state Court of Appeal upheld it in 2026, and the California Supreme Court agreed in August to hear the Apartment Association of Greater Los Angeles's appeal. The ruling will matter to every owner in the city.",
+					"Some of the buildings in the suit are in unincorporated areas such as Florence and East LA. Those follow LA County rules, not City rules. The County has its own threshold, and in 2026 the Board of Supervisors approved raising it from one month to two months of fair market rent, according to Supervisor Janice Hahn's office."
+				]
+			},
+			{
+				"heading": "What This Means for LA Apartment Owners",
+				"paragraphs": [
+					"Lenders are done waiting. Many small LA buildings carry loans made from 2019 to 2022, at rates far below today's. When those buildings also have weak rent collections, the debt stops working. This suit shows a large bank is willing to go to court, ask for a receiver and take the rents rather than extend. Owners with loans maturing or resetting in 2027 should talk to their lender early, with real numbers.",
+					"More lender-driven sales are coming to South LA. If a receiver takes over and the buildings are sold, dozens of small properties could hit the market over the next year or two. That is a chance for buyers, but it can also weigh on prices nearby. In our [South LA market report](/insights/south-la-apartment-market-report/), sales of 5 to 99 unit buildings doubled from 29 to 58 from Jan. 1 to Nov. 30, 2026, compared with the same period in 2025. The median cap rate rose from 6.50% to 7.50%, and the median price per unit for rent-controlled buildings fell about 9%.",
+					"Buyers will check rent collections, not just rent rolls. A rent roll shows what tenants owe, not what they pay. Expect buyers and lenders to ask for 12 months of rent ledgers, arrears by unit, housing-assistance payment records and tenant estoppels. They will price in the time it takes to recover a unit. Owners who plan to sell in 2027 should get those records in order now.",
+					"Voucher income carries risk that isn't in the rent roll. Section 8 pays reliably when the program is funded and the tenant pays their share. But the program has had funding scares: the Housing Authority of the City of Los Angeles stopped taking new applicants in 2025, citing federal funding uncertainty. And when the tenant's share goes unpaid, the threshold rule means long delays.",
+					"Watch the Supreme Court. If the court strikes down the City's threshold, owners regain a faster path on unpaid rent, and buildings with high arrears become easier to finance and sell. If the rule stands, expect buyers to keep pricing in that risk, especially for small buildings."
+				]
+			},
+			{
+				"heading": "What to Do Now",
+				"paragraphs": [
+					"Pull a 12-month rent ledger for each building and total the arrears by unit.",
+					"Check your loan's maturity, rate reset and covenants, and talk to your lender before a problem starts.",
+					"If you are thinking of selling, know what your building is worth with today's collections and cap rates. Our [free broker opinion of value](/broker-opinion-of-value/) is a good place to start.",
+					"This article is for general information. It is not legal, tax or financial advice. The lawsuit's claims have not been decided by a court."
+				]
+			}
+		]
+	},
+	{
 		slug: 'measure-ula-price-line-la-apartment-sales-what-to-change',
 		author: 'troy-lucero',
 		title: 'LA Apartment Sales Pile Up Just Under the Measure ULA Line, and What I Would Change',
