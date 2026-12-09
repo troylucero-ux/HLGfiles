@@ -61,6 +61,8 @@ export type Post = {
 updated?: string; // ISO date of the last substantive update; shown under the title and sent to Google as dateModified
 	// Shows a linked "In this article" list under the header image.
 	toc?: boolean;
+	// "The Highlights" box at the top of the article: 3 to 4 short bullets that sum it up. Every new article gets one.
+	highlights?: string[];
 	// Named byline under the title, also sent to Google as the article author.
 	author?: 'troy-lucero';
 	// Set on submarket market reports so the article shows that area's charts (see src/components/SubmarketReportCharts.astro).
@@ -2414,16 +2416,13 @@ const allPosts: Post[] = [
 		"date": "2026-12-09",
 		"toc": true,
 		"image": { "src": "/images/insights/sola-impact-jpmorgan-foreclosure.webp", "alt": "Graphic: JPMorgan moves to foreclose on SoLa Impact's LA apartments. 72 loans alleged in default, more than $74 million in principal sought, about 60 LA County buildings. What it means: lenders are losing patience with buildings that don't collect rent, more lender-driven sales are likely in South LA in 2027, and buyers will check rent ledgers, not just rent rolls. Allegations only; no court has ruled.", "width": 1200, "height": 900 },
+		"highlights": [
+			"JPMorgan Chase sued SoLa Impact's Fund II on Dec. 1, alleging defaults on 72 loans tied to about 60 LA County apartment buildings, [The Real Deal reported](https://therealdeal.com/la/2026/12/09/jpmorgan-launches-74-million-foreclosure-on-sola-impact/).",
+			"The bank wants more than $74 million in principal, a court-appointed receiver, and the rents paid since May.",
+			"SoLa blames LA's eviction threshold rule and says many of its subsidized tenants stopped paying. These are allegations; no court has ruled.",
+			"For owners: expect more lender-driven sales in South LA in 2027, and buyers checking rent collections, not just rent rolls."
+		],
 		"sections": [
-			{
-				"heading": "Key Takeaways",
-				"paragraphs": [
-					"JPMorgan Chase sued SoLa Impact's Fund II on Dec. 1, 2026, in Los Angeles County Superior Court, alleging defaults on 72 loans tied to about 60 apartment buildings in LA County, [The Real Deal reported](https://therealdeal.com/la/2026/12/09/jpmorgan-launches-74-million-foreclosure-on-sola-impact/).",
-					"The bank is seeking more than $74 million in principal plus interest and fees. It wants to foreclose, have a court-appointed receiver take over, and collect the rents paid since May.",
-					"SoLa blames the City of Los Angeles eviction threshold rule. It says many of its tenants, most of whom receive government rent help, have stopped paying.",
-					"What it means: lenders are losing patience with small, subsidy-heavy buildings that don't collect their rent. Expect more lender-driven sales in South LA in 2027, and tighter underwriting of rent collections on every deal."
-				]
-			},
 			{
 				"heading": "What Happened",
 				"paragraphs": [
