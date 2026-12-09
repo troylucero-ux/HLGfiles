@@ -19,7 +19,7 @@ export type PostEs = {
 	date: string; // ISO date
 	updated?: string; // ISO date; set only after a real content update
 	author?: 'troy-lucero'; // named byline under the title, also sent to Google as the article author
-	highlights?: string[]; // "Lo más destacado" box at the top of the article: 3 to 4 short bullets that sum it up. Every new article gets one.
+	highlights?: string[]; // "Los Highlights" box at the top of the article: 3 to 4 short bullets that sum it up. Every new article gets one.
 	image?: { src: string; alt: string; width: number; height: number }; // Spanish graphic, shown under the date and used for social sharing
 	sections: { heading: string; paragraphs: string[]; visual?: string }[]; // `visual` is an id from src/data/esVisuals.ts, drawn after the section text
 	faqs: { q: string; a: string }[];

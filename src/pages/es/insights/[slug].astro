@@ -78,11 +78,11 @@ const articleSchema = {
 			{post.image && <img class="post-detail__image" src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="eager" />}
 
 			{post.highlights && post.highlights.length > 0 && (
-				<aside class="post-highlights" aria-labelledby="lo-mas-destacado">
+				<aside class="post-highlights" aria-labelledby="los-highlights">
 					<div class="post-highlights__head">
 						<img src="/favicon.svg" alt="" width="34" height="34" />
 						<div>
-							<h2 id="lo-mas-destacado">Lo más destacado</h2>
+							<h2 id="los-highlights">Los Highlights</h2>
 							<p>Un resumen rápido antes de seguir leyendo.</p>
 						</div>
 					</div>
@@ -171,7 +171,7 @@ const articleSchema = {
 		margin-top: -0.5rem;
 	}
 
-	/* "Lo más destacado" box, same design as The Highlights on English articles. */
+	/* "Los Highlights" box, same design as The Highlights on English articles. */
 	.post-highlights {
 		margin: 0 0 2rem;
 		padding: 1.5rem 1.6rem 1.35rem;
