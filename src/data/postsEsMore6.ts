@@ -20,17 +20,13 @@ export const postsEsMore6: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.ula, ES.ulaConservar, ES.impuestos],
+		highlights: [
+			'De julio de 2025 a junio de 2026, 17 ventas de apartamentos (5 unidades o más) en la Ciudad de Los Ángeles cerraron a precios de unos $5.1 millones a $5.3 millones, justo debajo de la línea de la Medida ULA. Ninguna cerró de $5.3 millones a unos $5.52 millones, el tramo justo arriba. En el resto del condado de Los Ángeles, donde la ULA no aplica, los mismos dos rangos tuvieron 10 ventas debajo y 7 arriba.',
+			'Es un patrón, no una prueba. Es un año de datos de CoStar y los números son pequeños, pero es lo que se esperaría si los vendedores fijan el precio para quedar debajo del impuesto.',
+			'La Medida ULA se cobra sobre el precio de venta, no sobre su ganancia. Un dueño que compró en $10 millones y vende en $7 millones igual debe unos $280,000.',
+			'Mi opinión: el impuesto debería eliminarse. Si se queda, debería cobrarse sobre la ganancia, no sobre todo el precio. Las razones están abajo, y son mi opinión, no una opinión legal ni de impuestos.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				visual: 'ulaResumen',
-				paragraphs: [
-					'De julio de 2025 a junio de 2026, 17 ventas de apartamentos (5 unidades o más) en la Ciudad de Los Ángeles cerraron a precios de unos $5.1 millones a $5.3 millones, justo debajo de la línea de la Medida ULA. Ninguna cerró de $5.3 millones a unos $5.52 millones, el tramo justo arriba. En el resto del condado de Los Ángeles, donde la ULA no aplica, los mismos dos rangos tuvieron 10 ventas debajo y 7 arriba.',
-					'Es un patrón, no una prueba. Es un año de datos de CoStar y los números son pequeños, pero es lo que se esperaría si los vendedores fijan el precio para quedar debajo del impuesto.',
-					'La Medida ULA se cobra sobre el precio de venta, no sobre su ganancia. Un dueño que compró en $10 millones y vende en $7 millones igual debe unos $280,000.',
-					'Mi opinión: el impuesto debería eliminarse. Si se queda, debería cobrarse sobre la ganancia, no sobre todo el precio. Las razones están abajo, y son mi opinión, no una opinión legal ni de impuestos.',
-				],
-			},
 			{
 				heading: 'Qué cobra la Medida ULA',
 				visual: 'ulaLinea53',
@@ -52,6 +48,7 @@ export const postsEsMore6: PostEs[] = [
 			},
 			{
 				heading: 'Cómo leer estos datos',
+				visual: 'ulaResumen',
 				paragraphs: [
 					'Es un patrón, no una prueba. Cubre un año, los conteos son pequeños y CoStar todavía está agregando ventas que se reportan tarde. No podemos saber por qué un edificio en particular se vendió al precio que se vendió.',
 					'Cómo contamos: cinco unidades o más, cerradas del 1 de julio de 2025 al 30 de junio de 2026, sin registros duplicados ni ventas marcadas con precio aproximado o asignado, y sin las propiedades en códigos postales que cruzan el límite de la Ciudad. El grupo de comparación es el de las demás ciudades del condado de Los Ángeles, excepto Santa Mónica y Culver City, que tienen sus propios impuestos de transferencia.',

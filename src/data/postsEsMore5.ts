@@ -22,16 +22,13 @@ export const postsEsMore5: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.ab1482, ES.rso, ES.inquilinos],
+		highlights: [
+			'El gobernador Newsom firmó la SB 1365 el 30 de septiembre de 2026. Cambia la parte de la ley de California contra el abuso de precios (price gouging) que limita los aumentos de renta después de una emergencia declarada.',
+			'El límite de 10% ahora aplicará a las viviendas de renta con un contrato de cualquier duración. Antes, cubría solo las viviendas con un contrato inicial de un año o menos.',
+			'Las excepciones anteriores ahora son defensas afirmativas. Si usted cobra más de 10% durante una emergencia, tendría que probar que la excepción aplica.',
+			'Como es una ley ordinaria y no urgente, entra en vigor el 1 de enero de 2027. No cambia el control de rentas. La Ordenanza de Estabilización de Rentas de la Ciudad y la AB 1482 siguen fijando sus propios límites, más bajos.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'El gobernador Newsom firmó la SB 1365 el 30 de septiembre de 2026. Cambia la parte de la ley de California contra el abuso de precios (price gouging) que limita los aumentos de renta después de una emergencia declarada.',
-					'El límite de 10% ahora aplicará a las viviendas de renta con un contrato de cualquier duración. Antes, cubría solo las viviendas con un contrato inicial de un año o menos.',
-					'Las excepciones anteriores ahora son defensas afirmativas. Si usted cobra más de 10% durante una emergencia, tendría que probar que la excepción aplica.',
-					'Como es una ley ordinaria y no urgente, entra en vigor el 1 de enero de 2027. No cambia el control de rentas. La Ordenanza de Estabilización de Rentas de la Ciudad y la AB 1482 siguen fijando sus propios límites, más bajos.',
-				],
-			},
 			{
 				heading: 'Cómo funciona el límite de rentas en una emergencia',
 				paragraphs: [
@@ -135,17 +132,14 @@ export const postsEsMore5: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.sb721, ES.ab628, ES.valorar],
+		highlights: [
+			'Dónde están las cosas hoy (octubre de 2026): la Ciudad de Los Ángeles no ha adoptado una regla de aire acondicionado ni de temperatura máxima para apartamentos. Su Concejo votó a favor de buscar una, y la regla del condado de Los Ángeles aplica solo en áreas no incorporadas.',
+			'Ninguna ley exige que un dueño instale aire acondicionado en cada apartamento. Lo que existe es más limitado: el condado de Los Ángeles tiene un límite de temperatura interior de 82°F para las rentas en áreas no incorporadas, y la Ciudad de Los Ángeles votó a favor de avanzar hacia la misma norma. Ninguna de las dos dice “instale aire acondicionado”. Dicen que la unidad tiene que mantenerse lo bastante fresca, y cómo lo logre depende de usted.',
+			'Donde la regla aplica, el condado no exige mejoras eléctricas, pero recomienda con firmeza que las unidades puedan soportar de forma segura aparatos de enfriamiento. En un edificio antiguo, el sistema eléctrico suele ser la verdadera limitación, no el aire acondicionado.',
+			'Los inquilinos en las áreas del condado ya tienen derecho a conectar un aire acondicionado portátil sin penalización. Aun donde eso no sea la ley, espere que más inquilinos lo hagan, lo que pone más carga sobre el cableado y los subpaneles viejos.',
+			'Lo práctico para un dueño es averiguar desde ahora qué pueden soportar sus paneles y su cableado, probar primero las soluciones pasivas económicas, y planear cualquier trabajo eléctrico para el momento que usted elija y no el que elija una queja.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'Dónde están las cosas hoy (octubre de 2026): la Ciudad de Los Ángeles no ha adoptado una regla de aire acondicionado ni de temperatura máxima para apartamentos. Su Concejo votó a favor de buscar una, y la regla del condado de Los Ángeles aplica solo en áreas no incorporadas.',
-					'Ninguna ley exige que un dueño instale aire acondicionado en cada apartamento. Lo que existe es más limitado: el condado de Los Ángeles tiene un límite de temperatura interior de 82°F para las rentas en áreas no incorporadas, y la Ciudad de Los Ángeles votó a favor de avanzar hacia la misma norma. Ninguna de las dos dice “instale aire acondicionado”. Dicen que la unidad tiene que mantenerse lo bastante fresca, y cómo lo logre depende de usted.',
-					'Donde la regla aplica, el condado no exige mejoras eléctricas, pero recomienda con firmeza que las unidades puedan soportar de forma segura aparatos de enfriamiento. En un edificio antiguo, el sistema eléctrico suele ser la verdadera limitación, no el aire acondicionado.',
-					'Los inquilinos en las áreas del condado ya tienen derecho a conectar un aire acondicionado portátil sin penalización. Aun donde eso no sea la ley, espere que más inquilinos lo hagan, lo que pone más carga sobre el cableado y los subpaneles viejos.',
-					'Lo práctico para un dueño es averiguar desde ahora qué pueden soportar sus paneles y su cableado, probar primero las soluciones pasivas económicas, y planear cualquier trabajo eléctrico para el momento que usted elija y no el que elija una queja.',
-				],
-			},
 			{
 				heading: '¿Hay una ley que exija aire acondicionado en cada unidad?',
 				visual: 'aireTabla',
@@ -278,6 +272,12 @@ export const postsEsMore5: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.corredor, ES.costos, ES.paso],
+		highlights: [
+			'Sí, un dueño puede vender su edificio sin corredor. La pregunta real es quién hará el trabajo y qué pasa si algo sale mal.',
+			'Las ventas se complican por un precio demasiado alto, números que no resisten la revisión del comprador y un financiamiento que se cae.',
+			'Los contratos y el escrow están en inglés, así que como mínimo necesitará un abogado de bienes raíces y un oficial de escrow de confianza.',
+			'Vender solo puede tener sentido si ya tiene un comprador identificado. Antes de decidir, consiga una opinión de valor.',
+		],
 		sections: [
 			{
 				heading: 'La respuesta corta',
@@ -388,6 +388,12 @@ export const postsEsMore5: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.impuestos, ES.ula, ES.paso],
+		highlights: [
+			'La comisión se negocia en cada listado, solo se gana cuando se cierra la venta y muchas veces no es el costo más grande.',
+			'En la Ciudad de Los Ángeles, los impuestos de transferencia regulares suman 0.56% del precio; con la Medida ULA, una venta en $6,000,000 paga $273,600, o 4.56%.',
+			'Los impuestos sobre la ganancia suelen ser el costo más grande, y salen de su declaración, no del escrow.',
+			'Reste también el pago del préstamo, los honorarios de escrow y título, y las rebajas que piden los compradores por reparaciones pendientes.',
+		],
 		sections: [
 			{
 				heading: 'El precio de venta no es lo que usted recibe',
@@ -490,6 +496,12 @@ export const postsEsMore5: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.heredado, ES.impuestos, ES.vender],
+		highlights: [
+			'Al heredar, la base fiscal generalmente se actualiza al valor en la fecha del fallecimiento, así que una venta poco después suele dejar poca o ninguna ganancia sujeta a impuestos.',
+			'Si traspasa el edificio en vida, sus hijos generalmente reciben su base y su depreciación, lo que puede traer una factura de impuestos mucho mayor cuando vendan.',
+			'La Proposición 19 no protege una propiedad de renta: un edificio que pasa a los hijos, por herencia o por donación, generalmente se reevalúa.',
+			'Un fideicomiso en vida puede evitar el probate. Tome la decisión con un abogado de herencias y un contador.',
+		],
 		sections: [
 			{
 				heading: 'Una decisión de familia, y también de impuestos',
@@ -594,6 +606,12 @@ export const postsEsMore5: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.inquilinos, ES.paso, ES.rso],
+		highlights: [
+			'Sus inquilinos se quedan: una venta no termina ningún contrato, y el nuevo dueño ocupa la posición del dueño actual.',
+			'Las reglas de la RSO o de la AB 1482 también pasan al comprador, con sus límites de renta y sus protecciones contra el desalojo.',
+			'Los depósitos de seguridad normalmente se transfieren al comprador, y los compradores suelen pedir a los inquilinos que firmen un estoppel.',
+			'Dé el aviso por escrito antes de entrar a una unidad, informe a los inquilinos con honestidad y no presione a ninguno para que se vaya.',
+		],
 		sections: [
 			{
 				heading: 'La respuesta corta: sus inquilinos se quedan',

@@ -31,6 +31,12 @@ export const postsEsMore: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.paso, ES.corredor, ES.impuestos],
+		highlights: [
+			'No hay una sola respuesta correcta: la decisión depende de sus metas tanto como del mercado.',
+			'Necesita un número realista de lo que vale el edificio y de lo que recibiría después de impuestos, comisiones y costos de cierre.',
+			'Mire hacia adelante: las reparaciones, el seguro, las reglas nuevas y cómo están sus rentas frente al mercado.',
+			'Vender no es todo o nada: puede conservar el edificio, refinanciar o vender con un intercambio 1031, y el calendario importa.',
+		],
 		sections: [
 			{
 				heading: 'No hay una sola respuesta correcta',
@@ -144,16 +150,13 @@ export const postsEsMore: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.paso, ES.vender, ES.valorar],
+		highlights: [
+			'El corredor que contrate afecta su precio de venta, sus impuestos y lo tranquilo que será el proceso. Vale la pena entrevistar a más de uno.',
+			'Busque a un especialista en edificios de apartamentos, con ventas cerradas que usted pueda verificar, experiencia reciente en su vecindario y un plan claro para encontrar compradores.',
+			'Tenga cuidado con el corredor que ofrece el precio más alto. Una opinión de precio solo sirve si está respaldada por ventas comparables y por un cálculo realista de lo que usted recibiría neto.',
+			'Pida referencias y verifique la licencia del corredor antes de firmar cualquier documento.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'El corredor que contrate afecta su precio de venta, sus impuestos y lo tranquilo que será el proceso. Vale la pena entrevistar a más de uno.',
-					'Busque a un especialista en edificios de apartamentos, con ventas cerradas que usted pueda verificar, experiencia reciente en su vecindario y un plan claro para encontrar compradores.',
-					'Tenga cuidado con el corredor que ofrece el precio más alto. Una opinión de precio solo sirve si está respaldada por ventas comparables y por un cálculo realista de lo que usted recibiría neto.',
-					'Pida referencias y verifique la licencia del corredor antes de firmar cualquier documento.',
-				],
-			},
 			{
 				heading: 'Por qué los edificios de apartamentos necesitan un especialista',
 				visual: 'sieteCosas',
@@ -282,16 +285,13 @@ export const postsEsMore: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.vender, ES.bov, ES.corredor],
+		highlights: [
+			'Los compradores valoran un edificio de apartamentos sobre todo por su ingreso, no por su apariencia ni por el precio que se pide. La medida central es el ingreso operativo neto (NOI, por sus siglas en inglés) dividido entre una tasa de capitalización de mercado, comparado con ventas comparables recientes.',
+			'En Los Ángeles, el control de rentas y la edad del edificio cambian las cuentas. Los edificios construidos antes de 1978 (con rentas estabilizadas) se venden de forma distinta a los más nuevos, así que las ventas comparables tienen que ser del mismo tipo.',
+			'El estado del edificio, el mantenimiento pendiente y la diferencia entre las rentas actuales y las de mercado mueven el precio tanto como las cifras principales.',
+			'Una calculadora o una regla práctica le da un rango. Una opinión de valor basada en su lista de rentas y sus gastos reales le da un número con el que puede planear.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'Los compradores valoran un edificio de apartamentos sobre todo por su ingreso, no por su apariencia ni por el precio que se pide. La medida central es el ingreso operativo neto (NOI, por sus siglas en inglés) dividido entre una tasa de capitalización de mercado, comparado con ventas comparables recientes.',
-					'En Los Ángeles, el control de rentas y la edad del edificio cambian las cuentas. Los edificios construidos antes de 1978 (con rentas estabilizadas) se venden de forma distinta a los más nuevos, así que las ventas comparables tienen que ser del mismo tipo.',
-					'El estado del edificio, el mantenimiento pendiente y la diferencia entre las rentas actuales y las de mercado mueven el precio tanto como las cifras principales.',
-					'Una calculadora o una regla práctica le da un rango. Una opinión de valor basada en su lista de rentas y sus gastos reales le da un número con el que puede planear.',
-				],
-			},
 			{
 				heading: '1. Ingreso operativo neto: el centro del valor',
 				visual: 'formulaValor',
@@ -433,15 +433,12 @@ export const postsEsMore: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.valorar, ES.vender, ES.corredor],
+		highlights: [
+			'Una opinión de valor del corredor (Broker Opinion of Value, o BOV) es el cálculo que hace un corredor de lo que su edificio probablemente se vendería. Un avalúo es una valuación formal hecha por un valuador con licencia, que normalmente pide un prestamista. Sirven para fines distintos.',
+			'Una opinión de valor le ayuda a decidir si vender y cuándo, y por cuánto anunciar el edificio. El avalúo viene después, cuando el prestamista de un comprador lo necesita para aprobar un préstamo.',
+			'La mayoría de los vendedores necesita primero una opinión de valor, y por lo general no necesita pedir un avalúo.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'Una opinión de valor del corredor (Broker Opinion of Value, o BOV) es el cálculo que hace un corredor de lo que su edificio probablemente se vendería. Un avalúo es una valuación formal hecha por un valuador con licencia, que normalmente pide un prestamista. Sirven para fines distintos.',
-					'Una opinión de valor le ayuda a decidir si vender y cuándo, y por cuánto anunciar el edificio. El avalúo viene después, cuando el prestamista de un comprador lo necesita para aprobar un préstamo.',
-					'La mayoría de los vendedores necesita primero una opinión de valor, y por lo general no necesita pedir un avalúo.',
-				],
-			},
 			{
 				heading: 'Qué es una opinión de valor del corredor',
 				paragraphs: [
@@ -539,6 +536,12 @@ export const postsEsMore: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.rso, ES.inquilinos, ES.vender],
+		highlights: [
+			'La AB 1482 limita la mayoría de los aumentos de renta a lo menor entre 10% y 5% más el cambio del CPI regional, y esa cifra se recalcula cada año.',
+			'Para los aumentos que entren en vigor a partir del 1 de agosto de 2026, el máximo en la región de Los Ángeles es 8.7% (3.7% del CPI más 5%), frente a 8.0% el año anterior.',
+			'Es el techo real para muchos edificios posteriores a 1978 fuera de la RSO, una vez que pasan la exención de 15 años para la construcción nueva.',
+			'Confirme la cifra vigente con su abogado o su administrador antes de aplicar cualquier aumento.',
+		],
 		sections: [
 			{
 				heading: 'Qué limita realmente la AB 1482',

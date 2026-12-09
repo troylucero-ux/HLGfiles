@@ -19,6 +19,7 @@ export type PostEs = {
 	date: string; // ISO date
 	updated?: string; // ISO date; set only after a real content update
 	author?: 'troy-lucero'; // named byline under the title, also sent to Google as the article author
+	highlights?: string[]; // "Lo más destacado" box at the top of the article: 3 to 4 short bullets that sum it up. Every new article gets one.
 	image?: { src: string; alt: string; width: number; height: number }; // Spanish graphic, shown under the date and used for social sharing
 	sections: { heading: string; paragraphs: string[]; visual?: string }[]; // `visual` is an id from src/data/esVisuals.ts, drawn after the section text
 	faqs: { q: string; a: string }[];
@@ -37,6 +38,12 @@ const postsEsCore: PostEs[] = [
 		updated: '2026-12-01',
 		image: { src: '/images/insights/es/como-vender-paso-a-paso.webp', alt: 'Gráfica: ocho pasos para vender un edificio, de la decisión al cierre. Prepárese con sus metas, el valor, el corredor y los documentos. Promueva el edificio y revise las ofertas. Cierre con el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta) y la revisión del comprador.', width: 1200, height: 900 },
 		related: [ES.impuestos, ES.inquilinos, ES.ula],
+		highlights: [
+			'Una venta típica toma de unos 2 a 3 meses y medio desde que se anuncia el edificio hasta el cierre, con 60 a 75 días de escrow.',
+			'Empiece por su meta y por un número realista: una opinión de valor basada en sus rentas reales y en ventas comparables.',
+			'Tenga listos desde el primer día la lista de rentas, los contratos, los ingresos y gastos, los recibos de servicios y, en Los Ángeles, el registro de la RSO.',
+			'La oferta más alta no siempre es la mejor: compárelas por lo que usted recibiría neto y por qué tan seguro es el cierre.',
+		],
 		sections: [
 			{
 				heading: '¿Cuánto tiempo toma?',
@@ -154,6 +161,12 @@ const postsEsCore: PostEs[] = [
 		updated: '2026-12-01',
 		image: { src: '/images/insights/es/vender-con-inquilinos.webp', alt: 'Gráfica: sí se puede vender un edificio con inquilinos bajo control de rentas. Los contratos pasan al nuevo dueño, el control de rentas sigue vigente y los compradores valoran la brecha entre la renta actual y la de mercado.', width: 1200, height: 900 },
 		related: [ES.paso, ES.impuestos, ES.ula],
+		highlights: [
+			'Sí se puede vender con inquilinos: la venta no termina ningún contrato, y los contratos y las reglas de renta pasan al nuevo dueño.',
+			'Los edificios con certificado de ocupación del 1 de octubre de 1978 o antes generalmente están bajo la RSO; los más nuevos, normalmente bajo la AB 1482.',
+			'Los compradores fijan el precio según las rentas actuales y suman algo de valor por el potencial (loss to lease) de las unidades que se desocupen con el tiempo.',
+			'Prepare una lista de rentas exacta, los expedientes de contratos y depósitos y su registro de la RSO al día, y hable con un abogado antes de cualquier acuerdo para que un inquilino se mude.',
+		],
 		sections: [
 			{
 				heading: '¿Se puede vender un edificio con inquilinos adentro?',
@@ -264,6 +277,12 @@ const postsEsCore: PostEs[] = [
 		updated: '2026-12-01',
 		image: { src: '/images/insights/es/ganancias-de-capital.webp', alt: 'Gráfica: el impuesto federal sobre las ganancias de capital es de 0%, 15% o 20%, la recuperación de la depreciación se grava hasta con 25%, y California grava la ganancia como ingreso ordinario.', width: 1200, height: 900 },
 		related: [ES.ula, ES.paso, ES.inquilinos],
+		highlights: [
+			'Para muchos dueños, el mayor costo de vender no es la comisión, sino el impuesto.',
+			'La ganancia de largo plazo paga un impuesto federal de 0%, 15% o 20%, y los vendedores de ingresos altos pueden deber además 3.8% sobre los ingresos netos de inversión.',
+			'La parte de la ganancia que viene de la depreciación se grava hasta con 25%, y California grava toda la ganancia como ingreso ordinario.',
+			'Un intercambio 1031, el momento del cierre y la planeación patrimonial pueden diferir o reducir el impuesto. Hable con su contador antes de anunciar el edificio.',
+		],
 		sections: [
 			{
 				heading: 'Por qué la factura de impuestos sorprende a muchos dueños',
@@ -371,6 +390,12 @@ const postsEsCore: PostEs[] = [
 		updated: '2026-12-07',
 		image: { src: '/images/insights/es/medida-ula-umbrales.webp', alt: 'Gráfica: un edificio que se vende en $5,400,000 no paga el impuesto de la Medida ULA, pero a $5,400,001 se aplica el 4% a todo el precio, unos $216,000.', width: 1200, height: 900 },
 		related: [ES.impuestos, ES.paso, ES.inquilinos],
+		highlights: [
+			'Para los cierres después del 30 de junio de 2026, la Medida ULA cobra 4% por encima de $5.4 millones y 5.5% desde $10.9 millones, solo dentro de la Ciudad de Los Ángeles.',
+			'El impuesto se cobra sobre todo el precio, no solo sobre lo que pasa de la línea: una venta en $5,400,001 debe unos $216,000.',
+			'Justo arriba de cada línea hay una zona muerta: hace falta un precio de unos $5.625 millones para recibir lo mismo que con $5.4 millones.',
+			'Un intercambio 1031 no exime la venta de la ULA. Calcule lo que recibiría neto a varios precios antes de anunciar el edificio.',
+		],
 		sections: [
 			{
 				heading: 'Qué cambió el 1 de julio de 2026',

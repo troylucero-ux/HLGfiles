@@ -20,15 +20,12 @@ export const postsEsMore4: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.paso, ES.corredor, ES.vender],
+		highlights: [
+			'Vender fuera del mercado (off-market) significa ofrecer su edificio a un grupo limitado de compradores en lugar de promoverlo públicamente. Vender con un anuncio público significa promoverlo ampliamente a la mayor cantidad posible de compradores calificados.',
+			'Una venta fuera del mercado puede ofrecer privacidad y menos molestias. Un anuncio amplio normalmente ofrece la mejor oportunidad de lograr el precio más alto. La decisión correcta depende de lo que más le importe a usted.',
+			'Hay un punto medio: un mercadeo dirigido a una lista selecta de compradores comprobados.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'Vender fuera del mercado (off-market) significa ofrecer su edificio a un grupo limitado de compradores en lugar de promoverlo públicamente. Vender con un anuncio público significa promoverlo ampliamente a la mayor cantidad posible de compradores calificados.',
-					'Una venta fuera del mercado puede ofrecer privacidad y menos molestias. Un anuncio amplio normalmente ofrece la mejor oportunidad de lograr el precio más alto. La decisión correcta depende de lo que más le importe a usted.',
-					'Hay un punto medio: un mercadeo dirigido a una lista selecta de compradores comprobados.',
-				],
-			},
 			{
 				heading: 'Qué es una venta fuera del mercado',
 				paragraphs: [
@@ -125,6 +122,12 @@ export const postsEsMore4: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.valorar, ES.vender, ES.paso],
+		highlights: [
+			'Los recibos de agua, drenaje y gas no son un costo fijo, y una fuga silenciosa puede correr por meses antes de que alguien la note.',
+			'En los últimos 12 meses encontramos dos fugas así: una le costó al dueño unos $8,000 en un edificio de 10 unidades en Pico-Union, y otra unos $4,000 en uno de 7 unidades en Koreatown.',
+			'Con una tasa de capitalización de 7%, $8,000 extra al año de gasto de agua equivalen a unos $114,000 de valor perdido.',
+			'Siga cada recibo como porcentaje de sus gastos mensuales: un salto de 35% a 45% es razón suficiente para llamar a un plomero.',
+		],
 		sections: [
 			{
 				heading: 'Un gasto que los dueños muchas veces pasan por alto',
@@ -214,16 +217,13 @@ export const postsEsMore4: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.sb721, ES.paso, ES.vender],
+		highlights: [
+			'La AB 628, firmada el 6 de octubre de 2025, agrega una estufa en buen estado y un refrigerador en buen estado a la lista de cosas que una unidad de renta de California debe tener para considerarse habitable.',
+			'Aplica a los contratos de renta firmados, modificados o prorrogados a partir del 1 de enero de 2026.',
+			'Un inquilino puede poner su propio refrigerador, pero solo bajo las reglas escritas en el contrato, y un propietario no puede hacer de eso una condición para rentar. La ley no tiene una opción parecida para las estufas.',
+			'Algunas viviendas están exentas, incluidas las unidades de ocupación de una sola habitación y las unidades con cocinas compartidas. Para un dueño que se prepara para vender, revisar los aparatos es una forma sencilla de evitar sorpresas en la revisión del comprador.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'La AB 628, firmada el 6 de octubre de 2025, agrega una estufa en buen estado y un refrigerador en buen estado a la lista de cosas que una unidad de renta de California debe tener para considerarse habitable.',
-					'Aplica a los contratos de renta firmados, modificados o prorrogados a partir del 1 de enero de 2026.',
-					'Un inquilino puede poner su propio refrigerador, pero solo bajo las reglas escritas en el contrato, y un propietario no puede hacer de eso una condición para rentar. La ley no tiene una opción parecida para las estufas.',
-					'Algunas viviendas están exentas, incluidas las unidades de ocupación de una sola habitación y las unidades con cocinas compartidas. Para un dueño que se prepara para vender, revisar los aparatos es una forma sencilla de evitar sorpresas en la revisión del comprador.',
-				],
-			},
 			{
 				heading: 'Qué exige la ley',
 				paragraphs: [

@@ -20,16 +20,13 @@ export const postsEsMore3: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.paso, ES.valorar, ES.vender],
+		highlights: [
+			'El plazo ya pasó. La SB 721 de California exige que los edificios de apartamentos con tres o más unidades hagan inspeccionar sus balcones, terrazas y escaleras exteriores elevados antes del 1 de enero de 2026, y cada seis años después. Si todavía no ha hecho la suya, está atrasado.',
+			'Cubre más edificios de los que los dueños esperan. Un triplex o un fourplex cuenta, y también cualquier edificio con balcones, pasillos o escaleras apoyados en madera a más de seis pies del suelo.',
+			'La inspección es solo el primer paso. Los problemas hay que tramitarlos con permiso y repararlos en plazos fijos, y un dueño que deja que las reparaciones se alarguen puede enfrentar multas civiles de $100 a $500 por día y un gravamen sobre el edificio.',
+			'El informe acompaña al edificio. La ley exige que usted lo conserve durante dos ciclos de inspección y que lo entregue al comprador cuando venda, así que importa en cada venta.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'El plazo ya pasó. La SB 721 de California exige que los edificios de apartamentos con tres o más unidades hagan inspeccionar sus balcones, terrazas y escaleras exteriores elevados antes del 1 de enero de 2026, y cada seis años después. Si todavía no ha hecho la suya, está atrasado.',
-					'Cubre más edificios de los que los dueños esperan. Un triplex o un fourplex cuenta, y también cualquier edificio con balcones, pasillos o escaleras apoyados en madera a más de seis pies del suelo.',
-					'La inspección es solo el primer paso. Los problemas hay que tramitarlos con permiso y repararlos en plazos fijos, y un dueño que deja que las reparaciones se alarguen puede enfrentar multas civiles de $100 a $500 por día y un gravamen sobre el edificio.',
-					'El informe acompaña al edificio. La ley exige que usted lo conserve durante dos ciclos de inspección y que lo entregue al comprador cuando venda, así que importa en cada venta.',
-				],
-			},
 			{
 				heading: 'Qué exige la ley',
 				paragraphs: [
@@ -166,16 +163,13 @@ export const postsEsMore3: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.ula, ES.impuestos, ES.vender],
+		highlights: [
+			'La Medida ULA se cobra sobre el precio de venta, no sobre su ganancia. Se debe tanto si usted ganó dinero con el edificio como si lo perdió.',
+			'Esperar no hace que el impuesto desaparezca. Es un costo de vender en cualquier momento, así que para la mayoría de los dueños afecta cuándo y a qué precio venden más que si venden o no.',
+			'El impuesto importa más cuando un precio cae cerca de $5.4 millones o de $10.9 millones. Entre esas líneas, unos puntos porcentuales sobre todo el precio pueden costar casi un año del ingreso del edificio.',
+			'Decida primero sus metas y luego calcule el impuesto. Nuestra calculadora gratuita de la Medida ULA muestra cuánto se quedaría usted a cualquier precio.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'La Medida ULA se cobra sobre el precio de venta, no sobre su ganancia. Se debe tanto si usted ganó dinero con el edificio como si lo perdió.',
-					'Esperar no hace que el impuesto desaparezca. Es un costo de vender en cualquier momento, así que para la mayoría de los dueños afecta cuándo y a qué precio venden más que si venden o no.',
-					'El impuesto importa más cuando un precio cae cerca de $5.4 millones o de $10.9 millones. Entre esas líneas, unos puntos porcentuales sobre todo el precio pueden costar casi un año del ingreso del edificio.',
-					'Decida primero sus metas y luego calcule el impuesto. Nuestra calculadora gratuita de la Medida ULA muestra cuánto se quedaría usted a cualquier precio.',
-				],
-			},
 			{
 				heading: 'Por qué la Medida ULA es una pregunta de conservar o vender',
 				paragraphs: [

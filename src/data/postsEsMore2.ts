@@ -21,16 +21,13 @@ export const postsEsMore2: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.ab1482, ES.inquilinos, ES.vender],
+		highlights: [
+			'La Ciudad de Los Ángeles aprobó en diciembre de 2025 una ordenanza que reduce cuánto puede subir la renta cada año en los edificios cubiertos por la Ordenanza de Estabilización de Rentas (RSO).',
+			'Según el Departamento de Vivienda de Los Ángeles (LAHD), desde el 2 de febrero de 2026 un propietario ya no puede incluir ningún porcentaje adicional por servicios en un aumento anual.',
+			'Según el boletín del Departamento de Vivienda de Los Ángeles (LAHD), el aumento anual permitido para las unidades RSO es de 3% del 1 de julio de 2026 al 30 de junio de 2027. También fue de 3% del 1 de julio de 2025 al 30 de junio de 2026. El boletín indica que el aumento anual no es acumulativo ni retroactivo, así que un aumento que no se aplicó un año no se puede sumar después.',
+			'Esto es independiente del límite estatal de la AB 1482, que aplica a edificios más nuevos y es de 8.7% para los aumentos que entren en vigor a partir del 1 de agosto de 2026.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'La Ciudad de Los Ángeles aprobó en diciembre de 2025 una ordenanza que reduce cuánto puede subir la renta cada año en los edificios cubiertos por la Ordenanza de Estabilización de Rentas (RSO).',
-					'Según el Departamento de Vivienda de Los Ángeles (LAHD), desde el 2 de febrero de 2026 un propietario ya no puede incluir ningún porcentaje adicional por servicios en un aumento anual.',
-					'Según el boletín del Departamento de Vivienda de Los Ángeles (LAHD), el aumento anual permitido para las unidades RSO es de 3% del 1 de julio de 2026 al 30 de junio de 2027. También fue de 3% del 1 de julio de 2025 al 30 de junio de 2026. El boletín indica que el aumento anual no es acumulativo ni retroactivo, así que un aumento que no se aplicó un año no se puede sumar después.',
-					'Esto es independiente del límite estatal de la AB 1482, que aplica a edificios más nuevos y es de 8.7% para los aumentos que entren en vigor a partir del 1 de agosto de 2026.',
-				],
-			},
 			{
 				heading: 'Qué edificios están cubiertos',
 				paragraphs: [
@@ -130,6 +127,12 @@ export const postsEsMore2: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.impuestos, ES.findeano, ES.vender],
+		highlights: [
+			'Un intercambio 1031 difiere el impuesto sobre las ganancias de capital si reinvierte en otra propiedad de inversión de igual o mayor valor. El impuesto se difiere, no se elimina.',
+			'Los plazos son firmes: 45 días para identificar la propiedad de reemplazo y 180 días para cerrar, y un Intermediario Calificado guarda el dinero.',
+			'En un contrato triple net, el inquilino paga los impuestos a la propiedad, el seguro y el mantenimiento, y desaparece la administración diaria.',
+			'Una clienta cambió su edificio de 24 unidades en Los Ángeles por dos propiedades NNN, en Florida y en Georgia, y difirió por completo el impuesto sobre las ganancias de capital.',
+		],
 		sections: [
 			{
 				heading: '¿Qué es un intercambio 1031?',
@@ -225,16 +228,13 @@ export const postsEsMore2: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.impuestos, ES.vender, ES.bov],
+		highlights: [
+			'Heredar un edificio de apartamentos trae decisiones que no pueden esperar: los inquilinos, las rentas, el seguro y las cuentas no se detienen. Atienda primero eso, y después tómese tiempo para decidir si conserva o vende el edificio.',
+			'Quién puede vender depende de cómo estaba el título de propiedad. Un fideicomisario sucesor normalmente puede actuar según los términos del fideicomiso. Si el edificio no estaba en un fideicomiso, generalmente pasa por un proceso de sucesión (probate), y el proceso de la corte determina cómo se vende.',
+			'El panorama de impuestos muchas veces es más favorable de lo que los herederos esperan en una venta, porque la base fiscal de un heredero generalmente se actualiza al valor del edificio en la fecha del fallecimiento. Conservar el edificio es distinto: California reevalúa el impuesto a la propiedad a valor de mercado, y la Proposición 19 no protege una propiedad de renta heredada.',
+			'Involucre desde temprano a un abogado de sucesiones o fideicomisos y a un contador. Trabajamos junto a ellos, y podemos darle una opinión gratuita y confidencial de lo que vale el edificio.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'Heredar un edificio de apartamentos trae decisiones que no pueden esperar: los inquilinos, las rentas, el seguro y las cuentas no se detienen. Atienda primero eso, y después tómese tiempo para decidir si conserva o vende el edificio.',
-					'Quién puede vender depende de cómo estaba el título de propiedad. Un fideicomisario sucesor normalmente puede actuar según los términos del fideicomiso. Si el edificio no estaba en un fideicomiso, generalmente pasa por un proceso de sucesión (probate), y el proceso de la corte determina cómo se vende.',
-					'El panorama de impuestos muchas veces es más favorable de lo que los herederos esperan en una venta, porque la base fiscal de un heredero generalmente se actualiza al valor del edificio en la fecha del fallecimiento. Conservar el edificio es distinto: California reevalúa el impuesto a la propiedad a valor de mercado, y la Proposición 19 no protege una propiedad de renta heredada.',
-					'Involucre desde temprano a un abogado de sucesiones o fideicomisos y a un contador. Trabajamos junto a ellos, y podemos darle una opinión gratuita y confidencial de lo que vale el edificio.',
-				],
-			},
 			{
 				heading: 'Sus primeros 30 días',
 				visual: 'primeros30',
@@ -358,6 +358,12 @@ export const postsEsMore2: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.impuestos, ES.intercambio, ES.vender],
+		highlights: [
+			'En general, una venta se reporta en el año en que cierra, no en el año en que se anuncia ni en el que se firma el contrato.',
+			'Una venta típica toma de unos 2 a 3 meses y medio; para cerrar antes del 31 de diciembre, planee anunciar el edificio a mediados de septiembre.',
+			'Ni diciembre ni enero es mejor automáticamente: depende de sus ingresos de los dos años, una conversación para tener con su contador.',
+			'En un intercambio 1031 con venta en diciembre, los 180 días pasarían de la fecha límite de abril, así que pregunte por una prórroga.',
+		],
 		sections: [
 			{
 				heading: 'Decida temprano en qué año fiscal quiere vender',
@@ -446,15 +452,12 @@ export const postsEsMore2: PostEs[] = [
 			height: 900,
 		},
 		related: [ES.valorar, ES.inquilinos, ES.paso],
+		highlights: [
+			'Los edificios de dos a cuatro unidades se venden de forma distinta a los edificios de apartamentos más grandes. Los compradores, el financiamiento y la forma de fijar el precio son diferentes.',
+			'Muchos compradores de edificios pequeños son personas que van a vivir en una de las unidades o inversionistas más pequeños que se financian con un préstamo residencial, mientras que los edificios de cinco unidades o más se financian con préstamos comerciales y se valoran sobre todo por su ingreso.',
+			'Las rentas exactas, los registros en orden y un panorama claro del estado del edificio importan tanto en una venta pequeña como en una grande.',
+		],
 		sections: [
-			{
-				heading: 'Lo más importante',
-				paragraphs: [
-					'Los edificios de dos a cuatro unidades se venden de forma distinta a los edificios de apartamentos más grandes. Los compradores, el financiamiento y la forma de fijar el precio son diferentes.',
-					'Muchos compradores de edificios pequeños son personas que van a vivir en una de las unidades o inversionistas más pequeños que se financian con un préstamo residencial, mientras que los edificios de cinco unidades o más se financian con préstamos comerciales y se valoran sobre todo por su ingreso.',
-					'Las rentas exactas, los registros en orden y un panorama claro del estado del edificio importan tanto en una venta pequeña como en una grande.',
-				],
-			},
 			{
 				heading: 'Quién compra un fourplex',
 				paragraphs: [
