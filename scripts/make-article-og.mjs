@@ -6,6 +6,8 @@ import fs from 'fs';
 import path from 'path';
 
 const W = 1200, H = 630;
+// Articles whose -og.webp is a hand-designed 1200x630 card: never overwrite them.
+const KEEP = new Set(['sola-impact-jpmorgan-foreclosure']);
 let total = 0;
 for (const sub of ['', 'es']) {
 const src = path.join('public/images/insights', sub);
@@ -15,6 +17,7 @@ const files = fs.readdirSync(src).filter((f) => /\.(webp|png)$/i.test(f));
 total += files.length;
 for (const f of files) {
 	const base = path.parse(f).name;
+	if (KEEP.has(base)) continue;
 	const img = await sharp(path.join(src, f)).resize({ height: H, fit: 'inside' }).toBuffer({ resolveWithObject: true });
 	const left = Math.round((W - img.info.width) / 2);
 	// A navy field with a gold rule on each side of the graphic keeps the side bars clean and on brand.

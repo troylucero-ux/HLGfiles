@@ -2413,6 +2413,7 @@ const allPosts: Post[] = [
 		"description": "JPMorgan sued SoLa Impact's Fund II over 72 defaulted loans on about 60 LA County apartment buildings. What happened, and what it means for LA owners in 2027.",
 		"date": "2026-12-09",
 		"toc": true,
+		"image": { "src": "/images/insights/sola-impact-jpmorgan-foreclosure.webp", "alt": "Graphic: JPMorgan moves to foreclose on SoLa Impact's LA apartments. 72 loans alleged in default, more than $74 million in principal sought, about 60 LA County buildings. What it means: lenders are losing patience with buildings that don't collect rent, more lender-driven sales are likely in South LA in 2027, and buyers will check rent ledgers, not just rent rolls. Allegations only; no court has ruled.", "width": 1200, "height": 900 },
 		"sections": [
 			{
 				"heading": "Key Takeaways",
