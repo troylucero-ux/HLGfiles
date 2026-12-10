@@ -42,7 +42,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 			<div class="calc-card">
 				<div class="calc-card__head">
 					<h2>Get Your Estimate</h2>
-					<p>Four quick answers. Nothing to sign up for.</p>
+					<p>Five quick answers. Nothing to sign up for.</p>
 				</div>
 				<form id="valuation-form">
 					<div class="calc-field">
@@ -94,9 +94,10 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 						<div class="calc-field">
 							<label for="val-units">
 								<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 17V4h8v13M12 8h4v9M7 7h2M7 10h2M7 13h2" /></svg>
-								Number of Units <span class="calc-field__optional">(optional)</span>
+								Number of Units
 							</label>
-							<input id="val-units" name="units" type="number" inputmode="numeric" min="1" placeholder="8" />
+							<input id="val-units" name="units" type="number" inputmode="numeric" min="1" max="2000" step="1" placeholder="8" required />
+							<span class="calc-field__hint">We confirm the unit count with LA County property records.</span>
 						</div>
 					</div>
 
@@ -129,7 +130,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 						</p>
 					</details>
 					<p class="calc-result__precise" id="result-precise">For a more precise number from a broker, click the button below.</p>
-						<p class="calc-result__precise">Bookmark this page and check back: the sales behind this estimate are updated regularly, so your number can change.</p>
+						<p class="calc-result__precise" id="result-bookmark">Bookmark this page and check back: the sales behind this estimate are updated regularly, so your number can change.</p>
 					<a href="#bov-form" class="calc-submit calc-result__cta">Get a Precise Number From a Broker &rarr;</a>
 				</div>
 			</div>
@@ -142,7 +143,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 							<span>1</span>
 							<div>
 								<strong>Tell us about the building</strong>
-								<p>Address, neighborhood, year built, and the rent you collect each month.</p>
+								<p>Address, neighborhood, year built, number of units, and the rent you collect each month.</p>
 							</div>
 						</li>
 						<li>
@@ -349,7 +350,45 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		next();
 	}
 
-	form?.addEventListener('submit', (e) => {
+	// The estimate is only shown when the unit count matches LA County's records for the address (within one unit), so a
+	// visitor can't type a random nearby address with their own building's details. The server answers match, mismatch,
+	// no_units (county lists no units), not_found, or unchecked (county records unreachable: the estimate is still shown).
+	const MAX_UNIT_TRIES = 3;
+	const BLOCKED = ['mismatch', 'no_units', 'not_found'];
+	let failedTries = {};
+	try {
+		failedTries = JSON.parse(sessionStorage.getItem('hlgUnitTries') || '{}') || {};
+	} catch (err) {}
+	async function checkUnitsWithCounty(address, units) {
+		try {
+			const res = await fetch('/api/valuation-check', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ address, units }),
+				signal: AbortSignal.timeout(12000),
+			});
+			const data = await res.json();
+			return typeof data.status === 'string' ? data.status : 'unchecked';
+		} catch (err) {
+			return 'unchecked';
+		}
+	}
+	function showUnconfirmed(status) {
+		const rangeEl = document.getElementById('result-range');
+		document.getElementById('result-eyebrow').textContent = 'We Need a Closer Look';
+		rangeEl.textContent =
+			status === 'not_found' ? "We couldn't find this property in LA County's records" : "We couldn't confirm the unit count for this property";
+		rangeEl.classList.add('calc-result__range--none');
+		document.getElementById('result-based-on').textContent =
+			status === 'not_found'
+				? 'Check the address (choosing it from the suggestions as you type helps), or request a free Broker Opinion of Value below and a broker will look at it with you.'
+				: "The quick estimate only works when the number of units matches LA County's records for the address. Request a free Broker Opinion of Value below and a broker will look at it with you.";
+		document.getElementById('result-ppu').hidden = true;
+		document.getElementById('result-details').hidden = true;
+		document.getElementById('result-precise').textContent = 'It is free and confidential, and we have filled in your address below.';
+	}
+
+	form?.addEventListener('submit', async (e) => {
 		e.preventDefault();
 		if (form.dataset.busy === '1') return;
 		const data = Object.fromEntries(new FormData(form).entries());
@@ -359,7 +398,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		const monthlyRent = Number(data.monthlyGrossRents);
 		const units = data.units ? Number(data.units) : null;
 
-		if (!address || !yearBuilt || !monthlyRent) return;
+		if (!address || !yearBuilt || !monthlyRent || !units) return;
 
 		// The calculator only has California sales data. Ask for a California address before doing anything else.
 		const caStatus = californiaStatus(address);
@@ -377,10 +416,39 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		}
 		addressError.hidden = true;
 
+		// Confirm the unit count with the county before anything else. After three failed tries on one address the visitor
+		// is sent to the Broker Opinion of Value without another lookup, so the unit count can't be guessed one by one.
+		const tryKey = address.toLowerCase().replace(/[^a-z0-9]/g, '');
+		const checkBtn = form.querySelector('button[type="submit"]');
+		let unitCheck = (failedTries[tryKey] || 0) >= MAX_UNIT_TRIES ? 'mismatch' : null;
+		if (!unitCheck) {
+			form.dataset.busy = '1';
+			if (checkBtn) {
+				checkBtn.disabled = true;
+				checkBtn.textContent = 'Checking county records...';
+			}
+			unitCheck = await checkUnitsWithCounty(address, units);
+			form.dataset.busy = '0';
+			if (checkBtn) {
+				checkBtn.disabled = false;
+				checkBtn.textContent = 'See My Estimated Value';
+			}
+			if (BLOCKED.includes(unitCheck)) {
+				failedTries[tryKey] = (failedTries[tryKey] || 0) + 1;
+				try {
+					sessionStorage.setItem('hlgUnitTries', JSON.stringify(failedTries));
+				} catch (err) {}
+			}
+		}
+		track('calc_unit_check', { result: unitCheck });
+		const unitsBlocked = BLOCKED.includes(unitCheck);
+		document.getElementById('result-eyebrow').textContent = 'Estimated Value';
+		document.getElementById('result-bookmark').hidden = unitsBlocked;
+
 		const bracket = bracketForYear(yearBuilt);
 		const ageGroup = yearBuilt < 1978 ? 'rso' : 'post1978';
 		const areaName = submarketNames[submarketSlug] ?? null;
-		const capRate = capRateFor(submarketSlug, ageGroup);
+		const capRate = unitsBlocked ? null : capRateFor(submarketSlug, ageGroup);
 		const annualGrossRent = monthlyRent * 12;
 
 		const rangeEl = document.getElementById('result-range');
@@ -417,6 +485,8 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 				)}% cap rate range from ${capRate.compCount} ${areaName} sales of apartment buildings ${ageGroupLabels[ageGroup].short}, ${dataPeriod}.`;
 			detailsEl.hidden = false;
 			document.getElementById('result-precise').textContent = 'For a more precise number from a broker, click the button below.';
+		} else if (unitsBlocked) {
+			showUnconfirmed(unitCheck);
 		} else {
 			rangeEl.textContent = 'Not enough data for an estimated range';
 			rangeEl.classList.add('calc-result__range--none');
@@ -429,7 +499,9 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		}
 
 		// Steps shown while "working". They describe what the calculator actually does with the visitor's inputs.
-		const steps = capRate
+		const steps = unitsBlocked
+			? ['Checking your address', 'Confirming the property with LA County records']
+			: capRate
 			? [
 					'Checking your address',
 					`Reviewing ${capRate.compCount.toLocaleString('en-US')} ${areaName} sales from 2026`,
@@ -438,7 +510,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 				]
 			: ['Checking your address', `Looking for recent ${areaName ?? 'neighborhood'} sales`, 'Checking whether there is enough data'];
 		showResultAfterLoading(steps, capRate ? { valueLow, valueHigh } : null);
-		track(capRate ? 'calc_result_shown' : 'calc_no_estimate', { area: areaName || 'Other / Not Listed' });
+		track(unitsBlocked ? 'calc_units_not_confirmed' : capRate ? 'calc_result_shown' : 'calc_no_estimate', { area: areaName || 'Other / Not Listed' });
 
 		// Prefill the BOV form below so a visitor who wants a precise number doesn't have to retype it.
 		const bovAddress = document.querySelector('.js-bov-form input[name="address"]');
@@ -480,6 +552,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 				estimateHigh: capRate ? formatDollar(valueHigh) : undefined,
 				compCount: capRate ? String(capRate.compCount) : undefined,
 				compArea: capRate ? `${areaName} (${ageGroupLabels[ageGroup].short})` : undefined,
+				unitCheck,
 				source: typeof window.hlgSource === "function" ? window.hlgSource() : undefined,
 			}),
 		}).catch(() => {});

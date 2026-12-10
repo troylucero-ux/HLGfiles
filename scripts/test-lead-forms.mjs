@@ -20,8 +20,9 @@ const root = fileURLToPath(new URL('..', import.meta.url));
 const workerDir = resolve(process.argv[2] ?? join(root, 'worker'));
 
 // Routes that do not create leads, so they are not tested here. A new route must be tested or added to this list.
-// (/api/om-open is the link inside the OM email, not a form. The emailed-OM case below clicks it.)
-const NOT_LEAD_FORMS = ['/api/chat', '/api/newsletter', '/api/verify-address', '/api/om-open'];
+// (/api/om-open is the link inside the OM email, not a form. The emailed-OM case below clicks it. /api/valuation-check only
+// answers whether the unit count matches county records; the calculator lead itself goes to /api/valuation-lead.)
+const NOT_LEAD_FORMS = ['/api/chat', '/api/newsletter', '/api/verify-address', '/api/om-open', '/api/valuation-check'];
 
 const source = { landing: '/start/', page: '/form-page/', referrer: '', utm_source: 'facebook', utm_medium: 'social', utm_campaign: 'test-campaign', utm_content: '', utm_term: '', click_id: '', click_id_type: '', cta: '', ctaPage: '' };
 const SOURCE_LINES = ['Lead source: facebook / social / campaign test-campaign', 'First page visited: /start/'];
@@ -36,6 +37,7 @@ const saticoy = '15835-15837-saticoy-st-los-angeles-ca-91406';
 const cases = [
 	{ label: 'Value calculator, Google address', route: '/api/valuation-lead', body: { ...calculator, addressSource: 'google' }, title: 'Valuation Calculator - ', note: calculatorNote },
 	{ label: 'Value calculator, typed address', route: '/api/valuation-lead', body: calculator, title: 'Valuation Calculator - ', note: calculatorNote },
+	{ label: 'Value calculator, units not confirmed', route: '/api/valuation-lead', body: { ...calculator, estimateLow: undefined, estimateHigh: undefined, compCount: undefined, compArea: undefined, unitCheck: 'mismatch' }, title: '[UNITS NOT CONFIRMED] Valuation Calculator - ', note: [address, 'Units: 10', 'County unit check:', 'No estimate shown: the unit count could not be confirmed'] },
 	{ label: 'Valuation request, Google address', route: '/api/bov-lead', body: { ...valuationRequest, addressSource: 'google', language: 'Spanish' }, title: 'BOV Request - Test Person', note: [address, 'test@example.com', 'Monthly Gross Rents: 15000', 'Preferred language: Spanish'] },
 	{ label: 'Valuation request, typed address', route: '/api/bov-lead', body: valuationRequest, title: 'BOV Request - Test Person', note: [address, 'test@example.com', 'Monthly Gross Rents: 15000'] },
 	{ label: 'Offering memorandum download', route: '/api/om-lead', body: { firstName: 'Test', lastName: 'Person', email: 'test@example.com', property: saticoy, privacyConsent: true, source }, title: 'OM Download: ', note: ['test@example.com', 'Property: '], reply: (r) => (r.omUrl ? null : 'the visitor got no memorandum link') },

@@ -7,6 +7,7 @@ import { handleValuationLead } from './valuation-lead';
 import { handleNewsletter } from './newsletter';
 import { handleBuyerList } from './buyer-list';
 import { handleVerifyAddress } from './verify-address';
+import { handleValuationCheck } from './valuation-check';
 import { redirects } from './redirects';
 import type { Env } from './env';
 
@@ -17,6 +18,7 @@ const formPages: Record<string, string> = {
 	'/api/om-lead': '/listings/',
 	'/api/1031-lead': '/1031-exchanges/',
 	'/api/valuation-lead': '/property-value/',
+	'/api/valuation-check': '/property-value/',
 	'/api/newsletter': '/',
 	'/api/buyer-list': '/listings/',
 	'/api/chat': '/contact/',
@@ -37,6 +39,7 @@ export default {
 		if (url.pathname === '/api/om-open') return handleOmOpen(request, env);
 		if (url.pathname === '/api/1031-lead') return handleExchangeLead(request, env);
 		if (url.pathname === '/api/valuation-lead') return handleValuationLead(request, env);
+		if (url.pathname === '/api/valuation-check') return handleValuationCheck(request);
 		if (url.pathname === '/api/newsletter') return handleNewsletter(request, env);
 		if (url.pathname === '/api/buyer-list') return handleBuyerList(request, env);
 		if (url.pathname === '/api/verify-address') return handleVerifyAddress(request);

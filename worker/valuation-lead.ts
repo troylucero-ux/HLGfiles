@@ -9,6 +9,7 @@ import { createLead, createPerson, pipedriveConfigured } from './pipedrive';
 import { corsHeaders, type Env } from './env';
 import { californiaStatus, checkAddress, describeAddressCheck, type AddressCheck } from './address';
 import { sourceNote } from './source';
+import { checkUnits, describeUnitCheck, type UnitCheck } from './parcel';
 
 interface ValuationLeadBody {
 	address?: string;
@@ -21,6 +22,8 @@ interface ValuationLeadBody {
 	estimateHigh?: string;
 	compCount?: string;
 	compArea?: string;
+	// What the page was told by /api/valuation-check: match, mismatch, no_units, not_found or unchecked.
+	unitCheck?: string;
 	source?: unknown;
 }
 
@@ -52,6 +55,11 @@ export async function handleValuationLead(request: Request, env: Env): Promise<R
 	const addressCheck: AddressCheck =
 		body.addressSource === 'google' ? { status: 'verified', matched: address, source: 'google' } : await checkAddress(address);
 
+	// Look the building up again here, so the note shows the county's numbers (the page is never given them).
+	const typedUnits = Number(units);
+	const unitCheck: UnitCheck | null = Number.isInteger(typedUnits) && typedUnits > 0 ? await checkUnits(address, typedUnits) : null;
+	const blocked = body.unitCheck === 'mismatch' || body.unitCheck === 'no_units' || body.unitCheck === 'not_found';
+
 	if (pipedriveConfigured(env)) {
 		try {
 			const person = await createPerson(env, { name: `${address} (Valuation Calculator)` });
@@ -64,13 +72,18 @@ export async function handleValuationLead(request: Request, env: Env): Promise<R
 					`Monthly Gross Rent Entered: ${monthlyGrossRents}`,
 					yearBuilt ? `Year Built: ${yearBuilt}` : null,
 					units ? `Units: ${units}` : null,
-					estimateLow && estimateHigh ? `Estimated Range Shown: ${estimateLow} - ${estimateHigh}` : 'No estimate shown (not enough sales data for this neighborhood and building age).',
+					describeUnitCheck(unitCheck, units),
+					blocked
+						? 'No estimate shown: the unit count could not be confirmed, so the visitor was asked to request a Broker Opinion of Value.'
+						: estimateLow && estimateHigh
+							? `Estimated Range Shown: ${estimateLow} - ${estimateHigh}`
+							: 'No estimate shown (not enough sales data for this neighborhood and building age).',
 					compCount && compArea ? `Based on ${compCount} comps in ${compArea}` : null,
 					...sourceNote(body.source),
 				].filter((line): line is string => Boolean(line));
 
 				await createLead(env, {
-					title: `${addressCheck.status === 'not_found' ? '[CHECK ADDRESS] ' : ''}Valuation Calculator - ${address}`,
+					title: `${blocked ? '[UNITS NOT CONFIRMED] ' : addressCheck.status === 'not_found' ? '[CHECK ADDRESS] ' : ''}Valuation Calculator - ${address}`,
 					personId: person.id,
 					note: noteLines.join('\n'),
 				});
