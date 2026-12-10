@@ -24,6 +24,8 @@ import { posts, relatedPostSlugs, postFaqs } from '../../data/posts';
 import { esSlugFor } from '../../data/postsEs';
 import { site } from '../../data/site';
 import { toParts, stripLinks } from '../../lib/inlineLinks';
+// A paragraph written as "**Label** text" shows the label in bold on its own line, with the text starting below it.
+const splitLabel = (p: string) => { const m = p.match(/^\*\*(.+?)\*\*\s*([\s\S]*)$/); return m ? { label: m[1], text: m[2] } : { label: '', text: p }; };
 import { formatQuarter } from '../../lib/format';
 import { socialImageFor } from '../../lib/socialImage';
 
@@ -163,7 +165,7 @@ const articleSchema = {
 									<h2 id={post.toc ? anchor(s.heading) : undefined} class={post.toc ? 'has-anchor' : undefined}>{s.heading}</h2>
 								)}
 							{s.paragraphs.map((p) => (
-								<p class={RENT_EMERGENCY_NOTE.includes(p) || p === RENT_EMERGENCY_SHORT ? 'rent-alert' : undefined}>{toParts(p).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
+								<p class={RENT_EMERGENCY_NOTE.includes(p) || p === RENT_EMERGENCY_SHORT ? 'rent-alert' : undefined}>{splitLabel(p).label && <strong class="para-label">{splitLabel(p).label}</strong>}{toParts(splitLabel(p).text).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
 							))}
 							{(visuals[s.heading] ?? []).map((v) => <InsightVisual visual={v} />)}
 							{s.heading === 'How a 1031 Exchange Makes the Move Tax-Deferred' && <ExchangeTimeline />}
@@ -234,6 +236,7 @@ const articleSchema = {
 </BaseLayout>
 
 <style>
+	.post-detail__body p .para-label { display: block; margin-bottom: 0.2rem; color: var(--navy-dark); font-size: 1.05rem; }
 	/* Temporary storm emergency rent notice; remove with src/data/emergencyRentNote.ts. */
 	.post-detail__body p.rent-alert {
 		background: #fdf6e3;

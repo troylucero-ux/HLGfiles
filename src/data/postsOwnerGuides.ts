@@ -153,10 +153,10 @@ export const ownerGuidePosts: Post[] = [
 			{
 				heading: 'How Your Property Tax Is Calculated',
 				paragraphs: [
-					'Step 1: the starting value. When you buy a building, its assessed value is reset to the purchase price. That becomes your “base year value.” For property owned since before Prop 13, the base is its 1975-76 value.',
-					'Step 2: the yearly increase. Each year the assessed value can rise by the rate of inflation or 2%, whichever is lower. The State Board of Equalization (BOE) publishes the factor every year. For 2026-27 it is the full 2%, because California inflation was about 3.3%. It has been lower: in 2010-11 assessed values actually went down 0.237%, and in 2021-22 they rose just 1.036%.',
-					'Step 3: the tax. Multiply the assessed value by 1%, then add the voter-approved bond rate and any direct assessments for your area.',
-					'An example. Say you bought a building for $2,000,000. The 1% base tax is $20,000 in the first year. If the assessed value rises the full 2% every year, after 10 years it is about $2,437,989 and the base tax is about $24,380. That is true even if the building is now worth $3,000,000. When you sell for $3,000,000, the buyer’s base tax starts at $30,000.',
+					'**Step 1: The Starting Value** When you buy a building, its assessed value is reset to the purchase price. That becomes your “base year value.” For property owned since before Prop 13, the base is its 1975-76 value.',
+					'**Step 2: The Yearly Increase** Each year the assessed value can rise by the rate of inflation or 2%, whichever is lower. The State Board of Equalization (BOE) publishes the factor every year. For 2026-27 it is the full 2%, because California inflation was about 3.3%. It has been lower: in 2010-11 assessed values actually went down 0.237%, and in 2021-22 they rose just 1.036%.',
+					'**Step 3: The Tax** Multiply the assessed value by 1%, then add the voter-approved bond rate and any direct assessments for your area.',
+					'**An Example** Say you bought a building for $2,000,000. The 1% base tax is $20,000 in the first year. If the assessed value rises the full 2% every year, after 10 years it is about $2,437,989 and the base tax is about $24,380. That is true even if the building is now worth $3,000,000. When you sell for $3,000,000, the buyer’s base tax starts at $30,000.',
 					'If market values fall below your assessed value, you are not stuck with the higher number. Under Proposition 8, also passed in 1978, the assessor enrolls the lower market value temporarily and reviews it each year. When the market recovers, the value can rise more than 2% in a year, but never above your original base plus the yearly increases.',
 				],
 			},
