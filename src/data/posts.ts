@@ -1,5 +1,6 @@
 import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 import type { ReportArea } from './submarketReportAreas';
+import { ownerGuidePosts, ownerGuideRelated, ownerGuideFaqs } from './postsOwnerGuides';
 import { submarketReportPosts, submarketReportFaqs, submarketReportRelated, reportHighlights } from './submarketReportArticles';
 // Insights / blog posts. Add entries here as content is written — src/pages/insights/[slug].astro
 // renders each one automatically. Good remaining topics per the project brief: RSO updates,
@@ -72,6 +73,7 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 };
 
 const allPosts: Post[] = [
+	...ownerGuidePosts,
 	...submarketReportPosts, // West LA, South LA, North Hollywood, Van Nuys, Santa Monica, Pasadena market reports
 	{
 		slug: 'hollywood-apartment-market-report',
@@ -2916,7 +2918,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Rent Increase Limits Around Los Angeles',
 				paragraphs: [
-					'The 3% figure applies only to RSO units in the City of Los Angeles. A Los Angeles mailing address does not always mean a property is inside the city.',
+					'The 3% figure applies only to RSO units in the City of Los Angeles. A Los Angeles mailing address does not always mean a property is inside the city. Our guide to [LA County vs. City of LA rent limits](/insights/la-city-vs-la-county-rent-increase-limits/) shows how to check which rules apply.',
 					'Our [rent increase calculator](/rent-increase-calculator/) covers Los Angeles, the statewide cap, Santa Monica, Pasadena and West Hollywood. The [AB 1482 guide](/insights/ab-1482-rent-cap-2026/) explains how the statewide figure is calculated.',
 					'Here are the limits we have checked. Each place has its own coverage and notice rules, so confirm before you serve a notice.',
 				],
@@ -3359,6 +3361,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
 	...submarketReportRelated,
+	...ownerGuideRelated,
 	'hollywood-apartment-market-report': ['koreatown-apartment-market-report', 'la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],
 	'koreatown-apartment-market-report': ['la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'la-apartment-market-update-2026-vs-2025-ytd': ['la-apartment-market-report-october-2026', 'la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
@@ -3371,7 +3374,7 @@ export const relatedPostSlugs: Record<string, string[]> = {
 	'measure-ula-price-line-la-apartment-sales-what-to-change': ['measure-ula-2026-thresholds-selling-la-apartment-building', 'measure-ula-hold-or-sell-la-apartment-building', 'capital-gains-depreciation-recapture-selling-la-apartment-building'],
 	'el-nino-2026-la-apartment-owners-checklist': ['ab-1482-rent-cap-2026', 'selling-la-apartment-building-with-tenants-rent-control', 'utility-bill-diligence-la-apartment-owners', 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel'],
 	'selling-la-apartment-building-before-year-end': ['capital-gains-depreciation-recapture-selling-la-apartment-building', '1031-exchange-into-triple-net-properties', 'should-i-sell-my-la-apartment-building', 'la-apartment-market-update-q3-2026'],
-	'ab-1482-rent-cap-2026': ['la-rso-rent-increase-rules-2026-apartment-owners', 'selling-la-apartment-building-with-tenants-rent-control', 'sb-1365-emergency-rent-cap-la-apartment-owners', 'sb-721-balcony-inspection-los-angeles-apartment-owners'],
+	'ab-1482-rent-cap-2026': ['la-rso-rent-increase-rules-2026-apartment-owners', 'la-city-vs-la-county-rent-increase-limits', 'selling-la-apartment-building-with-tenants-rent-control', 'sb-1365-emergency-rent-cap-la-apartment-owners'],
 	'utility-bill-diligence-la-apartment-owners': ['how-to-value-an-apartment-building-in-los-angeles', 'el-nino-2026-la-apartment-owners-checklist', 'should-i-sell-my-la-apartment-building', 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel'],
 	'1031-exchange-into-triple-net-properties': ['capital-gains-depreciation-recapture-selling-la-apartment-building', 'selling-la-apartment-building-before-year-end', 'should-i-sell-my-la-apartment-building'],
 	'la-apartment-cap-rates-and-prices-by-neighborhood-2026': ['how-to-value-an-apartment-building-in-los-angeles', 'broker-opinion-of-value-vs-appraisal-apartment-building', 'should-i-sell-my-la-apartment-building'],
@@ -3388,7 +3391,7 @@ export const relatedPostSlugs: Record<string, string[]> = {
 	'measure-ula-hold-or-sell-la-apartment-building': ['measure-ula-2026-thresholds-selling-la-apartment-building', 'capital-gains-depreciation-recapture-selling-la-apartment-building', 'should-i-sell-my-la-apartment-building'],
 	'sb-1365-emergency-rent-cap-la-apartment-owners': ['ab-1482-rent-cap-2026', 'el-nino-2026-la-apartment-owners-checklist', 'selling-la-apartment-building-with-tenants-rent-control', 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel'],
 	'ab-628-stove-refrigerator-law-la-apartment-owners': ['sb-721-balcony-inspection-los-angeles-apartment-owners', 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel', 'how-to-sell-an-apartment-building-in-los-angeles-step-by-step'],
-	'la-rso-rent-increase-rules-2026-apartment-owners': ['ab-1482-rent-cap-2026', 'selling-la-apartment-building-with-tenants-rent-control', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026', 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel'],
+	'la-rso-rent-increase-rules-2026-apartment-owners': ['la-city-vs-la-county-rent-increase-limits', 'ab-1482-rent-cap-2026', 'selling-la-apartment-building-with-tenants-rent-control', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'],
 	'la-apartment-building-due-diligence-checklist-for-buyers': ['financing-an-apartment-building-in-los-angeles', 'how-to-analyze-an-la-apartment-building-cap-rate-cash-on-cash-grm', 'mistakes-buying-an-apartment-building-in-los-angeles', 'air-conditioning-law-los-angeles-apartment-owners-electrical-panel'],
 	'financing-an-apartment-building-in-los-angeles': ['how-to-analyze-an-la-apartment-building-cap-rate-cash-on-cash-grm', 'la-apartment-building-due-diligence-checklist-for-buyers', 'broker-opinion-of-value-vs-appraisal-apartment-building'],
 	'how-to-analyze-an-la-apartment-building-cap-rate-cash-on-cash-grm': ['la-apartment-cap-rates-and-prices-by-neighborhood-2026', 'financing-an-apartment-building-in-los-angeles', 'la-apartment-building-due-diligence-checklist-for-buyers', 'la-apartment-market-update-q3-2026'],
@@ -3402,6 +3405,7 @@ export type PostFaq = { q: string; a: string };
 
 export const postFaqs: Record<string, PostFaq[]> = {
 	...submarketReportFaqs,
+	...ownerGuideFaqs,
 	'hollywood-apartment-market-report': [
 		{
 			q: 'How much do apartment buildings sell for in Hollywood in 2026?',

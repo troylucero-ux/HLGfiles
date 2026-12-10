@@ -20,6 +20,117 @@ export type Visual =
 	| { kind: 'bills'; caption?: string; items: { bill: string; name: string; before: string; after: string; who: string; signed: string; tag: string; owners?: boolean }[] };
 
 export const articleVisuals: Record<string, Record<string, Visual[]>> = {
+	'prop-13-property-taxes-california-apartment-owners': {
+		'What Is Prop 13?': [
+			{
+				kind: 'stats',
+				caption: 'Prop 13 at a glance',
+				items: [
+					{ value: '1%', label: 'base tax rate on assessed value' },
+					{ value: '2%', label: 'most the assessed value can rise in a year' },
+					{ value: '1.25%', label: 'total rate rarely exceeded in most of LA County' },
+					{ value: '1978', label: 'approved by voters, 64.8% yes' },
+				],
+			},
+		],
+		'How Your Property Tax Is Calculated': [
+			{
+				kind: 'table',
+				caption: 'Example: a building bought for $2,000,000',
+				head: ['', 'Assessed value', '1% base tax'],
+				rows: [
+					['Year bought', '$2,000,000', '$20,000'],
+					['After 5 years at 2% a year', '$2,208,162', '$22,082'],
+					['After 10 years at 2% a year', '$2,437,989', '$24,380'],
+					['Next owner buys at $3,000,000', '$3,000,000', '$30,000'],
+				],
+				note: 'Illustration only. Bonds and direct assessments are added on top, and in some years the increase was under 2%.',
+			},
+		],
+		'What Resets Your Assessed Value': [
+			{
+				kind: 'cards',
+				caption: 'What triggers a new assessed value',
+				items: [
+					{ icon: 'key', title: 'A sale', text: 'Reset to the price, with a supplemental bill.' },
+					{ icon: 'building', title: 'New construction', text: 'Only the new part, such as an ADU, gets a new value.' },
+					{ icon: 'users', title: 'More than 50% of an LLC or partnership changing hands', text: 'File form BOE-100-B within 90 days.' },
+					{ icon: 'home', title: 'A transfer to your children', text: 'Since Feb. 16, 2021, rental property is reassessed.' },
+				],
+			},
+		],
+		'How Other States Tax Property Every Year': [
+			{
+				kind: 'table',
+				caption: 'How a few states value apartment buildings',
+				head: ['State', 'How often values change', 'Limit on increases'],
+				rows: [
+					['California', 'Only on a sale or new construction', '2% a year, or inflation if lower'],
+					['Texas', 'At least every 3 years; many districts yearly', '20% a year for non-homestead property up to $5.32M (2026, temporary)'],
+					['Florida', 'Every year', '10% a year for non-homestead property, except school taxes'],
+					['Washington', 'Every year, at market value', 'No cap on value; each district’s levy can grow 1% a year'],
+				],
+				note: 'Simplified. Florida voters approved a property tax amendment in November 2026; check current rules.',
+			},
+		],
+		'Challenges to Prop 13 Over the Years': [
+			{
+				kind: 'timeline',
+				caption: 'Key dates',
+				steps: [
+					{ label: '1978', detail: 'Prop 13 passes; Prop 8 allows temporary decline-in-value reductions' },
+					{ label: '1986', detail: 'Prop 58 excludes parent-child transfers' },
+					{ label: '1992', detail: 'U.S. Supreme Court upholds Prop 13 in Nordlinger v. Hahn' },
+					{ label: '1996', detail: 'Prop 193 adds grandchildren; Prop 218 limits local taxes and fees' },
+					{ label: '2020', detail: 'Split roll (Prop 15) fails 48% to 52%; Prop 19 narrows family transfers' },
+					{ label: '2024', detail: 'Prop 5 (55% vote for local bonds) fails; Taxpayer Protection Act removed from ballot' },
+				],
+			},
+		],
+	},
+	'la-city-vs-la-county-rent-increase-limits': {
+		'How to Check Which Rules Apply': [
+			{
+				kind: 'steps',
+				caption: 'Three checks before you serve a rent increase',
+				items: [
+					{ icon: 'search', title: 'City or unincorporated?', text: 'Use the County’s District Map Look Up By Address or Z-Net map.' },
+					{ icon: 'building', title: 'City of LA: check ZIMAS', text: 'The Housing tab shows whether the property is under the RSO.' },
+					{ icon: 'clipboard', title: 'County: check the Rent Registry', text: 'Search by address or APN to see how the property is covered.' },
+				],
+			},
+		],
+		'Unincorporated LA County: 1.919%, or 2.919% for Small Landlords': [
+			{
+				kind: 'stats',
+				caption: 'Unincorporated LA County, July 1, 2026 to June 30, 2027',
+				items: [
+					{ value: '1.919%', label: 'most covered units' },
+					{ value: '2.919%', label: 'qualifying small property landlords' },
+					{ value: '3.919%', label: 'qualifying luxury units' },
+					{ value: '$90', label: 'yearly registration fee per covered unit' },
+				],
+			},
+		],
+		'Side by Side: City of LA vs. Unincorporated LA County': [
+			{
+				kind: 'table',
+				caption: 'July 1, 2026 to June 30, 2027',
+				head: ['', 'City of Los Angeles (RSO)', 'Unincorporated LA County'],
+				rows: [
+					['Allowable increase', '3%', '1.919% (2.919% small landlord, 3.919% luxury)'],
+					['Buildings with a rent limit', 'Built on or before Oct. 1, 1978', '2+ units, certificate of occupancy on or before Feb. 1, 1995'],
+					['Formula', '90% of CPI, 1% to 4%', '60% of CPI, capped at 3%, no floor'],
+					['Increases', 'Once every 12 months', 'Once every 12 months'],
+					['Notice (10% or less)', '30 days', '30 days'],
+					['Yearly fees per unit', '$38.75 RSO + $67.94 SCEP, half can be passed on', '$90 fully covered, $30 eviction rules only'],
+					['Fees due', 'End of February', 'September 30'],
+					['Newer buildings', 'AB 1482 cap (8.7%) and Just Cause Ordinance', 'AB 1482 cap (8.7%) and County eviction rules'],
+				],
+				note: 'Sources: LAHD and LA County DCBA. AB 1482 figure is for increases from August 1, 2026. Exceptions apply; confirm before serving a notice.',
+			},
+		],
+	},
 	'selling-la-apartment-building-with-tenants-rent-control': {
 		'How to Choose a Broker to Sell Your Rent-Controlled Apartment Building': [
 			{
