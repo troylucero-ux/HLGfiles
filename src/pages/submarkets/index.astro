@@ -17,6 +17,8 @@ const cards = submarkets.map((sm) => {
 	return { sm, sale: sm.cardPhoto ? undefined : sale?.images?.[0] ? sale : undefined };
 });
 const credits = submarkets.filter((sm) => sm.cardPhoto);
+// The "Find your neighborhood" row, in A to Z order so a name is easy to spot. Same look as the one on /submarket-reports/.
+const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <BaseLayout
@@ -28,8 +30,28 @@ const credits = submarkets.filter((sm) => sm.cardPhoto);
 			<span class="eyebrow">Submarkets</span>
 			<h1>LA Multifamily Submarket Expertise</h1>
 			<p>We focus deep, not broad. Here are the LA submarkets where we have the strongest transaction history and local market knowledge.</p>
+			<p class="page-hero__more">
+				Want the sales numbers? Read our <a href="/submarket-reports/">submarket market reports</a>.
+			</p>
 		</div>
 	</section>
+
+	<nav class="report-jump" aria-label="Jump to a submarket">
+		<div class="container">
+			<span class="report-jump__label">Find your neighborhood:</span>
+			<ul>
+				{
+					jump.map((sm) => (
+						<li>
+							<a href={`/submarkets/${sm.slug}/`} data-cta={`submarkets-jump-${sm.slug}`}>
+								{sm.name}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</div>
+	</nav>
 
 	<section class="section">
 		<div class="container submarket-grid">
@@ -108,6 +130,58 @@ const credits = submarkets.filter((sm) => sm.cardPhoto);
 
 	.page-hero p {
 		max-width: 700px;
+	}
+
+	.page-hero .page-hero__more {
+		font-weight: 600;
+	}
+
+	.report-jump {
+		background: var(--paper);
+		border-bottom: 1px solid var(--border);
+		padding-block: 1.25rem;
+	}
+
+	.report-jump .container {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.6rem 1rem;
+	}
+
+	.report-jump__label {
+		font-size: 0.78rem;
+		text-transform: uppercase;
+		letter-spacing: 0.05em;
+		font-weight: 700;
+		color: var(--gold-dark);
+	}
+
+	.report-jump ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.report-jump a {
+		display: inline-block;
+		padding: 0.4rem 0.85rem;
+		border: 1px solid var(--border);
+		border-radius: 999px;
+		font-size: 0.9rem;
+		font-weight: 600;
+		color: var(--navy-dark);
+		text-decoration: none;
+		transition: border-color 0.2s ease, background 0.2s ease;
+	}
+
+	.report-jump a:hover,
+	.report-jump a:focus-visible {
+		border-color: var(--gold);
+		background: var(--paper-alt);
 	}
 
 	.submarket-grid {
