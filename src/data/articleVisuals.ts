@@ -59,6 +59,20 @@ export const articleVisuals: Record<string, Record<string, Visual[]>> = {
 				],
 			},
 		],
+		'What Does Not Trigger a Reassessment': [
+			{
+				kind: 'cards',
+				caption: 'Generally not reassessed (conditions apply)',
+				items: [
+					{ icon: 'users', title: 'Spouses and registered domestic partners' },
+					{ icon: 'doc', title: 'Into your own revocable living trust', text: 'Watch when the trust becomes irrevocable.' },
+					{ icon: 'building', title: 'Into an LLC you own in the same percentages', text: 'Later transfers of more than 50% can trigger it.' },
+					{ icon: 'key', title: 'Refinancing', text: 'A deed of trust is not a change in ownership.' },
+					{ icon: 'clipboard', title: 'Correcting a name or title, or substituting a trustee' },
+					{ icon: 'home', title: 'Adding a joint tenant while you stay on title' },
+				],
+			},
+		],
 		'How Other States Tax Property Every Year': [
 			{
 				kind: 'table',

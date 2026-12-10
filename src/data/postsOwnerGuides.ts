@@ -123,10 +123,10 @@ export const ownerGuidePosts: Post[] = [
 	{
 		slug: 'prop-13-property-taxes-california-apartment-owners',
 		author: 'troy-lucero',
-		title: 'Prop 13 Explained for Apartment Owners: How Your Property Tax Is Calculated, and the Fights Over It',
-		seoTitle: 'Prop 13 Explained: Property Taxes for Apartment Owners',
+		title: 'Prop 13 Explained for Rental Property and Apartment Owners: How Your Tax Is Calculated, and the Fights Over It',
+		seoTitle: 'Prop 13 Explained for Rental Property and Apartment Owners',
 		description:
-			'How Prop 13 sets your property tax: 1% of assessed value, up to 2% a year, reset on sale. What else is added, split roll, other states, and both sides of the debate.',
+			'How Prop 13 sets the property tax on rental property: 1% of assessed value, up to 2% a year, reset on sale. What triggers reassessment, split roll, and both sides.',
 		date: '2026-12-10',
 		toc: true,
 		image: {
@@ -161,6 +161,14 @@ export const ownerGuidePosts: Post[] = [
 				],
 			},
 			{
+				heading: 'Why Does My Neighbor Pay Less Property Tax?',
+				paragraphs: [
+					'Because under Prop 13 your tax depends on when you bought, not on what the property is worth today. Two identical buildings on the same street can carry very different assessed values.',
+					'Using the example above: the owner who bought for $2,000,000 ten years ago has an assessed value of about $2,437,989 and a base tax of about $24,380. A neighbor who buys an identical building today for $3,000,000 pays a base tax of $30,000, about 23% more, for the same property. The longer an owner holds, the wider that gap usually gets.',
+					'This is legal and by design. The U.S. Supreme Court upheld it in 1992, as covered below. If you think your assessed value is above what your property is worth today, you can ask the Assessor for a decline-in-value review under Proposition 8.',
+				],
+			},
+			{
 				heading: 'What Gets Added on Top of the 1%',
 				paragraphs: [
 					'The 1% is the floor, not the whole bill. Voter-approved bonds, such as school and city bonds, add a separate rate on top. Statewide, the Legislative Analyst’s Office (LAO) estimated that voter-approved debt adds about 0.1% on average. LA County’s Auditor-Controller says the total rate in most of the county does not exceed 1.25%.',
@@ -172,9 +180,23 @@ export const ownerGuidePosts: Post[] = [
 				heading: 'What Resets Your Assessed Value',
 				paragraphs: [
 					'A sale. Buying a building resets the assessed value to the purchase price as of the date of the change. In LA County, the property is reassessed as of the first of the month after the sale, and the County sends a supplemental tax bill for the difference, prorated to June 30. A purchase between January 1 and May 31 brings two supplemental bills. The County says owners usually pay these directly, not through a lender’s impound account, so budget for them.',
+					'A partial sale. If only part of the ownership changes hands, only that part is reassessed. The BOE’s example: when one of two equal co-owners sells their half, the Assessor reassesses 50% of the property at market value, and the other 50% keeps its old base. Buying out a partner works the same way.',
 					'New construction. Only the new part gets a new value; the existing building keeps its base. An accessory dwelling unit (ADU) added to an apartment lot, for example, is assessed as new construction, and the rest of the property is not reassessed.',
 					'Changes inside an LLC or partnership. Selling interests in the entity that owns a building can also count as a change in ownership. Under Revenue and Taxation Code section 64(c), if one person or entity gains more than 50% control, all of the entity’s property is reassessed. Under section 64(d), if more than 50% of the original co-owners’ interests transfer, added up over time, the property they originally put into the entity is reassessed. The BOE requires a Statement of Change in Control and Ownership (form BOE-100-B) within 90 days, with a penalty for not filing.',
 					'These rules are technical, and the cumulative counting surprises people. Talk to a tax attorney or CPA before you restructure ownership, add partners or buy out a co-owner.',
+				],
+			},
+			{
+				heading: 'What Does Not Trigger a Reassessment',
+				paragraphs: [
+					'Not every deed or title change counts as a change in ownership. Under the BOE’s property tax rules, these are generally not reassessed:',
+					'Transfers between spouses, and between registered domestic partners.',
+					'Moving the building into your own revocable living trust. Watch the later step: when the trust becomes irrevocable, usually at death, that is a change in ownership unless an exclusion applies, such as the trustor remaining the sole present beneficiary.',
+					'Moving the building into an LLC or partnership you own in exactly the same percentages, called a proportional interest transfer. The catch: the owners become “original co-owners,” and if more than 50% of their interests later transfer, added up over time, the property is reassessed.',
+					'Refinancing. Recording a deed of trust or other loan security does not change ownership.',
+					'Correcting a name or a mistake on the title, perfecting title, or substituting a trustee.',
+					'Adding someone as a joint tenant when you stay on title as a joint tenant yourself.',
+					'Each exclusion has conditions and some require a claim or filing. Confirm with the County Assessor, a tax attorney or a CPA before you record anything.',
 				],
 			},
 			{
@@ -182,7 +204,17 @@ export const ownerGuidePosts: Post[] = [
 				paragraphs: [
 					'For years, family transfers could keep the low tax base. Proposition 58 (1986) excluded parent-to-child transfers of a principal residence, plus the first $1 million of assessed value of other property for each parent. Proposition 193 (1996) extended that to grandchildren whose parents had died.',
 					'Proposition 19, approved by voters in November 2020, changed that for transfers on or after February 16, 2021. The exclusion now covers only a family home or family farm that the child makes their principal residence, and only up to a value limit (the base plus $1,044,586 for transfers from February 16, 2025 to February 15, 2027). The BOE says a rental home would not qualify. In practice, an apartment building passed to children today is reassessed at market value.',
-					'That can change the math on holding a building for the next generation. Our guide to [inheriting an apartment building in Los Angeles](/insights/inherited-apartment-building-los-angeles-what-to-do/) covers the decisions heirs face, and our [capital gains and depreciation guide](/insights/capital-gains-depreciation-recapture-selling-la-apartment-building/) covers the tax side of selling.',
+					'Prop 19 also lets homeowners who are 55 or older, severely disabled, or victims of a wildfire or natural disaster carry the taxable value of their principal residence to a replacement home anywhere in California, bought within two years of the sale. Owners 55 and older or severely disabled can do this up to three times, and a more expensive replacement has the difference added. This applies only to a principal residence, so it does not help with an apartment building held as a rental.',
+					'That can change the math on holding a building for the next generation. Our guide to [inheriting an apartment building in Los Angeles](/insights/inherited-apartment-building-los-angeles-what-to-do/) covers the decisions heirs face.',
+				],
+			},
+			{
+				heading: 'Giving a Building Away vs. Leaving It to Heirs: The Income Tax Side',
+				paragraphs: [
+					'Property tax is only half the picture when you pass a building on. Federal income tax rules treat a gift during your lifetime very differently from an inheritance.',
+					'A gift keeps your basis. Under Internal Revenue Code section 1015, a child who receives a building as a gift generally takes over your adjusted basis, meaning what you paid plus improvements, minus the depreciation you claimed. If they sell, they can owe capital gains tax on the full gain since you bought, and depreciation recapture too.',
+					'An inheritance usually steps up. Under section 1014, property received from someone who has died generally gets a new basis equal to its fair market value on the date of death. Federal law also says depreciation recapture does not apply to a transfer at death. An heir who sells soon after may owe little or no capital gains tax.',
+					'Put together: since Prop 19, an apartment building passed to children is reassessed either way, but leaving it through your estate can avoid a large income tax bill that a lifetime gift would carry. Estate planning has other factors, so work through it with a CPA and an estate attorney. Our [capital gains and depreciation guide](/insights/capital-gains-depreciation-recapture-selling-la-apartment-building/) explains basis and recapture in more detail.',
 				],
 			},
 			{
@@ -248,6 +280,17 @@ export const ownerGuidePosts: Post[] = [
 					'[State Board of Equalization: Legal Entity Ownership Program](https://boe.ca.gov/proptaxes/leopcio.htm)',
 					'[State Board of Equalization: Propositions 58 and 193](https://www.boe.ca.gov/proptaxes/faqs/propositions58.htm)',
 					'[State Board of Equalization: Proposition 19](https://www.boe.ca.gov/prop19/)',
+					'[State Board of Equalization: Letter to Assessors 2021/019, Proposition 19 base year value transfers](https://www.boe.ca.gov/proptaxes/pdf/lta21019.pdf)',
+					'[State Board of Equalization: Change in Ownership FAQ](https://www.boe.ca.gov/proptaxes/faqs/changeinownership.htm)',
+					'[State Board of Equalization: Property Tax Rule 462.040 (joint tenancies)](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule462_040.pdf)',
+					'[State Board of Equalization: Property Tax Rule 462.160 (trusts)](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule462_160.pdf)',
+					'[State Board of Equalization: Property Tax Rule 462.180 (legal entities)](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule462_180.pdf)',
+					'[State Board of Equalization: Property Tax Rule 462.220 (spouses and registered domestic partners)](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule462_220.pdf)',
+					'[State Board of Equalization: Property Tax Rule 462.240 (other exclusions)](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule462_240.pdf)',
+					'[26 U.S.C. section 1014 (basis of property acquired from a decedent)](https://www.law.cornell.edu/uscode/text/26/1014)',
+					'[26 U.S.C. section 1015 (basis of property acquired by gift)](https://www.law.cornell.edu/uscode/text/26/1015)',
+					'[26 U.S.C. section 1250 (depreciation recapture; transfers at death)](https://www.law.cornell.edu/uscode/text/26/1250)',
+					'[IRS Publication 551: Basis of Assets](https://www.irs.gov/publications/p551)',
 					'[LA County Treasurer and Tax Collector: Supplemental Secured Property Tax](https://www.propertytax.lacounty.gov/Home/SupplementalSecuredProperty)',
 					'[Legislative Analyst’s Office: Local Taxes and Voter Approval (2014)](https://lao.ca.gov/reports/2014/finance/local-taxes/voter-approval-032014.aspx)',
 					'[Legislative Analyst’s Office: Proposition 15 (2020)](https://www.lao.ca.gov/BallotAnalysis/Proposition?number=15&year=2020)',
@@ -294,6 +337,18 @@ export const ownerGuideFaqs: Record<string, PostFaq[]> = {
 		{
 			q: 'What is split roll, and would it affect apartment buildings?',
 			a: 'Split roll means taxing commercial and industrial property at market value while homes stay under Prop 13. The 2020 version, Proposition 15, failed with 48.0% yes and 52.0% no. The Legislative Analyst’s Office said housing, including rental housing, would have continued to be taxed on its purchase price.',
+		},
+		{
+			q: 'Why does my neighbor pay less property tax than I do?',
+			a: 'Under Prop 13, the tax is based on the purchase price plus at most 2% a year, not on today’s value. A neighbor who bought years ago usually has a much lower assessed value than someone who bought an identical property recently, so they pay less for the same kind of property.',
+		},
+		{
+			q: 'Does putting my apartment building in a living trust or LLC trigger reassessment?',
+			a: 'Generally not, if you move it into your own revocable trust or into an LLC you own in exactly the same percentages. But a trust becoming irrevocable can count as a change in ownership, and LLC owners become original co-owners, so a later cumulative transfer of more than 50% of their interests triggers reassessment. Confirm with the Assessor or a tax attorney first.',
+		},
+		{
+			q: 'Is it better to gift an apartment building or leave it in an estate?',
+			a: 'For income tax, they differ. A gift generally keeps the owner’s adjusted basis, so the recipient can owe capital gains tax and depreciation recapture on a sale. An inherited building generally gets a basis equal to its value at death, and recapture does not apply to a transfer at death. Since Prop 19, the building is reassessed for property tax either way. Get advice from a CPA and estate attorney.',
 		},
 		{
 			q: 'Does adding an ADU raise my property tax?',
