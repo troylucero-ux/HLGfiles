@@ -205,7 +205,7 @@ export const ownerGuidePosts: Post[] = [
 					'For years, family transfers could keep the low tax base. Proposition 58 (1986) excluded parent-to-child transfers of a principal residence, plus the first $1 million of assessed value of other property for each parent. Proposition 193 (1996) extended that to grandchildren whose parents had died.',
 					'Proposition 19, approved by voters in November 2020, changed that for transfers on or after February 16, 2021. The exclusion now covers only a family home or family farm that the child makes their principal residence, and only up to a value limit (the base plus $1,044,586 for transfers from February 16, 2025 to February 15, 2027). The BOE says a rental home would not qualify. In practice, an apartment building passed to children today is reassessed at market value.',
 					'Prop 19 also lets homeowners who are 55 or older, severely disabled, or victims of a wildfire or natural disaster carry the taxable value of their principal residence to a replacement home anywhere in California, bought within two years of the sale. Owners 55 and older or severely disabled can do this up to three times, and a more expensive replacement has the difference added. This applies only to a principal residence, so it does not help with an apartment building held as a rental.',
-					'That can change the math on holding a building for the next generation. Our guide to [inheriting an apartment building in Los Angeles](/insights/inherited-apartment-building-los-angeles-what-to-do/) covers the decisions heirs face.',
+					'That can change the math on holding a building for the next generation. Our guide to [inheriting an apartment building in Los Angeles](/insights/inherited-apartment-building-los-angeles-what-to-do/) covers the decisions heirs face, and our [Prop 19 guide for rental property](/insights/prop-19-inherited-rental-property-apartment-building/) walks through what heirs pay and the one-unit exception.',
 				],
 			},
 			{
@@ -309,14 +309,163 @@ export const ownerGuidePosts: Post[] = [
 			},
 		],
 	},
+	{
+		slug: 'prop-19-inherited-rental-property-apartment-building',
+		author: 'troy-lucero',
+		title: 'Prop 19 and Rental Property: What Happens to Property Tax When Your Children Inherit an Apartment Building',
+		seoTitle: 'Prop 19 and Rental Property: Inherited Apartment Buildings',
+		description:
+			'Under Prop 19, an apartment building or rental property passed to children is reassessed at market value. What heirs pay, the one-unit exception, deadlines and options.',
+		date: '2026-12-10',
+		toc: true,
+		image: {
+			src: '/images/insights/prop-19-rental-property.webp',
+			alt: 'Graphic: under Prop 19, a rental property or apartment building passed from parent to child since February 16, 2021 is reassessed at market value; only a unit the parent lived in can qualify for the family home exclusion.',
+			width: 1200,
+			height: 900,
+		},
+		highlights: [
+			'Since February 16, 2021, Prop 19 limits the parent-child property tax break to a family home and family farms. The Board of Equalization says a rental property transferred between parents and children does not qualify.',
+			'An inherited apartment building is reassessed at market value as of the date of death, so the heirs’ property tax can jump several times over.',
+			'If a parent lived in one unit, only that unit can qualify, and only if a child moves in within a year and files on time. The rest of the building is reassessed.',
+			'The income tax side often helps: inherited property generally gets a stepped-up basis, which is why many heirs choose to sell.',
+		],
+		sections: [
+			{
+				heading: 'What Prop 19 Changed',
+				paragraphs: [
+					'Proposition 19, approved by California voters in November 2020, rewrote the rules for passing property to children and grandchildren. It applies to transfers on or after February 16, 2021.',
+					'Before that date, Proposition 58 (1986) let parents pass a principal residence to their children with no reassessment, plus the first $1 million of assessed value of other property, such as rental buildings, for each parent. Proposition 193 (1996) extended that to grandchildren whose parents had died. For a family that owned apartment buildings, the $1 million allowance often kept a low tax base in place for the next generation.',
+					'Prop 19 ended the allowance for other property. The parent-child exclusion now covers only a family home that becomes the child’s principal residence, and family farms, and even the family home has a value limit.',
+				],
+			},
+			{
+				heading: 'Does Prop 19 Apply to Rental Property?',
+				paragraphs: [
+					'No. The State Board of Equalization (BOE) says plainly that a transfer of a rental home between parents and children would not qualify for the exclusion. The same goes for a vacation home, and for an apartment building held as an investment.',
+					'Holding the building in an LLC or partnership does not help. The BOE says the exclusion does not apply to transfers to or from legal entities, or to transfers of interests within them, and a parent’s single-member LLC is not eligible.',
+					'So for most apartment owners, the answer is simple: when your children inherit the building, it will be reassessed at its market value. The property tax resets just as it would if the building were sold to a stranger.',
+				],
+			},
+			{
+				heading: 'What Your Heirs Will Pay: An Example',
+				paragraphs: [
+					'**The Building** Say a parent bought an 8-unit building decades ago. With Prop 13’s yearly increases of no more than 2%, its assessed value today is $900,000, so the 1% base tax is $9,000 a year.',
+					'**The Inheritance** The building is worth $2,800,000 when the parent dies. Because it is a rental, the children get no exclusion, and the assessed value resets to $2,800,000 as of the date of death.',
+					'**The New Tax** The 1% base tax goes from $9,000 to $28,000 a year, before voter-approved bonds and local assessments, which LA County says keep the total rate at or under about 1.25% in most of the county. That is about $19,000 a year more, every year, out of the building’s income.',
+					'**The Supplemental Bills** The County also sends supplemental tax bills for the difference from the date of death, so the higher tax starts right away, often while the estate is still being settled.',
+					'These numbers are an illustration. The actual assessed value is in the property tax bill, and the new value is set by the County Assessor.',
+				],
+			},
+			{
+				heading: 'If Your Parent Lived in One of the Units',
+				paragraphs: [
+					'Many small-building owners live in one of the units. Prop 19 can still help with that unit, but only that unit. The BOE’s guidance says that when a parent lives in one unit of an apartment building, only the unit occupied as the principal residence qualifies, and the rest of the building is reassessed at full value as of the date of transfer. Each unit is treated as its own residence.',
+					'**An Example** A parent lives in one unit of a fourplex worth $2,000,000 with an assessed value of $400,000. If the Assessor splits the value evenly by unit (it may not), the parent’s unit carries $100,000 of assessed value and $500,000 of market value. If a child moves into that unit within a year and files on time, that unit can keep its $100,000 value, because $500,000 is under the limit. The other three units are reassessed at $1,500,000. The new total is about $1,600,000, instead of $2,000,000 with no exclusion and $400,000 before the death.',
+					'That helps, but it only works if a child actually makes that unit their home. A child who keeps living elsewhere gets no exclusion on any part of the building.',
+				],
+			},
+			{
+				heading: 'The Family Home Rules and Deadlines',
+				paragraphs: [
+					'**It Must Be the Parent’s Home** The property, or the unit, must have been the parent’s principal residence, eligible for the homeowners’ or disabled veterans’ exemption.',
+					'**The Child Must Move In Within One Year** It must become the child’s principal residence within one year of the transfer. The BOE says there are no exceptions to this rule.',
+					'**File the Homeowners’ Exemption Within One Year** The child must also file for the homeowners’ (or disabled veterans’) exemption within one year. The BOE says there are no exceptions to that deadline either, and missing it can cost the exclusion for good.',
+					'**File the Claim Form** The parent-child claim (form BOE-19-P, or BOE-19-G for a grandchild) is due within three years of the transfer, or before the property is transferred to someone else, whichever comes first. A later claim can still get relief going forward, but only if the homeowners’ exemption was filed on time.',
+					'**The Value Limit** The exclusion is capped at the home’s existing assessed value plus $1,044,586 for transfers from February 16, 2025 to February 15, 2027. The amount adjusts every two years. If the home is worth more than that, the excess is added to the old assessed value. The BOE’s example: a $300,000 assessed value and a $1,500,000 market value, with a $1,300,000 cap, gives a new value of $500,000.',
+					'**Moving Out Later** If the child stops living there, the property is reassessed as of the next January 1, at the full value set when the child inherited it, plus the yearly increases since. Another eligible child, such as a sibling, who moves in and files on time can keep the exclusion.',
+				],
+			},
+			{
+				heading: 'Grandchildren',
+				paragraphs: [
+					'A grandchild can use the same exclusion only if all of the grandchild’s parents who are children of the grandparent have died by the date of the transfer. A parent who is alive but incapacitated disqualifies the grandchild. The family home rules and deadlines above still apply.',
+				],
+			},
+			{
+				heading: 'When the Reassessment Happens',
+				paragraphs: [
+					'For an inheritance, the BOE’s rule sets the date of the change in ownership as the date of death. If the building was in a revocable living trust, the change happens when the trust becomes irrevocable, which for most family trusts is also the date of death.',
+					'That means the new value applies from the date of death, even if the trust administration or probate takes a year. Heirs should budget for supplemental tax bills early. Our guide to [what to do when you inherit an apartment building](/insights/inherited-apartment-building-los-angeles-what-to-do/) covers trusts, probate and the first 30 days.',
+				],
+			},
+			{
+				heading: 'Keep It or Sell It?',
+				paragraphs: [
+					'Once the building is reassessed, the heirs own it on roughly the same tax footing as any buyer. Two things often push families toward selling.',
+					'**The Income Tax Side Is Usually Favorable** Inherited property generally gets a stepped-up basis equal to its value at the date of death under federal law, and depreciation recapture does not apply to a transfer at death. Heirs who sell soon after may owe little or no capital gains tax. Our [capital gains and depreciation guide](/insights/capital-gains-depreciation-recapture-selling-la-apartment-building/) explains how that works.',
+					'**The Numbers Change After Reassessment** With rents in place on a long-held, rent-controlled building, a much higher property tax can squeeze the cash flow. Run the building’s income with the new tax before deciding to keep it.',
+					'Some families keep the building for good reasons: steady income, room for rents to rise on turnover, or a 1031 exchange later. Whatever the plan, decide with real numbers. A free [Broker Opinion of Value](/contact/?intent=bov) gives you a current value and a picture of what the building would net.',
+				],
+			},
+			{
+				heading: 'Planning Ahead as an Owner',
+				paragraphs: [
+					'If you own apartment buildings and expect to pass them on, Prop 19 changes the planning. A gift during your lifetime is reassessed for property tax just as an inheritance is, and it keeps your original basis for income tax, so the recipient can owe more capital gains tax when they sell. Our [Prop 13 guide](/insights/prop-13-property-taxes-california-apartment-owners/) covers the gift versus inheritance difference and what does and does not trigger a reassessment.',
+					'Prop 19 also lets owners who are 55 or older, severely disabled, or disaster victims carry their home’s tax value to a new home, but that applies only to a principal residence, not to rental property.',
+					'These rules are technical and the deadlines are strict. Work through your plan with an estate attorney and a CPA, and confirm details with the County Assessor.',
+				],
+			},
+			{
+				heading: 'Talk With Us',
+				paragraphs: [
+					'Whether you have inherited a building or are planning for your family, we can show you what the building is worth today and how a buyer would see it. Start with a free [Broker Opinion of Value](/contact/?intent=bov) or the [property value calculator](/property-value/).',
+					'This article is general information, not tax or legal advice. Please confirm how Prop 19 applies to your property with an estate attorney, a CPA or the County Assessor.',
+				],
+			},
+			{
+				heading: 'Sources',
+				paragraphs: [
+					'[State Board of Equalization: Proposition 19](https://www.boe.ca.gov/prop19/)',
+					'[State Board of Equalization: Letter to Assessors 2026/026, Proposition 19 questions and answers (August 3, 2026)](https://www.boe.ca.gov/proptaxes/pdf/lta26026.pdf)',
+					'[State Board of Equalization: Letter to Assessors 2025/009, adjusted exclusion amount](https://www.boe.ca.gov/proptaxes/pdf/lta25009.pdf)',
+					'[State Board of Equalization: Letter to Assessors 2022/012, Proposition 19 implementation](https://www.boe.ca.gov/proptaxes/pdf/lta22012.pdf)',
+					'[State Board of Equalization: Letter to Assessors 2021/008, Proposition 19 questions and answers](https://www.boe.ca.gov/proptaxes/pdf/lta21008.pdf)',
+					'[State Board of Equalization: Property Tax Rule 462.260 (date of change in ownership)](https://www.boe.ca.gov/proptaxes/pdf/rules/Rule462_260.pdf)',
+					'[State Board of Equalization: Propositions 58 and 193](https://www.boe.ca.gov/proptaxes/faqs/propositions58.htm)',
+					'[LA County Auditor-Controller: 2025-2026 Taxpayers’ Guide](https://auditor.lacounty.gov/wp-content/uploads/2026/05/2025-2026-Taxpayers-Guide.pdf)',
+					'[LA County Treasurer and Tax Collector: Supplemental Secured Property Tax](https://www.propertytax.lacounty.gov/Home/SupplementalSecuredProperty)',
+					'[26 U.S.C. section 1014 (basis of property acquired from a decedent)](https://www.law.cornell.edu/uscode/text/26/1014)',
+					'[26 U.S.C. section 1250 (depreciation recapture; transfers at death)](https://www.law.cornell.edu/uscode/text/26/1250)',
+				],
+			},
+		],
+	},
 ];
 
 export const ownerGuideRelated: Record<string, string[]> = {
-	'prop-13-property-taxes-california-apartment-owners': ['how-to-value-an-apartment-building-in-los-angeles', 'inherited-apartment-building-los-angeles-what-to-do', 'capital-gains-depreciation-recapture-selling-la-apartment-building'],
+	'prop-19-inherited-rental-property-apartment-building': ['inherited-apartment-building-los-angeles-what-to-do', 'prop-13-property-taxes-california-apartment-owners', 'capital-gains-depreciation-recapture-selling-la-apartment-building'],
+	'prop-13-property-taxes-california-apartment-owners': ['prop-19-inherited-rental-property-apartment-building', 'how-to-value-an-apartment-building-in-los-angeles', 'capital-gains-depreciation-recapture-selling-la-apartment-building'],
 	'la-city-vs-la-county-rent-increase-limits': ['la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026', 'selling-la-apartment-building-with-tenants-rent-control'],
 };
 
 export const ownerGuideFaqs: Record<string, PostFaq[]> = {
+	'prop-19-inherited-rental-property-apartment-building': [
+		{
+			q: 'Does Prop 19 apply to rental property?',
+			a: 'No. Since February 16, 2021, the parent-child exclusion covers only a family home that becomes the child’s principal residence, and family farms. The State Board of Equalization says a rental property transferred between parents and children does not qualify, so an inherited apartment building is reassessed at market value.',
+		},
+		{
+			q: 'Will my property tax go up if I inherit an apartment building in California?',
+			a: 'Usually yes. The building is reassessed at its market value as of the date of death. A long-held building can see its property tax rise several times over, and the County sends supplemental bills for the difference from that date.',
+		},
+		{
+			q: 'What if my parent lived in one unit of the building?',
+			a: 'Only the unit that was the parent’s principal residence can qualify, and only if a child moves into it within one year and files the homeowners’ exemption within one year and the claim form on time. The rest of the building is reassessed at full value.',
+		},
+		{
+			q: 'Does holding the building in an LLC avoid reassessment under Prop 19?',
+			a: 'No. The Board of Equalization says the parent-child exclusion does not apply to transfers to or from legal entities or to transfers of interests within them.',
+		},
+		{
+			q: 'What is the Prop 19 exclusion limit?',
+			a: 'For a qualifying family home, the exclusion is capped at the existing assessed value plus $1,044,586 for transfers from February 16, 2025 to February 15, 2027. Any value above that is added to the old assessed value.',
+		},
+		{
+			q: 'Should I sell an inherited apartment building?',
+			a: 'It depends on the numbers. Inherited property generally gets a stepped-up basis, so a sale soon after may bring little capital gains tax, while keeping it means paying property tax on the reassessed value. Compare the income after the new tax with what a sale would net, and get tax advice.',
+		},
+	],
 	'prop-13-property-taxes-california-apartment-owners': [
 		{
 			q: 'What is Prop 13 in simple terms?',

@@ -20,6 +20,44 @@ export type Visual =
 	| { kind: 'bills'; caption?: string; items: { bill: string; name: string; before: string; after: string; who: string; signed: string; tag: string; owners?: boolean }[] };
 
 export const articleVisuals: Record<string, Record<string, Visual[]>> = {
+	'prop-19-inherited-rental-property-apartment-building': {
+		'What Your Heirs Will Pay: An Example': [
+			{
+				kind: 'table',
+				caption: 'Example: an 8-unit rental building passed to children',
+				head: ['', 'Before the parent’s death', 'After the children inherit'],
+				rows: [
+					['Assessed value', '$900,000', '$2,800,000'],
+					['1% base property tax', '$9,000 a year', '$28,000 a year'],
+					['Prop 19 exclusion', '—', 'None (rental property)'],
+				],
+				note: 'Illustration only. Voter-approved bonds and local assessments are added on top of the 1%.',
+			},
+		],
+		'If Your Parent Lived in One of the Units': [
+			{
+				kind: 'stats',
+				caption: 'Example: a $2,000,000 fourplex, parent lived in one unit',
+				items: [
+					{ value: '$400,000', label: 'assessed value before the parent’s death' },
+					{ value: '$1,600,000', label: 'new assessed value if a child moves into the parent’s unit and files on time' },
+					{ value: '$2,000,000', label: 'new assessed value with no exclusion' },
+				],
+			},
+		],
+		'The Family Home Rules and Deadlines': [
+			{
+				kind: 'timeline',
+				caption: 'Family home exclusion: the clock starts at the date of death',
+				steps: [
+					{ label: 'Within 1 year', detail: 'The child makes it their principal residence' },
+					{ label: 'Within 1 year', detail: 'The child files the homeowners’ exemption (no exceptions)', tone: 'warn' },
+					{ label: 'Within 3 years', detail: 'File claim form BOE-19-P, or before any sale to someone else, if sooner' },
+					{ label: 'Later', detail: 'If the child moves out, reassessment as of the next January 1' },
+				],
+			},
+		],
+	},
 	'prop-13-property-taxes-california-apartment-owners': {
 		'What Is Prop 13?': [
 			{
