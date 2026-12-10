@@ -629,4 +629,147 @@ export const visuals: Record<string, Visual> = {
 			},
 		],
 	},
+
+	// ---- Ciudad de LA vs. Condado de LA, límites de renta
+	ccPasos: {
+		type: 'steps',
+		title: 'Tres revisiones antes de entregar un aumento de renta',
+		numbered: true,
+		steps: [
+			{ label: '¿Ciudad o zona no incorporada?', desc: 'Use District Map Look Up By Address o el mapa Z-Net del Condado' },
+			{ label: 'Ciudad de LA: revise ZIMAS', desc: 'La pestaña Housing muestra si la propiedad está bajo la RSO' },
+			{ label: 'Condado: revise el Registro de Rentas', desc: 'Busque por dirección o número de parcela (APN)' },
+		],
+	},
+	ccCondado: {
+		type: 'formula',
+		title: 'Zonas no incorporadas del Condado, 1 de julio de 2026 al 30 de junio de 2027',
+		parts: [
+			{ value: '1.919%', label: 'La mayoría de las unidades cubiertas', accent: true },
+			{ value: '2.919%', label: 'Pequeños dueños que califican' },
+			{ value: '3.919%', label: 'Unidades de lujo que califican' },
+		],
+		ops: ['', ''],
+		note: 'Cuota anual de registro: $90 por unidad totalmente cubierta, con vencimiento el 30 de septiembre. Fuente: boletín del DCBA.',
+	},
+	ccTabla: {
+		type: 'table',
+		title: 'Del 1 de julio de 2026 al 30 de junio de 2027',
+		headers: ['', 'Ciudad de LA (RSO)', 'Zonas no incorporadas del Condado'],
+		rows: [
+			{ cells: ['Aumento permitido', '3%', '1.919%'], sub: 'Condado: 2.919% pequeño dueño, 3.919% lujo', highlight: true },
+			{ cells: ['Edificios con límite de renta', 'Construidos el 1 oct. 1978 o antes', '2+ unidades, certificado el 1 feb. 1995 o antes'] },
+			{ cells: ['Fórmula', '90% del IPC, de 1% a 4%', '60% del IPC, máximo 3%, sin mínimo'] },
+			{ cells: ['Aumentos', 'Uno cada 12 meses', 'Uno cada 12 meses'] },
+			{ cells: ['Aviso (10% o menos)', '30 días', '30 días'] },
+			{ cells: ['Cuotas anuales por unidad', '$38.75 RSO + $67.94 SCEP', '$90 cubierta, $30 solo desalojos'], sub: 'Ciudad: la mitad se puede pasar al inquilino' },
+			{ cells: ['Vencimiento de cuotas', 'Fines de febrero', '30 de septiembre'] },
+			{ cells: ['Edificios más nuevos', 'AB 1482 (8.7%) y Causa Justa', 'AB 1482 (8.7%) y reglas de desalojo del Condado'] },
+		],
+		note: 'Fuentes: LAHD y DCBA del Condado de LA. La cifra de la AB 1482 es para aumentos desde el 1 de agosto de 2026. Hay excepciones; confirme antes de entregar un aviso.',
+	},
+
+	// ---- Proposición 13
+	p13Resumen: {
+		type: 'formula',
+		title: 'La Proposición 13 en cifras',
+		parts: [
+			{ value: '1%', label: 'Tasa base sobre el valor tasado', accent: true },
+			{ value: '2%', label: 'Lo máximo que sube el valor tasado al año' },
+			{ value: '1.25%', label: 'Tasa total que casi no se supera en la mayor parte del Condado de LA' },
+		],
+		ops: ['', ''],
+		note: 'Aprobada por los votantes el 6 de junio de 1978, con el 64.8% de los votos.',
+	},
+	p13Ejemplo: {
+		type: 'table',
+		title: 'Ejemplo: un edificio comprado en $2,000,000',
+		headers: ['', 'Valor tasado', 'Impuesto base de 1%'],
+		rows: [
+			{ cells: ['Año de compra', '$2,000,000', '$20,000'] },
+			{ cells: ['5 años después, 2% al año', '$2,208,162', '$22,082'] },
+			{ cells: ['10 años después, 2% al año', '$2,437,989', '$24,380'] },
+			{ cells: ['El siguiente dueño compra en $3,000,000', '$3,000,000', '$30,000'], highlight: true },
+		],
+		note: 'Solo un ejemplo. Los bonos y las tasaciones directas se suman encima, y en algunos años el aumento fue menor a 2%.',
+	},
+	p13Reinicio: {
+		type: 'steps',
+		title: 'Qué provoca un valor tasado nuevo',
+		steps: [
+			{ label: 'Una venta', desc: 'Se reinicia al precio, con una cuenta suplementaria' },
+			{ label: 'Una venta parcial', desc: 'Solo se vuelve a tasar la parte que cambia de manos' },
+			{ label: 'Construcción nueva', desc: 'Solo la parte nueva, como una ADU, recibe un valor nuevo' },
+			{ label: 'Más del 50% de una LLC o sociedad cambia de manos', desc: 'Presente el formulario BOE-100-B dentro de 90 días' },
+			{ label: 'Una transferencia a sus hijos', desc: 'Desde el 16 feb. 2021, las propiedades de renta se vuelven a tasar' },
+		],
+	},
+	p13NoReinicio: {
+		type: 'columns',
+		title: 'Generalmente no se vuelve a tasar (hay condiciones)',
+		columns: [
+			{ heading: 'Familia', tone: 'navy', items: ['Entre esposos y parejas de hecho registradas', 'A su propio fideicomiso revocable (cuidado cuando se vuelve irrevocable)'] },
+			{ heading: 'Entidades', tone: 'gold', items: ['A una LLC que usted tiene en los mismos porcentajes', 'Transferencias posteriores de más del 50% sí la provocan'] },
+			{ heading: 'Trámites', tone: 'navy', items: ['Refinanciar', 'Corregir un nombre o el título, o sustituir a un fiduciario', 'Agregar un copropietario en tenencia conjunta si usted sigue en el título'] },
+		],
+	},
+	p13Estados: {
+		type: 'table',
+		title: 'Cómo valoran los edificios de apartamentos algunos estados',
+		headers: ['Estado', 'Cada cuánto cambia el valor', 'Límite a los aumentos'],
+		rows: [
+			{ cells: ['California', 'Solo con una venta o construcción nueva', '2% al año, o la inflación si es menor'], highlight: true },
+			{ cells: ['Texas', 'Al menos cada 3 años; muchos distritos cada año', '20% al año para propiedades que no son la vivienda del dueño, hasta $5.32M (2026, temporal)'] },
+			{ cells: ['Florida', 'Cada año', '10% al año para propiedades que no son la vivienda del dueño, salvo impuestos escolares'] },
+			{ cells: ['Washington', 'Cada año, a valor de mercado', 'Sin límite al valor; lo que cobra cada distrito sube 1% al año'] },
+		],
+		note: 'Simplificado. Los votantes de Florida aprobaron una enmienda sobre impuestos a la propiedad en noviembre de 2026; revise las reglas vigentes.',
+	},
+	p13Historia: {
+		type: 'steps',
+		title: 'Fechas clave',
+		steps: [
+			{ label: '1978', desc: 'Se aprueba la Proposición 13; la Proposición 8 permite bajas temporales de valor' },
+			{ label: '1986', desc: 'La Proposición 58 excluye las transferencias de padres a hijos' },
+			{ label: '1992', desc: 'La Corte Suprema de EE. UU. confirma la Proposición 13 (Nordlinger v. Hahn)' },
+			{ label: '1996', desc: 'La Proposición 193 agrega a los nietos; la Proposición 218 limita impuestos y cuotas locales' },
+			{ label: '2020', desc: 'El “split roll” (Proposición 15) pierde 48% a 52%; la Proposición 19 limita las transferencias familiares' },
+			{ label: '2024', desc: 'Pierde la Proposición 5; se quita de la boleta la Ley de Protección al Contribuyente' },
+		],
+	},
+
+	// ---- Proposición 19 y propiedades de renta
+	p19Ejemplo: {
+		type: 'table',
+		title: 'Ejemplo: un edificio de renta de 8 unidades que pasa a los hijos',
+		headers: ['', 'Antes del fallecimiento', 'Después de la herencia'],
+		rows: [
+			{ cells: ['Valor tasado', '$900,000', '$2,800,000'] },
+			{ cells: ['Impuesto base de 1%', '$9,000 al año', '$28,000 al año'], highlight: true },
+			{ cells: ['Exclusión de la Proposición 19', '—', 'Ninguna (propiedad de renta)'] },
+		],
+		note: 'Solo un ejemplo. Los bonos aprobados por los votantes y las tasaciones locales se suman encima del 1%.',
+	},
+	p19Fourplex: {
+		type: 'formula',
+		title: 'Ejemplo: un fourplex de $2,000,000 donde el padre vivía en una unidad',
+		parts: [
+			{ value: '$400,000', label: 'Valor tasado antes del fallecimiento' },
+			{ value: '$1,600,000', label: 'Valor tasado nuevo si un hijo se muda a la unidad del padre y presenta a tiempo', accent: true },
+			{ value: '$2,000,000', label: 'Valor tasado nuevo sin exclusión' },
+		],
+		ops: ['', ''],
+		note: 'Supone que el Asesor divide el valor en partes iguales por unidad; puede que no lo haga.',
+	},
+	p19Plazos: {
+		type: 'steps',
+		title: 'Exclusión de vivienda familiar: el reloj empieza en la fecha del fallecimiento',
+		numbered: true,
+		steps: [
+			{ label: 'Dentro de 1 año', desc: 'El hijo la convierte en su residencia principal' },
+			{ label: 'Dentro de 1 año', desc: 'El hijo solicita la exención de propietario (sin excepciones)' },
+			{ label: 'Dentro de 3 años', desc: 'Presente el formulario BOE-19-P, o antes de cualquier venta a otra persona si es antes' },
+			{ label: 'Después', desc: 'Si el hijo se muda, nueva tasación al siguiente 1 de enero' },
+		],
+	},
 };

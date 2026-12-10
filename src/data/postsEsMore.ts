@@ -535,7 +535,7 @@ export const postsEsMore: PostEs[] = [
 			width: 1200,
 			height: 900,
 		},
-		related: [ES.rso, ES.inquilinos, ES.vender],
+		related: [ES.ciudadCondado, ES.rso, ES.inquilinos],
 		highlights: [
 			'La AB 1482 limita la mayoría de los aumentos de renta a lo menor entre 10% y 5% más el cambio del CPI regional, y esa cifra se recalcula cada año.',
 			'Para los aumentos que entren en vigor a partir del 1 de agosto de 2026, el máximo en la región de Los Ángeles es 8.7% (3.7% del CPI más 5%), frente a 8.0% el año anterior.',

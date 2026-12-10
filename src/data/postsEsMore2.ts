@@ -20,7 +20,7 @@ export const postsEsMore2: PostEs[] = [
 			width: 1200,
 			height: 900,
 		},
-		related: [ES.ab1482, ES.inquilinos, ES.vender],
+		related: [ES.ciudadCondado, ES.ab1482, ES.inquilinos],
 		highlights: [
 			'La Ciudad de Los Ángeles aprobó en diciembre de 2025 una ordenanza que reduce cuánto puede subir la renta cada año en los edificios cubiertos por la Ordenanza de Estabilización de Rentas (RSO).',
 			'Según el Departamento de Vivienda de Los Ángeles (LAHD), desde el 2 de febrero de 2026 un propietario ya no puede incluir ningún porcentaje adicional por servicios en un aumento anual.',
@@ -227,7 +227,7 @@ export const postsEsMore2: PostEs[] = [
 			width: 1200,
 			height: 900,
 		},
-		related: [ES.impuestos, ES.vender, ES.bov],
+		related: [ES.prop19, ES.impuestos, ES.vender],
 		highlights: [
 			'Heredar un edificio de apartamentos trae decisiones que no pueden esperar: los inquilinos, las rentas, el seguro y las cuentas no se detienen. Atienda primero eso, y después tómese tiempo para decidir si conserva o vende el edificio.',
 			'Quién puede vender depende de cómo estaba el título de propiedad. Un fideicomisario sucesor normalmente puede actuar según los términos del fideicomiso. Si el edificio no estaba en un fideicomiso, generalmente pasa por un proceso de sucesión (probate), y el proceso de la corte determina cómo se vende.',

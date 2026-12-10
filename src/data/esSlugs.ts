@@ -26,6 +26,9 @@ export const ES = {
 	inquilinosVenta: 'que-pasa-con-mis-inquilinos-si-vendo-el-edificio',
 	ulaConservar: 'medida-ula-conservar-o-vender-edificio-de-apartamentos-los-angeles',
 	ulaLinea: 'medida-ula-ventas-de-apartamentos-justo-debajo-de-la-linea-que-cambiaria',
+	ciudadCondado: 'aumento-de-renta-condado-vs-ciudad-de-los-angeles',
+	prop13: 'proposicion-13-impuesto-a-la-propiedad-propiedades-de-renta',
+	prop19: 'proposicion-19-propiedades-de-renta-edificio-heredado',
 };
 
 // Spanish versions of the service pages (English: /1031-exchanges/, /trust-and-estate-sales/ and /triple-net-dst/).

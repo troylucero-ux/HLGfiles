@@ -495,7 +495,7 @@ export const postsEsMore5: PostEs[] = [
 			width: 1200,
 			height: 900,
 		},
-		related: [ES.heredado, ES.impuestos, ES.vender],
+		related: [ES.prop19, ES.heredado, ES.prop13],
 		highlights: [
 			'Al heredar, la base fiscal generalmente se actualiza al valor en la fecha del fallecimiento, así que una venta poco después suele dejar poca o ninguna ganancia sujeta a impuestos.',
 			'Si traspasa el edificio en vida, sus hijos generalmente reciben su base y su depreciación, lo que puede traer una factura de impuestos mucho mayor cuando vendan.',
