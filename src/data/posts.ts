@@ -1,6 +1,7 @@
 import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 import type { ReportArea } from './submarketReportAreas';
 import { ulaPosts, ulaRelated } from './postsNewsUla';
+import { vacancyPosts, vacancyRelated, vacancyFaqs } from './postsVacancy';
 import { ownerGuidePosts, ownerGuideRelated, ownerGuideFaqs } from './postsOwnerGuides';
 import { submarketReportPosts, submarketReportFaqs, submarketReportRelated, reportHighlights } from './submarketReportArticles';
 // Insights / blog posts. Add entries here as content is written — src/pages/insights/[slug].astro
@@ -74,6 +75,7 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 };
 
 const allPosts: Post[] = [
+	...vacancyPosts,
 	...ulaPosts,
 	...ownerGuidePosts,
 	...submarketReportPosts, // West LA, South LA, North Hollywood, Van Nuys, Santa Monica, Pasadena market reports
@@ -3362,6 +3364,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // topic so each article links onward to the ones a reader would want next. Slugs that are not live
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
+	...vacancyRelated,
 	...ulaRelated,
 	...submarketReportRelated,
 	...ownerGuideRelated,
@@ -3409,6 +3412,7 @@ export type PostFaq = { q: string; a: string };
 export const postFaqs: Record<string, PostFaq[]> = {
 	...submarketReportFaqs,
 	...ownerGuideFaqs,
+	...vacancyFaqs,
 	'hollywood-apartment-market-report': [
 		{
 			q: 'How much do apartment buildings sell for in Hollywood in 2026?',

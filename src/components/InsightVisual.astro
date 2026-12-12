@@ -95,7 +95,7 @@ const nl: any = visual.kind === 'netLine' ? (() => {
 										<span class="av-bars__label">{r.label}</span>
 										<span class="av-bars__track">
 											<span class={`av-bars__bar av-bars__bar--${r.tone}`} style={`width:${(r.value / max) * 78}%`} />
-											<strong>{r.value}</strong>
+											<strong>{visual.unit === 'pct' ? `${r.value.toFixed(1)}%` : visual.unit === 'usd' ? `$${r.value.toLocaleString('en-US')}` : r.value}</strong>
 										</span>
 									</li>
 								))}
