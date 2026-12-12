@@ -134,7 +134,7 @@ export const vacancyPosts: Post[] = [
 				"paragraphs": [
 					"Run your own numbers with our [rent increase calculator](/rent-increase-calculator/), or ask for a [free broker opinion of value](/broker-opinion-of-value/). For current vacancy by neighborhood, see [Los Angeles apartment vacancy rates](/insights/los-angeles-apartment-vacancy-rates-and-rents/).",
 					"The examples are illustrations. This article is general information, not legal, tax or financial advice.",
-					"Sources: CoStar Group, Los Angeles multifamily market report, December 12, 2026 (average asking rents); California Civil Code 1947.12."
+					"Sources: CoStar Group, Los Angeles multifamily market report, December 12, 2026 (average asking rents); California Civil Code 1947.12, 1950.5 and 1954.53; California Civil Rights Department, Source of Income Fact Sheet."
 				]
 			}
 		]
@@ -171,6 +171,26 @@ export const vacancyFaqs = {
 		{
 			"q": "Are Los Angeles rents expected to rise in 2027?",
 			"a": "CoStar forecasts about 1.6% average asking rent growth. It is a forecast, not a promise."
+		},
+		{
+			"q": "How do I calculate my building's vacancy rate?",
+			"a": "Divide the empty units by the total units. One empty unit in an 8-unit building is 12.5%. To see the money side, divide the rent you lost by the rent you could have collected over a year. At $1,886 a unit, two empty months in one of those 8 units is $3,772 out of $181,056, or about 2.1%."
+		},
+		{
+			"q": "What is a good vacancy rate for an LA apartment building?",
+			"a": "There is no official number. Compare yourself with your area: the county is at 5.4%, older 1 and 2 star buildings are at 4.6%, and neighborhoods range from 3.0% to 9.3%. In a small building one empty unit moves the percentage a lot, so look at a full year."
+		},
+		{
+			"q": "Are rents going down in Los Angeles?",
+			"a": "In some areas, slightly. Countywide, asking rents are up 0.4% over 12 months. They are down in Mid-Wilshire (0.8%), Koreatown (0.6%), Santa Monica and East Hollywood (0.5%), Hollywood (0.3%) and Studio City / North Hollywood (0.2%)."
+		},
+		{
+			"q": "Which LA neighborhoods have the highest vacancy?",
+			"a": "Among the larger areas, Downtown at 9.3%, Santa Monica at 7.6% and Hollywood at 6.6%."
+		},
+		{
+			"q": "Does a vacant unit lower my building's value?",
+			"a": "Lost rent lowers income, and buyers pay for income. A vacant rent-controlled unit can also be rented again at today's rent in many cases, which some buyers count as upside. It depends on the unit, the rent and how long it has been empty."
 		}
 	],
 	"free-month-vs-lower-rent-los-angeles-apartments": [
@@ -189,6 +209,30 @@ export const vacancyFaqs = {
 		{
 			"q": "How long does it take a 3% increase to make up one empty month?",
 			"a": "About 33 months, nearly three years."
+		},
+		{
+			"q": "Can I raise the rent as much as I want for a new tenant?",
+			"a": "When a tenant leaves on their own, you can usually set the starting rent. State law does not allow it if you ended the last tenancy with a 30 or 60 day notice or a change in terms, or if serious code violations were left unfixed. City rent control has extra rules after some evictions, and a declared emergency can limit the increase."
+		},
+		{
+			"q": "How much security deposit can I charge in California?",
+			"a": "Generally one month's rent. A small landlord (an individual, or an LLC made up only of individuals, with no more than two rental properties and four units in total) may charge two months, but not to a service member."
+		},
+		{
+			"q": "How long do I have to return a security deposit?",
+			"a": "21 calendar days after the tenant moves out, with an itemized statement of any deductions."
+		},
+		{
+			"q": "Do I need move-in and move-out photos?",
+			"a": "Yes. Take move-in photos for tenancies beginning on or after July 1, 2025. If you deduct for repairs or cleaning, take photos after the tenant leaves, before the work and again after it."
+		},
+		{
+			"q": "Can I turn down a Section 8 applicant to fill the unit faster?",
+			"a": "No. California does not let you refuse an applicant for using a voucher. Any income requirement may look only at the tenant's share of the rent."
+		},
+		{
+			"q": "Do I need to provide a stove and refrigerator to a new tenant?",
+			"a": "For leases signed, amended or extended on or after January 1, 2026, generally yes. Some housing is exempt. See [our AB 628 article](/insights/ab-628-stove-refrigerator-law-la-apartment-owners/)."
 		}
 	]
 };

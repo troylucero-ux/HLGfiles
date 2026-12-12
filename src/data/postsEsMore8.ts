@@ -76,23 +76,43 @@ export const postsEsMore8: PostEs[] = [
 		}
 	],
 	"faqs": [
-		{
-			"q": "¿Cuál es la tasa de desocupación de apartamentos en Los Ángeles?",
-			"a": "5.4% en todo el condado a diciembre de 2026, según CoStar."
-		},
-		{
-			"q": "¿Cuál es la renta promedio en Los Ángeles?",
-			"a": "La renta pedida promedio de CoStar para el condado es de $2,365 al mes. Otras fuentes miden cosas distintas y publican cifras distintas."
-		},
-		{
-			"q": "¿Qué zonas tienen menos unidades vacías?",
-			"a": "Entre las zonas más grandes, el sur de Los Ángeles está en 3.0% y North Hills / Panorama City en 3.5%."
-		},
-		{
-			"q": "¿Se espera que suban las rentas en 2027?",
-			"a": "CoStar pronostica un aumento promedio de cerca de 1.6% en la renta pedida. Es un pronóstico, no una garantía."
-		}
-	],
+			{
+				"q": "¿Cuál es la tasa de desocupación de apartamentos en Los Ángeles?",
+				"a": "5.4% en todo el condado a diciembre de 2026, según CoStar."
+			},
+			{
+				"q": "¿Cuál es la renta promedio en Los Ángeles?",
+				"a": "La renta pedida promedio de CoStar para el condado es de $2,365 al mes. Otras fuentes miden cosas distintas y publican cifras distintas."
+			},
+			{
+				"q": "¿Qué zonas tienen menos unidades vacías?",
+				"a": "Entre las zonas más grandes, el sur de Los Ángeles está en 3.0% y North Hills / Panorama City en 3.5%."
+			},
+			{
+				"q": "¿Se espera que suban las rentas en 2027?",
+				"a": "CoStar pronostica un aumento promedio de cerca de 1.6% en la renta pedida. Es un pronóstico, no una garantía."
+			},
+			{
+				"q": "¿Cómo calculo la tasa de desocupación de mi edificio?",
+				"a": "Divida las unidades vacías entre el total de unidades. Una unidad vacía en un edificio de 8 es 12.5%. Para ver el dinero, divida la renta perdida entre la renta que pudo haber cobrado en un año. A $1,886 por unidad, dos meses vacíos en una de esas 8 unidades son $3,772 de $181,056, o cerca de 2.1%."
+			},
+			{
+				"q": "¿Cuál es una buena tasa de desocupación para un edificio en Los Ángeles?",
+				"a": "No hay una cifra oficial. Compárese con su zona: el condado está en 5.4%, los edificios antiguos de 1 y 2 estrellas en 4.6%, y las zonas van de 3.0% a 9.3%. En un edificio pequeño una sola unidad vacía mueve mucho el porcentaje, así que mire un año completo."
+			},
+			{
+				"q": "¿Están bajando las rentas en Los Ángeles?",
+				"a": "En algunas zonas, un poco. En todo el condado, las rentas pedidas subieron 0.4% en 12 meses. Bajaron en Mid-Wilshire (0.8%), Koreatown (0.6%), Santa Monica y East Hollywood (0.5%), Hollywood (0.3%) y Studio City / North Hollywood (0.2%)."
+			},
+			{
+				"q": "¿Qué zonas de Los Ángeles tienen más unidades vacías?",
+				"a": "Entre las zonas más grandes, el centro (Downtown) con 9.3%, Santa Monica con 7.6% y Hollywood con 6.6%."
+			},
+			{
+				"q": "¿Una unidad vacía baja el valor de mi edificio?",
+				"a": "La renta perdida reduce los ingresos, y los compradores pagan por los ingresos. Además, en muchos casos una unidad vacía bajo control de renta puede rentarse de nuevo al precio actual, lo que algunos compradores ven como potencial. Depende de la unidad, de la renta y del tiempo que lleve vacía."
+			}
+		],
 	"related": [ES.mesGratis, ES.ciudadCondado]
 },
 {
@@ -163,29 +183,53 @@ export const postsEsMore8: PostEs[] = [
 			"paragraphs": [
 				"Pida una [opinión de valor gratis](/es/vender-edificio-de-apartamentos-los-angeles/). Troy habla español. Para ver las unidades vacías por zona, lea [desocupación de apartamentos en Los Ángeles](/es/insights/desocupacion-y-rentas-de-apartamentos-en-los-angeles/).",
 				"Los ejemplos son ilustraciones. Este artículo es información general, no asesoría legal, fiscal ni financiera.",
-				"Fuentes: CoStar Group, informe del mercado multifamiliar de Los Ángeles (en inglés), 12 de diciembre de 2026 (rentas pedidas promedio); Código Civil de California 1947.12 (en inglés)."
+				"Fuentes: CoStar Group, informe del mercado multifamiliar de Los Ángeles (en inglés), 12 de diciembre de 2026 (rentas pedidas promedio); Código Civil de California 1947.12, 1950.5 y 1954.53 (en inglés); Departamento de Derechos Civiles de California, hoja informativa sobre fuente de ingresos (en inglés)."
 			],
 			"visual": "gPasos"
 		}
 	],
 	"faqs": [
-		{
-			"q": "¿Un mes gratis es lo mismo que bajar la renta?",
-			"a": "El primer año pueden costar igual. Después, la renta más baja le sigue costando y el mes gratis de una sola vez no."
-		},
-		{
-			"q": "¿Un mes gratis baja mi renta legal bajo AB 1482?",
-			"a": "No. Las concesiones aceptadas no cuentan en la base para aumentos futuros, siempre que la unidad esté cubierta por esa ley."
-		},
-		{
-			"q": "¿Baja mi renta bajo el control de renta de la ciudad de Los Ángeles?",
-			"a": "No lo hemos confirmado. Consulte al Departamento de Vivienda de Los Ángeles o a un abogado."
-		},
-		{
-			"q": "¿Cuánto tarda un aumento de 3% en recuperar un mes vacío?",
-			"a": "Unos 33 meses, casi tres años."
-		}
-	],
+			{
+				"q": "¿Un mes gratis es lo mismo que bajar la renta?",
+				"a": "El primer año pueden costar igual. Después, la renta más baja le sigue costando y el mes gratis de una sola vez no."
+			},
+			{
+				"q": "¿Un mes gratis baja mi renta legal bajo AB 1482?",
+				"a": "No. Las concesiones aceptadas no cuentan en la base para aumentos futuros, siempre que la unidad esté cubierta por esa ley."
+			},
+			{
+				"q": "¿Baja mi renta bajo el control de renta de la ciudad de Los Ángeles?",
+				"a": "No lo hemos confirmado. Consulte al Departamento de Vivienda de Los Ángeles o a un abogado."
+			},
+			{
+				"q": "¿Cuánto tarda un aumento de 3% en recuperar un mes vacío?",
+				"a": "Unos 33 meses, casi tres años."
+			},
+			{
+				"q": "¿Puedo cobrarle cualquier renta a un inquilino nuevo?",
+				"a": "Cuando un inquilino se va por su propia voluntad, por lo general usted puede fijar la renta inicial. La ley estatal no lo permite si usted terminó el inquilinato anterior con un aviso de 30 o 60 días o con un cambio de condiciones, o si quedaron violaciones graves del código sin corregir. El control de renta de la ciudad tiene reglas adicionales después de ciertos desalojos, y una emergencia declarada puede limitar el aumento."
+			},
+			{
+				"q": "¿Cuánto depósito de seguridad puedo cobrar en California?",
+				"a": "Por lo general, un mes de renta. Un dueño pequeño (una persona, o una LLC formada solo por personas, con no más de dos propiedades de renta y cuatro unidades en total) puede cobrar dos meses, pero no a un militar."
+			},
+			{
+				"q": "¿Cuánto tiempo tengo para devolver el depósito de seguridad?",
+				"a": "21 días calendario después de que el inquilino se mude, con una lista detallada de cualquier descuento."
+			},
+			{
+				"q": "¿Necesito fotos al inicio y al final del contrato?",
+				"a": "Sí. Tome fotos de entrada en los inquilinatos que comiencen a partir del 1 de julio de 2025. Si descuenta por reparaciones o limpieza, tome fotos cuando el inquilino se vaya, antes del trabajo y otra vez después."
+			},
+			{
+				"q": "¿Puedo rechazar a un solicitante con Sección 8 para rentar más rápido?",
+				"a": "No. California no permite rechazar a un solicitante por usar un vale de vivienda. Cualquier requisito de ingresos solo puede considerar la parte de la renta que paga el inquilino."
+			},
+			{
+				"q": "¿Debo proveer estufa y refrigerador a un inquilino nuevo?",
+				"a": "En contratos firmados, modificados o extendidos a partir del 1 de enero de 2026, por lo general sí. Algunas viviendas están exentas. Vea [nuestro artículo sobre la AB 628](/es/insights/ley-ab-628-estufa-y-refrigerador-unidades-de-renta-california/)."
+			}
+		],
 	"related": [ES.vacancia, ES.ciudadCondado]
 }
 ];
