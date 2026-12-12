@@ -1,5 +1,6 @@
 import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 import type { ReportArea } from './submarketReportAreas';
+import { ulaPosts, ulaRelated } from './postsNewsUla';
 import { ownerGuidePosts, ownerGuideRelated, ownerGuideFaqs } from './postsOwnerGuides';
 import { submarketReportPosts, submarketReportFaqs, submarketReportRelated, reportHighlights } from './submarketReportArticles';
 // Insights / blog posts. Add entries here as content is written — src/pages/insights/[slug].astro
@@ -73,6 +74,7 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 };
 
 const allPosts: Post[] = [
+	...ulaPosts,
 	...ownerGuidePosts,
 	...submarketReportPosts, // West LA, South LA, North Hollywood, Van Nuys, Santa Monica, Pasadena market reports
 	{
@@ -3360,6 +3362,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // topic so each article links onward to the ones a reader would want next. Slugs that are not live
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
+	...ulaRelated,
 	...submarketReportRelated,
 	...ownerGuideRelated,
 	'hollywood-apartment-market-report': ['koreatown-apartment-market-report', 'la-apartment-market-update-2026-vs-2025-ytd', 'la-rso-rent-increase-rules-2026-apartment-owners', 'ab-1482-rent-cap-2026'],

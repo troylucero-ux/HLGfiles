@@ -20,6 +20,24 @@ export type Visual =
 	| { kind: 'bills'; caption?: string; items: { bill: string; name: string; before: string; after: string; who: string; signed: string; tag: string; owners?: boolean }[] };
 
 export const articleVisuals: Record<string, Record<string, Visual[]>> = {
+	'measure-ula-tax-cut-new-apartments-pilot': {
+		'What Still Has to Happen': [
+			{
+				kind: 'table',
+				caption: 'The six steps, from idea to law',
+				head: ['Step', 'Status'],
+				rows: [
+					['1. Oversight committee reviews the plan', '✓ Done, October 2026'],
+					['2. Housing Department reports to the council', '✓ Done, November 2026'],
+					['3. Council orders a draft ordinance', '✓ Done, December 2026'],
+					['4. City Attorney writes the ordinance', 'Next, early 2027'],
+					['5. Oversight committee reviews the draft', 'To do, early 2027'],
+					['6. Housing committee and full council vote', 'To do, spring 2027'],
+				],
+				note: 'Timeline from the Los Angeles Housing Department, October 22, 2026. Future dates are the City’s estimates.',
+			},
+		],
+	},
 	'prop-19-inherited-rental-property-apartment-building': {
 		'What Your Heirs Will Pay: An Example': [
 			{

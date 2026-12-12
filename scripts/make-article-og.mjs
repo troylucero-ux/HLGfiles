@@ -7,7 +7,7 @@ import path from 'path';
 
 const W = 1200, H = 630;
 // Articles whose -og.webp is a hand-designed 1200x630 card: never overwrite them.
-const KEEP = new Set(['sola-impact-jpmorgan-foreclosure']);
+const KEEP = new Set(['sola-impact-jpmorgan-foreclosure', 'measure-ula-pilot']);
 let total = 0;
 for (const sub of ['', 'es']) {
 const src = path.join('public/images/insights', sub);
