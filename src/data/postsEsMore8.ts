@@ -1,3 +1,4 @@
+import { RENT_EMERGENCY_SHORT_ES } from './emergencyRentNote';
 import type { PostEs } from './postsEs';
 import { ES } from './esSlugs';
 
@@ -145,7 +146,8 @@ export const postsEsMore8: PostEs[] = [
 			"paragraphs": [
 				"**Límite estatal (AB 1482)** En las unidades cubiertas, la ley no cuenta los descuentos, incentivos, concesiones ni créditos que el inquilino aceptó al fijar la renta que sirve de base para un aumento. Por eso un mes gratis no baja esa base. El contrato debe mostrar por separado la renta mensual y la concesión. Vea el [Código Civil 1947.12](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12) (en inglés).",
 				"**Unidades con control de renta de la ciudad de Los Ángeles (RSO)** No hemos confirmado cómo trata la ciudad una concesión al calcular el aumento permitido. Pregunte al [Departamento de Vivienda de Los Ángeles](https://housing.lacity.gov/) (en inglés) o a su abogado antes de ofrecer un mes gratis en una unidad RSO.",
-				"**Un inquilino nuevo** Cuando un inquilino se va por su propia voluntad, por lo general usted puede fijar la renta inicial del siguiente. La renta que acuerde es el punto de partida de los límites de ese inquilinato."
+				"**Un inquilino nuevo** Cuando un inquilino se va por su propia voluntad, por lo general usted puede fijar la renta inicial del siguiente. La renta que acuerde es el punto de partida de los límites de ese inquilinato.",
+				RENT_EMERGENCY_SHORT_ES
 			],
 			"visual": "gLimites"
 		},

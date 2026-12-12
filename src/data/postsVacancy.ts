@@ -1,4 +1,5 @@
 // Vacancy and concessions articles (Dec 2026). Figures: CoStar Los Angeles multifamily report, Dec 12, 2026.
+import { RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 import type { Post } from './posts';
 
 export const vacancyPosts: Post[] = [
@@ -118,7 +119,8 @@ export const vacancyPosts: Post[] = [
 				"paragraphs": [
 					"**Statewide cap (AB 1482)** For covered units, the law leaves out discounts, incentives, concessions and credits the tenant accepted when it sets the rent an increase is measured from. So a free month does not lower that base. The lease must list the monthly rent and the concession separately. See [Civil Code 1947.12](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12).",
 					"**City of LA rent-stabilized (RSO) units** We have not confirmed how the City treats a concession when it calculates the allowed increase. Ask the [Los Angeles Housing Department](https://housing.lacity.gov/) or your attorney before you offer a free month on an RSO unit.",
-					"**A new tenant** When a tenant leaves voluntarily, you can generally set the starting rent for the next one. Whatever rent you agree to is where that tenancy's future limits begin."
+					"**A new tenant** When a tenant leaves voluntarily, you can generally set the starting rent for the next one. Whatever rent you agree to is where that tenancy's future limits begin.",
+					RENT_EMERGENCY_SHORT
 				]
 			},
 			{
