@@ -72,7 +72,7 @@ const topicChips = topics
 					<div class="post-grid" id="post-grid">
 						{cards.map((card) => (
 							<a href={card.href} class="post-card" data-topics={card.topicIds.join(' ')} data-search={card.search}>
-								{card.image && <img class="post-card__image" src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height} loading="lazy" />}
+								{card.image && <img class:list={['post-card__image', { 'post-card__image--whole': card.href === SUBMARKET_UPDATE.href }]} src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height} loading="lazy" />}
 								<div class="post-card__body">
 									<span class="post-card__date">{formatQuarter(card.date)}</span>
 									<h2>{card.title}</h2>
@@ -298,6 +298,12 @@ const topicChips = topics
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
 		border-right: 1px solid var(--border);
+	}
+
+	/* The list of neighborhoods must never be cropped at the sides. */
+	.post-card__image--whole {
+		object-fit: contain;
+		background: #fff;
 	}
 
 	.post-card__body {
