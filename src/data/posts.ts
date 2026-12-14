@@ -1,5 +1,6 @@
 import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 import type { ReportArea } from './submarketReportAreas';
+import { newsPosts, newsRelated } from './postsNews';
 import { ulaPosts, ulaRelated } from './postsNewsUla';
 import { vacancyPosts, vacancyRelated, vacancyFaqs } from './postsVacancy';
 import { ownerGuidePosts, ownerGuideRelated, ownerGuideFaqs } from './postsOwnerGuides';
@@ -75,6 +76,7 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 };
 
 const allPosts: Post[] = [
+	...newsPosts,
 	...vacancyPosts,
 	...ulaPosts,
 	...ownerGuidePosts,
@@ -3364,6 +3366,7 @@ export const scheduledPosts: Post[] = allPosts.filter((post) => post.date > toda
 // topic so each article links onward to the ones a reader would want next. Slugs that are not live
 // yet (scheduled) are skipped at render time, so a post can be listed here before it publishes.
 export const relatedPostSlugs: Record<string, string[]> = {
+	...newsRelated,
 	...vacancyRelated,
 	...ulaRelated,
 	...submarketReportRelated,
