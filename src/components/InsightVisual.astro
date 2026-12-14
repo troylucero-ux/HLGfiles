@@ -111,13 +111,35 @@ const nl: any = visual.kind === 'netLine' ? (() => {
 
 {
 	visual.kind === 'stats' && (
-		<figure class="av av-stats">
+		<figure class={`av av-stats${visual.stack ? ' av-stats--stack' : ''}`}>
 			{visual.caption && <figcaption>{visual.caption}</figcaption>}
 			<ul role="list">
 				{visual.items.map((i) => (
 					<li>
 						<strong>{i.value}</strong>
 						<span>{i.label}</span>
+					</li>
+				))}
+			</ul>
+		</figure>
+	)
+}
+
+{
+	visual.kind === 'status' && (
+		<figure class="av av-status">
+			{visual.caption && <figcaption>{visual.caption}</figcaption>}
+			<ul role="list">
+				{visual.items.map((i) => (
+					<li class={`is-${i.tone}`}>
+						<span class="av-status__icon" aria-hidden="true">
+							<svg viewBox="0 0 24 24" set:html={ICON[i.icon]} />
+						</span>
+						<div>
+							<strong>{i.title}</strong>
+							<p>{i.text}</p>
+						</div>
+						<span class="av-status__pill">{i.status}</span>
 					</li>
 				))}
 			</ul>
@@ -408,6 +430,95 @@ const nl: any = visual.kind === 'netLine' ? (() => {
 		margin-top: 0.3rem;
 		font-size: 0.85rem;
 		color: var(--ink-light);
+	}
+
+	/* Where-things-stand board */
+	.av-status li {
+		display: grid;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		gap: 0.9rem;
+		padding: 0.8rem 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.av-status li:first-child {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.av-status__icon {
+		width: 2.6rem;
+		height: 2.6rem;
+		border-radius: 50%;
+		display: grid;
+		place-items: center;
+		background: var(--navy);
+	}
+
+	.av-status .is-plan .av-status__icon {
+		background: var(--gold);
+	}
+
+	.av-status__icon svg {
+		width: 1.35rem;
+		height: 1.35rem;
+		fill: none;
+		stroke: #fff;
+		stroke-width: 1.8;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+	}
+
+	.av-status strong {
+		display: block;
+		font-family: var(--font-serif);
+		font-size: 1.15rem;
+		color: var(--navy-dark);
+	}
+
+	.av-status p {
+		margin: 0.1rem 0 0;
+		font-size: 0.9rem;
+		color: var(--ink-light);
+	}
+
+	.av-status__pill {
+		justify-self: end;
+		min-width: 7.6rem;
+		text-align: center;
+		padding: 0.3rem 0.7rem;
+		border: 2px solid var(--gold);
+		border-radius: 999px;
+		font-size: 0.7rem;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+		text-transform: uppercase;
+		color: #7a5f24;
+	}
+
+	.av-status .is-law .av-status__pill {
+		background: var(--navy);
+		border-color: var(--navy);
+		color: #fff;
+	}
+
+	@media (max-width: 560px) {
+		.av-status li {
+			grid-template-columns: auto 1fr;
+		}
+
+		.av-status__pill {
+			grid-column: 2;
+			justify-self: start;
+		}
+	}
+
+	/* Long figures get one box per row on phones */
+	@media (max-width: 560px) {
+		.av-stats--stack ul {
+			grid-template-columns: 1fr;
+		}
 	}
 
 	/* Timeline */

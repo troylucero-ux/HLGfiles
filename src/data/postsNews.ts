@@ -14,6 +14,7 @@ export const newsPosts: Post[] = [
 			'Nithya Raman’s term as LA mayor starts December 14, 2026. What her record and plans on rent, permits and Measure ULA could mean for apartment owners.',
 		date: '2026-12-14',
 		toc: true,
+		takeBoxes: true,
 		image: {
 			src: '/images/insights/la-new-mayor-raman.webp',
 			alt: 'Cover for LA apartment owners: New mayor. New rules? What could change, and what stays put.',
@@ -31,7 +32,7 @@ export const newsPosts: Post[] = [
 				heading: 'What Happened',
 				paragraphs: [
 					'Nithya Raman beat Mayor Karen Bass in the November 3 election. She represented the 4th Council District and chaired the council’s housing committee when the City rewrote its rent control formula.',
-					'For apartment owners, her record points in two directions. She has backed tighter rent limits and stronger tenant protections. She has also pushed to build more housing, speed up permits and change Measure ULA. Here is what is already law, what is only a plan, and what we think owners should watch.',
+					'Will she make life harder for apartment owners, or easier? Her record points in both directions. She has backed tighter rent limits and stronger tenant protections. She has also pushed to build more housing, speed up permits and change Measure ULA. Here is what is already law, what is only a plan, and what we think owners should watch.',
 				],
 			},
 			{
@@ -61,6 +62,7 @@ export const newsPosts: Post[] = [
 				paragraphs: [
 					'In January 2026 Raman asked the council to put a 15-year Measure ULA exemption for new or substantially rehabbed multifamily, commercial and mixed-use projects on the ballot. The council didn’t move it forward. It later told the Housing Department to draft a pilot tax credit program that would lower the ULA rate for certain multifamily and mixed-use projects, [The Real Deal reported in July](https://therealdeal.com/la/2026/07/06/la-city-council-ditches-mansion-tax-ballot-measure/).',
 					'On December 8, the council voted to have a five-year pilot drafted that would lower the tax on the first sale of certain new apartment buildings. It is not law yet, and existing buildings would not qualify. Our [article on the ULA pilot](/insights/measure-ula-tax-cut-new-apartments-pilot/) shows what still has to happen.',
+					'The Housing Department’s estimate has the City Attorney writing the ordinance in early 2027 and a council vote in spring 2027.',
 					'For most owners, nothing has changed. The tax is 4% of the full price at $5.4 million and up, and 5.5% at $10.9 million and up, on sales in the City of Los Angeles.',
 					'**What We Think It Means** Her January proposal was aimed at new construction and major rehabs, so most existing apartment buildings would not have qualified. Don’t hold off on a sale just because reform might come. Run your numbers on today’s rates with our [Measure ULA calculator](/measure-ula-calculator/).',
 				],

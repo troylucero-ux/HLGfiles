@@ -67,6 +67,7 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 	toc?: boolean;
 	// "The Highlights" box at the top of the article: 3 to 4 short bullets that sum it up. Every new article gets one.
 	highlights?: string[];
+	takeBoxes?: boolean; // show "What We Think It Means" paragraphs as a shaded opinion box
 	// Named byline under the title, also sent to Google as the article author.
 	author?: 'troy-lucero';
 	// Set on submarket market reports so the article shows that area's charts (see src/components/SubmarketReportCharts.astro).

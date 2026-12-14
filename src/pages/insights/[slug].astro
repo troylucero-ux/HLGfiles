@@ -71,6 +71,11 @@ const dateFormatted = formatQuarter(post.date);
 const reportName = post.reportArea ? REPORT_AREAS[post.reportArea].name : null;
 const updatedFormatted = post.updated ? new Date(`${post.updated}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 const visuals = articleVisuals[post.slug] ?? {};
+// Graphics follow a section's paragraphs. With takeBoxes they sit above the opinion box and closing note, so the order is facts, picture, opinion.
+const visualsAt = (s: { paragraphs: string[] }) => {
+	const i = post.takeBoxes ? s.paragraphs.findIndex((p) => splitLabel(p).label === 'What We Think It Means' || p.startsWith('We will update')) : -1;
+	return i < 0 ? s.paragraphs.length : i;
+};
 
 // Anchor ids and the "In this article" list, for long articles that set toc.
 const anchor = (heading: string) => heading.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -164,10 +169,13 @@ const articleSchema = {
 								) : (
 									<h2 id={post.toc ? anchor(s.heading) : undefined} class={post.toc ? 'has-anchor' : undefined}>{s.heading}</h2>
 								)}
-							{s.paragraphs.map((p) => (
-								<p class={RENT_EMERGENCY_NOTE.includes(p) || p === RENT_EMERGENCY_SHORT ? 'rent-alert' : undefined}>{splitLabel(p).label && <strong class="para-label">{splitLabel(p).label}</strong>}{toParts(splitLabel(p).text).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
+							{s.paragraphs.slice(0, visualsAt(s)).map((p) => (
+								<p class:list={[{ 'rent-alert': RENT_EMERGENCY_NOTE.includes(p) || p === RENT_EMERGENCY_SHORT, 'take-box': post.takeBoxes && splitLabel(p).label === 'What We Think It Means' }]}>{splitLabel(p).label && <strong class="para-label">{splitLabel(p).label}</strong>}{toParts(splitLabel(p).text).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
 							))}
 							{(visuals[s.heading] ?? []).map((v) => <InsightVisual visual={v} />)}
+							{s.paragraphs.slice(visualsAt(s)).map((p) => (
+								<p class:list={[{ 'rent-alert': RENT_EMERGENCY_NOTE.includes(p) || p === RENT_EMERGENCY_SHORT, 'take-box': post.takeBoxes && splitLabel(p).label === 'What We Think It Means' }]}>{splitLabel(p).label && <strong class="para-label">{splitLabel(p).label}</strong>}{toParts(splitLabel(p).text).map((part) => (part.href ? (part.href.startsWith('http') ? <a href={part.href} target="_blank" rel="noopener noreferrer">{part.text}</a> : <a href={part.href}>{part.text}</a>) : part.text))}</p>
+							))}
 							{s.heading === 'How a 1031 Exchange Makes the Move Tax-Deferred' && <ExchangeTimeline />}
 							{s.heading === 'The New Maximum, Effective August 1, 2026' && <CpiRentCapTable />}
 							{s.heading === 'Why a Price Just Over the Line Costs So Much' && <UlaThresholdTable />}
@@ -308,6 +316,13 @@ const articleSchema = {
 		margin: 0 0 0.35rem;
 		font-weight: 600;
 		color: var(--navy-dark);
+	}
+
+	.take-box {
+		background: var(--navy-tint);
+		border-left: 4px solid var(--navy);
+		padding: 1.1rem 1.3rem;
+		margin-block: 1.5rem;
 	}
 
 	.post-highlights {
