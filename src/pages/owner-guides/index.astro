@@ -5,15 +5,16 @@ import BOVForm from '../../components/BOVForm.astro';
 import { site } from '../../data/site';
 import { posts, type Post } from '../../data/posts';
 import { guideTopics } from '../../data/ownerGuides';
+import { SUBMARKET_UPDATE } from '../../data/submarketUpdate';
 
 const bySlug = new Map(posts.map((p) => [p.slug, p]));
 const find = (slugs: string[]) => slugs.map((s) => bySlug.get(s)).filter((p): p is Post => Boolean(p));
 
 const topics = guideTopics.map((t) => ({ ...t, first: bySlug.get(t.startHere), rest: find(t.more) }));
 
-// Articles nobody has assigned to a topic yet still get listed here.
+// Articles nobody has assigned to a topic yet still get listed here. The monthly submarket reports show as one update entry.
 const assigned = new Set(guideTopics.flatMap((t) => [t.startHere, ...t.more]));
-const unassigned = posts.filter((p) => !assigned.has(p.slug)).sort((a, b) => b.date.localeCompare(a.date));
+const unassigned = posts.filter((p) => !assigned.has(p.slug) && !p.reportArea).sort((a, b) => b.date.localeCompare(a.date));
 
 const listSchema = {
 	'@context': 'https://schema.org',
@@ -81,13 +82,17 @@ const listSchema = {
 		</section>
 	))}
 
-	{unassigned.length > 0 && (
-		<section class="og-topic" id="more">
+	<section class="og-topic" id="more">
 			<div class="container og-topic__grid">
 				<div class="og-topic__about">
 					<h2>More Guides</h2>
 				</div>
 				<ul class="og-list" role="list">
+					<li>
+						<a href={SUBMARKET_UPDATE.href}>{SUBMARKET_UPDATE.title}</a>
+						<span>{SUBMARKET_UPDATE.short}</span>
+						<a href={SUBMARKET_UPDATE.href} data-cta="owner-guides:submarket-update">{SUBMARKET_UPDATE.cta} &rarr;</a>
+					</li>
 					{unassigned.map((p) => (
 						<li>
 							<a href={`/insights/${p.slug}/`}>{p.title}</a>
@@ -97,7 +102,6 @@ const listSchema = {
 				</ul>
 			</div>
 		</section>
-	)}
 
 	<section class="section section-alt" id="bov-form">
 		<div class="container">

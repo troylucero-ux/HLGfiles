@@ -2,6 +2,7 @@
 // "Link in bio" page for Instagram (and anywhere else a single link is allowed). Not indexed by search engines.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts } from '../../data/posts';
+import { SUBMARKET_UPDATE } from '../../data/submarketUpdate';
 import { listings } from '../../data/listings';
 
 const active = listings.filter((l) => l.status === 'active');
@@ -17,7 +18,8 @@ const tools = [
 	{ href: '/triple-net-dst/', title: 'Triple net and DST guide', sub: 'Examples and three free calculators' },
 ];
 
-const articles = [...posts].sort((a, b) => b.date.localeCompare(a.date));
+// The monthly submarket reports show as one update link.
+const articles = [...posts.filter((p) => !p.reportArea).map((p) => ({ href: `/insights/${p.slug}/`, title: p.title, date: p.date })), SUBMARKET_UPDATE].sort((a, b) => b.date.localeCompare(a.date));
 ---
 
 <BaseLayout
@@ -74,7 +76,7 @@ const articles = [...posts].sort((a, b) => b.date.localeCompare(a.date));
 				{
 					articles.map((p) => (
 						<li>
-							<a href={`/insights/${p.slug}/`} class="links__btn links__btn--article">
+							<a href={p.href} class="links__btn links__btn--article">
 								<strong>{p.title}</strong>
 							</a>
 						</li>

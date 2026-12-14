@@ -2,19 +2,22 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts, postFaqs } from '../../data/posts';
 import { site } from '../../data/site';
+import { SUBMARKET_UPDATE } from '../../data/submarketUpdate';
 import { formatQuarter } from '../../lib/format';
 import { topics, topicsFor } from '../../lib/postTopics';
 
 // Every card carries its topics and a lowercase search string (title, URL words, description, section headings, and FAQ questions). The page filters
 // them in the browser, so all articles stay in the HTML for search engines.
-const cards = posts.map((post) => {
+const articleCards = posts.filter((p) => !p.reportArea).map((post) => {
 	const titleText = `${post.slug.replace(/-/g, ' ')} ${post.title}`;
 	const allText = `${titleText} ${post.description}`;
 	const search = [post.slug.replace(/-/g, ' '), post.title, post.description, ...post.sections.map((sec) => sec.heading), ...(postFaqs[post.slug] ?? []).map((faq) => faq.q)]
 		.join(' ')
 		.toLowerCase();
-	return { post, topicIds: topicsFor(titleText, allText), search };
+	return { ...post, href: `/insights/${post.slug}/`, cta: 'Read the article', topicIds: topicsFor(titleText, allText), search };
 });
+// The monthly submarket reports show as one update card, placed by the date of the last refresh.
+const cards = [...articleCards, { ...SUBMARKET_UPDATE, topicIds: ['valuation', 'market'] }].sort((a, b) => b.date.localeCompare(a.date));
 const topicChips = topics
 	.map((t) => ({ ...t, count: cards.filter((c) => c.topicIds.includes(t.id)).length }))
 	.filter((t) => t.count > 0);
@@ -67,14 +70,14 @@ const topicChips = topics
 						<p class="insights-status" id="insights-status" aria-live="polite"></p>
 					</div>
 					<div class="post-grid" id="post-grid">
-						{cards.map(({ post, topicIds, search }) => (
-							<a href={`/insights/${post.slug}/`} class="post-card" data-topics={topicIds.join(' ')} data-search={search}>
-								{post.image && <img class="post-card__image" src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="lazy" />}
+						{cards.map((card) => (
+							<a href={card.href} class="post-card" data-topics={card.topicIds.join(' ')} data-search={card.search}>
+								{card.image && <img class="post-card__image" src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height} loading="lazy" />}
 								<div class="post-card__body">
-									<span class="post-card__date">{formatQuarter(post.date)}</span>
-									<h2>{post.title}</h2>
-									<p>{post.description}</p>
-									<span class="post-card__cta">Read the article &rarr;</span>
+									<span class="post-card__date">{formatQuarter(card.date)}</span>
+									<h2>{card.title}</h2>
+									<p>{card.description}</p>
+									<span class="post-card__cta">{card.cta} &rarr;</span>
 								</div>
 							</a>
 						))}
