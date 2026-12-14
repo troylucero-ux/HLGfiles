@@ -87,6 +87,7 @@ export const newsPosts: Post[] = [
 			'The median rent in the City of LA is $2,073, up 0.1% in a year, Apartment List reports. What flat rents mean for renewals, vacancies and building values.',
 		date: '2026-12-16',
 		toc: true,
+		takeBoxes: true,
 		image: {
 			src: '/images/insights/la-rents-flat.webp',
 			alt: 'Cover for LA apartment owners: Is the rent increase worth it? A 3% increase earns $62 a month, against $2,073 in lost rent for one empty month, based on the $2,073 median rent in the City of LA. Source: Apartment List, December 2026.',
@@ -110,21 +111,34 @@ export const newsPosts: Post[] = [
 				],
 			},
 			{
-				heading: 'What It Means for Apartment Owners',
+				heading: 'An Empty Unit Costs More Than an Increase Earns',
 				paragraphs: [
-					'**An empty unit costs more than a small increase earns.** At $2,073 a month, one empty month is $2,073. A 3% increase on the same unit adds about $62 a month, or about $746 over a year. If an increase leads a good tenant to leave and the unit sits for a month, it takes nearly three years of that increase to make up the lost rent, before any cleaning, repairs or leasing costs.',
-					'**The legal limit is a ceiling, not a target.** City of LA rent-stabilized units can go up 3% through June 30, 2027, and buildings covered by AB 1482 can go up 8.7% through July 2027. If a tenant already pays close to market rent, check what similar units nearby are renting for before you send a notice.',
-					'**Long-term tenants are a different case.** Many rent-stabilized units rent for well below the market. Flat market rents don’t close that gap, so the yearly increase still makes sense for many of them. In the City of LA, an RSO increase you skip can’t be added later.',
-					'**Buyers will look at today’s rents.** When rents are flat, we think buyers and lenders give less credit for future growth. A clean rent roll, steady collections and controlled expenses do more for your price than a projection.',
+					'At $2,073 a month, one empty month is $2,073. A 3% increase on the same unit adds about $62 a month, or about $746 over a year. If an increase leads a good tenant to leave and the unit sits for a month, it takes nearly three years of that increase to make up the lost rent, before any cleaning, repairs or leasing costs.',
+				],
+			},
+			{
+				heading: 'The Legal Limit Is a Ceiling, Not a Target',
+				paragraphs: [
+					'City of LA rent-stabilized units can go up 3% through June 30, 2027, and buildings covered by AB 1482 can go up 8.7% through July 2027. If a tenant already pays close to market rent, check what similar units nearby are renting for before you send a notice.',
+				],
+			},
+			{
+				heading: 'Long-Term Tenants Are a Different Case',
+				paragraphs: [
+					'Many rent-stabilized units rent for well below the market. Flat market rents don’t close that gap, so the yearly increase still makes sense for many of them. In the City of LA, an RSO increase you skip can’t be added later.',
+				],
+			},
+			{
+				heading: 'Buyers Will Look at Today’s Rents',
+				paragraphs: [
+					'**What We Think It Means** When rents are flat, we think buyers and lenders give less credit for future growth. A clean rent roll, steady collections and controlled expenses do more for your price than a projection.',
 				],
 			},
 			{
 				heading: 'What to Do Now',
+				visualsFirst: true,
 				paragraphs: [
-					'Compare each unit’s rent with similar units nearby, then decide on increases one unit at a time. Our [rent increase calculator](/rent-increase-calculator/) shows what an increase adds to your income and value.',
-					'Reach out to good tenants well before their lease ends.',
-					'Look at the cost side. Utility bills are a good place to start, and our [utility bill guide](/insights/utility-bill-diligence-la-apartment-owners/) shows what to check.',
-					'If you have a vacancy, price it to rent now instead of waiting for a higher number.',
+					'Our [rent increase calculator](/rent-increase-calculator/) shows what an increase adds to your income and value, and our [utility bill guide](/insights/utility-bill-diligence-la-apartment-owners/) shows what to check on the cost side.',
 					RENT_EMERGENCY_SHORT,
 					'Want to know what your building is worth at today’s rents? Start with a [free broker opinion of value](/broker-opinion-of-value/).',
 					'This article is general information, not legal, tax or financial advice.',

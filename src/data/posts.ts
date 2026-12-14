@@ -73,7 +73,7 @@ updated?: string; // ISO date of the last substantive update; shown under the ti
 	// Set on submarket market reports so the article shows that area's charts (see src/components/SubmarketReportCharts.astro).
 	reportArea?: ReportArea;
 	image?: { src: string; alt: string; width: number; height: number }; // optional graphic shown under the date and used for social sharing
-	sections: { heading: string; paragraphs: string[] }[];
+	sections: { heading: string; paragraphs: string[]; visualsFirst?: boolean }[]; // visualsFirst puts the graphics above the text
 };
 
 const allPosts: Post[] = [

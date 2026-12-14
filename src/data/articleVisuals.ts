@@ -22,6 +22,78 @@ export type Visual =
 	| { kind: 'bills'; caption?: string; items: { bill: string; name: string; before: string; after: string; who: string; signed: string; tag: string; owners?: boolean }[] };
 
 export const articleVisuals: Record<string, Record<string, Visual[]>> = {
+	'la-rents-flat-what-it-means-for-apartment-owners': {
+		'What the Numbers Show': [
+			{
+				kind: 'bars',
+				caption: 'Rent change in 12 months',
+				unit: 'pct',
+				groups: [
+					{
+						title: 'Median rent, Apartment List',
+						rows: [
+							{ label: 'City of LA', value: 0.1, tone: 'gold' },
+							{ label: 'Nationally', value: 0.5, tone: 'navy' },
+							{ label: 'LA metro', value: 0.7, tone: 'navy' },
+							{ label: 'California', value: 3.6, tone: 'navy' },
+						],
+					},
+				],
+				note: 'Source: Apartment List, December 2026 report.',
+			},
+			{
+				kind: 'table',
+				caption: 'Three trackers, three answers',
+				head: ['Tracker', 'Area', 'Rent', '12-month change'],
+				rows: [
+					['Apartment List', 'City of LA', '$2,073 median', '+0.1%'],
+					['Realtor.com', 'City of LA (July to September)', '$2,708 median asking', '-3.3%'],
+					['Zillow', 'LA metro area', '$2,902 typical', '+2.4%'],
+				],
+				note: 'Each tracker measures rent differently. None shows LA matching the 3.6% statewide figure.',
+			},
+		],
+		'An Empty Unit Costs More Than an Increase Earns': [
+			{
+				kind: 'bars',
+				caption: 'The math on a $2,073 unit',
+				unit: 'usd',
+				groups: [
+					{
+						title: 'Lost compared with gained',
+						rows: [
+							{ label: 'One empty month', value: 2073, tone: 'gold' },
+							{ label: 'A year of a 3% increase', value: 746, tone: 'navy' },
+						],
+					},
+				],
+				note: 'Before any cleaning, repairs or leasing costs.',
+			},
+		],
+		'The Legal Limit Is a Ceiling, Not a Target': [
+			{
+				kind: 'stats',
+				stack: true,
+				caption: 'The most you can raise',
+				items: [
+					{ value: '3%', label: 'City of LA rent-stabilized units, through June 30, 2027' },
+					{ value: '8.7%', label: 'units covered by AB 1482, through July 2027' },
+				],
+			},
+		],
+		'What to Do Now': [
+			{
+				kind: 'steps',
+				caption: 'Four moves for 2027',
+				items: [
+					{ icon: 'search', title: 'Compare each unit', text: 'Check similar units nearby, then decide one unit at a time' },
+					{ icon: 'users', title: 'Talk to good tenants early', text: 'Reach out well before the lease ends' },
+					{ icon: 'clipboard', title: 'Look at your costs', text: 'Utility bills are a good place to start' },
+					{ icon: 'key', title: 'Fill the vacancy', text: 'Price it to rent now instead of waiting for more' },
+				],
+			},
+		],
+	},
 	'new-la-mayor-nithya-raman-what-it-means-for-apartment-owners': {
 		'What Happened': [
 			{

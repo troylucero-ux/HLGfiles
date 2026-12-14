@@ -72,7 +72,8 @@ const reportName = post.reportArea ? REPORT_AREAS[post.reportArea].name : null;
 const updatedFormatted = post.updated ? new Date(`${post.updated}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 const visuals = articleVisuals[post.slug] ?? {};
 // Graphics follow a section's paragraphs. With takeBoxes they sit above the opinion box and closing note, so the order is facts, picture, opinion.
-const visualsAt = (s: { paragraphs: string[] }) => {
+const visualsAt = (s: { paragraphs: string[]; visualsFirst?: boolean }) => {
+	if (s.visualsFirst) return 0;
 	const i = post.takeBoxes ? s.paragraphs.findIndex((p) => splitLabel(p).label === 'What We Think It Means' || p.startsWith('We will update')) : -1;
 	return i < 0 ? s.paragraphs.length : i;
 };
@@ -253,6 +254,11 @@ const articleSchema = {
 		margin-bottom: 0;
 		color: #1f2933;
 	}
+	/* Keep the next ordinary paragraph from touching the notice box. */
+	.post-detail__body p.rent-alert + p:not(.rent-alert) {
+		margin-top: 1.4rem;
+	}
+
 	.post-detail__body p.rent-alert + p.rent-alert {
 		margin-top: 0;
 		padding-top: 0;
