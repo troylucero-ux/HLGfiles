@@ -145,6 +145,42 @@ export const postsEsMore3: PostEs[] = [
 				q: '¿Tengo que entregar el informe de la SB 721 al comprador si vendo mi edificio?',
 				a: 'Sí. La ley exige conservar los informes por al menos dos ciclos de inspección y revelarlos y entregarlos al comprador en el momento de cualquier venta posterior. Un informe limpio es un punto a favor, y una reparación conocida con una cotización es más fácil de valorar para un comprador.',
 			},
+			{
+				q: '¿La SB 721 aplica en Glendale, Pasadena, Santa Mónica o solo en la Ciudad de Los Ángeles?',
+				a: 'Aplica en todo California, porque es una ley estatal (sección 17973 del Código de Salud y Seguridad). Un edificio cubierto en Glendale, Pasadena, Santa Mónica, Long Beach o en el Condado de Los Ángeles no incorporado tiene el mismo plazo y la misma lista de inspectores calificados que uno en la Ciudad de Los Ángeles. Lo que cambia es la oficina local que la hace cumplir y cómo quiere que se le envíen los informes, y la ley permite que una ciudad o condado adopte requisitos más estrictos. Llame al departamento de construcción de su ciudad para preguntar cómo maneja la SB 721.',
+			},
+			{
+				q: '¿Hay un nuevo plazo de la SB 721 o un período de gracia después del 1 de enero de 2026?',
+				a: 'La ley fija la primera inspección para el 1 de enero de 2026 (se movió desde el 1 de enero de 2025 con la AB 2579) y cada seis años después, así que la siguiente es el 1 de enero de 2032. No encontramos un período de gracia general en el texto de la ley. También tiene excepciones de plazo para edificios más nuevos, y su inspector puede decirle si el suyo califica. Pregunte a su ciudad si adoptó algo distinto.',
+			},
+			{
+				q: '¿Tengo que enviar mi informe de inspección de la SB 721 a la ciudad?',
+				a: 'No siempre, y depende de la ciudad. La ley exige que el inspector envíe una copia a usted y a la agencia local de cumplimiento dentro de los 15 días si el informe recomienda reparaciones inmediatas o encuentra una amenaza inmediata. Long Beach, por ejemplo, también quiere los informes que recomiendan reparaciones que no son de emergencia, y dice que los informes sin peligros ni reparaciones no hay que presentarlos. En la Ciudad de Los Ángeles, el Departamento de Vivienda (LAHD) maneja el programa E3 para apartamentos. Pregunte a su departamento de construcción qué quiere, y guarde su propia copia en cualquier caso.',
+			},
+			{
+				q: '¿Los balcones de concreto o de acero, o los patios al nivel del suelo, necesitan inspección de la SB 721?',
+				a: 'Por lo general no. La ley cubre un balcón, terraza, porche, escalera, pasillo o estructura de entrada solo si se extiende más allá de las paredes exteriores del edificio, tiene una superficie para caminar a más de seis pies sobre el suelo, está hecho para que las personas lo usen y depende, en todo o en gran parte, de la madera o de productos de madera para su soporte estructural. Un patio al nivel del suelo, o un elemento sostenido sobre todo por acero o concreto, queda fuera de esa definición. Una estructura mixta puede ser difícil de clasificar, así que si no está seguro, pida a un inspector calificado que se lo confirme por escrito.',
+			},
+			{
+				q: '¿Los condominios y las asociaciones de propietarios siguen la SB 721 o la SB 326?',
+				a: 'Los condominios y otros desarrollos de interés común se rigen por la SB 326. La SB 721 dice que no aplica a un desarrollo de interés común según lo define la sección 4100 del Código Civil. La SB 326 tiene sus propios plazos y su propio ciclo de inspección, así que confírmelos con el abogado de la asociación y con su ciudad. Si su edificio mezcla rentas y condominios, o fue convertido, hable con un abogado para saber cuál ley lo cubre.',
+			},
+			{
+				q: '¿Qué debe decir el informe de inspección de la SB 721 y cuánto tiempo lo guardo?',
+				a: 'El inspector tiene que firmar o sellar el informe y entregárselo a usted o a su agente dentro de los 45 días siguientes a terminar la inspección. Debe incluir fotografías, los resultados de cualquier prueba y una narración que sirva de punto de partida para inspecciones futuras. También debe decir si algún elemento es una amenaza inmediata y si hay que bloquear el acceso o hacer reparaciones de emergencia, incluido el apuntalamiento. Guarde cada informe en los registros permanentes del edificio por al menos dos ciclos de inspección.',
+			},
+			{
+				q: '¿Tengo que avisar a los inquilinos antes de una inspección de balcones de la SB 721?',
+				a: 'El texto de la SB 721 que revisamos no exige un aviso a los inquilinos. Entrar a una unidad se rige por las reglas de California sobre la entrada del propietario, que generalmente piden un aviso por escrito, normalmente de 24 horas, antes de una visita que no sea de emergencia, así que dé ese aviso si el inspector necesita entrar a las unidades o a los balcones privados. Si el inspector encuentra una amenaza inmediata, mantenga de inmediato a las personas fuera de ese balcón o escalera y explique a sus inquilinos por qué. Consulte a su abogado sobre el aviso para su caso.',
+			},
+			{
+				q: '¿Quién paga las reparaciones de la SB 721 y puedo subir la renta para cubrirlas?',
+				a: 'La ley hace responsable del cumplimiento al dueño, y el dueño es quien contrata al inspector. El texto que revisamos no dice que ese costo se pueda trasladar a los inquilinos ni sumar a la renta, y en un edificio con control de rentas lo que usted puede recuperar depende de las reglas locales de renta y de los hechos del trabajo. Hable con un abogado antes de cobrar a los inquilinos o subir la renta por trabajos de la SB 721. Para los límites actuales de la Ciudad, vea nuestra [guía de las reglas de renta RSO 2026](/es/insights/aumentos-de-renta-rso-los-angeles-2026/).',
+			},
+			{
+				q: 'Voy a comprar un edificio de apartamentos. ¿Cómo verifico que cumple con la SB 721?',
+				a: 'Pida al vendedor el informe de inspección, la licencia o certificación del inspector, los permisos y las facturas de cualquier reparación, y cualquier carta de la ciudad. La ley dice que los informes de inspección se tienen que revelar y entregar al comprador en el momento de la venta. Si no hay informe, incluya en su oferta el costo de la inspección y de las reparaciones probables. Nuestra guía sobre [cómo valoran los compradores un edificio de apartamentos](/es/insights/como-valorar-un-edificio-de-apartamentos-en-los-angeles/) explica cómo el trabajo pendiente se descuenta del precio.',
+			},
 		],
 	},
 	{

@@ -415,6 +415,38 @@ export const postsEsMore: PostEs[] = [
 				q: '¿Cómo obtengo un número confiable para mi edificio?',
 				a: `Una calculadora le da un rango rápido. Para un número con el que pueda planear, pida una [opinión de valor](${BOV}) gratis, preparada con su lista de rentas, sus gastos y el estado del edificio.`,
 			},
+			{
+				q: '¿Cuánto vale mi edificio de apartamentos y cuál es la forma rápida de calcularlo?',
+				a: 'Los compradores deciden sobre todo por el ingreso, así que la comprobación más rápida es comparar sus números con ventas recientes de edificios parecidos. Divida su ingreso operativo neto (NOI) entre la tasa de capitalización a la que se vendieron esos edificios y compare el resultado con su multiplicador de renta bruta (GRM) y su precio por unidad. Espere un rango, no un solo número, porque sus gastos reales, el estado de control de rentas y el estado del edificio lo mueven. Para un rango basado en sus propias rentas, pruebe nuestra [calculadora gratuita de valor de propiedad](/property-value/) (en inglés), o pida una [opinión de valor](/es/vender-edificio-de-apartamentos-los-angeles/#formulario) gratis.',
+			},
+			{
+				q: '¿Cómo fijo el precio de venta de mi edificio de apartamentos en Los Ángeles?',
+				a: 'Empiece con lo que edificios parecidos se vendieron recientemente, en su vecindario, de tamaño y edad cercanos al suyo y con el mismo estado de control de rentas. Luego pruebe ese precio con su propio ingreso: divida su ingreso operativo neto entre la tasa de capitalización que están pagando los compradores. Antes de anunciar, calcule cuánto recibiría neto después de impuestos y costos, porque un precio cercano a una línea del impuesto de transferencia puede cambiar mucho su resultado. Nuestra guía para [vender paso a paso](/es/insights/como-vender-un-edificio-de-apartamentos-en-los-angeles-paso-a-paso/) cubre todo el proceso.',
+			},
+			{
+				q: '¿Cuándo engañan la tasa de capitalización, el GRM o el precio por unidad?',
+				a: 'Cada una deja algo fuera. La tasa de capitalización es tan buena como los gastos en que se basa, y los compradores recalculan los gastos a su manera, incluidos los impuestos a la propiedad, porque California reevalúa una propiedad cuando se vende. El multiplicador de renta bruta ignora por completo los gastos, así que dos edificios con el mismo multiplicador pueden tener un ingreso muy distinto. El precio por unidad ignora el ingreso y el estado del edificio y cambia con su edad: en todo el condado de Los Ángeles en 2026, la mediana fue de alrededor de $220,000 por unidad en edificios construidos antes de 1978 y de alrededor de $331,000 en los más nuevos. Use la tasa de capitalización como medida principal y las otras dos para comprobarla.',
+			},
+			{
+				q: '¿Qué es una opinión de valor y en qué se diferencia de un avalúo?',
+				a: 'Una opinión de valor es el cálculo de un corredor sobre el precio al que probablemente se vendería su edificio, basado en su lista de rentas, sus gastos, el estado del edificio y ventas comparables recientes. Un avalúo es una valuación formal por escrito de un tasador con licencia, que normalmente pide el prestamista del comprador durante el depósito en garantía (escrow) y que paga quien lo necesita. Los corredores normalmente dan la opinión de valor sin cargo cuando usted considera vender, y no necesita un avalúo para anunciar un edificio. La nuestra es gratuita y confidencial. Vea [opinión de valor frente a avalúo](/es/insights/opinion-de-valor-vs-avaluo-edificio-de-apartamentos/) para la comparación completa.',
+			},
+			{
+				q: '¿Puede una calculadora en línea decirme cuánto vale mi complejo de apartamentos?',
+				a: 'Puede darle un rango de partida, no un número final. Nuestra [calculadora gratuita de valor de propiedad](/property-value/) (en inglés) arma un rango con su renta total y ventas recientes de edificios parecidos en su vecindario, y solo da un resultado cuando el número de unidades coincide con los registros del condado de Los Ángeles para esa dirección. No ve su mezcla de unidades, sus gastos ni el estado del edificio, así que tome el resultado como un cálculo aproximado, no como un avalúo. Para un número con el que pueda planear, pida una [opinión de valor](/es/vender-edificio-de-apartamentos-los-angeles/#formulario).',
+			},
+			{
+				q: '¿Cómo afectan la Medida ULA y el impuesto de transferencia lo que recibo neto al vender mi edificio?',
+				a: 'El valor y lo que usted recibe neto son números distintos. En la Ciudad de Los Ángeles, el impuesto de transferencia regular es de 0.45%, y la Medida ULA agrega 4% a las ventas de más de unos $5.4 millones y 5.5% a partir de unos $10.9 millones. Como explica nuestra [guía de la Medida ULA](/es/insights/medida-ula-2026-umbrales-vender-edificio-de-apartamentos-los-angeles/), el impuesto ULA se aplica al precio completo, no solo a la parte por encima de la línea, así que un precio apenas por encima de un umbral puede dejarle menos dinero que un precio un poco más bajo. Pida a su contador (CPA) o abogado de impuestos que confirme cómo se aplica a su venta.',
+			},
+			{
+				q: '¿Qué documentos necesito para una valuación exacta y cuánto tarda?',
+				a: 'Reúna su lista de rentas (cada unidad, su renta y cuándo se mudó cada inquilino), sus ingresos y gastos de los últimos 12 meses, su recibo más reciente del impuesto a la propiedad, los recibos recientes de servicios y una lista de reparaciones y trabajos grandes conocidos. Agregue lo básico: año de construcción, número de unidades, mezcla de unidades y estacionamiento. Si todavía no tiene todo, envíe lo que tenga y podemos empezar con la mezcla de unidades y las rentas. Nuestra calculadora muestra un rango en unos 30 segundos, y el tiempo de una opinión de valor depende de qué tan completos estén sus registros, así que pídanos un calendario cuando nos contacte.',
+			},
+			{
+				q: '¿Dónde puedo ver las tasas de capitalización actuales de edificios de apartamentos en Los Ángeles?',
+				a: 'Cada [página de vecindario](/submarkets/) (en inglés) muestra rangos recientes, con el número de ventas detrás de cada uno. Las tasas de capitalización cambian según el vecindario y la edad del edificio, así que compare un edificio construido antes de 1978 solo con otras ventas anteriores a 1978. Un rango aparece solo cuando suficientes ventas reportaron una tasa, y cualquier tasa registrada depende de los gastos usados para calcularla, así que tómela como un rango, no como una promesa.',
+			},
 		],
 	},
 	{

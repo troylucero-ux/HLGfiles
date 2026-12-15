@@ -266,6 +266,42 @@ const postsEsCore: PostEs[] = [
 				q: '¿Qué debo decirles a mis inquilinos cuando voy a vender el edificio?',
 				a: 'Dígales la verdad y no prometa nada en nombre del comprador. La mayoría de los inquilinos solo quieren saber que su contrato y su renta seguirán igual, y en la venta de un edificio ocupado, por lo general así es. Las visitas, las inspecciones y los estoppels requieren cierto acceso a las unidades, así que planéelos con el aviso por escrito correspondiente.',
 			},
+			{
+				q: '¿Qué experiencia debe tener un corredor con edificios de apartamentos con control de rentas?',
+				a: 'Busque a un corredor que pueda leer línea por línea una lista de rentas de un edificio bajo la RSO, explicar cuánto está cada renta por debajo del mercado y decir cómo tratarán esa diferencia los compradores. Pregúntele qué edificios con rentas estabilizadas ha vendido, quién los compró y cómo llegó a compradores que ya entienden el control de rentas. También debe conocer las reglas de la Ciudad sobre unidades vacías y registro, porque los compradores preguntan por ambas.',
+			},
+			{
+				q: '¿Cómo elijo al mejor corredor para vender mi edificio de apartamentos con control de rentas?',
+				a: `Entreviste a dos o tres y compare cómo llegó cada uno a su precio, no solo la cifra. Pida las direcciones de edificios que han vendido, llame a un vendedor anterior y revise la licencia en el sitio del Departamento de Bienes Raíces de California (California Department of Real Estate). Tenga cuidado con el corredor que promete el precio más alto, porque los compradores lo volverán a calcular con su lista de rentas de todos modos. Nuestra guía sobre [cómo elegir un corredor multifamiliar](/es/insights/${ES.corredor}/) enumera siete cosas que revisar antes de firmar.`,
+			},
+			{
+				q: '¿Se puede negociar la comisión del corredor y los términos del contrato de listado?',
+				a: 'Sí. La ley de California no fija las comisiones de bienes raíces, y el aviso que el estado exige en los contratos de listado de propiedades residenciales de cuatro unidades o menos dice que cada corredor fija su comisión y que puede ser negociable. Antes de firmar, compare la comisión, la duración del contrato, cualquier otro cargo y qué pasa si el edificio se vende a un comprador que usted ya conocía. Pida a cada corredor que ponga los términos por escrito para poder compararlos lado a lado.',
+			},
+			{
+				q: '¿Cómo calculan los compradores el valor de un edificio con control de rentas, y baja el precio el control de rentas?',
+				a: `Los compradores empiezan con las rentas que usted cobra hoy, restan los gastos de operación para obtener el ingreso operativo neto (NOI) y lo dividen entre la tasa de capitalización (cap rate) que quieren ganar. Suponen que el aumento futuro de las rentas se mantendrá dentro del límite anual de la Ciudad, y solo dan crédito parcial por la diferencia con las rentas de mercado, porque nadie sabe cuándo se desocupará una unidad. Por eso un edificio con control de rentas puede valer menos que el mismo edificio con rentas de mercado, y el razonamiento detrás de una cifra importa más que la cifra misma. Nuestro artículo sobre los [aumentos de renta bajo la RSO en 2026](/es/insights/${ES.rso}/) explica el límite anual.`,
+			},
+			{
+				q: '¿Tengo que decirles a los compradores que mi edificio tiene control de rentas?',
+				a: 'Los compradores lo averiguarán durante su revisión (due diligence) y pedirán su lista de rentas, los contratos, los registros de la RSO y el historial de aumentos. El formulario estándar de divulgación para casas en California, el Transfer Disclosure Statement, está escrito para propiedades residenciales unifamiliares, así que un edificio de apartamentos más grande generalmente requiere otras divulgaciones. Aun así, la ley de California considera engaño ocultar un hecho que usted está obligado a divulgar, así que sea claro sobre todo lo que un comprador querría saber. Pregunte a un abogado de bienes raíces qué debe divulgar en su venta.',
+			},
+			{
+				q: '¿Qué pasa con mis inquilinos y sus contratos cuando se vende el edificio?',
+				a: 'La venta no termina ningún contrato de renta, y para las unidades bajo la RSO el Departamento de Vivienda de Los Ángeles (LAHD) dice que un propietario no puede desalojar a un inquilino para vender la propiedad. Los contratos y las reglas de renta se quedan con el edificio. Si un depósito de seguridad se transfiere al comprador, cada inquilino debe recibir un aviso por escrito con el nombre, la dirección y el teléfono del nuevo dueño. El LAHD también dice que los nuevos dueños tienen 45 días para registrar una propiedad bajo la RSO ante la Ciudad.',
+			},
+			{
+				q: '¿Puedo vender un edificio que tiene antecedentes de la Ley Ellis o de acuerdos de pago a inquilinos para que se muden?',
+				a: 'Por lo general sí, pero esos registros se quedan con el edificio, así que los compradores y sus abogados preguntarán por ellos. Después de un retiro bajo la Ley Ellis, el LAHD registra restricciones contra la propiedad que aplican a cualquier sucesor, y la ley estatal fija la renta inicial de los nuevos contratos que empiecen dentro de cinco años después de presentar el aviso o de retirar las unidades. Un inquilino que firmó un acuerdo de “cash for keys” (pago por desocupar) puede cancelarlo dentro de 30 días, o en cualquier momento si no se siguieron los pasos de la Ciudad, así que guarde los documentos firmados y sus trámites ante el LAHD. Pregunte a un abogado especializado en leyes de propietarios e inquilinos cómo aplican estas reglas a su edificio antes de anunciarlo.',
+			},
+			{
+				q: '¿Qué es una opinión de valor de un corredor y es lo mismo que un avalúo?',
+				a: `Una opinión de valor de un corredor (Broker Opinion of Value) es la opinión profesional de un corredor sobre el precio al que probablemente se vendería su edificio, basada en sus rentas y gastos reales y en ventas comparables recientes. Un avalúo es una valoración formal de un tasador con licencia, que normalmente pide el prestamista del comprador. Highlight Multifamily Group ofrece una [opinión de valor](${BOV}) gratis y confidencial, y nuestro artículo sobre la [opinión de valor frente al avalúo](/es/insights/${ES.bov}/) explica la diferencia.`,
+			},
+			{
+				q: '¿Cómo afectan la Medida ULA y un intercambio 1031 lo que me queda al vender?',
+				a: `Dentro de la Ciudad de Los Ángeles, la Oficina de Finanzas de la Ciudad fija el impuesto ULA en 4% para ventas de más de $5.4 millones y en 5.5% desde $10.9 millones, además del impuesto base de transferencia de la Ciudad de 0.45%. Nuestra [guía de la Medida ULA](/es/insights/${ES.ula}/) muestra por qué un precio justo por encima de una línea puede reducir su ganancia neta. Un intercambio 1031 puede diferir el impuesto sobre las ganancias de capital si reinvierte en una propiedad del mismo tipo (like-kind), y el IRS exige que usted identifique la propiedad de reemplazo dentro de 45 días de la venta. Vea nuestro artículo sobre [intercambiar hacia propiedades triple net](/es/insights/${ES.intercambio}/) y hable con su contador antes de anunciar el edificio.`,
+			},
 		],
 	},
 	{

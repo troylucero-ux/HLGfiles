@@ -3566,6 +3566,38 @@ export const postFaqs: Record<string, PostFaq[]> = {
 			q: 'How can I find out how much my apartment building is worth for free?',
 			a: 'For a quick range, try our [free property value calculator](/property-value/), which uses real 2026 sales in your neighborhood. For a number you can plan around, request a free [Broker Opinion of Value](/contact/?intent=bov), built from your actual rent roll, expenses, and condition.',
 		},
+		{
+			q: 'How much is my apartment building worth, and what is the quick way to estimate it?',
+			a: 'Buyers decide mostly on income, so the quickest check is to run your numbers against recent sales of similar buildings. Divide your net operating income by the cap rate those buildings sold at, then compare the result with their gross rent multiplier and price per unit. Expect a range, not one number, because your actual expenses, rent-control status, and condition move it. For a range built from your own rents, try our [free property value calculator](/property-value/), or ask for a free [Broker Opinion of Value](/contact/?intent=bov).',
+		},
+		{
+			q: 'How do I price my apartment building for sale in Los Angeles?',
+			a: 'Start with what similar buildings sold for recently, in your neighborhood, close to your size and age, and with the same rent-control status. Then test that price against your own income by dividing your net operating income by the cap rate buyers are paying. Before you list, look at what you would net after taxes and costs, because a price near a transfer-tax line can change your net sharply. Our guide to [selling step by step](/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/) covers the full process.',
+		},
+		{
+			q: 'When is a cap rate, GRM, or price per unit misleading?',
+			a: 'Each one leaves something out. A cap rate is only as good as the expenses behind it, and buyers rebuild expenses their own way, including property taxes, because California reassesses a property when it sells. The gross rent multiplier ignores expenses completely, so two buildings with the same multiplier can have very different income. Price per unit ignores income and condition and moves with building age: across LA County in 2026 the median was about $220,000 per unit for buildings built before 1978 and about $331,000 for newer ones. Use the cap rate as your main measure and the other two as checks.',
+		},
+		{
+			q: 'What is a Broker Opinion of Value, and how is it different from an appraisal?',
+			a: 'A Broker Opinion of Value is a broker’s estimate of where your building would likely sell, built on your rent roll, expenses, condition, and recent comparable sales. An appraisal is a formal written valuation by a licensed appraiser, usually ordered by the buyer’s lender during escrow and paid for by whoever needs it. Brokers typically provide an opinion of value at no charge when you are considering a sale, and you do not need an appraisal to list a building. Ours is free and confidential. See [Broker Opinion of Value vs. appraisal](/insights/broker-opinion-of-value-vs-appraisal-apartment-building/) for the full comparison.',
+		},
+		{
+			q: 'Can an online calculator tell me what my apartment complex is worth?',
+			a: 'It can give you a starting range, not a final number. Our [free property value calculator](/property-value/) builds a range from your total rent and recent sales of similar buildings in your neighborhood, and it only gives a result when the number of units matches LA County’s records for the address. It does not see your unit mix, expenses, or condition, so treat the result as an estimate, not an appraisal. For a number you can plan around, request a [Broker Opinion of Value](/contact/?intent=bov).',
+		},
+		{
+			q: 'How do Measure ULA and the transfer tax affect what I net when I sell my apartment building?',
+			a: 'Value and net proceeds are different numbers. In the City of Los Angeles, the regular transfer tax is 0.45%, and Measure ULA adds 4% on sales above about $5.4 million and 5.5% at about $10.9 million or more. As our [Measure ULA guide](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/) explains, the ULA tax applies to the full price, not only the part above the line, so a price just over a threshold can leave you with less money than a slightly lower price. Ask your CPA or tax attorney to confirm how it applies to your sale.',
+		},
+		{
+			q: 'What documents do I need for an accurate valuation, and how long does it take?',
+			a: 'Gather a rent roll (each unit, its rent, and when each tenant moved in), your last 12 months of income and expenses, your latest property tax bill, recent utility bills, and a list of known repairs and big-ticket work. Add the basics: year built, number of units, unit mix, and parking. If you do not have everything yet, send what you have and we can start from the unit mix and rents. Our calculator shows a range in about 30 seconds, and the time for a Broker Opinion of Value depends on how complete your records are, so ask us for a timeline when you reach out.',
+		},
+		{
+			q: 'Where can I see current apartment building cap rates in Los Angeles?',
+			a: 'Our article on [cap rates and prices by neighborhood](/insights/la-apartment-cap-rates-and-prices-by-neighborhood-2026/) and each [neighborhood page](/submarkets/) show recent ranges, with the number of sales behind each. Cap rates differ by neighborhood and by building age, so compare a building built before 1978 only with other pre-1978 sales. A range appears only where enough sales reported a cap rate, and any recorded cap rate depends on the expenses used to calculate it, so treat it as a range, not a promise.',
+		},
 	],
 	'should-i-sell-my-la-apartment-building': [
 		{
@@ -3633,6 +3665,42 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		{
 			q: 'What should I tell my tenants when I am selling the building?',
 			a: 'Tell them honestly, and do not promise anything on a buyer’s behalf. Explain how showings and inspections will be scheduled, and after closing make sure they know who to pay and who to call for repairs.',
+		},
+		{
+			q: 'What experience should a broker have with rent-controlled apartment buildings?',
+			a: 'Look for a broker who can read an RSO rent roll line by line, explain how far each rent sits below market, and say how buyers will treat that gap. Ask which rent-stabilized buildings they have sold, who bought them, and how they reached buyers who already understand rent control. They should also know the City’s vacancy and registration rules, because buyers ask about both.',
+		},
+		{
+			q: 'How do I pick the best broker to sell my rent-controlled apartment building?',
+			a: 'Interview two or three, and compare how each one arrived at a price, not only the number. Ask for the addresses of buildings they have sold, call a past seller, and check the license on the California Department of Real Estate website. Be careful with the broker who promises the highest price, because buyers will recalculate it from your rent roll anyway. Our guide on [how to choose a multifamily broker](/insights/how-to-choose-a-multifamily-broker-in-los-angeles/) lists seven things to check before you sign.',
+		},
+		{
+			q: 'Are a broker’s commission and the listing agreement terms negotiable?',
+			a: 'Yes. California law does not fix real estate commission rates, and the notice the state requires on listing agreements for residential property of four units or fewer says commissions are set by each broker and may be negotiable. Before you sign, compare the commission, the length of the agreement, any other fees, and what happens if the building sells to a buyer you already know. Ask every broker to put the terms in writing so you can compare them side by side.',
+		},
+		{
+			q: 'How do buyers underwrite a rent-controlled building, and does rent control lower the price?',
+			a: 'Buyers start with the rents you collect today, subtract operating expenses to get net operating income, and divide by the cap rate they want to earn. They assume future rent growth stays within the City’s yearly limit, and they give only partial credit for the gap to market rents, because no one knows when a unit will turn over. So a rent-controlled building can price below the same building at market rents, and the reasoning behind a number matters more than the number. Our [2026 RSO rent increase guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) covers the yearly limit.',
+		},
+		{
+			q: 'Do I have to tell buyers my building is rent controlled?',
+			a: 'Buyers will find out in due diligence, and they will ask for your rent roll, leases, registration records and rent increase history. California’s standard home disclosure form, the Transfer Disclosure Statement, is written for single-family residential property, so a larger apartment building generally calls for different disclosures. Even so, California law treats hiding a fact you are bound to disclose as deceit, so be open about anything a buyer would want to know. Ask a real estate attorney what to disclose on your sale.',
+		},
+		{
+			q: 'What happens to my tenants and their leases when the building sells?',
+			a: 'The sale does not end any tenancy, and for RSO units the Los Angeles Housing Department says a landlord cannot evict a tenant in order to sell the property. The leases and rent rules stay with the building. If a security deposit is transferred to the buyer, each tenant must be told in writing, with the new owner’s name, address and phone number. LAHD also says new owners have 45 days to register an RSO property with the City.',
+		},
+		{
+			q: 'Can I sell a building that has Ellis Act filings or tenant buyout agreements in its history?',
+			a: 'Generally yes, but those records stay with the building, so buyers and their attorneys will ask about them. After an Ellis Act withdrawal, LAHD records constraints against the property that apply to any successor in interest, and state law sets the starting rent for new tenancies that begin within five years after the notice is filed or the units are withdrawn. A tenant who signed a cash for keys agreement can cancel within 30 days, or at any time if the City’s steps were not followed, so keep the signed documents and your LAHD filings. Ask a landlord-tenant attorney how these rules apply to your building before you list.',
+		},
+		{
+			q: 'What is a Broker Opinion of Value, and is it the same as an appraisal?',
+			a: 'A Broker Opinion of Value is a broker’s professional opinion of where your building would likely sell, built from your actual rents, expenses and recent comparable sales. An appraisal is a formal valuation by a licensed appraiser, usually ordered by a buyer’s lender. Highlight Multifamily Group offers a free, confidential [Broker Opinion of Value](/contact/?intent=bov), and our article on [a Broker Opinion of Value versus an appraisal](/insights/broker-opinion-of-value-vs-appraisal-apartment-building/) explains the difference.',
+		},
+		{
+			q: 'How do Measure ULA and a 1031 exchange affect what I keep when I sell?',
+			a: 'Inside the City of Los Angeles, the City’s Office of Finance lists the ULA tax at 4% for sales over $5.4 million and 5.5% at $10.9 million or more, on top of the City’s 0.45% base transfer tax. Our [Measure ULA guide](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/) shows why a price just over a line can cut your net. A 1031 exchange can defer capital gains tax if you reinvest in like-kind property, and the IRS requires you to identify replacement property within 45 days of the sale. See our guide to [exchanging into triple-net properties](/insights/1031-exchange-into-triple-net-properties/), and talk to your CPA before you list.',
 		},
 	],
 	'capital-gains-depreciation-recapture-selling-la-apartment-building': [
@@ -4148,6 +4216,42 @@ export const postFaqs: Record<string, PostFaq[]> = {
 			q: 'Do I have to give the SB 721 inspection report to a buyer when I sell?',
 			a: 'Yes. The law says inspection reports must be kept in the owner’s records for at least two inspection cycles and must be disclosed and delivered to the buyer at the time of any later sale. See our [step-by-step guide to selling](/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/).',
 		},
+		{
+			q: 'Does SB 721 apply in Glendale, Pasadena, Santa Monica, or only in the City of Los Angeles?',
+			a: 'It applies across California, because it is a state law (Health and Safety Code section 17973). A qualifying building in Glendale, Pasadena, Santa Monica, Long Beach, or unincorporated Los Angeles County has the same deadline and the same list of qualified inspectors as one in the City of Los Angeles. What differs is the local office that enforces it and how it wants reports sent, and the statute lets a city or county adopt stricter requirements. Call your city’s building department to ask how it handles SB 721.',
+		},
+		{
+			q: 'Is there a new SB 721 deadline or a grace period after January 1, 2026?',
+			a: 'The statute sets the first inspection for January 1, 2026 (moved from January 1, 2025 by AB 2579) and every six years after that, so the next is January 1, 2032. We did not find a general grace period in the statute. It also has timing exceptions for newer buildings, and your inspector can tell you whether yours qualifies. Ask your city whether it has adopted anything different.',
+		},
+		{
+			q: 'Do I have to send my SB 721 inspection report to the city?',
+			a: 'Not always, and it depends on the city. The statute requires the inspector to send a copy to both you and the local enforcement agency within 15 days if the report recommends immediate repairs or finds an immediate threat. Long Beach, for example, also wants reports that recommend non-emergency repairs and says reports with no hazard or repair findings do not need to be submitted. In the City of Los Angeles the Housing Department (LAHD) runs the E3 program for apartments. Ask your building department what it wants, and keep your own copy either way.',
+		},
+		{
+			q: 'Do concrete or steel balconies, or ground-level patios, need an SB 721 inspection?',
+			a: 'Generally no. The law covers a balcony, deck, porch, stairway, walkway, or entry structure only if it extends past the building’s exterior walls, has a walking surface more than six feet above the ground, is meant for people to use, and relies wholly or largely on wood or wood-based products for structural support. A ground-level patio, or an element supported mainly by steel or concrete, falls outside that definition. A mixed structure can be hard to call, so if you are not sure, ask a qualified inspector to confirm it in writing.',
+		},
+		{
+			q: 'Do condos and HOAs follow SB 721 or SB 326?',
+			a: 'Condominiums and other common interest developments are handled by SB 326. The SB 721 statute says it does not apply to a common interest development as defined in Civil Code section 4100. SB 326 has its own deadlines and inspection cycle, so confirm them with the association’s attorney and your city. If your building is a mix of rentals and condos, or was converted, talk to an attorney about which law covers it.',
+		},
+		{
+			q: 'What does an SB 721 inspection report have to say, and how long do I keep it?',
+			a: 'The inspector has to sign or stamp the report and deliver it to you or your agent within 45 days of finishing the inspection. It must include photographs, any test results, and a narrative that serves as a baseline for later inspections. It must also say whether any element is an immediate threat and whether access has to be blocked or emergency repairs, including shoring, are needed. Keep every report in the building’s permanent records for at least two inspection cycles.',
+		},
+		{
+			q: 'Do I have to notify tenants before an SB 721 balcony inspection?',
+			a: 'The SB 721 text we read has no tenant notice requirement. Entering a unit is covered by California’s landlord entry rules, which generally call for written notice, usually 24 hours, before a non-emergency visit, so give that notice if the inspector needs to get inside units or onto private balconies. If the inspector finds an immediate threat, keep people off that balcony or stair right away and tell your tenants why. Ask your attorney about the notice for your situation.',
+		},
+		{
+			q: 'Who pays for SB 721 repairs, and can I raise rent to cover them?',
+			a: 'The statute makes the owner responsible for complying, and the owner hires the inspector. The text we read does not say any of that cost can be passed to tenants or added to rent, and in a rent-controlled building what you can recover depends on local rent rules and the facts of the work. Talk to an attorney before you charge tenants or raise rent because of SB 721 work. For the current City limits, see our guide to the [2026 RSO rent rules](/insights/la-rso-rent-increase-rules-2026-apartment-owners/).',
+		},
+		{
+			q: 'I am buying an apartment building. How do I check that it meets SB 721?',
+			a: 'Ask the seller for the inspection report, the inspector’s license or certification, the permits and invoices for any repairs, and any letters from the city. The statute says inspection reports must be disclosed and delivered to the buyer at the time of sale. If there is no report, price the inspection and likely repairs into your offer. Our [due diligence checklist for buyers](/insights/la-apartment-building-due-diligence-checklist-for-buyers/) shows where this fits.',
+		},
 	],
 	'air-conditioning-law-los-angeles-apartment-owners-electrical-panel': [
 		{
@@ -4388,6 +4492,38 @@ export const postFaqs: Record<string, PostFaq[]> = {
 			q: 'Do I have to register an RSO unit before raising the rent?',
 			a: 'LAHD says that, unless a unit is exempt from registration, a landlord cannot legally collect rent unless the annual registration fees are paid. Make sure registration is current before you serve an increase.',
 		},
+		{
+			q: 'How do I check whether a Los Angeles building is covered by the RSO?',
+			a: 'Enter the address in the City’s [ZIMAS map](https://zimas.lacity.org/) and look under the Housing tab, where the Rent Stabilization Ordinance (RSO) field shows Yes or No. LAHD’s [RSO property search page](https://housing.lacity.gov/rental-property-owners/rso-property-search) explains that Yes means at least one unit at the property is covered, so a building can show Yes even when only some of its units are. LAHD also notes that rent is not regulated on a condominium or townhome for tenancies that began after December 31, 1995. Call LAHD at (866) 557-7368 about any unit you are unsure of.',
+		},
+		{
+			q: 'What is LAHD, and where do I check the current RSO rent increase?',
+			a: 'LAHD is the Los Angeles Housing Department, the City agency that administers the Rent Stabilization Ordinance, annual registration and the yearly increase. Its [RSO Rent Increase Calculator page](https://housing.lacity.gov/rso-rent-increase-calculator) shows the current 3% and adds the monthly registration and code enforcement surcharges, and its [Allowable Rent Increase Bulletin](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf) lists past years. For a question about your own building, call (866) 557-7368 or email lahd.publicinfo@lacity.org.',
+		},
+		{
+			q: 'Is the Los Angeles County rent increase limit the same as the City RSO limit?',
+			a: 'No. The 3% figure is for RSO units inside the City of Los Angeles. Covered units in unincorporated LA County follow the County’s own ordinance, which allows 1.919% for most units (2.919% for qualifying small property landlords) from July 1, 2026 through June 30, 2027, and other cities such as Santa Monica, Pasadena and West Hollywood have their own rules. A Los Angeles mailing address does not tell you which applies, so see our guide to [LA County vs. City of LA rent limits](/insights/la-city-vs-la-county-rent-increase-limits/) or call the County at (800) 593-8222.',
+		},
+		{
+			q: 'What does an RSO rent increase notice have to include?',
+			a: 'It must be in writing and given with at least 30 days’ notice for an increase of less than 10%, or 90 days for an increase of more than 10% within 12 months, as LAHD’s bulletin states. LAHD’s regulations also say the landlord must give the tenant an explanation of the percentage and the effective dates, and the City code says a landlord cannot demand or accept rent without first serving the tenant a valid registration certificate. Serve the notice the way state law requires, keep proof of service, and talk to an attorney if you are unsure.',
+		},
+		{
+			q: 'When is an RSO owner not allowed to raise the rent?',
+			a: 'Under the City’s annual increase rule in LAMC 151.06 D, as updated by Ordinance 188795, no increase can take effect within 12 months of the last one. An increase also cannot be imposed while a unit has an uncorrected notice of noncompliance sent to the Franchise Tax Board, an uncorrected rent reduction notice or placement in the City’s Rent Escrow Account Program, or an uncorrected problem behind a criminal conviction for ignoring a building, fire or public health order. Check the unit’s status with LAHD before you serve a notice, and talk to an attorney if any of these may apply.',
+		},
+		{
+			q: 'What are the annual RSO registration fees, and when are they due?',
+			a: 'LAHD bills each RSO unit every year, $38.75 for the RSO and $67.94 for the Systematic Code Enforcement Program (SCEP), due in January. The fees are delinquent after the last day of February, when they rise to $58.13 and $135.88 per unit, and the rent registry information is also due by then. A new owner has 45 days to register the property. Half of each fee can be passed on to the tenant as $1.61 and $2.83 a month, with proper written notice and only after the units are registered.',
+		},
+		{
+			q: 'Can I raise the rent when a new tenant moves into an RSO unit?',
+			a: 'It depends on who moves in. Since February 2, 2026, no increase is allowed for an added dependent, but LAHD’s bulletin still allows 10% for each additional tenant who is not a dependent, and the security deposit may rise 10% too. The landlord must notify the tenants of that increase within 60 days of learning about the new tenant, and the rent must come down when that person moves out. The landlord may approve or disapprove a prospective tenant, as long as approval is not unreasonably withheld.',
+		},
+		{
+			q: 'What happens if an owner charges more than the allowed RSO increase?',
+			a: 'LAHD takes complaints about illegal rent increases on RSO units. The Rent Adjustment Commission’s regulations also say that under LAMC 151.11.A a tenant may refuse to pay rent above the maximum adjusted rent, and that this is a defense in an eviction or collection case. Confirm the percentage and effective date with LAHD before you serve a notice, and talk to an attorney if an increase has already gone out incorrectly.',
+		},
 	],
 	'la-apartment-building-due-diligence-checklist-for-buyers': [
 		{
@@ -4439,6 +4575,38 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		{
 			q: 'What if I am buying with a 1031 exchange?',
 			a: 'Your loan has to close inside the exchange timeline: 45 days to identify a replacement property and 180 days to close, or less if your tax return is due first and you do not extend it. Speak to a lender before you identify a property. See our [1031 exchange guide](/1031-exchanges/).',
+		},
+		{
+			q: 'What is the difference between a loan on a 4-unit building and a loan on a 5-unit building?',
+			a: 'Federal consumer-lending rules define a “dwelling” as a residential structure with one to four units, and buildings in that range can generally be financed with residential mortgages that lean on your income and credit. At five units the loan is a commercial loan that is underwritten mainly on the building’s income, so lenders focus on net operating income and debt service coverage. If you are shopping on the line between four and five units, expect a different kind of lender, different paperwork, and a different timeline. See our guide to [how to value an apartment building](/insights/how-to-value-an-apartment-building-in-los-angeles/).',
+		},
+		{
+			q: 'How much down payment do I need to buy an apartment building?',
+			a: 'It depends on the loan. Freddie Mac’s Conventional Small program, for buildings of 5 to 50 units, publishes a maximum loan-to-value of 75% to 80% on amortizing loans depending on the term, and 65% to 70% on full-term interest-only loans, which points to a down payment of roughly 20% to 35% before closing costs and reserves. For a 1 to 4 unit building you will live in, HUD says FHA’s basic loan program offers approximately 96.5% financing, so small owner-occupied buildings can need far less cash. A lender’s appraisal and your finances can lower the loan, so talk to a lender for a current quote.',
+		},
+		{
+			q: 'Who are the main apartment lenders, and how do I find one in Los Angeles or Glendale?',
+			a: 'Apartment loans come from agency-approved lenders, banks, credit unions, and short-term bridge lenders. Freddie Mac delivers its multifamily loans through a network of approved lenders and lists them for borrowers on its multifamily site, and Fannie Mae also delivers through approved lenders. Banks and credit unions are worth a call too, because some keep their loans on their own books. Loan programs do not change at a city line, so the same options apply to a building in Los Angeles, Glendale, or Pasadena, although local rent and transfer-tax rules affect the building’s income and your closing costs. Ask two or three lenders for quotes on the kind of building you want.',
+		},
+		{
+			q: 'What are Fannie Mae and Freddie Mac small apartment loans?',
+			a: 'They are agency loan programs delivered through approved lenders for smaller apartment buildings. Freddie Mac’s Conventional Small product, launched in April 2026 to replace its Small Balance Loan program, is generally for loans of $2 million to $10 million on predominantly market-rate buildings of 5 to 50 units, with terms of 5 to 15 years, up to 30 years of amortization, a minimum amortizing coverage ratio of 1.25x, and recourse limited to standard carve-outs. Fannie Mae also buys small apartment loans through its own approved lenders, so ask each lender which program fits your building. Terms change without notice, so ask a lender for the current limits.',
+		},
+		{
+			q: 'How does a construction loan for a 5-unit building work, and how much can I borrow?',
+			a: 'There is no fixed amount. A construction lender sizes the loan against the project’s cost or its appraised value, and the money is released in stages as work is completed. The federal supervisory guideline for banks puts the loan-to-value limit for multifamily construction at 80%, and a bank’s own limit should not be higher, so you should expect to put in the rest. The lender will also review your budget, plans, and experience. Ask for a quote based on your actual budget and plans, and talk to a lender, attorney or CPA before you commit.',
+		},
+		{
+			q: 'What is the difference between a bridge loan and a permanent loan on an apartment building?',
+			a: 'A permanent loan is a longer-term loan for a stable building, such as the 5- to 15-year fixed-rate terms on Freddie Mac’s Conventional Small product. Agency and bank permanent loans generally favor buildings with steady rents and occupancy, so a building that is partly vacant or needs renovation often starts with a short-term bridge loan and a plan to refinance once rents and occupancy are steady. Bridge loans often cost more, and your plan should still work if the refinance takes longer or appraises lower than you expect.',
+		},
+		{
+			q: 'Can I take over the seller’s loan when I buy an apartment building?',
+			a: 'Sometimes. Some commercial loans, especially non-recourse ones, allow a buyer to assume them if the lender approves the new borrower’s finances and experience. Whether a particular loan can be assumed, and what it costs, depends on its loan documents, so ask the seller for the loan terms and the lender’s assumption process early. In the City of Los Angeles, our [Measure ULA guide](/insights/measure-ula-2026-thresholds-selling-la-apartment-building/) explains that the tax applies to the full price of the sale, so assuming a loan does not lower it.',
+		},
+		{
+			q: 'What documents will an apartment lender ask for?',
+			a: 'Lenders typically ask for the building’s rent roll, leases, operating statements, and tax and insurance bills, plus your personal financial statement, tax returns, and information about the entity that will own the building. Freddie Mac’s Conventional Small program, for example, requires the borrower to be a single purpose entity such as an LLC or a limited partnership. The lender will also order its own appraisal and third-party reports. Each lender has its own list, so ask early, and see our [due diligence checklist](/insights/la-apartment-building-due-diligence-checklist-for-buyers/) for what to review while the loan is underwritten.',
 		},
 	],
 	'how-to-analyze-an-la-apartment-building-cap-rate-cash-on-cash-grm': [

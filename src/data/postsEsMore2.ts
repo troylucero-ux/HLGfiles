@@ -109,6 +109,38 @@ export const postsEsMore2: PostEs[] = [
 				q: '¿Cómo afecta el límite de la RSO el valor de mi edificio al venderlo?',
 				a: 'Los compradores calculan con las rentas actuales y con el límite legal de qué tan rápido pueden crecer. Un techo más bajo frena el crecimiento de las rentas, y los compradores dan solo crédito parcial por el potencial que no pueden aprovechar hasta que las unidades se desocupen.',
 			},
+			{
+				q: '¿Cómo averiguo si un edificio de Los Ángeles está cubierto por la RSO?',
+				a: 'Escriba la dirección en el [mapa ZIMAS](https://zimas.lacity.org/) (en inglés) de la Ciudad y busque en la pestaña Housing, donde el campo de la Ordenanza de Estabilización de Rentas (RSO) indica Yes (sí) o No. La [página de búsqueda de propiedades RSO](https://housing.lacity.gov/rental-property-owners/rso-property-search) (en inglés) del Departamento de Vivienda (LAHD) explica que Yes significa que al menos una unidad de la propiedad está cubierta, así que un edificio puede aparecer con Yes aunque solo algunas de sus unidades estén cubiertas. El LAHD también indica que la renta de un condominio o de una casa adosada (townhome) no está regulada para los contratos que comenzaron después del 31 de diciembre de 1995. Llame al LAHD al (866) 557-7368 si tiene dudas sobre una unidad.',
+			},
+			{
+				q: '¿Qué es el LAHD y dónde consulto el aumento de renta actual de la RSO?',
+				a: 'El LAHD es el Departamento de Vivienda de Los Ángeles, la agencia de la Ciudad que administra la Ordenanza de Estabilización de Rentas, el registro anual y el aumento de cada año. Su [página de la calculadora de aumentos de renta de la RSO](https://housing.lacity.gov/rso-rent-increase-calculator) (en inglés) muestra el 3% vigente y suma los cargos mensuales de registro y de cumplimiento del código, y su [boletín de aumentos de renta permitidos](https://housing.lacity.gov/wp-content/uploads/2022/01/Allowable-Rent-Increase-Bulletin-English.pdf) (en inglés) enumera los años anteriores. Si tiene una pregunta sobre su propio edificio, llame al (866) 557-7368 o escriba a lahd.publicinfo@lacity.org.',
+			},
+			{
+				q: '¿El límite de aumento de renta del Condado de Los Ángeles es el mismo que el de la RSO de la Ciudad?',
+				a: 'No. El 3% es para las unidades RSO dentro de la Ciudad de Los Ángeles. Las unidades cubiertas en las áreas no incorporadas del Condado siguen la ordenanza propia del Condado, que permite 1.919% para la mayoría de las unidades (2.919% para los propietarios pequeños que califican) del 1 de julio de 2026 al 30 de junio de 2027, y otras ciudades, como Santa Mónica, Pasadena y West Hollywood, tienen sus propias reglas. Una dirección postal de Los Ángeles no indica cuál aplica, así que vea nuestra guía sobre [el aumento de renta del Condado frente a la Ciudad de Los Ángeles](/es/insights/aumento-de-renta-condado-vs-ciudad-de-los-angeles/) o llame al Condado al (800) 593-8222.',
+			},
+			{
+				q: '¿Qué debe incluir el aviso de aumento de renta de la RSO?',
+				a: 'Debe ser por escrito y darse con al menos 30 días de anticipación para un aumento de menos de 10%, o 90 días para un aumento de más de 10% dentro de 12 meses, según el boletín del LAHD. Los reglamentos del LAHD también indican que el propietario debe darle al inquilino una explicación del porcentaje y de las fechas de vigencia, y el código de la Ciudad dice que un propietario no puede exigir ni aceptar la renta sin antes entregar al inquilino un certificado de registro válido. Entregue el aviso como lo exige la ley estatal, guarde la prueba de entrega y hable con un abogado si tiene dudas.',
+			},
+			{
+				q: '¿Cuándo no puede un propietario RSO aumentar la renta?',
+				a: 'Según la regla del aumento anual de la Ciudad en la sección 151.06 D del LAMC, actualizada por la Ordenanza 188795, ningún aumento puede entrar en vigor dentro de los 12 meses del anterior. Tampoco se puede aplicar un aumento mientras una unidad tenga un aviso de incumplimiento enviado a la Junta de Impuestos de Franquicia (Franchise Tax Board) sin corregir, un aviso de reducción de renta o una colocación en el Programa de Cuentas de Depósito de Renta (REAP) de la Ciudad sin corregir, o un problema sin corregir detrás de una condena penal por ignorar una orden de edificación, de bomberos o de salud pública. Consulte con el LAHD el estado de la unidad antes de entregar un aviso, y hable con un abogado si alguna de estas situaciones puede aplicar.',
+			},
+			{
+				q: '¿Cuáles son las cuotas anuales de registro de la RSO y cuándo vencen?',
+				a: 'El LAHD cobra cada año por cada unidad RSO $38.75 para la RSO y $67.94 para el Programa Sistemático de Cumplimiento del Código (SCEP), con vencimiento en enero. Las cuotas se consideran atrasadas después del último día de febrero, cuando suben a $58.13 y $135.88 por unidad, y para entonces también debe presentarse la información del registro de rentas. Un dueño nuevo tiene 45 días para registrar la propiedad. La mitad de cada cuota se puede trasladar al inquilino como $1.61 y $2.83 al mes, con el aviso por escrito correspondiente y solo después de registrar las unidades.',
+			},
+			{
+				q: '¿Puedo subir la renta cuando un inquilino nuevo se muda a una unidad RSO?',
+				a: 'Depende de quién se mude. Desde el 2 de febrero de 2026 no se permite ningún aumento por un dependiente adicional, pero el boletín del LAHD todavía permite 10% por cada inquilino adicional que no sea dependiente, y el depósito de seguridad también puede subir 10%. El propietario debe avisar a los inquilinos de ese aumento dentro de los 60 días de enterarse del nuevo inquilino, y la renta debe bajar cuando esa persona se mude. El propietario puede aprobar o rechazar a un inquilino prospecto, siempre que no rechace la aprobación sin una razón válida.',
+			},
+			{
+				q: '¿Qué pasa si un propietario cobra más que el aumento permitido de la RSO?',
+				a: 'El LAHD recibe quejas sobre aumentos de renta ilegales en unidades RSO. Los reglamentos de la Comisión de Ajuste de Rentas también indican que, según la sección 151.11.A del LAMC, un inquilino puede negarse a pagar una renta superior a la renta máxima ajustada, y que esto sirve como defensa en un desalojo o en un caso de cobro. Confirme con el LAHD el porcentaje y la fecha de vigencia antes de entregar un aviso, y hable con un abogado si ya se entregó un aumento incorrecto.',
+			},
 		],
 	},
 	{
