@@ -51,7 +51,7 @@ export const ownerGuidePosts: Post[] = [
 					'Which buildings. LAHD says the RSO generally covers rental units first built on or before October 1, 1978, including apartments, duplexes, two or more houses on one parcel, and accessory dwelling units.',
 					'The formula. Since February 2, 2026, LAHD says the formula is based on 90% of the average Consumer Price Index, with a floor of 1% and a ceiling of 4%. Under the old rules, the floor was 3% and the ceiling was 8%. Also since February 2, 2026, no extra percentage may be added for utilities or for an added dependent.',
 					'Timing and notice. One increase every 12 months, with at least 30 days’ written notice for an increase of 10% or less.',
-					'Registration. LAHD lists annual fees of $38.75 per unit for the RSO and $67.94 per unit for the Systematic Code Enforcement Program (SCEP), due by the end of February. Half of each fee can be passed on to the tenant in monthly amounts. Our [RSO rent increase guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) covers skipped years, deposits, vacancies and City-approved increases.',
+					'Registration. LAHD lists annual fees of $38.75 per unit for the RSO and $67.94 per unit for the Systematic Code Enforcement Program (SCEP), billed every year, due in January and late after the last day of February. Half of each fee can be passed on to the tenant in monthly amounts. Our [RSO rent increase guide](/insights/la-rso-rent-increase-rules-2026-apartment-owners/) covers skipped years, deposits, vacancies and City-approved increases.',
 				],
 			},
 			{

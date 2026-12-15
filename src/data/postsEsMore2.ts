@@ -31,7 +31,7 @@ export const postsEsMore2: PostEs[] = [
 			{
 				heading: 'Qué edificios están cubiertos',
 				paragraphs: [
-					'La RSO generalmente cubre los edificios de apartamentos de la Ciudad de Los Ángeles con certificado de ocupación emitido el 1 de octubre de 1978 o antes. Los edificios más nuevos normalmente caen bajo el límite estatal. Puede consultar una propiedad en el mapa ZIMAS de la Ciudad, y el Departamento de Vivienda indica en su página de la RSO una consulta por mensaje de texto. Otras ciudades, incluidas [Santa Mónica](/submarkets/santa-monica/), [West Hollywood](/submarkets/west-hollywood/) y [Beverly Hills](/submarkets/beverly-hills/) (en inglés), tienen su propio control de rentas, así que un edificio fuera de la Ciudad de Los Ángeles sigue reglas distintas.',
+					'La RSO generalmente cubre los edificios de apartamentos de la Ciudad de Los Ángeles construidos por primera vez el 1 de octubre de 1978 o antes. Los edificios más nuevos normalmente caen bajo el límite estatal. Puede consultar una propiedad en el mapa ZIMAS de la Ciudad, y el Departamento de Vivienda tiene una página de búsqueda de propiedades de la RSO. Otras ciudades, incluidas [Santa Mónica](/submarkets/santa-monica/), [West Hollywood](/submarkets/west-hollywood/) y [Beverly Hills](/submarkets/beverly-hills/) (en inglés), tienen su propio control de rentas, así que un edificio fuera de la Ciudad de Los Ángeles sigue reglas distintas.',
 				],
 			},
 			{

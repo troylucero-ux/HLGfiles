@@ -165,7 +165,7 @@ const postsEsCore: PostEs[] = [
 		related: [ES.paso, ES.impuestos, ES.ula],
 		highlights: [
 			'Sí se puede vender con inquilinos: la venta no termina ningún contrato, y los contratos y las reglas de renta pasan al nuevo dueño.',
-			'Los edificios con certificado de ocupación del 1 de octubre de 1978 o antes generalmente están bajo la RSO; los más nuevos, normalmente bajo la AB 1482.',
+			'Los edificios construidos por primera vez el 1 de octubre de 1978 o antes generalmente están bajo la RSO; los más nuevos, normalmente bajo la AB 1482.',
 			'Los compradores fijan el precio según las rentas actuales y suman algo de valor por el potencial (loss to lease) de las unidades que se desocupen con el tiempo.',
 			'Prepare una lista de rentas exacta, los expedientes de contratos y depósitos y su registro de la RSO al día, y hable con un abogado antes de cualquier acuerdo para que un inquilino se mude.',
 		],
@@ -180,7 +180,7 @@ const postsEsCore: PostEs[] = [
 			{
 				heading: 'Qué reglas de renta aplican a su edificio',
 				paragraphs: [
-					`En Los Ángeles, los edificios de apartamentos con certificado de ocupación emitido el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/) explica las cifras actuales.`,
+					`En Los Ángeles, los edificios de apartamentos construidos por primera vez el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/) explica las cifras actuales.`,
 					'Las reglas que aplican a su propiedad afectan sus ingresos, sus gastos y la forma en que los compradores calculan la operación, así que es lo primero que confirmamos.',
 				],
 			},
@@ -248,7 +248,7 @@ const postsEsCore: PostEs[] = [
 			},
 			{
 				q: '¿Cómo sé si mi edificio tiene control de rentas en Los Ángeles?',
-				a: `Los edificios de apartamentos en Los Ángeles con certificado de ocupación emitido el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Vea nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/).`,
+				a: `Los edificios de apartamentos en Los Ángeles construidos por primera vez el 1 de octubre de 1978 o antes generalmente están cubiertos por la Ordenanza de Estabilización de Rentas (RSO) de la Ciudad, que limita los aumentos anuales y agrega protecciones contra el desalojo. Los edificios más nuevos normalmente caen bajo el límite estatal de la AB 1482. Vea nuestro artículo sobre el [límite de rentas de la AB 1482 en 2026](/es/insights/${ES.ab1482}/).`,
 			},
 			{
 				q: 'Mis inquilinos pagan poca renta. ¿Cómo afecta eso el precio por el que puedo vender mi edificio?',
