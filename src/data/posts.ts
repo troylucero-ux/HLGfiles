@@ -4151,24 +4151,80 @@ export const postFaqs: Record<string, PostFaq[]> = {
 	],
 	'air-conditioning-law-los-angeles-apartment-owners-electrical-panel': [
 		{
+			q: 'Does Los Angeles County’s 82-degree rental rule apply to my building?',
+			a: 'Only if the building is in an unincorporated area of Los Angeles County, or in a city that has adopted the county’s ordinance. It does not apply inside the county’s 88 incorporated cities, such as the City of Los Angeles, Long Beach, Pasadena, Glendale or Santa Monica, unless the city has adopted it, and we have not found one that has. Where it does apply, the landlord is responsible. Look up your address before you decide whether this is your problem.',
+		},
+		{
+			q: 'Which areas are “unincorporated” Los Angeles County?',
+			a: 'These are communities that are not part of any of the county’s 88 cities, so the County Board of Supervisors, not a city council, sets the local rules. About one million people live in them. Communities the county lists include East Los Angeles, Florence-Firestone, Hacienda Heights, Rowland Heights, Willowbrook, Walnut Park, Altadena, Marina del Rey, Castaic, Lennox, and View Park-Windsor Hills. Many have a mailing address that names a nearby city, so the address on your tax bill or mail does not settle it.',
+		},
+		{
+			q: 'How do I check whether my building is in unincorporated Los Angeles County?',
+			a: 'Use the county’s Jurisdiction Lookup tool, which the Department of Regional Planning links from its [unincorporated areas page](https://planning.lacounty.gov/unincorporated-los-angeles-county/). Enter the street address. The county itself notes that residents of unincorporated areas are often unsure which jurisdiction they belong to because their mailing address lists a nearby city, so go by the tool and not by the city in the address. If you are still unsure, ask the county or your attorney.',
+		},
+		{
+			q: 'What is the 82-degree rule for rentals in Los Angeles County?',
+			a: 'It is a county ordinance (Los Angeles County Code section 11.20.475) that requires every covered rental unit to be able to keep every habitable room at or below 82°F. The landlord must provide a safe, code-compliant way to do it, and the ordinance does not say the method has to be air conditioning. Enforcement starts January 1, 2027, or when the county approves the related fee if that is later, and complaints go to the county’s Department of Public Health. Small landlords have more time.',
+		},
+		{
 			q: 'Do I have to install air conditioning in every apartment in Los Angeles?',
-			a: 'No. We found no law in California or in the City of Los Angeles that requires an owner to install air conditioning in every unit. Los Angeles County has an 82°F maximum indoor temperature rule for rentals in unincorporated areas, and it lets the landlord choose how to meet it. The City of Los Angeles passed a motion in February 2026 to adopt a similar standard, but we have not found an adopted city ordinance.',
+			a: 'No. We found no law in California or in the City of Los Angeles that requires an owner to install air conditioning in every unit. Los Angeles County has an 82°F maximum indoor temperature rule for rentals in unincorporated areas, and it lets the landlord choose how to meet it, starting with low-cost steps such as shading and fans. The county says that if those steps do not get a unit to 82°F, the landlord may be required to add mechanical cooling such as an air conditioner or heat pump. The City of Los Angeles passed a motion in February 2026 to adopt a similar standard, but we have not found an adopted city ordinance.',
 		},
 		{
 			q: 'Is a landlord required to provide air conditioning in California?',
 			a: 'Not under current state law. California’s SB 655 (2025) made it state policy that dwelling units should be able to maintain a safe maximum indoor temperature and told state agencies to consider it, including when writing regulations starting January 1, 2027, but it does not itself put a duty on a landlord. State building standards already set a minimum indoor temperature of 68°F for heat but no maximum.',
 		},
 		{
-			q: 'What is the 82-degree rule for rentals in Los Angeles?',
-			a: 'It is a Los Angeles County ordinance that makes landlords responsible for keeping habitable rooms in rental units at or below 82°F. It applies in unincorporated county areas, not in incorporated cities such as the City of Los Angeles. Enforcement starts January 1, 2027, or when the related fee is approved if later, and it is complaint-based. Small landlords have more time, until January 1, 2032 for all habitable rooms.',
+			q: 'When do I have to comply with the county’s 82-degree rule?',
+			a: 'The tenant protections took effect in September 2025, so tenants in unincorporated areas can already add their own cooling. The landlord’s 82°F duty is enforced starting January 1, 2027, or when the county approves the related fee, whichever is later. The county has said it will take an education-first approach, and tenant complaints go to inspectors in its Rental Housing Habitability Program.',
+		},
+		{
+			q: 'Are any rentals exempt from the 82-degree rule?',
+			a: 'The county’s August 2025 board letter lists limited exceptions: owner-occupied units, short-term rentals covered by the county’s short-term rental rules, mobile homes and recreational vehicles and their parks, rental properties already subject to routine habitability inspections by another local, state or federal agency, and vacant properties. The age of the building and the number of units are not on that list, so a small or newer building is not automatically exempt. Confirm your situation with an attorney.',
+		},
+		{
+			q: 'Do small landlords get more time?',
+			a: 'Yes. A “small property landlord” only has to keep at least one habitable room at 82°F by January 1, 2027, and all habitable rooms by January 1, 2032. The county defines the term narrowly: for example, someone who controls one rental property of no more than 10 units, or up to three properties of 10 or fewer units combined, and not a corporation or an LLC with a corporate member. The ordinance relies on the county’s rent stabilization definition, so check it against how your ownership is structured.',
+		},
+		{
+			q: 'Which rooms count, and how is the temperature measured?',
+			a: 'The rule applies to “habitable rooms,” a term defined in county code section 11.20.090. In general those are rooms used for sleeping, living, cooking or eating, not bathrooms, closets, hallways, laundries or storage spaces. Temperature is measured three feet above the floor in the center of the room, and the standard is that the unit must be able to stay at or below 82°F.',
+		},
+		{
+			q: 'What happens if a tenant complains in unincorporated Los Angeles County?',
+			a: 'Complaints are assigned to inspectors in the county’s Rental Housing Habitability Program, which is run by Public Health. After a first complaint, the ordinance gives the property additional time to come into compliance before the usual inspection and enforcement steps apply, and the county has said it will start with education. Continued non-compliance can lead to inspections, notices of violation and administrative fines under the county code. We have not found a fine amount for this rule specifically. A landlord may not retaliate against or harass a tenant who uses these rights.',
+		},
+		{
+			q: 'Is there a fee, and how much is it?',
+			a: 'Yes. Every covered rental unit pays a fee through the county’s Rental Housing Habitability Program, and enforcement cannot begin until the county approves it. In August 2025 the county estimated the 82-degree rule would add about $7.77 per covered unit, but said the fee package was still in development and could change. Check the county’s current fee schedule.',
+		},
+		{
+			q: 'Can I get more time if I cannot comply by January 1, 2027?',
+			a: 'Possibly. An owner of an existing rental who cannot comply using portable or other non-mechanical cooling can apply in writing for an extension of up to two more years beyond January 1, 2027. The county has said this is meant for cases where retrofits are needed. Keep your electrical assessment and contractor quotes, because the application asks you to explain the delay.',
 		},
 		{
 			q: 'Does the 82-degree rule apply to my building in the City of Los Angeles?',
-			a: 'Not yet, as far as we can find. The County ordinance covers unincorporated areas only. The City Council unanimously passed a motion on February 17, 2026 directing the City to adopt a conforming 82°F standard, but a motion is not an ordinance. Ask the Los Angeles Housing Department for the current status.',
+			a: 'Not yet, as far as we can find. The County ordinance covers unincorporated areas only. The City Council unanimously passed a motion on February 17, 2026 directing the City to adopt a conforming 82°F standard and asking city departments to report back on how, but a motion is not an ordinance, and we have not found an adopted city ordinance as of December 2026. Ask the Los Angeles Housing Department for the current status.',
 		},
 		{
 			q: 'Can my tenants install their own air conditioner?',
-			a: 'Under the LA County rule, yes. Tenants may add a portable or window air conditioner or other non-mechanical cooling if they give the landlord written notice at least five days beforehand, follow the manufacturer’s safety guidelines, and do not alter the unit. They cannot be evicted, penalized, or charged extra for it, and a landlord cannot raise the rent because of it. Outside the county’s rule, check your lease and ask your attorney.',
+			a: 'Under the LA County rule, yes. Tenants may add a portable or window air conditioner or other non-mechanical cooling, such as blackout curtains or window film, if they give the landlord five calendar days of written notice (a portable electric fan does not need notice), follow the manufacturer’s safety guidelines, and do not alter the unit. They cannot be evicted, penalized, or charged extra for it, and a landlord cannot raise the rent because of it. Outside the county’s rule, check your lease and ask your attorney.',
+		},
+		{
+			q: 'Can I raise rent to pay for air conditioning or panel upgrades?',
+			a: 'Not for a portable cooling device. Under the county rule, its cost cannot be passed through to tenants in fully covered rent-stabilized units. For retrofits you pay for yourself, the county’s rent stabilization program lets a landlord apply to its Department of Consumer and Business Affairs to pass through part of the cost, which the county has described as 50% of capital improvement costs spread over time, and the rent increase caps still apply. A property outside that program, such as one in the City of Los Angeles, follows its own rent rules. Talk to an attorney before assuming you can pass anything through.',
+		},
+		{
+			q: 'What should I do before January 1, 2027 if my building is in unincorporated Los Angeles County?',
+			a: 'Confirm the building’s jurisdiction first. Then walk each unit and list its habitable rooms, and try low-cost passive measures such as cool roof coatings, window shades or film, awnings and ceiling fans. If a unit may need mechanical cooling, get a written electrical assessment from a licensed electrician before you buy equipment. Budget for the county fee, and keep notices, photos and quotes in case you need to request an extension.',
+		},
+		{
+			q: 'Is there free help or money for complying?',
+			a: 'The county runs a website called [Cool and Healthy Homes](https://coolhealthyhomes.org/property-owners) with guidance for owners and a [financing page](https://coolhealthyhomes.org/financing). The county has also said the Clean Power Alliance energy team offers free expert help on electrical upgrades, cooling strategies and rebates to landlords and tenants in unincorporated areas, and that low-income CARE and FERA customers are eligible for a discounted energy-efficient air conditioner. Programs change, so confirm what is open now.',
+		},
+		{
+			q: 'Does this rule affect buying or selling an apartment building?',
+			a: 'If the building is in an unincorporated area, expect buyers to ask whether each unit can reach 82°F, what the county fee costs, whether any complaint or extension is on file, and what the electrical panels can handle. A building in the City of Los Angeles has no county rule today, but buyers still look closely at panels and cooling. See our [step-by-step guide to selling](/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/).',
 		},
 		{
 			q: 'Will adding air conditioning mean I need a new electrical sub panel?',
@@ -4176,15 +4232,11 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Do I need a permit to add a mini-split or replace a sub panel in an apartment?',
-			a: 'Generally yes in the City of Los Angeles: replacing a panel or adding circuits typically takes an electrical permit from the Los Angeles Department of Building and Safety (LADBS), and a mini-split may need a mechanical permit as well. Confirm the permits for your project with LADBS or your licensed contractor before work starts.',
+			a: 'Generally yes in the City of Los Angeles: replacing a panel or adding circuits typically takes an electrical permit from the Los Angeles Department of Building and Safety (LADBS), and a mini-split may need a mechanical permit as well. In unincorporated areas, permits come from county agencies rather than LADBS. Confirm the permits for your project with the right agency or your licensed contractor before work starts.',
 		},
 		{
 			q: 'Who pays the electric bill if the apartment has air conditioning?',
 			a: 'It depends on the meter. If each unit has its own meter, the tenant who runs the air conditioner pays. If the building is on a house meter, cooling you provide adds to your cost. The county’s landlord guidance does not say who pays for electricity used by tenant-installed units, so ask your attorney about your lease and your situation.',
-		},
-		{
-			q: 'Can I raise rent to pay for air conditioning or panel upgrades?',
-			a: 'Under the LA County rule, you cannot raise rent or charge fees because a tenant installs portable cooling. Other compliance costs may be recoverable through the county’s rent stabilization process, which requires an application and is subject to the rent increase cap. The City of Los Angeles has its own rent rules, so talk to an attorney before assuming you can pass anything through.',
 		},
 		{
 			q: 'What is a Federal Pacific or Zinsco electrical panel, and should I worry?',

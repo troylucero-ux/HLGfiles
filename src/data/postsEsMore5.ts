@@ -232,20 +232,80 @@ export const postsEsMore5: PostEs[] = [
 		],
 		faqs: [
 			{
-				q: '¿Hay una ley que exija aire acondicionado en cada apartamento de Los Ángeles?',
-				a: 'No encontramos ninguna ley de California ni de la Ciudad de Los Ángeles que exija a un dueño instalar aire acondicionado en todas las unidades. El condado de Los Ángeles tiene un límite de temperatura interior de 82°F para las rentas en áreas no incorporadas. En febrero de 2026 el Concejo Municipal aprobó una moción que ordena a la Ciudad adoptar una norma similar, pero no hemos encontrado una ordenanza ya adoptada.',
+				q: '¿Aplica la regla de 82 grados del condado de Los Ángeles a mi edificio?',
+				a: 'Solo si el edificio está en un área no incorporada del condado de Los Ángeles, o en una ciudad que haya adoptado la ordenanza del condado. No aplica dentro de las 88 ciudades incorporadas del condado, como la Ciudad de Los Ángeles, Long Beach, Pasadena, Glendale o Santa Monica, a menos que la ciudad la haya adoptado, y no hemos encontrado ninguna que lo haya hecho. Donde sí aplica, el responsable es el propietario. Busque su dirección antes de decidir si esto es un problema para usted.',
 			},
 			{
-				q: '¿Qué dice la regla de 82 grados del condado de Los Ángeles?',
-				a: 'Aplica a las unidades de renta en áreas no incorporadas del condado, y el propietario es responsable de asegurar que las habitaciones habitables puedan mantenerse a 82°F o menos. La aplicación empieza el 1 de enero de 2027, se basa en quejas y empieza por la educación y el enfriamiento pasivo. No aplica dentro de ciudades incorporadas como la Ciudad de Los Ángeles, Santa Mónica, Beverly Hills o West Hollywood.',
+				q: '¿Qué áreas son “no incorporadas” en el condado de Los Ángeles?',
+				a: 'Son comunidades que no pertenecen a ninguna de las 88 ciudades del condado, así que las reglas locales las fija la Junta de Supervisores del condado y no un concejo municipal. Allí viven alrededor de un millón de personas. Entre las comunidades que el condado enumera están East Los Angeles, Florence-Firestone, Hacienda Heights, Rowland Heights, Willowbrook, Walnut Park, Altadena, Marina del Rey, Castaic, Lennox y View Park-Windsor Hills. Muchas tienen una dirección postal con el nombre de una ciudad cercana, así que la dirección de su correo o de su recibo de impuestos no basta para saberlo.',
+			},
+			{
+				q: '¿Cómo averiguo si mi edificio está en el condado de Los Ángeles no incorporado?',
+				a: 'Use la herramienta de búsqueda de jurisdicción del condado (Jurisdiction Lookup), que el Departamento de Planificación Regional enlaza desde su [página de áreas no incorporadas](https://planning.lacounty.gov/unincorporated-los-angeles-county/) (en inglés). Escriba la dirección de la calle. El propio condado señala que los residentes de áreas no incorporadas muchas veces no saben a qué jurisdicción pertenecen porque su dirección postal menciona una ciudad cercana, así que guíese por la herramienta y no por la ciudad que aparece en la dirección. Si aún tiene dudas, pregunte al condado o a su abogado.',
+			},
+			{
+				q: '¿Qué dice la regla de 82 grados para rentas en el condado de Los Ángeles?',
+				a: 'Es una ordenanza del condado (sección 11.20.475 del Código del Condado de Los Ángeles) que exige que toda unidad de renta cubierta pueda mantener cada habitación habitable a 82°F o menos. El propietario debe ofrecer una forma segura y conforme al código para lograrlo, y la ordenanza no dice que el método tenga que ser aire acondicionado. La aplicación empieza el 1 de enero de 2027, o cuando el condado apruebe la cuota relacionada, si es más tarde, y las quejas van al Departamento de Salud Pública del condado. Los propietarios pequeños tienen más tiempo.',
+			},
+			{
+				q: '¿Hay una ley que exija aire acondicionado en cada apartamento de Los Ángeles?',
+				a: 'No. No encontramos ninguna ley de California ni de la Ciudad de Los Ángeles que exija a un dueño instalar aire acondicionado en todas las unidades. El condado de Los Ángeles tiene un límite de temperatura interior de 82°F para las rentas en áreas no incorporadas, y deja que el propietario elija cómo cumplirlo, empezando por medidas económicas como sombra y ventiladores. El condado dice que si esas medidas no bastan para que una unidad llegue a 82°F, se le puede exigir al propietario agregar enfriamiento mecánico, como un aire acondicionado o una bomba de calor. La Ciudad de Los Ángeles aprobó una moción en febrero de 2026 para adoptar una norma parecida, pero no hemos encontrado una ordenanza municipal adoptada.',
+			},
+			{
+				q: '¿Está obligado un propietario a proporcionar aire acondicionado en California?',
+				a: 'No según la ley estatal actual. La SB 655 de California (2025) estableció como política estatal que las viviendas deben poder mantener una temperatura interior máxima segura y pidió a las agencias estatales que lo consideren, incluso al redactar reglamentos a partir del 1 de enero de 2027, pero no impone por sí misma una obligación al propietario. Las normas estatales de construcción ya fijan una temperatura interior mínima de 68°F para la calefacción, pero ningún máximo.',
+			},
+			{
+				q: '¿Cuándo tengo que cumplir con la regla de 82 grados del condado?',
+				a: 'Las protecciones para inquilinos entraron en vigor en septiembre de 2025, así que los inquilinos de áreas no incorporadas ya pueden agregar su propio enfriamiento. La obligación del propietario de mantener 82°F se aplica a partir del 1 de enero de 2027, o cuando el condado apruebe la cuota relacionada, lo que ocurra después. El condado ha dicho que empezará con un enfoque de educación primero, y las quejas de inquilinos van a inspectores de su Programa de Habitabilidad de Vivienda de Renta (Rental Housing Habitability Program).',
+			},
+			{
+				q: '¿Hay rentas exentas de la regla de 82 grados?',
+				a: 'La carta a la Junta del condado de agosto de 2025 enumera pocas excepciones: unidades ocupadas por su dueño, rentas a corto plazo cubiertas por las reglas del condado sobre rentas a corto plazo, casas móviles y vehículos recreativos y sus parques, propiedades de renta que ya reciben inspecciones rutinarias de habitabilidad de otra agencia local, estatal o federal, y propiedades vacías. La antigüedad del edificio y el número de unidades no figuran en esa lista, así que un edificio pequeño o nuevo no queda exento automáticamente. Confirme su situación con un abogado.',
+			},
+			{
+				q: '¿Tienen más tiempo los propietarios pequeños?',
+				a: 'Sí. Un “propietario pequeño” solo tiene que mantener al menos una habitación habitable a 82°F antes del 1 de enero de 2027, y todas las habitaciones habitables antes del 1 de enero de 2032. El condado define el término de forma estricta: por ejemplo, alguien que controla una propiedad de renta de no más de 10 unidades, o hasta tres propiedades de 10 unidades o menos en conjunto, y que no es una corporación ni una LLC con un miembro corporativo. La ordenanza usa la definición del programa de estabilización de rentas del condado, así que compárela con la forma en que está estructurada su propiedad.',
+			},
+			{
+				q: '¿Qué habitaciones cuentan y cómo se mide la temperatura?',
+				a: 'La regla aplica a las “habitaciones habitables”, un término que define la sección 11.20.090 del código del condado. En general son las habitaciones que se usan para dormir, vivir, cocinar o comer, y no los baños, clósets, pasillos, lavanderías ni espacios de almacenamiento. La temperatura se mide a tres pies (casi un metro) del piso, en el centro de la habitación, y el estándar es que la unidad debe poder mantenerse a 82°F o menos.',
+			},
+			{
+				q: '¿Qué pasa si un inquilino presenta una queja en el condado de Los Ángeles no incorporado?',
+				a: 'Las quejas se asignan a inspectores del Programa de Habitabilidad de Vivienda de Renta del condado, que administra Salud Pública. Después de una primera queja, la ordenanza da a la propiedad tiempo adicional para cumplir antes de que se apliquen los pasos normales de inspección y cumplimiento, y el condado ha dicho que empezará con educación. El incumplimiento continuo puede llevar a inspecciones, avisos de violación y multas administrativas según el código del condado. No hemos encontrado el monto de la multa para esta regla en particular. El propietario no puede tomar represalias ni acosar a un inquilino que use estos derechos.',
+			},
+			{
+				q: '¿Hay una cuota y de cuánto es?',
+				a: 'Sí. Cada unidad de renta cubierta paga una cuota a través del Programa de Habitabilidad de Vivienda de Renta del condado, y la aplicación no puede empezar hasta que el condado la apruebe. En agosto de 2025 el condado estimó que la regla de 82 grados agregaría unos $7.77 por unidad cubierta, pero dijo que el paquete de cuotas seguía en desarrollo y podía cambiar. Revise la tarifa vigente del condado.',
+			},
+			{
+				q: '¿Puedo obtener más tiempo si no puedo cumplir antes del 1 de enero de 2027?',
+				a: 'Posiblemente. El dueño de una propiedad de renta existente que no pueda cumplir con enfriamiento portátil u otros métodos no mecánicos puede solicitar por escrito una extensión de hasta dos años más después del 1 de enero de 2027. El condado ha dicho que esto es para casos en que se necesitan reformas. Guarde su evaluación eléctrica y las cotizaciones de contratistas, porque la solicitud pide explicar el retraso.',
 			},
 			{
 				q: '¿La Ciudad de Los Ángeles ya adoptó una regla de temperatura máxima?',
-				a: 'Hasta donde podemos encontrar, no. El 17 de febrero de 2026, el Concejo Municipal aprobó por unanimidad una moción que ordena a la Ciudad adoptar una norma de 82°F, pero una moción inicia el proceso y no es la ordenanza. Confirme el estado actual con el Departamento de Vivienda de Los Ángeles.',
+				a: 'Hasta donde podemos encontrar, no. El 17 de febrero de 2026, el Concejo Municipal aprobó por unanimidad una moción que ordena a la Ciudad adoptar una norma de 82°F y pide a los departamentos municipales que informen cómo hacerlo, pero una moción inicia el proceso y no es la ordenanza, y a diciembre de 2026 no hemos encontrado una ordenanza municipal adoptada. Confirme el estado actual con el Departamento de Vivienda de Los Ángeles antes de tomar decisiones, porque esto podría cambiar rápido.',
 			},
 			{
 				q: '¿Pueden mis inquilinos instalar su propio aire acondicionado?',
-				a: 'En la regla del condado, sí: pueden agregar enfriamiento portátil, como un aire de ventana, con un aviso por escrito al propietario con al menos cinco días de anticipación, siguiendo las guías de seguridad del fabricante y sin alterar la unidad. No se les puede desalojar, penalizar ni cobrar más por ello.',
+				a: 'En la regla del condado, sí: pueden agregar un aire acondicionado portátil o de ventana u otro enfriamiento no mecánico, como cortinas opacas o película para ventanas, si avisan por escrito al propietario con cinco días naturales de anticipación (un ventilador eléctrico portátil no requiere aviso), siguen las guías de seguridad del fabricante y no alteran la unidad. No se les puede desalojar, penalizar ni cobrar extra por ello, y el propietario no puede subir la renta por eso. Fuera de la regla del condado, revise su contrato y consulte a su abogado.',
+			},
+			{
+				q: '¿Puedo subir la renta para pagar aire acondicionado o mejoras al panel?',
+				a: 'No por un aparato de enfriamiento portátil. Según la regla del condado, su costo no puede trasladarse a los inquilinos de unidades plenamente cubiertas por la estabilización de rentas. Para reformas que usted paga, el programa de estabilización de rentas del condado permite solicitar a su Departamento de Asuntos del Consumidor y de Negocios que se traslade parte del costo, que el condado ha descrito como 50% de los costos de mejoras de capital repartidos en el tiempo, y los límites de aumento de renta siguen aplicando. Una propiedad fuera de ese programa, como una en la Ciudad de Los Ángeles, sigue sus propias reglas de renta. Hable con un abogado antes de suponer que puede trasladar algún costo.',
+			},
+			{
+				q: '¿Qué debo hacer antes del 1 de enero de 2027 si mi edificio está en el condado no incorporado?',
+				a: 'Primero confirme la jurisdicción del edificio. Luego recorra cada unidad y haga una lista de sus habitaciones habitables, y pruebe medidas pasivas económicas como recubrimientos de techo reflectantes, sombras o película para ventanas, toldos y ventiladores de techo. Si una unidad podría necesitar enfriamiento mecánico, pida una evaluación eléctrica por escrito a un electricista con licencia antes de comprar equipo. Presupueste la cuota del condado y guarde avisos, fotos y cotizaciones por si necesita pedir una extensión.',
+			},
+			{
+				q: '¿Hay ayuda gratuita o dinero para cumplir?',
+				a: 'El condado tiene un sitio web llamado [Cool and Healthy Homes](https://coolhealthyhomes.org/property-owners) (en inglés) con orientación para propietarios y una [página de financiamiento](https://coolhealthyhomes.org/financing). El condado también ha dicho que el equipo de energía de Clean Power Alliance ofrece ayuda experta gratuita sobre mejoras eléctricas, estrategias de enfriamiento y reembolsos a propietarios e inquilinos de áreas no incorporadas, y que los clientes de bajos ingresos de CARE y FERA pueden recibir un aire acondicionado eficiente con descuento. Los programas cambian, así que confirme cuáles están abiertos ahora.',
+			},
+			{
+				q: '¿Esta regla afecta la compra o venta de un edificio de apartamentos?',
+				a: 'Si el edificio está en un área no incorporada, espere que los compradores pregunten si cada unidad puede llegar a 82°F, cuánto cuesta la cuota del condado, si hay alguna queja o extensión registrada y qué pueden soportar los paneles eléctricos. Un edificio en la Ciudad de Los Ángeles no tiene hoy una regla del condado, pero los compradores igual revisan con cuidado los paneles y el enfriamiento.',
 			},
 			{
 				q: '¿Por qué importa el panel eléctrico de mi edificio?',
