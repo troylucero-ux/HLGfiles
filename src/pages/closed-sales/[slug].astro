@@ -1,4 +1,5 @@
 ---
+import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BOVForm from '../../components/BOVForm.astro';
@@ -139,7 +140,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		{
 			heroWide && image && (
 				<>
-					<img class="sold-hero__img" src={image} alt={imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" />
+					<img class="sold-hero__img" src={image} {...photoSizes(image, '(max-width: 860px) 170vw, 100vw')} alt={imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" />
 					<div class="sold-hero__shade" />
 				</>
 			)
@@ -231,7 +232,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 									// A file name with "-staged" marks a virtually staged photo, which is labelled as such.
 									const staged = /-staged\./.test(src);
 									const cls = gallery.length % 2 === 1 && i === 0 ? 'sold-gallery__wide' : undefined;
-									const img = <img class={cls} src={src} alt={`${sale.name}, ${sale.city}: photo ${i + 2}${staged ? ' (virtually staged)' : ''}`} width="800" height="600" loading="lazy" />;
+									const img = <img class={cls} src={src} {...photoSizes(src, cls ? '(max-width: 860px) 100vw, 800px' : '(max-width: 860px) 60vw, 440px')} alt={`${sale.name}, ${sale.city}: photo ${i + 2}${staged ? ' (virtually staged)' : ''}`} width="800" height="600" loading="lazy" />;
 									return staged ? (
 										<figure class={`sold-gallery__staged${cls ? ' sold-gallery__staged--wide' : ''}`}>
 											{img}
@@ -278,7 +279,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 							{related.map((r) => (
 								<li>
 									<a href={`/closed-sales/${r.slug}/`}>
-										{r.images?.[0] ? <img src={r.images[0]} alt="" width="400" height="260" loading="lazy" /> : <span class="sold-cards__ph" aria-hidden="true">SOLD</span>}
+										{r.images?.[0] ? <img src={r.images[0]} {...photoSizes(r.images[0], '(max-width: 640px) 100vw, 420px')} alt="" width="400" height="260" loading="lazy" /> : <span class="sold-cards__ph" aria-hidden="true">SOLD</span>}
 										<span class="sold-cards__name">{r.name}</span>
 										<span class="sale-detail__related-meta">
 											{r.city}, {r.state} &middot; {r.units ? `${r.units} Units` : 'Development Site'} &middot; Sold for {formatPrice(r.price)}

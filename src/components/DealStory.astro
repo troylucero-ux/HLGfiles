@@ -1,5 +1,6 @@
 ---
 // A short real example from one of our case studies, shown near the end of an article. Text lives in src/data/dealStories.ts.
+import { photoSizes } from '../lib/photoSizes';
 import type { DealStory } from '../data/dealStories';
 import { caseStudies } from '../data/caseStudies';
 
@@ -15,7 +16,7 @@ const photo = study.images?.[0];
 ---
 
 <aside class="deal" aria-labelledby="deal-heading">
-	{photo && <img class="deal__photo" src={photo} alt={`${study.title}, ${study.location}`} loading="lazy" />}
+	{photo && <img class="deal__photo" src={photo} {...photoSizes(photo, '(max-width: 640px) 100vw, 480px')} alt={`${study.title}, ${study.location}`} loading="lazy" />}
 	<div class="deal__body">
 		<span class="deal__eyebrow">From Our Deals</span>
 		<h2 id="deal-heading">{story.heading}</h2>

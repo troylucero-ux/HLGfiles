@@ -1,4 +1,5 @@
 ---
+import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BOVForm from '../../components/BOVForm.astro';
@@ -217,7 +218,7 @@ const videoSchema = listing.youtubeId
 								))}
 							</ul>
 						) : (
-							listing.image && <img class="lhero__single" src={listing.image} alt={`${listing.name}, ${listing.city}, ${listing.state}`} width="947" height="588" fetchpriority="high" />
+							listing.image && <img class="lhero__single" src={listing.image} {...photoSizes(listing.image, '(max-width: 947px) 100vw, 947px')} alt={`${listing.name}, ${listing.city}, ${listing.state}`} width="947" height="588" fetchpriority="high" />
 						)
 					}
 				</div>
@@ -508,7 +509,7 @@ const videoSchema = listing.youtubeId
 						{otherActive.map((l) => (
 							<li>
 								<a href={`/listings/${l.slug}/`}>
-									{l.image && <img src={l.image} alt={`${l.name}, ${l.city}`} width="480" height="320" loading="lazy" />}
+									{l.image && <img src={l.image} {...photoSizes(l.image, '(max-width: 640px) 100vw, 420px')} alt={`${l.name}, ${l.city}`} width="480" height="320" loading="lazy" />}
 									<span class="lmore__name">{l.name}</span>
 									<span class="lmore__meta">
 										{l.units ? `${l.units} units` : ''}

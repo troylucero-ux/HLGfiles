@@ -1,4 +1,5 @@
 ---
+import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BOVForm from '../../components/BOVForm.astro';
 import BuyerListForm from '../../components/BuyerListForm.astro';
@@ -87,7 +88,7 @@ const itemList = {
 											{listing.image && (
 												<img
 													class="listing-card__image"
-													src={listing.image}
+													src={listing.image} {...photoSizes(listing.image, '(max-width: 640px) 100vw, 420px')}
 													alt={`${listing.name}, ${listing.city}, ${listing.state}, apartment building for sale`}
 													width="400"
 													height="260"

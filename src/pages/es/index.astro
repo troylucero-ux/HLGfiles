@@ -1,4 +1,5 @@
 ---
+import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BOVForm from '../../components/BOVForm.astro';
 import { site, team, press, ceoQuote } from '../../data/site';
@@ -268,7 +269,7 @@ const webPageSchema = {
 								<span class="sale-card__photo">
 									{cardImage(sale) && (
 										<img
-											src={cardImage(sale)}
+											src={cardImage(sale)} {...photoSizes(cardImage(sale), '(max-width: 560px) 100vw, (max-width: 900px) 50vw, 420px')}
 											alt={`${sale.name}, Los Ángeles, ${sale.units ? `edificio de apartamentos de ${sale.units} unidades` : 'terreno para desarrollo'}, vendido por Highlight Multifamily Group`}
 											width="560"
 											height="350"

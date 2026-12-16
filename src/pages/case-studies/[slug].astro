@@ -1,4 +1,5 @@
 ---
+import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { caseStudies } from '../../data/caseStudies';
@@ -130,7 +131,7 @@ const articleSchema = {
 				photos.length > 0 && (
 					<div class={`cs-detail__gallery ${photos.length > 1 ? 'cs-detail__gallery--multi' : ''}`}>
 						{photos.map((src) => (
-							<img src={src} alt={`${cs.title}, ${cs.location}`} width="760" height="440" loading="lazy" />
+							<img src={src} {...photoSizes(src, photos.length > 1 ? '(max-width: 640px) 110vw, 480px' : '(max-width: 640px) 150vw, 900px')} alt={`${cs.title}, ${cs.location}`} width="760" height="440" loading="lazy" />
 						))}
 					</div>
 				)
