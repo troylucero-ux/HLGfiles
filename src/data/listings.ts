@@ -50,7 +50,7 @@ export type Listing = {
 
 export const listings: Listing[] = [
 	{
-		// Added Nov 19, 2026 from the DRAFT OM (swap the final OM into worker/om-files.ts when ready). No `walk` block: OpenStreetMap
+		// Added Nov 19, 2026; numbers and OM updated Dec 22, 2026 from the Dec 15 OM. No `walk` block: OpenStreetMap
 		// coverage around this address is thin and the exact coordinates were not confirmed, so the counts would undersell the location.
 		slug: '15835-15837-saticoy-st-los-angeles-ca-91406',
 		name: '15835-15837 Saticoy St',
@@ -66,7 +66,7 @@ export const listings: Listing[] = [
 		type: 'apartment',
 		submarket: 'van-nuys',
 		description:
-			'Twenty-eight-unit Van Nuys investment: two adjacent 14-unit buildings built in 1964 on two separate parcels totaling 22,998 SF of LAR3-zoned land, primarily leased to tenants in the HUD-VASH program. In-place rents sit about 26.8% below new HUD-VASH voucher rents for the zip code. The buildings can be purchased together or separately.',
+			'Twenty-eight-unit Van Nuys investment: two adjacent 14-unit buildings built in 1964 on two separate parcels totaling 22,998 SF of LAR3-zoned land, primarily leased to tenants in the HUD-VASH program. All 28 units are occupied. New HUD-VASH voucher rents for the zip code are about 28.5% above in-place rents. The buildings can be purchased together or separately.',
 		image: '/images/listings/15835-15837-saticoy-st-los-angeles-ca-91406/15835-15837-saticoy-st-los-angeles-ca.webp',
 		neighborhood: 'Van Nuys',
 		omGate: true,
@@ -93,15 +93,15 @@ export const listings: Listing[] = [
 			{ file: 'aerial-neighborhood', caption: 'Aerial: the neighborhood' },
 		],
 		yearBuilt: 1964,
-		capRate: 7.43,
-		grm: 9.44,
+		capRate: 7.29,
+		grm: 9.56,
 		zoning: 'LAR3',
 		pricePerUnit: 228571,
 		pricePerSqft: 364,
 		highlights: [
-			'Stable cash flow: 26 of 28 units are occupied, and 21 are leased to tenants in the HUD-VASH and Section 8 voucher programs.',
-			'Superior in-place return to comparables: the offering prices to a 7.43% in-place cap rate and 9.44 GRM against a sales comparable average of 5.59% and 10.20.',
-			'Rental upside: in-place rents sit $15,097 per month, or 26.8%, below new HUD-VASH voucher rents for the zip code, supporting a 9.76% pro forma cap rate and a 7.45 GRM.',
+			'Stable cash flow: all 28 units are occupied, and 23 are leased to tenants in the HUD-VASH and Section 8 voucher programs.',
+			'Superior in-place return to comparables: the offering prices to a 7.29% in-place cap rate and 9.56 GRM against a sales comparable average of 5.59% and 10.20.',
+			'Rental upside: new HUD-VASH voucher rents for the zip code are $15,837 per month, or 28.5%, above in-place rents, supporting a 9.76% pro forma cap rate and a 7.45 GRM.',
 			'Two buildings, two parcels: the two 14-unit buildings sit on separate parcels and can be purchased together or separately. No on-site manager is required.',
 			'Two separate parcels may limit exposure to the City of Los Angeles Measure ULA transfer tax on a sale (buyer to verify).',
 			'Ideal unit mix: twenty-two 1-bed/1-bath, four 2-bed/1-bath and two 3-bed/1-bath units averaging 627 SF across 17,565 SF of building area, with large bedrooms and bathrooms, open kitchens, and ample closets. Downstairs units have private patios.',

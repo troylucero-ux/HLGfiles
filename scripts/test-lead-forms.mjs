@@ -117,7 +117,7 @@ try {
 		if (!email) return ['no email was sent'];
 		const html = email.body.html ?? '';
 		if (email.body.to?.[0] !== 'test@example.com') problems.push(`the email went to ${JSON.stringify(email.body.to)}`);
-		for (const text of ['Open the Offering Memorandum', '15835-15837 Saticoy St', '$6,400,000', '7.43%', '/images/listings/', 'email.jpg', '/listings/15835']) {
+		for (const text of ['Open the Offering Memorandum', '15835-15837 Saticoy St', '$6,400,000', '7.29%', '/images/listings/', 'email.jpg', '/listings/15835']) {
 			if (!html.includes(text)) problems.push(`the email is missing: ${text}`);
 		}
 		const link = html.match(/https:\/\/highlightreg\.com\/api\/om-open\?t=[\w.-]+/)?.[0];
