@@ -1,6 +1,6 @@
 import { RENT_EMERGENCY_NOTE, RENT_EMERGENCY_SHORT } from './emergencyRentNote';
 import type { ReportArea } from './submarketReportAreas';
-import { newsPosts, newsRelated } from './postsNews';
+import { newsPosts, newsRelated, newsFaqs } from './postsNews';
 import { ulaPosts, ulaRelated } from './postsNewsUla';
 import { vacancyPosts, vacancyRelated, vacancyFaqs } from './postsVacancy';
 import { ownerGuidePosts, ownerGuideRelated, ownerGuideFaqs } from './postsOwnerGuides';
@@ -3417,6 +3417,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 	...submarketReportFaqs,
 	...ownerGuideFaqs,
 	...vacancyFaqs,
+	...newsFaqs,
 	'hollywood-apartment-market-report': [
 		{
 			q: 'How much do apartment buildings sell for in Hollywood in 2026?',

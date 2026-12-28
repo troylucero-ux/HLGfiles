@@ -22,6 +22,154 @@ export type Visual =
 	| { kind: 'bills'; caption?: string; items: { bill: string; name: string; before: string; after: string; who: string; signed: string; tag: string; owners?: boolean }[] };
 
 export const articleVisuals: Record<string, Record<string, Visual[]>> = {
+	'la-apartment-operating-costs-trash-sewer-insurance': {
+	"Rents Are Flat. Costs Aren’t Standing Still.": [
+		{
+			"kind": "table",
+			"caption": "Four costs at a glance, City of LA",
+			"head": [
+				"Cost",
+				"Direction",
+				"What to know"
+			],
+			"rows": [
+				[
+					"Sewer",
+					"Up",
+					"75% since before October 2024"
+				],
+				[
+					"Water",
+					"Up and down",
+					"3.3% higher on January 1"
+				],
+				[
+					"Trash, 4 units or fewer",
+					"Up",
+					"$24.33 to $59.53 a unit for 3 and 4 units"
+				],
+				[
+					"Trash, 5 units or more",
+					"Could drop",
+					"New contracts expected to start in early 2027"
+				],
+				[
+					"Insurance",
+					"Varies",
+					"FAIR Plan up 29.1% on average for 4 units or fewer"
+				]
+			]
+		}
+	],
+	"Sewer: The Increase That’s Easy to Miss": [
+		{
+			"kind": "bars",
+			"caption": "Sewer charge for a typical building of 5 or more units",
+			"unit": "usd",
+			"groups": [
+				{
+					"title": "Per two-month bill",
+					"rows": [
+						{
+							"label": "Before October 2024",
+							"value": 858,
+							"tone": "navy"
+						},
+						{
+							"label": "Now",
+							"value": 1499,
+							"tone": "gold"
+						},
+						{
+							"label": "July 2028",
+							"value": 1770,
+							"tone": "gold"
+						}
+					]
+				}
+			],
+			"note": "Source: City of LA Sanitation, May 2024 report. Based on 148 billable units of water per bill."
+		}
+	],
+	"Trash: It Depends on Your Building’s Size": [
+		{
+			"kind": "table",
+			"caption": "Which trash system are you on?",
+			"head": [
+				"",
+				"4 units or fewer",
+				"5 units or more"
+			],
+			"rows": [
+				[
+					"Who picks up",
+					"Usually the City",
+					"Usually a private recycLA hauler"
+				],
+				[
+					"What’s changing",
+					"$59.53 a unit each month, up from $24.33 for 3 and 4 units",
+					"New contracts, expected February to April 2027"
+				],
+				[
+					"Direction",
+					"Up",
+					"Could drop"
+				],
+				[
+					"Where to look",
+					"LADWP bill",
+					"Your hauler’s bill"
+				]
+			]
+		}
+	],
+	"What a Higher Bill Does to Your Building’s Value": [
+		{
+			"kind": "stats",
+			"stack": true,
+			"caption": "What it takes off your value, at a 6.20% cap rate",
+			"items": [
+				{
+					"value": "$16,100",
+					"label": "off the value for every $1,000 in added yearly costs"
+				},
+				{
+					"value": "$62,000",
+					"label": "off the value for the $3,845 a year sewer example"
+				}
+			]
+		}
+	],
+	"What to Do Now": [
+		{
+			"kind": "steps",
+			"caption": "Four moves for 2027",
+			"items": [
+				{
+					"icon": "search",
+					"title": "Split the LADWP bill",
+					"text": "Track water, sewer and trash as separate lines"
+				},
+				{
+					"icon": "wrench",
+					"title": "Hunt for leaks",
+					"text": "Leaked water can raise your sewer charge too"
+				},
+				{
+					"icon": "clipboard",
+					"title": "Save your trash bills",
+					"text": "Compare the last old bill with the first new one"
+				},
+				{
+					"icon": "shield",
+					"title": "Shop insurance early",
+					"text": "Get more than one quote before you renew"
+				}
+			]
+		}
+	]
+},
 	'la-rents-flat-what-it-means-for-apartment-owners': {
 		'What the Numbers Show': [
 			{
