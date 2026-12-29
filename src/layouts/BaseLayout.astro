@@ -162,7 +162,7 @@ const builtAt = new Date().toISOString();
 			};
 
 			// Names a button for reporting: an explicit data-cta wins; otherwise any link into a lead page is named from where it sits.
-			const LEAD_PAGES = /^\/(es\/)?(contact|property-value|broker-opinion-of-value|1031-exchanges|market-report|listings|vender-edificio)/;
+			const LEAD_PAGES = /^\/(es\/)?(contact|property-value|broker-opinion-of-value|1031-exchanges|market-report|listings|sell-apartment-building|vender-edificio)/;
 			const nameFor = (el: HTMLElement): string => {
 				const explicit = el.closest<HTMLElement>('[data-cta]')?.dataset.cta;
 				if (explicit) return explicit;

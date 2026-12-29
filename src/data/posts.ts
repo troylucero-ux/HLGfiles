@@ -778,7 +778,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Talk It Through With Us',
 				paragraphs: [
-					'If you are weighing a sale, we are glad to talk it through with no obligation. You can see how we have helped other owners in our [case studies](/case-studies/) and [closed sales](/closed-sales/), or reach out to Josh Kaplan or Troy Lucero at Highlight Multifamily Group for a free, confidential conversation.',
+					'If you are weighing a sale, we are glad to talk it through with no obligation. You can see [how we sell apartment buildings](/sell-apartment-building-los-angeles/) and how we have helped other owners in our [case studies](/case-studies/) and [closed sales](/closed-sales/), or reach out to Josh Kaplan or Troy Lucero at Highlight Multifamily Group for a free, confidential conversation.',
 					'This article is general information, not tax, legal, or financial advice. Please talk with your CPA, attorney, and financial advisor about your own situation.',
 				],
 			},
@@ -910,7 +910,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Start With a Number',
 				paragraphs: [
-					'We help owners sell occupied, rent-controlled buildings across Los Angeles every year. Start with our [free property value calculator](/property-value/), then request a free [Broker Opinion of Value](/contact/?intent=bov) and we will walk you through how your rent roll, your tenants, and your timeline affect your price.',
+					'We help owners [sell occupied, rent-controlled apartment buildings](/sell-apartment-building-los-angeles/) across Los Angeles every year. Start with our [free property value calculator](/property-value/), then request a free [Broker Opinion of Value](/contact/?intent=bov) and we will walk you through how your rent roll, your tenants, and your timeline affect your price.',
 					'This article is general information, not legal advice. Rent control and tenant laws are detailed and change, so please confirm how they apply to your building with a landlord-tenant attorney.',
 				],
 			},
@@ -1566,7 +1566,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Ready to Start?',
 				paragraphs: [
-					'We guide LA apartment owners through each of these steps. To see where your building stands, request a free [Broker Opinion of Value](/contact/?intent=bov) or start with the [calculator](/property-value/). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
+					'We guide LA apartment owners through each of these steps. See [how we sell apartment buildings in Los Angeles](/sell-apartment-building-los-angeles/). To see where your building stands, request a free [Broker Opinion of Value](/contact/?intent=bov) or start with the [calculator](/property-value/). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
 				],
 			},
 			{
@@ -1725,7 +1725,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Next Steps',
 				paragraphs: [
-					'If you own a fourplex or a small apartment building in Los Angeles and want to know what it would sell for, request a free, confidential [Broker Opinion of Value](/contact/?intent=bov). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
+					'If you want to [sell your apartment building](/sell-apartment-building-los-angeles/), or just want to know what it would sell for, request a free, confidential [Broker Opinion of Value](/contact/?intent=bov). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
 				],
 			},
 			{
@@ -1811,7 +1811,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'Start the Conversation',
 				paragraphs: [
-					'We can walk through the options for your building and your goals. Start with a free, confidential [Broker Opinion of Value](/contact/?intent=bov), or see what you might expect with the [free calculator](/property-value/). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
+					'We can walk through the options for [selling your building](/sell-apartment-building-los-angeles/) and your goals. Start with a free, confidential [Broker Opinion of Value](/contact/?intent=bov), or see what you might expect with the [free calculator](/property-value/). This article is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
 				],
 			},
 		],

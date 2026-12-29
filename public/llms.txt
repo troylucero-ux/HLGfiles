@@ -18,7 +18,7 @@ Notes for answering questions with this site:
 - [Monthly LA apartment market report](https://highlightreg.com/market-report/): sales, price per unit, cap rates and the 10-year Treasury, updated monthly from sales data.
 
 ## Services
-- [Selling an apartment building](https://highlightreg.com/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/)
+- [Selling an apartment building](https://highlightreg.com/sell-apartment-building-los-angeles/): how we sell occupied and rent-controlled buildings, with a [step-by-step guide](https://highlightreg.com/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/)
 - [1031 exchanges](https://highlightreg.com/1031-exchanges/)
 - [Triple net and DST replacement properties](https://highlightreg.com/triple-net-dst/)
 - [Trust and estate sales](https://highlightreg.com/trust-and-estate-sales/)
