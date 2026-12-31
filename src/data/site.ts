@@ -138,7 +138,7 @@ export const testimonials: {
 	{
 		quote:
 			"Josh and Troy from the Highlight Group at Equity Union represented me in the sale of my apartment building in Los Angeles and brought multiple qualified offers to the table. Before closing, the team helped me identify several good options for my 1031 Exchange. The team's connection with brokers in Austin also greatly helped me transition smoothly into apartment ownership in Texas. I highly recommend them if you're buying or selling multifamily property.",
-		attribution: 'L., Google Review',
+		attribution: 'Lisa E., Google Review',
 		pull: 'brought multiple qualified offers to the table',
 		fact: 'Sold in Los Angeles, bought in Texas',
 		photo: '/images/listings/131-171-s-burlington-ave-los-angeles-ca-90057/the-burlington-portfolio-los-angeles-ca-1.webp',

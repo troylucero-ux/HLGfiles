@@ -5,7 +5,7 @@ import { photoSizes } from '../../lib/photoSizes';
 import { pick, reviews, STAR } from '../../lib/reviews';
 
 // The Burlington Portfolio review leads the page. The others follow in this order, so photo, color and plain cards alternate; a new review not listed here goes last.
-const [lead] = pick(['L.']);
+const [lead] = pick(['Lisa E.']);
 const ordered = pick(['Martine M.', 'Wanda', 'Diana N.', 'Gustavo M.', 'Hwk L.', 'Martha R.', 'Jorge M.', 'Arsine P.', 'Steve C.', 'Jennifer P.', 'Eman D.']);
 const others = [...ordered, ...reviews.filter((r) => r !== lead && !ordered.includes(r))];
 const tone = (i: number) => ['navy', 'white', 'dusk', 'white', 'navy', 'line', 'dusk', 'white', 'navy', 'white'][i % 10];
