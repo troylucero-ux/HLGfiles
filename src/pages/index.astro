@@ -142,7 +142,7 @@ const services = [
 	<link slot="head" rel="alternate" hreflang="en" href={`${site.url}/`} />
 	<link slot="head" rel="alternate" hreflang="es" href={`${site.url}/es/`} />
 	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/`} />
-	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front.webp" media="(min-width: 701px)" fetchpriority="high" />
+	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front.webp" imagesrcset="/images/hero/dtla-skyline-front-mobile.webp 1400w, /images/hero/dtla-skyline-front.webp 2000w" imagesizes="101vw" media="(min-width: 701px)" fetchpriority="high" />
 	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front-mobile.webp" media="(max-width: 700px)" fetchpriority="high" />
 
 	<ListingsBar />
@@ -150,11 +150,11 @@ const services = [
 	<section class="hero">
 		<!-- Layers, back to front: sky, drifting clouds, [headline], city and mountains, a navy veil, then the address box. -->
 		<div class="hero__scene" aria-hidden="true">
-			<img class="hero__pic hero__pic--sky" src="/images/hero/dtla-skyline-sky.webp" alt="" width="1000" height="668" />
+			<img class="hero__pic hero__pic--sky" src="/images/hero/dtla-skyline-sky.webp" alt="" width="2000" height="1335" />
 			<div class="hero__clouds"><i class="is-far"></i><i class="is-near"></i></div>
 			<picture>
 				<source media="(max-width: 700px)" srcset="/images/hero/dtla-skyline-front-mobile.webp" />
-				<img class="hero__pic hero__pic--city" src="/images/hero/dtla-skyline-front.webp" alt="" width="2000" height="1335" fetchpriority="high" />
+				<img class="hero__pic hero__pic--city" src="/images/hero/dtla-skyline-front.webp" srcset="/images/hero/dtla-skyline-front-mobile.webp 1400w, /images/hero/dtla-skyline-front.webp 2000w" sizes="101vw" alt="" width="2000" height="1335" fetchpriority="high" />
 			</picture>
 			<div class="hero__veil"></div>
 		</div>
