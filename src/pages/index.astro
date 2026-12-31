@@ -78,7 +78,7 @@ const services = [
 	},
 	{
 		title: '1031 Exchanges',
-		body: 'We plan your exchange before you list, bring in an experienced broker if you are buying out of state, and build an optional 30-day escrow extension into every counter offer. Almost all of our exchange clients find their replacement property before their sale closes.',
+		body: 'We plan your exchange before you list, bring in an experienced broker if you are buying out of state, and build an optional 30-day escrow extension into every counter offer. Most of our exchange clients have their replacement property lined up before their sale closes.',
 		href: '/1031-exchanges/',
 		photo: '/images/listings/131-171-s-burlington-ave-los-angeles-ca-90057/the-burlington-portfolio-los-angeles-ca-1.webp',
 		place: 'The Burlington Portfolio, Westlake',
@@ -934,6 +934,10 @@ const services = [
 			aspect-ratio: 16 / 10;
 		}
 
+		.services__photos figure:first-child {
+			opacity: 1;
+		}
+
 		.services__photos figure:not(:first-child) {
 			display: none;
 		}
@@ -1496,6 +1500,8 @@ const services = [
 	const servicePhotos = document.querySelectorAll('.services__photos figure');
 	serviceLinks.forEach((link, i) => {
 		const show = () => {
+			// Phones and tablets show one fixed photo, so a tap must not switch it off.
+			if (!window.matchMedia('(min-width: 901px)').matches) return;
 			serviceLinks.forEach((other, n) => other.classList.toggle('is-on', n === i));
 			servicePhotos.forEach((photo, n) => photo.classList.toggle('is-on', n === i));
 		};

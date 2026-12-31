@@ -38,7 +38,10 @@ h2 { line-height: 1.06; letter-spacing: -0.022em; }
 	border-radius: 0;
 	background: var(--hero-img, var(--scene)) center 18% / cover no-repeat;
 	transform-origin: 50% 70%;
-	animation: scene-settle 2.4s var(--ease) both;
+}
+
+@media (hover: hover) and (pointer: fine) {
+	#main > :is(.page-hero, .bov-hero, .mr-hero, .ula-hero, .calc-hero, .ri-hero, .res-hero, .og-hero, .t-hero, .ty-hero)::before { animation: scene-settle 2.4s var(--ease) both; }
 }
 
 #main > :is(.page-hero, .bov-hero, .mr-hero, .ula-hero, .calc-hero, .ri-hero, .res-hero, .og-hero, .t-hero, .ty-hero)::after {
@@ -61,7 +64,7 @@ h2 { line-height: 1.06; letter-spacing: -0.022em; }
 
 /* The photo trails behind the page while the header scrolls away (browsers without scroll timelines just skip it). */
 @supports (animation-timeline: scroll()) {
-	@media (prefers-reduced-motion: no-preference) {
+	@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
 		#main > :is(.page-hero, .bov-hero, .mr-hero, .ula-hero, .calc-hero, .ri-hero, .res-hero, .og-hero, .t-hero, .ty-hero)::before {
 			animation: scene-settle 2.4s var(--ease) both, scene-trail linear both;
 			animation-timeline: auto, scroll();
@@ -178,8 +181,12 @@ a:hover > .cover img, a:hover .cover img { scale: 1.045; }
 	border: 0;
 }
 
+#main :is(.closing-card__image, .cs-card__image, .listing-card__image, .submarket-card__photo) { background: #dfe4ea; }
+/* The photo effects run only where there is a mouse: phones just show the photo. */
+@media (hover: hover) and (pointer: fine) {
 #main :is(.closing-card__image, .cs-card__image, .listing-card__image, .submarket-card__photo img) { transition: clip-path 0.6s var(--ease), scale 0.6s var(--ease); clip-path: inset(0); }
 #main :is(.closing-card, .cs-card, .listing-card, .submarket-card):hover :is(.closing-card__image, .cs-card__image, .listing-card__image, .submarket-card__photo img) { transform: none; scale: 1.035; clip-path: inset(1.7%); }
+}
 @media (prefers-reduced-motion: reduce) { #main :is(.closing-card, .cs-card, .listing-card, .submarket-card):hover img { scale: 1 !important; clip-path: none !important; } }
 
 #main :is(.submarket-card__body, .report-card__body, .post-card__body, .listing-card__body, .latest-card div) { padding: 1.1rem 0 0; }

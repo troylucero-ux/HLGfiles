@@ -170,6 +170,40 @@
 		draw();
 	}
 
+	// Photos: ask for each one well before it reaches the screen (phones otherwise wait until it is almost in view), ask for a
+	// whole sideways strip at once, and try again if a weak signal drops one.
+	const later = document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]');
+	if ('IntersectionObserver' in window) {
+		const early = new IntersectionObserver(
+			(entries) =>
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) return;
+					early.unobserve(entry.target);
+					const strip = entry.target.closest('.showcase__track');
+					(strip ? strip.querySelectorAll('img') : [entry.target as HTMLImageElement]).forEach((img) => (img.loading = 'eager'));
+				}),
+			{ rootMargin: '1800px 0px' },
+		);
+		later.forEach((img) => early.observe(img));
+	}
+	document.addEventListener(
+		'error',
+		(event) => {
+			const img = event.target;
+			if (!(img instanceof HTMLImageElement) || !img.getAttribute('src')) return;
+			const tries = Number(img.dataset.tries ?? 0);
+			if (tries >= 3) return;
+			img.dataset.tries = String(tries + 1);
+			setTimeout(() => {
+				const { src, srcset } = img;
+				img.srcset = '';
+				img.src = src;
+				if (srcset) img.srcset = srcset;
+			}, 1200 * (tries + 1));
+		},
+		true,
+	);
+
 	// Headings below the fold rise in word by word. Headings with their own markup inside are left alone.
 	function splitHeadings() {
 		const observer = new IntersectionObserver(
