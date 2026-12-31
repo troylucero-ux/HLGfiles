@@ -300,3 +300,7 @@ a:hover > .cover img, a:hover .cover img { scale: 1.045; }
 #main .report-jump a { padding: 0.25rem 0; border: 0; border-radius: 0; font-size: 1rem; font-weight: 500; }
 #main .report-jump ul { gap: 0.1rem 1.3rem; }
 #main .report-jump a:hover { background: none; color: var(--gold-dark); }
+
+/* Readability: topic counts at full strength, and links inside a line of text are underlined. */
+#main .chip__n { opacity: 1; color: inherit; }
+#main .closing-card__location a { text-decoration: underline; text-underline-offset: 3px; }
