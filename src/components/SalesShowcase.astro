@@ -1,0 +1,317 @@
+---
+// Closed sales on the homepage, shown as large photos. On a desktop, scrolling down moves the photos sideways while the
+// section stays put; on phones it is a swipe row; with scripts off or reduced motion on a desktop it is a plain grid.
+import type { closings } from '../data/closings';
+import { submarkets } from '../data/submarkets';
+import { photoSizes } from '../lib/photoSizes';
+import { formatPrice } from '../lib/format';
+
+interface Props {
+	sales: (typeof closings)[number][];
+}
+
+const { sales } = Astro.props;
+---
+
+<section class="section showcase">
+	<div class="showcase__pin">
+		<div class="container">
+			<span class="eyebrow">Closed Transactions</span>
+			<h2>Closed Transactions in Los Angeles</h2>
+		</div>
+		<div class="showcase__viewport">
+			<div class="showcase__track">
+				{
+					sales.map((sale) => {
+						const hood = submarkets.find((sm) => sm.slug === sale.submarket);
+						return (
+							<a class="showcase__card" href={`/closed-sales/${sale.slug}/`}>
+								{sale.images?.[0] && (
+									<img
+										src={sale.images[0]}
+										{...photoSizes(sale.images[0], '(max-width: 900px) 85vw, 720px')}
+										alt={`${sale.name}, ${sale.city}, ${sale.state}, ${sale.units ? `${sale.units}-unit apartment building` : 'development site'} sold by Highlight Multifamily Group`}
+										width="720"
+										height="520"
+										loading="lazy"
+									/>
+								)}
+								<span class="showcase__tag">Sold</span>
+								<span class="showcase__text">
+									<span class="showcase__price">{formatPrice(sale.price)}</span>
+									<span class="showcase__name">{sale.name}</span>
+									<span class="showcase__meta">
+										{hood ? hood.name : sale.city}
+										{sale.units ? ` · ${sale.units} Units` : ' · Development Site'}
+										{sale.sqft ? ` · ${sale.sqft.toLocaleString()} SF` : ''}
+									</span>
+								</span>
+							</a>
+						);
+					})
+				}
+				<a class="showcase__all" href="/closed-sales/">View All Closed Sales &rarr;</a>
+			</div>
+		</div>
+		<div class="container">
+			<div class="showcase__progress" aria-hidden="true"><i></i></div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.showcase {
+		overflow-x: clip;
+	}
+
+	.showcase__track {
+		position: relative;
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 1.5rem;
+		max-width: var(--max-width);
+		margin: 2.5rem auto 0;
+		padding-inline: 2rem;
+	}
+
+	.showcase__card,
+	.showcase__all {
+		position: relative;
+		display: block;
+		overflow: hidden;
+		aspect-ratio: 4 / 3;
+		background: var(--navy-dark);
+		color: #fff;
+		border-radius: 3px;
+	}
+
+	.showcase__card:hover,
+	.showcase__all:hover {
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.showcase__card:focus-visible,
+	.showcase__all:focus-visible {
+		outline: 3px solid var(--gold);
+		outline-offset: -5px;
+	}
+
+	.showcase__card img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.showcase__card:hover img {
+		transform: scale(1.07);
+	}
+
+	.showcase__tag {
+		position: absolute;
+		top: 0.8rem;
+		left: 0.8rem;
+		z-index: 1;
+		padding: 0.25rem 0.65rem;
+		background: var(--gold);
+		color: var(--navy-dark);
+		font-size: 0.7rem;
+		font-weight: 700;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+	}
+
+	.showcase__text {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		z-index: 1;
+		display: flex;
+		flex-direction: column;
+		padding: 3.5rem 1.4rem 1.2rem;
+		background: linear-gradient(180deg, transparent, rgba(6, 24, 48, 0.92) 70%);
+	}
+
+	.showcase__price {
+		font-family: var(--font-serif);
+		font-size: clamp(1.9rem, 2.8vw, 2.9rem);
+		line-height: 1.05;
+	}
+
+	.showcase__name {
+		margin-top: 0.4rem;
+		font-size: 1.05rem;
+		font-weight: 600;
+	}
+
+	.showcase__meta {
+		margin-top: 0.15rem;
+		font-size: 0.78rem;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		opacity: 0.85;
+	}
+
+	.showcase__all {
+		display: grid;
+		place-items: center;
+		padding: 1.5rem;
+		text-align: center;
+		font-family: var(--font-serif);
+		font-size: 1.5rem;
+	}
+
+	.showcase__progress {
+		display: none;
+		height: 2px;
+		background: rgba(12, 46, 80, 0.15);
+	}
+
+	.showcase__progress i {
+		display: block;
+		height: 100%;
+		background: var(--gold);
+		transform-origin: 0 50%;
+		transform: scaleX(0.05);
+	}
+
+	@media (max-width: 900px) {
+		.showcase__track {
+			display: flex;
+			margin-top: 2rem;
+			overflow-x: auto;
+			scroll-snap-type: x mandatory;
+			gap: 1rem;
+			padding: 0 1.25rem 0.75rem;
+		}
+
+		.showcase__card,
+		.showcase__all {
+			flex: 0 0 min(82vw, 520px);
+			aspect-ratio: auto;
+			height: clamp(300px, 100vw, 420px);
+			scroll-snap-align: center;
+		}
+
+		.showcase__all {
+			flex-basis: 60vw;
+		}
+	}
+
+	/* Added by the script on desktop screens: the section holds still while the photos travel. */
+	.showcase.is-pinned {
+		padding-block: 0;
+	}
+
+	.is-pinned .showcase__pin {
+		position: sticky;
+		top: var(--showcase-top, 6rem);
+		height: calc(100vh - var(--showcase-top, 6rem));
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 1.5rem;
+		/* Room for the listings bar above and the call-to-action bar below. */
+		padding-block: 3.5rem 4.5rem;
+	}
+
+	.is-pinned .showcase__pin .container {
+		width: 100%;
+	}
+
+	.is-pinned .showcase__viewport {
+		overflow: clip;
+	}
+
+	.is-pinned .showcase__track {
+		display: flex;
+		width: max-content;
+		max-width: none;
+		margin: 0;
+		padding-inline: max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem));
+		will-change: transform;
+	}
+
+	.is-pinned .showcase__card,
+	.is-pinned .showcase__all {
+		flex: 0 0 auto;
+		width: min(46vw, 720px);
+		height: clamp(260px, calc(100vh - var(--showcase-top, 6rem) - 290px), 520px);
+		aspect-ratio: auto;
+	}
+
+	.is-pinned .showcase__all {
+		width: min(26vw, 360px);
+	}
+
+	.is-pinned .showcase__progress {
+		display: block;
+	}
+</style>
+
+<script>
+	const section = document.querySelector<HTMLElement>('.showcase');
+	const pin = section?.querySelector<HTMLElement>('.showcase__pin');
+	const viewport = section?.querySelector<HTMLElement>('.showcase__viewport');
+	const track = section?.querySelector<HTMLElement>('.showcase__track');
+	const bar = section?.querySelector<HTMLElement>('.showcase__progress i');
+	if (section && pin && viewport && track && bar) {
+		// Visitors scroll this much for each pixel the photos travel, so the section goes by quickly.
+		const PACE = 0.5;
+		const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+		let travel = 0;
+		let top = 0;
+		let pinned = false;
+		let queued = false;
+
+		const move = () => {
+			queued = false;
+			if (!pinned) return;
+			const progress = Math.max(0, Math.min(1, (top - section.getBoundingClientRect().top) / (travel * PACE || 1)));
+			track.style.transform = `translate3d(${-progress * travel}px, 0, 0)`;
+			bar.style.transform = `scaleX(${0.05 + progress * 0.95})`;
+		};
+
+		const measure = () => {
+			pinned = window.innerWidth > 900 && window.innerHeight >= 620 && !reduce.matches;
+			section.classList.toggle('is-pinned', pinned);
+			if (!pinned) {
+				section.style.height = '';
+				track.style.transform = '';
+				return;
+			}
+			const header = document.querySelector<HTMLElement>('.site-header');
+			top = header && getComputedStyle(header).position === 'sticky' ? header.offsetHeight : 0;
+			section.style.setProperty('--showcase-top', `${top}px`);
+			travel = Math.max(0, track.scrollWidth - viewport.clientWidth);
+			section.style.height = `${pin.offsetHeight + travel * PACE}px`;
+			move();
+		};
+
+		measure();
+		window.addEventListener('resize', measure);
+		window.addEventListener('load', measure);
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (pinned && !queued) {
+					queued = true;
+					window.requestAnimationFrame(move);
+				}
+			},
+			{ passive: true },
+		);
+
+		// Tabbing with the keyboard scrolls the page far enough to bring the focused photo into view.
+		track.addEventListener('focusin', (event) => {
+			const card = event.target as HTMLElement;
+			if (!pinned || !card.matches(':focus-visible')) return;
+			const x = Math.max(0, Math.min(travel, card.offsetLeft - parseFloat(getComputedStyle(track).paddingLeft)));
+			window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY - top + x * PACE, behavior: 'instant' });
+		});
+	}
+</script>

@@ -1,0 +1,221 @@
+---
+// Small movements used on every page: a gold reading-progress line, section headings that rise in word by word,
+// and click and hover feedback on buttons, links and fields. All of it is skipped for reduced motion.
+---
+
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<style is:global>
+	.scroll-progress {
+		position: fixed;
+		left: 0;
+		top: 0;
+		width: 100%;
+		height: 3px;
+		background: linear-gradient(90deg, var(--gold), var(--gold-light));
+		transform-origin: 0 50%;
+		transform: scaleX(0);
+		z-index: 9999;
+		pointer-events: none;
+	}
+
+	.rise-word {
+		display: inline-block;
+		overflow: hidden;
+		vertical-align: top;
+		padding: 0 0.04em 0.14em;
+		margin: 0 -0.04em -0.14em;
+	}
+
+	.rise-word > span {
+		display: inline-block;
+		transform: translateY(120%);
+		transition: transform 0.75s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.is-risen .rise-word > span {
+		transform: none;
+	}
+
+	/* Buttons: a sweep of light on hover, a soft press, and a ripple where they are clicked. */
+	:where(.btn) {
+		position: relative;
+	}
+
+	.btn {
+		overflow: hidden;
+		isolation: isolate;
+		transition:
+			background-color 0.2s ease,
+			color 0.2s ease,
+			border-color 0.2s ease,
+			box-shadow 0.3s ease,
+			scale 0.2s ease;
+	}
+
+	.btn::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: -1;
+		background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.45) 50%, transparent 80%);
+		transform: translateX(-110%);
+		pointer-events: none;
+	}
+
+	.btn:hover {
+		box-shadow: 0 8px 22px rgba(12, 46, 80, 0.2);
+	}
+
+	.btn:hover::before {
+		transform: translateX(110%);
+		transition: transform 0.65s ease;
+	}
+
+	.btn:active {
+		scale: 0.97;
+	}
+
+	.btn-ripple {
+		position: absolute;
+		width: 12px;
+		height: 12px;
+		margin: -6px 0 0 -6px;
+		border-radius: 50%;
+		background: rgba(255, 255, 255, 0.6);
+		pointer-events: none;
+		animation: btn-ripple 0.6s ease-out forwards;
+	}
+
+	@keyframes btn-ripple {
+		to {
+			transform: scale(22);
+			opacity: 0;
+		}
+	}
+
+	/* Links in text: the underline turns gold and thickens. */
+	main p a:not([class]),
+	main li a:not([class]) {
+		transition:
+			text-decoration-color 0.25s ease,
+			text-underline-offset 0.25s ease;
+	}
+
+	main p a:not([class]):hover,
+	main li a:not([class]):hover {
+		text-decoration-color: var(--gold);
+		text-decoration-thickness: 2px;
+		text-underline-offset: 4px;
+	}
+
+	main input:not([type='checkbox'], [type='radio'], [type='range']),
+	main textarea,
+	main select {
+		transition: box-shadow 0.25s ease;
+	}
+
+	main input:not([type='checkbox'], [type='radio'], [type='range']):focus,
+	main textarea:focus,
+	main select:focus {
+		box-shadow: 0 0 0 4px rgba(182, 148, 74, 0.32);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.scroll-progress {
+			display: none;
+		}
+
+		.btn::before {
+			display: none;
+		}
+
+		.btn-ripple {
+			display: none;
+		}
+	}
+
+	@media print {
+		.scroll-progress {
+			display: none;
+		}
+
+		.rise-word > span {
+			transform: none !important;
+		}
+	}
+</style>
+
+<script>
+	const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const line = document.querySelector<HTMLElement>('.scroll-progress');
+
+	if (line && !still) {
+		let queued = false;
+		const draw = () => {
+			queued = false;
+			const room = document.documentElement.scrollHeight - window.innerHeight;
+			line.style.transform = `scaleX(${room > 0 ? Math.min(1, window.scrollY / room) : 0})`;
+		};
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!queued) {
+					queued = true;
+					window.requestAnimationFrame(draw);
+				}
+			},
+			{ passive: true },
+		);
+		draw();
+	}
+
+	// Headings below the fold rise in word by word. Headings with their own markup inside are left alone.
+	function splitHeadings() {
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (!entry.isIntersecting) return;
+					entry.target.classList.add('is-risen');
+					observer.unobserve(entry.target);
+				});
+			},
+			{ threshold: 0.2 },
+		);
+		const headings = [...document.querySelectorAll<HTMLElement>('main h2')].filter(
+			(h) => !h.children.length && h.textContent?.trim() && h.getBoundingClientRect().top >= window.innerHeight,
+		);
+		headings.forEach((heading) => {
+			const words = heading.textContent!.trim().split(/\s+/);
+			heading.textContent = '';
+			words.forEach((word, i) => {
+				const outer = document.createElement('span');
+				const inner = document.createElement('span');
+				outer.className = 'rise-word';
+				inner.textContent = word;
+				inner.style.transitionDelay = `${Math.min(i, 10) * 55}ms`;
+				outer.appendChild(inner);
+				if (i) heading.append(' ');
+				heading.appendChild(outer);
+			});
+			observer.observe(heading);
+		});
+	}
+
+	if (!still && 'IntersectionObserver' in window) {
+		if ('requestIdleCallback' in window) window.requestIdleCallback(splitHeadings, { timeout: 1500 });
+		else setTimeout(splitHeadings, 300);
+	}
+
+	document.addEventListener('pointerdown', (event) => {
+		const button = (event.target as Element | null)?.closest<HTMLElement>('.btn');
+		if (!button || still) return;
+		const box = button.getBoundingClientRect();
+		const dot = document.createElement('span');
+		dot.className = 'btn-ripple';
+		dot.style.left = `${event.clientX - box.left}px`;
+		dot.style.top = `${event.clientY - box.top}px`;
+		button.appendChild(dot);
+		setTimeout(() => dot.remove(), 650);
+	});
+</script>

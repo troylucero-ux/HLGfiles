@@ -4,6 +4,7 @@ import Footer from '../components/Footer.astro';
 import Schema from '../components/Schema.astro';
 import ChatWidget from '../components/ChatWidget.astro';
 import StickyCta from '../components/StickyCta.astro';
+import Motion from '../components/Motion.astro';
 import '../styles/global.css';
 
 interface Props {
@@ -37,6 +38,41 @@ const builtAt = new Date().toISOString();
 		<meta charset="UTF-8" />
 		<meta name="built-at" content={builtAt} />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- Page transitions (Chrome, Edge and Safari; other browsers load pages as before). This has to stay at the top of the
+		     head: placed lower, Chrome shows the new page before reading it and drops the transition. -->
+		<style is:inline>
+			@view-transition { navigation: auto; }
+			.site-header { view-transition-name: site-header; }
+			::view-transition-old(root) { animation: page-out 0.3s ease both; }
+			::view-transition-new(root) { animation: page-in 0.55s 0.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+			::view-transition-group(sale-photo) { animation-duration: 0.6s; animation-timing-function: cubic-bezier(0.3, 0.7, 0.2, 1); }
+			@keyframes page-out { to { opacity: 0; transform: translateY(-24px); } }
+			@keyframes page-in { from { opacity: 0; transform: translateY(40px); } }
+			@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+		</style>
+		<script is:inline>
+			// A clicked photo on a closed-sale card grows into the photo at the top of that sale's page.
+			(function () {
+				var clicked = null;
+				function name(img, done) {
+					img.style.viewTransitionName = 'sale-photo';
+					done.finally(function () { img.style.viewTransitionName = ''; });
+				}
+				addEventListener('click', function (e) {
+					var card = e.target.closest && e.target.closest('a.showcase__card');
+					clicked = card ? card.querySelector('img') : null;
+				}, true);
+				addEventListener('pageswap', function (e) {
+					if (e.viewTransition && clicked) name(clicked, e.viewTransition.finished);
+				});
+				addEventListener('pagereveal', function (e) {
+					if (!e.viewTransition || !/^\/closed-sales\/.+/.test(location.pathname)) return;
+					var img = document.querySelector('main img');
+					if (img) name(img, e.viewTransition.finished);
+				});
+			})();
+		</script>
 
 		<!-- Fonts are hosted on this site (public/fonts, declared in global.css). The two used above the fold are preloaded so the
 		     headline does not wait on a stylesheet from another site; the italic is only fetched on pages that use it. -->
@@ -202,5 +238,6 @@ const builtAt = new Date().toISOString();
 		<Footer />
 		{!hideStickyCta && <StickyCta lang={lang} />}
 		<ChatWidget />
+		<Motion />
 	</body>
 </html>
