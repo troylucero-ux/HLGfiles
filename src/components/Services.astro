@@ -1,0 +1,332 @@
+---
+// Homepage services: the list sits on a full-width building photo, and pointing at a service sweeps in its own photo.
+// On phones the photo stays put behind the list and fades to the next one as each service scrolls past.
+import { photoSizes } from '../lib/photoSizes';
+
+interface Service {
+	title: string;
+	body: string;
+	href: string;
+	photo: string;
+	srcset?: string;
+	place: string;
+}
+const { services } = Astro.props as { services: Service[] };
+const sizes = '(max-width: 900px) 100vw, 1600px';
+---
+
+<section class="help">
+	<div class="help__stage" aria-hidden="true">
+		<div class="help__frame">
+			{
+				services.map((s, i) => (
+					<figure class={i === 0 ? 'is-on' : undefined} data-place={s.place}>
+						<img src={s.photo} {...(s.srcset ? { srcset: s.srcset, sizes } : photoSizes(s.photo, sizes))} alt="" width="1200" height="800" loading="lazy" />
+					</figure>
+				))
+			}
+			<p class="help__place"><span>{services[0].place}</span></p>
+		</div>
+	</div>
+	<div class="help__inner">
+		<h2>How We Help LA Apartment Owners</h2>
+		<ol class="help__list">
+			{
+				services.map((s, i) => (
+					<li>
+						<a href={s.href} class={`help__row${i === 0 ? ' is-on' : ''}`}>
+							<span class="help__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+							<span>
+								<h3>{s.title}</h3>
+								<span class="help__body">{s.body}</span>
+							</span>
+							<span class="help__arrow" aria-hidden="true">&rarr;</span>
+						</a>
+					</li>
+				))
+			}
+		</ol>
+	</div>
+</section>
+
+<style>
+	.help {
+		--side: max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem));
+		--ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+		position: relative;
+		isolation: isolate;
+		overflow-x: clip;
+		background: var(--night);
+		color: #fff;
+	}
+
+	.help__stage {
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+	}
+
+	.help__frame {
+		position: relative;
+		height: 100%;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.help__frame figure {
+		position: absolute;
+		inset: 0 0 0 calc(var(--side) + 18rem);
+		margin: 0;
+		overflow: hidden;
+		visibility: hidden;
+	}
+
+	.help__frame figure.is-on {
+		visibility: visible;
+	}
+
+	.help__frame img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	/* The photos start under the solid part of the shade, so each building sits in the clear area to the right of the list. */
+	.help__frame::after {
+		content: '';
+		position: absolute;
+		z-index: 98;
+		inset: 0;
+		background: linear-gradient(90deg, rgb(7 26 48) calc(var(--side) + 18rem), rgb(7 26 48 / 0.88) calc(var(--side) + 32rem), rgb(7 26 48 / 0.72) calc(var(--side) + 41rem), rgb(7 26 48 / 0.1) calc(var(--side) + 58rem));
+	}
+
+	.help__place {
+		position: absolute;
+		z-index: 99;
+		right: 0;
+		bottom: 0;
+		margin: 0;
+		padding: 0.6rem 1rem;
+		overflow: hidden;
+		background: #fff;
+		color: var(--navy-dark);
+		font-size: 0.92rem;
+		font-weight: 500;
+	}
+
+	.help__place span {
+		display: block;
+	}
+
+	.help__inner {
+		max-width: var(--max-width);
+		margin: 0 auto;
+		padding: clamp(3.25rem, 6vw, 5.75rem) 2rem;
+	}
+
+	.help h2,
+	.help h3 {
+		color: #fff;
+	}
+
+	.help h2 {
+		max-width: 41rem;
+	}
+
+	.help__list {
+		max-width: 41rem;
+		margin: 1.8rem 0 0;
+		padding: 0;
+		list-style: none;
+		border-top: 1px solid rgb(255 255 255 / 0.24);
+	}
+
+	.help__list li {
+		margin: 0;
+	}
+
+	.help__row {
+		position: relative;
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+		gap: 1rem;
+		padding: 1.05rem 0;
+		border-bottom: 1px solid rgb(255 255 255 / 0.24);
+		color: #fff;
+	}
+
+	.help__row:hover {
+		text-decoration: none;
+	}
+
+	/* A line draws along the bottom of the service being shown. */
+	.help__row::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 1px;
+		background: var(--dusk);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform 0.7s cubic-bezier(0.7, 0, 0.15, 1);
+	}
+
+	.help__row.is-on::after {
+		transform: scaleX(1);
+	}
+
+	.help__num {
+		padding-top: 0.45rem;
+		font-size: 0.82rem;
+		font-weight: 600;
+		color: var(--dusk);
+	}
+
+	.help h3 {
+		margin: 0 0 0.2rem;
+		font-size: 1.4rem;
+		font-weight: 400;
+		transition: transform 0.5s var(--ease-out);
+	}
+
+	.help__row.is-on h3 {
+		transform: translateX(8px);
+	}
+
+	.help__body {
+		display: block;
+		font-size: 0.95rem;
+		line-height: 1.5;
+		color: #d3dce6;
+	}
+
+	.help__arrow {
+		align-self: center;
+		color: var(--dusk);
+		opacity: 0.5;
+		transition: transform 0.5s var(--ease-out), opacity 0.3s ease;
+	}
+
+	.help__row.is-on .help__arrow {
+		transform: translateX(6px);
+		opacity: 1;
+	}
+
+	@media (max-width: 900px) {
+		.help__inner {
+			padding-inline: 1.35rem;
+		}
+
+		.help__row {
+			grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+			gap: 0.75rem;
+			padding: 1.15rem 0;
+		}
+
+		.help__frame {
+			position: sticky;
+			top: 0;
+			height: 100vh;
+			height: 100svh;
+			max-height: 100%;
+		}
+
+		.help__frame figure {
+			left: 0;
+		}
+
+		.help__frame::after {
+			background: rgb(7 26 48 / 0.78);
+		}
+
+		.help__place {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.help__row::after,
+		.help h3,
+		.help__arrow {
+			transition: none;
+		}
+	}
+
+	@media print {
+		.help__stage {
+			display: none;
+		}
+
+		.help,
+		.help h2,
+		.help h3,
+		.help__row,
+		.help__body {
+			background: none;
+			color: #000;
+		}
+	}
+</style>
+
+<script>
+	const help = document.querySelector<HTMLElement>('.help');
+	if (help) {
+		const rows = [...help.querySelectorAll<HTMLElement>('.help__row')];
+		const photos = [...help.querySelectorAll<HTMLElement>('figure')];
+		const label = help.querySelector<HTMLElement>('.help__place span')!;
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const mouse = window.matchMedia('(hover: hover) and (min-width: 901px)');
+		const wide = window.matchMedia('(min-width: 901px)');
+		const sweep = 'cubic-bezier(0.7, 0, 0.15, 1)';
+		let at = 0;
+		let layer = 1;
+
+		const show = (i: number) => {
+			if (i === at || i < 0) return;
+			const from = photos[at];
+			const to = photos[i];
+			at = i;
+			rows.forEach((row, n) => row.classList.toggle('is-on', n === i));
+			to.style.zIndex = String(++layer);
+			to.classList.add('is-on');
+			// Once the new photo covers the frame, the ones under it are switched off.
+			const settle = () => photos.forEach((photo, n) => n !== at && photo.classList.remove('is-on'));
+			if (still) {
+				label.textContent = to.dataset.place!;
+				settle();
+				return;
+			}
+			if (!wide.matches) {
+				to.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 600, easing: 'ease' }).onfinish = settle;
+				return;
+			}
+			window.setTimeout(() => {
+				if (at !== i) return;
+				label.textContent = to.dataset.place!;
+				label.animate([{ transform: 'translateY(110%)' }, { transform: 'none' }], { duration: 420, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+			}, 240);
+			to.animate([{ clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0)' }], { duration: 1150, easing: sweep }).onfinish = settle;
+			to.querySelector('img')!.animate([{ transform: 'translateX(16%) scale(1.14)' }, { transform: 'none' }], { duration: 1400, easing: sweep });
+			from.querySelector('img')!.animate([{ transform: 'none' }, { transform: 'translateX(-9%) scale(1.08)' }], { duration: 1150, easing: sweep });
+		};
+
+		let wait = 0;
+		rows.forEach((row, i) => {
+			row.addEventListener('mouseenter', () => {
+				if (!mouse.matches) return;
+				window.clearTimeout(wait);
+				wait = window.setTimeout(() => show(i), 70);
+			});
+			row.addEventListener('focus', () => mouse.matches && show(i));
+		});
+
+		// Without a mouse, the service passing the middle of the screen picks the photo.
+		const passing = new IntersectionObserver(
+			(entries) => entries.forEach((entry) => entry.isIntersecting && !mouse.matches && show(rows.indexOf(entry.target as HTMLElement))),
+			{ rootMargin: '-52% 0px -46% 0px' },
+		);
+		rows.forEach((row) => passing.observe(row));
+	}
+</script>

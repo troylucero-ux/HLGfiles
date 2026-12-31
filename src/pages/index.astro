@@ -4,6 +4,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import BOVForm from '../components/BOVForm.astro';
 import CityExplorer from '../components/CityExplorer.astro';
 import Cover from '../components/Cover.astro';
+import Services from '../components/Services.astro';
 import SalesShowcase from '../components/SalesShowcase.astro';
 import { site } from '../data/site';
 import { closings } from '../data/closings';
@@ -222,39 +223,7 @@ const services = [
 		</div>
 	</section>
 
-	<section class="section section-alt">
-		<div class="container">
-			<h2>How We Help LA Apartment Owners</h2>
-			<div class="services">
-				<ol class="services__list">
-					{
-						services.map((s, i) => (
-							<li>
-								<a href={s.href} class={`service${i === 0 ? ' is-on' : ''}`}>
-									<span class="service__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-									<span class="service__text">
-										<h3>{s.title}</h3>
-										<span class="service__body">{s.body}</span>
-									</span>
-									<span class="service__arrow" aria-hidden="true">&rarr;</span>
-								</a>
-							</li>
-						))
-					}
-				</ol>
-				<div class="services__photos" aria-hidden="true">
-					{
-						services.map((s, i) => (
-							<figure class={i === 0 ? 'is-on' : undefined}>
-								<img src={s.photo} {...(s.srcset ? { srcset: s.srcset, sizes: '(max-width: 900px) 100vw, 1100px' } : photoSizes(s.photo, '(max-width: 900px) 100vw, 1100px'))} alt="" width="1200" height="800" loading="lazy" />
-								<figcaption>{s.place}</figcaption>
-							</figure>
-						))
-					}
-				</div>
-			</div>
-		</div>
-	</section>
+	<Services services={services} />
 
 	<SalesShowcase sales={notableSales} />
 
@@ -803,183 +772,6 @@ const services = [
 		}
 	}
 
-	.services {
-		display: grid;
-		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
-		gap: clamp(2rem, 4vw, 3.5rem);
-		margin-top: 2rem;
-	}
-
-	.services__list {
-		list-style: none;
-		margin: 0;
-		padding: 0;
-		border-top: 1px solid var(--border);
-	}
-
-	.services__list li {
-		margin: 0;
-	}
-
-	.service {
-		position: relative;
-		display: grid;
-		grid-template-columns: 2.5rem minmax(0, 1fr) auto;
-		gap: 1rem;
-		padding: 0.95rem 0;
-		border-bottom: 1px solid var(--border);
-		color: var(--ink);
-	}
-
-	.service:hover {
-		text-decoration: none;
-	}
-
-	/* A gold line draws along the bottom of the service being pointed at. */
-	.service::after {
-		content: '';
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: -1px;
-		height: 1px;
-		background: var(--gold);
-		transform: scaleX(0);
-		transform-origin: 0 50%;
-		transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-	}
-
-	.service__num {
-		padding-top: 0.35rem;
-		font-family: var(--font-sans);
-		font-size: 0.78rem;
-		font-weight: 600;
-		letter-spacing: 0.08em;
-		color: var(--gold-dark);
-	}
-
-	.service h3 {
-		margin: 0 0 0.2rem;
-		font-size: 1.35rem;
-		font-weight: 400;
-		color: var(--navy-dark);
-		transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
-	}
-
-	.service__body {
-		display: block;
-		font-size: 0.9rem;
-		line-height: 1.5;
-		color: var(--ink-soft);
-	}
-
-	.service__arrow {
-		align-self: center;
-		font-size: 1.2rem;
-		color: var(--gold-dark);
-		opacity: 0.55;
-		transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
-	}
-
-	.services__photos {
-		position: relative;
-		overflow: hidden;
-		min-height: 30rem;
-		background: var(--navy-dark);
-	}
-
-	.services__photos figure {
-		position: absolute;
-		inset: 0;
-		margin: 0;
-		opacity: 0;
-		transition: opacity 0.7s ease;
-	}
-
-	.services__photos figure.is-on {
-		opacity: 1;
-	}
-
-	.services__photos img {
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transform: scale(1.07);
-		transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-	}
-
-	.services__photos figure.is-on img {
-		transform: none;
-	}
-
-	.services__photos figcaption {
-		position: absolute;
-		left: 0;
-		right: 0;
-		bottom: 0;
-		padding: 3.5rem 1.5rem 1.2rem;
-		background: linear-gradient(to top, rgba(10, 28, 52, 0.85), rgba(10, 28, 52, 0));
-		color: #fff;
-		font-size: 0.85rem;
-		letter-spacing: 0.02em;
-	}
-
-	@media (hover: hover) and (min-width: 901px) {
-		.service.is-on::after {
-			transform: scaleX(1);
-		}
-
-		.service.is-on h3 {
-			transform: translateX(6px);
-		}
-
-		.service.is-on .service__arrow {
-			transform: translateX(6px);
-			opacity: 1;
-		}
-	}
-
-	@media (max-width: 900px) {
-		.services {
-			grid-template-columns: minmax(0, 1fr);
-			gap: 1.5rem;
-		}
-
-		.services__photos {
-			order: -1;
-			min-height: 0;
-			aspect-ratio: 16 / 10;
-		}
-
-		.services__photos figure:first-child {
-			opacity: 1;
-		}
-
-		.services__photos figure:not(:first-child) {
-			display: none;
-		}
-
-		.service {
-			grid-template-columns: 1.75rem minmax(0, 1fr) auto;
-			gap: 0.75rem;
-			padding: 1.15rem 0;
-		}
-
-		.service h3 {
-			font-size: 1.3rem;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.services__photos figure,
-		.services__photos img,
-		.service::after,
-		.service h3,
-		.service__arrow {
-			transition: none;
-		}
-	}
-
 	.market-line__inner {
 		display: grid;
 		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
@@ -1512,20 +1304,6 @@ const services = [
 		window.addEventListener('scroll', hide, { passive: true });
 	}
 
-	// Services: the photo follows the service being pointed at or tabbed to.
-	const serviceLinks = [...document.querySelectorAll<HTMLElement>('.service')];
-	const servicePhotos = document.querySelectorAll('.services__photos figure');
-	serviceLinks.forEach((link, i) => {
-		const show = () => {
-			// Phones and tablets show one fixed photo, so a tap must not switch it off.
-			if (!window.matchMedia('(min-width: 901px)').matches) return;
-			serviceLinks.forEach((other, n) => other.classList.toggle('is-on', n === i));
-			servicePhotos.forEach((photo, n) => photo.classList.toggle('is-on', n === i));
-		};
-		link.addEventListener('mouseenter', show);
-		link.addEventListener('focus', show);
-	});
-
 	// Owner quotes: pick a name to read what they said.
 	const voices = [...document.querySelectorAll('.voice')];
 	const voiceButtons = [...document.querySelectorAll<HTMLButtonElement>('.voices__names button')];
@@ -1621,7 +1399,6 @@ const services = [
 		// Fade-and-rise for blocks that start below the fold. Groups are staggered.
 		const groups = [
 			'.stat-bar__grid > *',
-			'.services > *',
 			'.who__text > *',
 			'.market-line__inner > *',
 			'.mag > *',
