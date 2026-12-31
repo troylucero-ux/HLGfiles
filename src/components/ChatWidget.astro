@@ -45,6 +45,24 @@
 		z-index: 200;
 	}
 
+	/* Phones: the bottom bar holds the Call and Free Valuation buttons, so the chat button sits above it and appears with it. */
+	@media (max-width: 760px) {
+		:global(body:has(.scta)) .chat-widget {
+			bottom: calc(5rem + env(safe-area-inset-bottom));
+			right: 1rem;
+			transition: opacity 0.3s ease, visibility 0.3s;
+		}
+
+		.chat-widget:has(.chat-panel:not([hidden])) .chat-toggle {
+			visibility: hidden;
+		}
+
+		:global(body:has(.scta):not(:has(.scta--show))) .chat-widget:not(:has(.chat-panel:not([hidden]))) {
+			opacity: 0;
+			visibility: hidden;
+		}
+	}
+
 	.chat-toggle {
 		width: 58px;
 		height: 58px;

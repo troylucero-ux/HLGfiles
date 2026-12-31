@@ -1,10 +1,17 @@
 ---
 import { site, team } from '../data/site';
+import NewsletterForm from './NewsletterForm.astro';
+
+interface Props {
+	lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
 
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
+	<NewsletterForm lang={lang} />
 	<div class="container site-footer__grid">
 		<div class="site-footer__col">
 			<img
@@ -163,7 +170,7 @@ const year = new Date().getFullYear();
 		display: grid;
 		grid-template-columns: 1.4fr 1fr 1fr 1fr 1.3fr;
 		gap: 2.5rem;
-		padding-block: 4.5rem 2.5rem;
+		padding-block: 3.5rem 2.5rem;
 	}
 
 	.site-footer__logo-img {

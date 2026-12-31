@@ -2,10 +2,10 @@
 import { photoSizes, smallPhoto } from '../lib/photoSizes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BOVForm from '../components/BOVForm.astro';
-import ListingsBar from '../components/ListingsBar.astro';
 import SalesShowcase from '../components/SalesShowcase.astro';
 import { site } from '../data/site';
 import { closings } from '../data/closings';
+import { listings } from '../data/listings';
 import { submarkets } from '../data/submarkets';
 import { testimonials, press, ceoQuote } from '../data/site';
 import { formatPrice } from '../lib/format';
@@ -76,60 +76,52 @@ const insightSlugs = [
 ];
 const latestInsights = insightSlugs.map((slug) => posts.find((p) => p.slug === slug)).filter((p) => p !== undefined);
 
-// Line icons (24x24, drawn with a stroke) for the service cards.
-const serviceIcons: Record<string, string> = {
-	bov: '<circle cx="12" cy="12" r="9"/><path d="M14.5 9.2c-.6-.8-1.5-1.2-2.5-1.2-1.4 0-2.5.8-2.5 2s1 1.7 2.5 2 2.5.8 2.5 2-1.1 2-2.5 2c-1 0-1.9-.4-2.5-1.2M12 6v2M12 16v2"/>',
-	sales: '<path d="M4 21V7l8-4 8 4v14"/><path d="M3 21h18"/><path d="M9.5 21v-5h5v5"/><path d="M8 10h2M14 10h2M8 13h2M14 13h2"/>',
-	exchange: '<path d="M4 8h14l-3-3"/><path d="M20 16H6l3 3"/>',
-	trust: '<path d="M7 3h8l4 4v14H7z"/><path d="M15 3v4h4"/><path d="M10 12h6M10 15h6M10 18h4"/>',
-	land: '<path d="M3 7l6-3 6 3 6-3v13l-6 3-6-3-6 3z"/><path d="M9 4v13M15 7v13"/>',
-	nnn: '<path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
-};
+const activeListings = listings.filter((l) => l.status === 'active').length;
 
-// The Broker Opinion of Value card comes first and is the highlighted one: it is the main thing we want an owner to ask for.
+// The Broker Opinion of Value comes first: it is the main thing we want an owner to ask for. Each service shows one of our own
+// building photos while it is pointed at; `place` is the caption under that photo.
 const services = [
 	{
 		title: 'Broker Opinion of Value',
 		body: 'A free, no-pressure BOV grounded in real closed comps, not guesswork.',
 		href: '/broker-opinion-of-value/',
-		cta: 'Get my free opinion',
-		icon: 'bov',
-		featured: true,
+		photo: '/images/listings/5455-inglewood-blvd-culver-city-ca-90230/5455-inglewood-blvd-culver-city-ca.webp',
+		place: '5455 Inglewood Blvd, Culver City',
 	},
 	{
 		title: 'Multifamily Sales',
 		body: 'Full-cycle representation for apartment building sellers and buyers across the LA Metro Area, from pricing strategy through close of escrow.',
 		href: '/sell-apartment-building-los-angeles/',
-		cta: 'Sell your building',
-		icon: 'sales',
+		photo: '/images/listings/331-s-harvard-blvd-los-angeles-ca-90020/gallery/om-side-exterior.webp',
+		place: '331 S Harvard Blvd, Koreatown',
 	},
 	{
 		title: '1031 Exchanges',
 		body: 'We plan your exchange before you list, bring in an experienced broker if you are buying out of state, and build an optional 30-day escrow extension into every counter offer. Almost all of our exchange clients find their replacement property before their sale closes.',
 		href: '/1031-exchanges/',
-		cta: 'Learn more',
-		icon: 'exchange',
+		photo: '/images/listings/dallas-flats-dallas-tx/dallas-flats-dallas-tx.webp',
+		place: 'Dallas Flats, Dallas, Texas',
 	},
 	{
 		title: 'Trust & Probate Sales',
 		body: 'Calm, informed guidance for trustees, executors, and families selling inherited apartment property.',
 		href: '/trust-and-estate-sales/',
-		cta: 'Learn more',
-		icon: 'trust',
+		photo: '/images/listings/1720-1724-huntington-dr-south-pasadena-ca-91030/gallery/om-aerial-front.webp',
+		place: '1720-1724 Huntington Dr, South Pasadena',
 	},
 	{
 		title: 'Land for Development',
 		body: 'Positioning and marketing of development sites, backed by zoning analysis and highest-and-best-use underwriting.',
 		href: '/land-for-development/',
-		cta: 'Learn more',
-		icon: 'land',
+		photo: '/images/land/los-angeles-land-for-apartment-development.webp',
+		place: 'Development site, Los Angeles',
 	},
 	{
 		title: 'Triple Net (NNN) & DSTs',
 		body: 'Introductions to trusted NNN brokers and DST professionals for owners exchanging into a passive, zero-management investment.',
 		href: '/triple-net-dst/',
-		cta: 'Learn more',
-		icon: 'nnn',
+		photo: '/images/listings/12770-caswell-avenue-los-angeles-ca-90066/12770-caswell-avenue.webp',
+		place: '12770 Caswell Avenue, West LA',
 	},
 ];
 ---
@@ -144,8 +136,6 @@ const services = [
 	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/`} />
 	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front.webp" imagesrcset="/images/hero/dtla-skyline-front-mobile.webp 1400w, /images/hero/dtla-skyline-front.webp 2000w" imagesizes="101vw" media="(min-width: 701px)" fetchpriority="high" />
 	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front-mobile.webp" media="(max-width: 700px)" fetchpriority="high" />
-
-	<ListingsBar />
 
 	<section class="hero">
 		<!-- Layers, back to front: sky, drifting clouds, [headline], city and mountains, a navy veil, then the address box. -->
@@ -173,6 +163,7 @@ const services = [
 			</form>
 			<div class="hero__actions">
 				<a href="/closed-sales/" class="hero__link">See Our Closed Sales &rarr;</a>
+				{activeListings > 0 && <a href="/listings/" class="hero__link">Buildings for Sale &rarr;</a>}
 			</div>
 		</div>
 	</section>
@@ -277,19 +268,33 @@ const services = [
 		<div class="container">
 			<span class="eyebrow">Our Services</span>
 			<h2>How We Help LA Apartment Owners</h2>
-			<div class="services-grid">
-				{
-					services.map((s) => (
-						<a href={s.href} class={`service-card${s.featured ? ' service-card--featured' : ''}`}>
-							<span class="service-card__icon">
-								<svg viewBox="0 0 24 24" aria-hidden="true" set:html={serviceIcons[s.icon]} />
-							</span>
-							<h3>{s.title}</h3>
-							<p>{s.body}</p>
-							<span class="service-card__cta">{s.cta} &rarr;</span>
-						</a>
-					))
-				}
+			<div class="services">
+				<ol class="services__list">
+					{
+						services.map((s, i) => (
+							<li>
+								<a href={s.href} class={`service${i === 0 ? ' is-on' : ''}`}>
+									<span class="service__num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+									<span class="service__text">
+										<h3>{s.title}</h3>
+										<span class="service__body">{s.body}</span>
+									</span>
+									<span class="service__arrow" aria-hidden="true">&rarr;</span>
+								</a>
+							</li>
+						))
+					}
+				</ol>
+				<div class="services__photos" aria-hidden="true">
+					{
+						services.map((s, i) => (
+							<figure class={i === 0 ? 'is-on' : undefined}>
+								<img src={s.photo} {...photoSizes(s.photo, '(max-width: 900px) 100vw, 1100px')} alt="" width="1200" height="800" loading="lazy" />
+								<figcaption>{s.place}</figcaption>
+							</figure>
+						))
+					}
+				</div>
 			</div>
 		</div>
 	</section>
@@ -458,6 +463,11 @@ const services = [
 </BaseLayout>
 
 <style>
+	/* The homepage has many sections, so the space between them is about a third tighter than on the other pages. */
+	:global(main > .section) {
+		padding-block: clamp(3rem, 5.3vw, 4.75rem);
+	}
+
 	/* Homepage header: the headline sits between the sky and the downtown skyline. JavaScript fine-tunes
 	   --headline-end; the value here is close enough on its own. */
 	.hero {
@@ -472,7 +482,7 @@ const services = [
 		color: #fff;
 		display: flex;
 		flex-direction: column;
-		min-height: clamp(44rem, calc(100svh - 8.5rem), 68rem);
+		min-height: clamp(44rem, calc(100svh - 5.4rem), 68rem);
 		padding-block: 2.4rem 2.2rem;
 	}
 
@@ -738,7 +748,7 @@ const services = [
 		z-index: 5;
 		display: flex;
 		align-items: center;
-		gap: 2rem;
+		gap: 0.7rem 2rem;
 		flex-wrap: wrap;
 		justify-content: center;
 		margin-top: 0.9rem;
@@ -896,108 +906,177 @@ const services = [
 		transform: scaleX(0);
 	}
 
-	.services-grid {
+	/* Services: a numbered list beside one large photo that changes with the service being pointed at. */
+	.services {
 		display: grid;
-		grid-template-columns: repeat(3, 1fr);
-		gap: 1.5rem;
-		margin-top: 3rem;
+		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+		gap: clamp(2rem, 4vw, 3.5rem);
+		margin-top: 2rem;
 	}
 
-	.service-card {
-		display: flex;
-		flex-direction: column;
-		padding: 1.75rem;
-		background: #fff;
-		border: 1px solid var(--border);
-		border-top: 2px solid var(--gold);
+	.services__list {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+		border-top: 1px solid var(--border);
+	}
+
+	.services__list li {
+		margin: 0;
+	}
+
+	.service {
+		position: relative;
+		display: grid;
+		grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+		gap: 1rem;
+		padding: 0.95rem 0;
+		border-bottom: 1px solid var(--border);
 		color: var(--ink);
 	}
 
-	.service-card:hover {
+	.service:hover {
 		text-decoration: none;
 	}
 
-	.service-card__icon {
-		display: grid;
-		place-items: center;
-		width: 3rem;
-		height: 3rem;
-		margin-bottom: 1.1rem;
-		border-radius: 50%;
-		background: var(--navy-tint);
-		color: var(--gold-dark);
-	}
-
-	.service-card__icon svg {
-		width: 1.55rem;
-		height: 1.55rem;
-		fill: none;
-		stroke: currentColor;
-		stroke-width: 1.6;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	.service-card h3 {
-		font-size: 1.3rem;
-		margin-bottom: 0.5rem;
-		color: var(--navy-dark);
-	}
-
-	.service-card p {
-		flex: 1;
-		margin: 0 0 1.25rem;
-	}
-
-	.service-card__cta {
-		font-size: 0.82rem;
-		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--navy);
-	}
-
-	.service-card:hover .service-card__cta {
-		color: var(--gold-dark);
-	}
-
-	.service-card--featured {
-		background: var(--navy-dark);
-		border-color: var(--navy-dark);
-		border-top-color: var(--gold);
-		color: rgba(255, 255, 255, 0.82);
-	}
-
-	.service-card--featured h3 {
-		color: #fff;
-	}
-
-	.service-card--featured .service-card__icon {
-		background: rgba(255, 255, 255, 0.1);
-		color: var(--gold-light);
-	}
-
-	.service-card--featured .service-card__cta {
-		align-self: flex-start;
-		padding: 0.6rem 1rem;
+	/* A gold line draws along the bottom of the service being pointed at. */
+	.service::after {
+		content: '';
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		height: 1px;
 		background: var(--gold);
-		color: var(--navy-dark);
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
 	}
 
-	.service-card--featured:hover .service-card__cta {
-		background: var(--gold-light);
-		color: var(--navy-dark);
+	.service__num {
+		padding-top: 0.35rem;
+		font-family: var(--font-sans);
+		font-size: 0.78rem;
+		font-weight: 600;
+		letter-spacing: 0.08em;
+		color: var(--gold-dark);
 	}
 
-	@media (max-width: 900px) {
-		.services-grid {
-			grid-template-columns: repeat(2, 1fr);
+	.service h3 {
+		margin: 0 0 0.2rem;
+		font-size: 1.35rem;
+		font-weight: 400;
+		color: var(--navy-dark);
+		transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.service__body {
+		display: block;
+		font-size: 0.9rem;
+		line-height: 1.5;
+		color: var(--ink-soft);
+	}
+
+	.service__arrow {
+		align-self: center;
+		font-size: 1.2rem;
+		color: var(--gold-dark);
+		opacity: 0.55;
+		transition: transform 0.45s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.3s ease;
+	}
+
+	.services__photos {
+		position: relative;
+		overflow: hidden;
+		min-height: 30rem;
+		background: var(--navy-dark);
+	}
+
+	.services__photos figure {
+		position: absolute;
+		inset: 0;
+		margin: 0;
+		opacity: 0;
+		transition: opacity 0.7s ease;
+	}
+
+	.services__photos figure.is-on {
+		opacity: 1;
+	}
+
+	.services__photos img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transform: scale(1.07);
+		transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.services__photos figure.is-on img {
+		transform: none;
+	}
+
+	.services__photos figcaption {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		padding: 3.5rem 1.5rem 1.2rem;
+		background: linear-gradient(to top, rgba(10, 28, 52, 0.85), rgba(10, 28, 52, 0));
+		color: #fff;
+		font-size: 0.85rem;
+		letter-spacing: 0.02em;
+	}
+
+	@media (hover: hover) and (min-width: 901px) {
+		.service.is-on::after {
+			transform: scaleX(1);
+		}
+
+		.service.is-on h3 {
+			transform: translateX(6px);
+		}
+
+		.service.is-on .service__arrow {
+			transform: translateX(6px);
+			opacity: 1;
 		}
 	}
 
-	@media (max-width: 600px) {
-		.services-grid {
-			grid-template-columns: 1fr;
+	@media (max-width: 900px) {
+		.services {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 1.5rem;
+		}
+
+		.services__photos {
+			order: -1;
+			min-height: 0;
+			aspect-ratio: 16 / 10;
+		}
+
+		.services__photos figure:not(:first-child) {
+			display: none;
+		}
+
+		.service {
+			grid-template-columns: 1.75rem minmax(0, 1fr) auto;
+			gap: 0.75rem;
+			padding: 1.15rem 0;
+		}
+
+		.service h3 {
+			font-size: 1.3rem;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.services__photos figure,
+		.services__photos img,
+		.service::after,
+		.service h3,
+		.service__arrow {
+			transition: none;
 		}
 	}
 
@@ -1011,7 +1090,7 @@ const services = [
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
 		gap: 1rem;
-		margin-top: 2.5rem;
+		margin-top: 1.75rem;
 	}
 
 	.submarket-tile {
@@ -1436,15 +1515,6 @@ const services = [
 		object-fit: cover;
 	}
 
-	/* Service and neighborhood cards respond to the pointer. */
-	.service-card .service-card__icon svg {
-		transition: transform 0.45s cubic-bezier(0.3, 1.6, 0.5, 1);
-	}
-
-	.service-card:hover .service-card__icon svg {
-		transform: scale(1.2) rotate(-6deg);
-	}
-
 	/* The stat icons draw themselves the first time they are seen. */
 	.stat-bar.draws .stat-bar__icon * {
 		stroke-dasharray: 130;
@@ -1554,7 +1624,7 @@ const services = [
 	.snapshot__grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		margin-top: 3rem;
+		margin-top: 2rem;
 	}
 
 	.snapshot__item {
@@ -1608,7 +1678,7 @@ const services = [
 		display: grid;
 		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
 		gap: 1.75rem;
-		margin-top: 3rem;
+		margin-top: 2rem;
 	}
 
 	.insight-card {
@@ -1666,15 +1736,6 @@ const services = [
 	.insight-grid__more {
 		display: inline-block;
 		margin-top: 2.5rem;
-	}
-
-	.service-card {
-		transition: transform 0.25s ease, box-shadow 0.25s ease;
-	}
-
-	.service-card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 18px 30px -22px rgba(12, 46, 80, 0.5);
 	}
 
 	/* Scroll reveal: the script adds .reveal only to blocks that start below the fold, so nothing is hidden if it fails. */
@@ -1771,6 +1832,18 @@ const services = [
 		strip.addEventListener('mouseleave', hide);
 		window.addEventListener('scroll', hide, { passive: true });
 	}
+
+	// Services: the photo follows the service being pointed at or tabbed to.
+	const serviceLinks = [...document.querySelectorAll<HTMLElement>('.service')];
+	const servicePhotos = document.querySelectorAll('.services__photos figure');
+	serviceLinks.forEach((link, i) => {
+		const show = () => {
+			serviceLinks.forEach((other, n) => other.classList.toggle('is-on', n === i));
+			servicePhotos.forEach((photo, n) => photo.classList.toggle('is-on', n === i));
+		};
+		link.addEventListener('mouseenter', show);
+		link.addEventListener('focus', show);
+	});
 
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1871,7 +1944,7 @@ const services = [
 		const groups = [
 			'.stat-bar__grid > *',
 			'.who-we-are > *',
-			'.services-grid > *',
+			'.services > *',
 			'.snapshot .container > *',
 			'.snapshot__grid > *',
 			'.submarket-tiles > *',

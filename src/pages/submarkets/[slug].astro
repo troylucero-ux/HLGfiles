@@ -415,6 +415,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 			<span class="eyebrow">{sm.region}</span>
 			<h1>{shortName} Multifamily Broker: Apartment Building Sales</h1>
 			<p>{sm.overview}</p>
+			<div class="hero-links">
 			{
 				marketReport && (
 					<a href={marketReport.href} class="hero-report" data-cta="submarket-hero-report">
@@ -424,6 +425,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 				)
 			}
 			<a href="/contact/?intent=bov" class="btn btn-gold">Get a Free Broker Opinion of Value in {sm.name}</a>
+			</div>
 			{
 				heroStats.length > 0 && (
 					<div class="hero-stats">
@@ -690,6 +692,18 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		color: #fff;
 	}
 
+	.page-hero .eyebrow {
+		color: var(--gold-light);
+	}
+
+	.hero-links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.25rem;
+		margin-top: 1.5rem;
+	}
+
 	.page-hero p {
 		color: #d7e0ea;
 		max-width: 720px;
@@ -711,7 +725,6 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		display: inline-flex;
 		align-items: center;
 		gap: 0.7rem;
-		margin: 0 0 1.4rem;
 		padding: 0.55rem 1rem 0.55rem 0.6rem;
 		border: 1px solid rgba(255, 255, 255, 0.35);
 		border-radius: 999px;

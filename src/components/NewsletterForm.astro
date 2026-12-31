@@ -1,0 +1,133 @@
+---
+// Email signup, shown at the top of the footer on every page.
+interface Props {
+	lang?: 'en' | 'es';
+}
+const { lang = 'en' } = Astro.props;
+const text =
+	lang === 'es'
+		? {
+				title: 'Análisis del mercado multifamiliar de Los Ángeles en su correo',
+				emailLabel: 'Correo electrónico',
+				subscribe: 'Suscribirse',
+				ok: '¡Suscrito!',
+				fail: 'Algo salió mal. Revise su correo e intente de nuevo.',
+			}
+		: {
+				title: 'LA multifamily market insights in your inbox',
+				emailLabel: 'Email address',
+				subscribe: 'Subscribe',
+				ok: 'Subscribed!',
+				fail: 'Something went wrong.',
+			};
+---
+
+<div class="newsletter">
+	<div class="container newsletter__inner">
+		<p class="newsletter__title">{text.title}</p>
+		<form class="newsletter__form" id="newsletter-form">
+			<label for="newsletter-email" class="visually-hidden">{text.emailLabel}</label>
+			<input id="newsletter-email" type="email" name="email" placeholder={text.emailLabel} autocomplete="email" required />
+			<button type="submit" class="btn newsletter__btn">{text.subscribe}</button>
+			<span id="newsletter-status" role="status" data-ok={text.ok} data-fail={text.fail}></span>
+		</form>
+	</div>
+</div>
+
+<style>
+	.newsletter {
+		border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+	}
+
+	.newsletter__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.25rem 3rem;
+		padding-block: 2.25rem;
+	}
+
+	.newsletter__title {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: 1.45rem;
+		line-height: 1.3;
+		color: #fff;
+	}
+
+	.newsletter__form {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.6rem;
+		flex: 0 1 28rem;
+	}
+
+	.newsletter__form input {
+		flex: 1 1 12rem;
+		min-width: 0;
+		padding: 0.8rem 1rem;
+		border: 1px solid rgba(255, 255, 255, 0.3);
+		border-radius: 2px;
+		background: rgba(255, 255, 255, 0.07);
+		color: #fff;
+		font: inherit;
+		font-size: 1rem;
+	}
+
+	.newsletter__form input::placeholder {
+		color: #bcccdc;
+	}
+
+	.newsletter__form input:focus-visible {
+		outline: 2px solid var(--gold-light);
+		outline-offset: 2px;
+	}
+
+	.newsletter__btn {
+		background: var(--gold);
+		border-color: var(--gold);
+		color: var(--navy-dark);
+	}
+
+	.newsletter__btn:hover {
+		background: var(--gold-light);
+		border-color: var(--gold-light);
+		color: var(--navy-dark);
+	}
+
+	#newsletter-status {
+		flex: 1 0 100%;
+		font-size: 0.85rem;
+		color: #fff;
+	}
+
+	#newsletter-status:empty {
+		display: none;
+	}
+</style>
+
+<script>
+	const newsletterForm = document.getElementById('newsletter-form') as HTMLFormElement | null;
+	newsletterForm?.addEventListener('submit', async (e) => {
+		e.preventDefault();
+		const status = document.getElementById('newsletter-status');
+		const emailInput = document.getElementById('newsletter-email') as HTMLInputElement;
+		const button = newsletterForm.querySelector('button');
+		if (button) button.disabled = true;
+		try {
+			const res = await fetch('/api/newsletter', {
+				method: 'POST',
+				headers: { 'Content-Type': 'application/json' },
+				body: JSON.stringify({ email: emailInput.value }),
+			});
+			const result = await res.json();
+			if (status) status.textContent = res.ok ? (status.dataset.ok ?? 'Subscribed!') : status.dataset.fail && document.documentElement.lang === 'es' ? status.dataset.fail : (result.error ?? status.dataset.fail ?? 'Something went wrong.');
+			if (res.ok) newsletterForm.reset();
+		} catch {
+			if (status) status.textContent = status.dataset.fail ?? 'Something went wrong.';
+		} finally {
+			if (button) button.disabled = false;
+		}
+	});
+</script>
