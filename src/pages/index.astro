@@ -147,13 +147,22 @@ const services = [
 	<link slot="head" rel="alternate" hreflang="en" href={`${site.url}/`} />
 	<link slot="head" rel="alternate" hreflang="es" href={`${site.url}/es/`} />
 	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/`} />
-	<link slot="head" rel="preload" as="image" href="/images/hero/453-s-gramercy-pl-hero.webp" media="(min-width: 701px)" />
-	<link slot="head" rel="preload" as="image" href="/images/hero/453-s-gramercy-pl-hero-mobile.webp" media="(max-width: 700px)" />
+	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front.webp" media="(min-width: 701px)" fetchpriority="high" />
+	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front-mobile.webp" media="(max-width: 700px)" fetchpriority="high" />
 
 	<ListingsBar />
 
 	<section class="hero">
-		<div class="hero__bg" aria-hidden="true"></div>
+		<!-- Layers, back to front: sky, drifting clouds, [headline], city and mountains, a navy veil, then the address box. -->
+		<div class="hero__scene" aria-hidden="true">
+			<img class="hero__pic hero__pic--sky" src="/images/hero/dtla-skyline-sky.webp" alt="" width="1000" height="668" />
+			<div class="hero__clouds"><i class="is-far"></i><i class="is-near"></i></div>
+			<picture>
+				<source media="(max-width: 700px)" srcset="/images/hero/dtla-skyline-front-mobile.webp" />
+				<img class="hero__pic hero__pic--city" src="/images/hero/dtla-skyline-front.webp" alt="" width="2000" height="1335" fetchpriority="high" />
+			</picture>
+			<div class="hero__veil"></div>
+		</div>
 		<div class="container hero__inner">
 			<span class="eyebrow">Los Angeles Metro Area</span>
 			<h1>Apartment Building<br />Sales Experts</h1>
@@ -171,7 +180,6 @@ const services = [
 				<a href="/closed-sales/" class="hero__link">See Our Closed Sales &rarr;</a>
 			</div>
 		</div>
-		<a href="/case-studies/453-s-gramercy-pl-koreatown-apartments/" class="hero__credit">453 S Gramercy Pl, Koreatown, sold by Highlight</a>
 	</section>
 
 	<section class="stat-bar">
@@ -492,33 +500,113 @@ const services = [
 </BaseLayout>
 
 <style>
+	/* Homepage header: the headline sits between the sky and the downtown skyline. JavaScript fine-tunes
+	   --headline-end; the value here is close enough on its own. */
 	.hero {
+		--headline: clamp(2.875rem, 8.6vw, 8rem);
+		--headline-end: calc(4.9rem + 1.96 * var(--headline));
+		--pic-width: 101cqw;
+		--pic-left: -0.5cqw;
+		container-type: inline-size;
+		isolation: isolate;
+		position: relative;
 		background: var(--navy-dark);
 		color: #fff;
-		padding-block: clamp(5rem, 12vw, 9rem);
-		position: relative;
+		display: flex;
+		flex-direction: column;
+		min-height: clamp(44rem, calc(100svh - 8.5rem), 68rem);
+		padding-block: 2.4rem 2.2rem;
+	}
+
+	.hero__scene {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		pointer-events: none;
+	}
+
+	.hero__pic {
+		position: absolute;
+		left: var(--pic-left);
+		width: var(--pic-width);
+		max-width: none;
+		height: auto;
+		aspect-ratio: 2000 / 1335;
+		/* 0.31 is how far down the photo the mountain peaks are. */
+		top: calc(var(--headline-end) - 0.08 * var(--headline) - 0.31 * var(--pic-width) * 1335 / 2000);
+		transform-origin: 50% 31%;
+	}
+
+	.hero__pic--sky {
+		z-index: 0;
+		-webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 68%, transparent 100%);
+		mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 68%, transparent 100%);
+	}
+
+	.hero__pic--city {
+		z-index: 3;
+		-webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+		mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+		animation: city-lift 1.2s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+	}
+
+	.hero__clouds {
+		position: absolute;
+		z-index: 1;
+		left: 0;
+		top: 2%;
+		width: 100%;
+		height: 56%;
 		overflow: hidden;
 	}
 
-	.hero__bg {
+	.hero__clouds i {
 		position: absolute;
-		inset: 0;
-		z-index: 0;
-		background-image: linear-gradient(180deg, rgba(12, 46, 80, 0.86), rgba(12, 46, 80, 0.78)), url('/images/hero/453-s-gramercy-pl-hero.webp');
-		background-size: cover;
-		background-position: center;
-		/* A slow drift replaces the old fixed-background effect: it is cheap (transform only) and works on phones. */
-		transform-origin: 60% 50%;
-		animation: hero-drift 30s ease-in-out infinite alternate;
-		will-change: transform;
+		top: 0;
+		bottom: 0;
+		left: 0;
+		width: calc(100% + 1600px);
+		background-repeat: repeat-x;
+		background-size: 1600px 100%;
 	}
 
-	@keyframes hero-drift {
+	.hero__clouds .is-far {
+		background-image: url('/images/hero/hero-clouds-far.webp');
+		opacity: 0.3;
+		animation: cloud-drift 80s linear infinite;
+	}
+
+	.hero__clouds .is-near {
+		background-image: url('/images/hero/hero-clouds-near.webp');
+		opacity: 0.4;
+		animation: cloud-drift 40s linear infinite;
+	}
+
+	.hero__veil {
+		position: absolute;
+		z-index: 4;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		height: 46%;
+		background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.8) 48%, rgba(10, 36, 66, 0.95));
+	}
+
+	@keyframes cloud-drift {
 		from {
-			transform: scale(1);
+			transform: translateX(-1600px);
 		}
 		to {
-			transform: scale(1.08);
+			transform: translateX(0);
+		}
+	}
+
+	@keyframes city-lift {
+		from {
+			translate: 0 60px;
+		}
+		to {
+			translate: 0 0;
 		}
 	}
 
@@ -531,13 +619,18 @@ const services = [
 		}
 	}
 
+	@keyframes hero-emerge {
+		from {
+			transform: translateY(90px);
+		}
+		to {
+			transform: none;
+		}
+	}
+
 	/* Transform only, no fade, so the headline is never invisible while the page loads. */
 	.hero__inner > * {
 		animation: hero-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-	}
-
-	.hero__inner > :nth-child(2) {
-		animation-delay: 0.08s;
 	}
 
 	.hero__inner > :nth-child(3) {
@@ -553,15 +646,24 @@ const services = [
 	}
 
 	@media (max-width: 700px) {
-		.hero__bg {
-			background-image: linear-gradient(180deg, rgba(12, 46, 80, 0.86), rgba(12, 46, 80, 0.78)), url('/images/hero/453-s-gramercy-pl-hero-mobile.webp');
+		.hero {
+			--headline-end: calc(4.9rem + 2.94 * var(--headline));
+			--pic-width: 190cqw;
+			--pic-left: -45cqw;
+		}
+
+		.hero__veil {
+			height: 66%;
+			background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.86) 22%, rgba(10, 36, 66, 0.96));
 		}
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.hero__bg,
-		.hero__inner > * {
-			animation: none;
+		.hero__pic,
+		.hero__clouds i,
+		.hero__inner > *,
+		.hero h1 {
+			animation: none !important;
 		}
 	}
 
@@ -569,11 +671,10 @@ const services = [
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.75rem;
-		margin-top: 2.25rem;
-		max-width: 620px;
-		/* The entrance animation gives each hero block its own layer; without this the links below paint over the suggestion list. */
+		width: min(46rem, 100%);
+			/* The entrance animation gives each hero block its own layer; without this the links below paint over the suggestion list. */
 		position: relative;
-		z-index: 2;
+		z-index: 6;
 	}
 
 	.hero__input {
@@ -621,33 +722,22 @@ const services = [
 		height: 1px;
 		background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
 		opacity: 0.5;
-		z-index: 1;
+		z-index: 5;
 	}
 
+	/* No z-index here: the headline and the address box need to stack with the scene layers. */
 	.hero__inner {
-		max-width: 780px;
-		position: relative;
-		z-index: 1;
-	}
-
-	.hero__credit {
-		position: absolute;
-		right: 1.25rem;
-		bottom: 0.85rem;
-		z-index: 1;
-		font-size: 0.68rem;
-		letter-spacing: 0.02em;
-		color: rgba(255, 255, 255, 0.55);
-		border-bottom: 1px solid transparent;
-	}
-
-	.hero__credit:hover {
-		color: #fff;
-		border-color: rgba(255, 255, 255, 0.5);
-		text-decoration: none;
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		text-align: center;
+		width: 100%;
 	}
 
 	.hero .eyebrow {
+		position: relative;
+		z-index: 2;
 		color: var(--gold-light);
 	}
 
@@ -663,23 +753,37 @@ const services = [
 	}
 
 	.hero h1 {
+		position: relative;
+		z-index: 2;
 		color: #fff;
 		font-weight: 350;
+		font-size: var(--headline);
+		line-height: 0.98;
+		max-width: none;
+		text-shadow: 0 4px 24px rgba(5, 20, 45, 0.45);
+		animation: hero-emerge 1.4s 0.2s cubic-bezier(0.2, 0.65, 0.3, 1) both;
 	}
 
 	.hero__sub {
-		font-size: 1.2rem;
-		color: #c3d1e0;
-		max-width: 560px;
-		line-height: 1.7;
+		position: relative;
+		z-index: 5;
+		margin-top: auto;
+		margin-bottom: 1.1rem;
+		font-size: 1.15rem;
+		color: #fff;
+		max-width: 40rem;
+		line-height: 1.6;
 	}
 
 	.hero__actions {
+		position: relative;
+		z-index: 5;
 		display: flex;
 		align-items: center;
 		gap: 2rem;
 		flex-wrap: wrap;
-		margin-top: 1.5rem;
+		justify-content: center;
+		margin-top: 0.9rem;
 	}
 
 	.hero__link {
@@ -1755,6 +1859,48 @@ const services = [
 	});
 
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+	// Header: tell the styles where the headline ends, so the skyline lines up with it on every screen.
+	const hero = document.querySelector<HTMLElement>('.hero');
+	const headline = hero?.querySelector<HTMLElement>('h1');
+	if (hero && headline) {
+		const align = () => hero.style.setProperty('--headline-end', `${headline.offsetTop + headline.offsetHeight}px`);
+		align();
+		document.fonts?.ready.then(align);
+		window.addEventListener('resize', align);
+
+		// While scrolling, the city lags behind the page and the headline sinks behind the skyline.
+		if (!reduceMotion) {
+			const eyebrow = hero.querySelector<HTMLElement>('.eyebrow');
+			const clouds = hero.querySelector<HTMLElement>('.hero__clouds');
+			const layers = hero.querySelectorAll<HTMLElement>('.hero__pic');
+			let queued = false;
+			const move = () => {
+				queued = false;
+				const y = Math.max(0, window.scrollY);
+				const p = Math.min(1, y / hero.offsetHeight);
+				headline.style.translate = `0 ${y * 0.4}px`;
+				headline.style.filter = `opacity(${Math.max(0, 1 - Math.max(0, p - 0.18) * 2.6)})`;
+				if (eyebrow) {
+					eyebrow.style.translate = `0 ${y * 0.4}px`;
+					eyebrow.style.filter = `opacity(${Math.max(0, 1 - p * 2.4)})`;
+				}
+				if (clouds) clouds.style.translate = `0 ${y * 0.3}px`;
+				layers.forEach((layer) => (layer.style.transform = `translateY(${y * 0.2}px) scale(${1 + p * 0.08})`));
+			};
+			window.addEventListener(
+				'scroll',
+				() => {
+					if (!queued) {
+						queued = true;
+						window.requestAnimationFrame(move);
+					}
+				},
+				{ passive: true },
+			);
+			move();
+		}
+	}
 
 	// Count-up for the headline numbers. The final text stays in the page, so it is correct with scripts off and for crawlers.
 	function countUp(el: HTMLElement) {
