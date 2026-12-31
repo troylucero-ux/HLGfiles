@@ -8,7 +8,7 @@ import { team, supportTeam, site } from '../../data/site';
 	title="About Highlight Multifamily Group: Josh Kaplan & Troy Lucero"
 	description="Meet Josh Kaplan and Troy Lucero of Highlight Multifamily Group, the team behind 1,370+ units and $350M+ closed across LA apartment building sales."
 >
-	<section class="page-hero">
+	<section class="page-hero about-hero">
 		<div class="container">
 			<span class="eyebrow">About Us</span>
 			<h1>A Seasoned Team Apartment Owners Can Rely On</h1>
@@ -19,6 +19,7 @@ import { team, supportTeam, site } from '../../data/site';
 				including 1031 exchanges.
 			</p>
 		</div>
+		<img class="about-hero__pair" src="/images/bio/josh-kaplan-troy-lucero-together.webp" alt="Josh Kaplan and Troy Lucero, co-founders of Highlight Multifamily Group" width="860" height="860" />
 	</section>
 
 	<section class="section">
@@ -31,8 +32,8 @@ import { team, supportTeam, site } from '../../data/site';
 								class="bio-card__photo"
 								src={member.headshot}
 								alt={`${member.name}, ${member.title}, ${member.department} at Highlight Multifamily Group`}
-								width="180"
-								height="180"
+								width="420"
+								height="420"
 								loading="lazy"
 							/>
 						) : (
@@ -114,7 +115,6 @@ import { team, supportTeam, site } from '../../data/site';
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">Meet Your Team of Experts</span>
 			<h2>The Team Behind Every Transaction</h2>
 			<div class="support-grid">
 				{
@@ -148,7 +148,6 @@ import { team, supportTeam, site } from '../../data/site';
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Track Record</span>
 			<h2>Results That Speak for Themselves</h2>
 			<div class="stat-row">
 				<div>
@@ -206,6 +205,44 @@ import { team, supportTeam, site } from '../../data/site';
 </BaseLayout>
 
 <style>
+	.about-hero__pair {
+		position: absolute;
+		z-index: 0;
+		right: max(1rem, calc((100vw - var(--max-width)) / 2));
+		bottom: 0;
+		width: min(40vw, 39rem);
+		height: auto;
+	}
+
+	@media (min-width: 901px) {
+		.about-hero > .container > * {
+			max-width: 52% !important;
+		}
+
+		#main > .about-hero {
+			min-height: min(50rem, 92svh);
+		}
+	}
+
+	@media (max-width: 900px) {
+		.about-hero__pair {
+			position: relative;
+			right: auto;
+			order: -1;
+			width: min(78vw, 24rem);
+			margin: 0 auto -1.5rem;
+		}
+
+		.bio-card {
+			grid-template-columns: minmax(0, 1fr) !important;
+		}
+
+		.bio-card__photo {
+			position: static !important;
+			max-width: 24rem;
+		}
+	}
+
 	.page-hero {
 		background: var(--paper-alt);
 		padding-block: 3rem;
@@ -220,15 +257,20 @@ import { team, supportTeam, site } from '../../data/site';
 
 	.bio-card {
 		display: grid;
-		grid-template-columns: 180px 1fr;
-		gap: 2.5rem;
-		margin-bottom: 4.5rem;
+		grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+		gap: clamp(1.75rem, 5vw, 5rem);
+		align-items: start;
+		padding-block: clamp(2rem, 4vw, 3.5rem);
+		border-top: 1px solid var(--border);
 	}
 
 	.bio-card__photo {
-		width: 180px;
-		height: 180px;
-		border-radius: 2px;
+		position: sticky;
+		top: calc(var(--header-h) + 1.5rem);
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		border-radius: 0;
 		object-fit: cover;
 	}
 
@@ -247,18 +289,14 @@ import { team, supportTeam, site } from '../../data/site';
 		font-family: var(--font-sans);
 		color: var(--gold-dark);
 		font-weight: 600;
-		text-transform: uppercase;
-		font-size: 0.72rem;
-		letter-spacing: 0.1em;
+		font-size: 0.875rem;
 	}
 
 	.bio-card__department {
 		font-family: var(--font-sans);
 		color: var(--ink-light);
 		font-weight: 600;
-		text-transform: uppercase;
-		font-size: 0.72rem;
-		letter-spacing: 0.1em;
+		font-size: 0.875rem;
 		margin-top: 0.2rem;
 	}
 
@@ -273,9 +311,7 @@ import { team, supportTeam, site } from '../../data/site';
 	}
 
 	.bio-card__facts dt {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 		font-weight: 600;
 	}
@@ -327,7 +363,7 @@ import { team, supportTeam, site } from '../../data/site';
 		text-align: center;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 2.25rem 1rem;
 	}
 
@@ -335,7 +371,7 @@ import { team, supportTeam, site } from '../../data/site';
 		width: 76px;
 		height: 76px;
 		margin: 0 auto 1.25rem;
-		border-radius: 2px;
+		border-radius: 0;
 		object-fit: cover;
 	}
 
@@ -379,9 +415,7 @@ import { team, supportTeam, site } from '../../data/site';
 	}
 
 	.stat-row__label {
-		font-size: 0.78rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 	}
 
@@ -392,7 +426,7 @@ import { team, supportTeam, site } from '../../data/site';
 		background: var(--paper-alt);
 		border: 1px solid var(--border);
 		border-left: 3px solid var(--gold);
-		border-radius: 4px;
+		border-radius: 0;
 		max-width: 52rem;
 		scroll-margin-top: 8rem;
 	}

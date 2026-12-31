@@ -42,7 +42,7 @@ const { youtubeId, title } = Astro.props;
 				// that CSS to elements present at build time, so it never matches an iframe created here
 				// at runtime. Without this, the iframe fell back to its ~150px default height while
 				// staying full width, and YouTube's player pillarboxed the video into a narrow strip.
-				iframe.style.cssText = 'display:block; width:100%; aspect-ratio:16/9; border:0; border-radius:2px;';
+				iframe.style.cssText = 'display:block; width:100%; aspect-ratio:16/9; border:0; border-radius: 0;';
 				facade.replaceWith(iframe);
 			},
 			{ once: true }
@@ -56,7 +56,7 @@ const { youtubeId, title } = Astro.props;
 		aspect-ratio: 16 / 9;
 		width: 100%;
 		cursor: pointer;
-		border-radius: 2px;
+		border-radius: 0;
 		overflow: hidden;
 		background: #000;
 	}

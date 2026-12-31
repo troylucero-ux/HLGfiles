@@ -1,0 +1,543 @@
+---
+// "Pick a neighborhood": point at (or tap) a name to see its photo and what apartment buildings there sold for this year, then
+// slide the unit count to see a building of that size at the area's median price per unit. The numbers are the same ones the
+// submarket pages and the value calculator use (src/data/valuationAssumptions.ts), with the same minimum number of sales.
+import { submarkets } from '../data/submarkets';
+import { closings } from '../data/closings';
+import { photoSizes } from '../lib/photoSizes';
+import { SALES_STATS, MIN_PRICE_COMPS_PAGE, MIN_CAP_RATE_COMPS } from '../data/valuationAssumptions';
+
+interface Props {
+	heading?: string;
+	intro?: string;
+	start?: string;
+}
+const { heading = 'What are buildings selling for in your neighborhood?', intro, start = 'koreatown' } = Astro.props;
+
+const pick = (slug: string, group: 'rso' | 'post1978') => {
+	const s = SALES_STATS[slug]?.[group];
+	if (!s?.pricePerUnit || s.pricePerUnit.compCount < MIN_PRICE_COMPS_PAGE) return null;
+	const cap = s.capRate && s.capRate.compCount >= MIN_CAP_RATE_COMPS ? `${(s.capRate.low * 100).toFixed(1)}% to ${(s.capRate.high * 100).toFixed(1)}%` : null;
+	return { ppu: s.pricePerUnit.median, sales: s.pricePerUnit.compCount, cap };
+};
+
+const areas = submarkets
+	.map((sm) => {
+		const sale = sm.cardSaleSlug
+			? closings.find((c) => c.slug === sm.cardSaleSlug)
+			: closings.filter((c) => c.submarket === sm.slug && c.type === 'apartment' && c.images?.[0]).sort((a, b) => b.price - a.price)[0];
+		const src = sm.cardPhoto?.src ?? sale?.images?.[0];
+		return {
+			slug: sm.slug,
+			name: sm.name,
+			region: sm.region,
+			blurb: sm.blurb,
+			laCity: !sm.city,
+			src,
+			srcset: photoSizes(src, '').srcset ?? '',
+			place: sm.cardPhoto ? sm.cardPhoto.caption : sale ? `Sold by us: ${sale.name}` : '',
+			rso: pick(sm.slug, 'rso'),
+			post1978: pick(sm.slug, 'post1978'),
+		};
+	})
+	.sort((a, b) => a.name.localeCompare(b.name));
+const first = areas.find((a) => a.slug === start) ?? areas[0];
+---
+
+<section class="explorer" aria-labelledby="explorer-heading" data-start={first.slug}>
+	<div class="explorer__names">
+		<h2 id="explorer-heading">{heading}</h2>
+		{intro && <p class="explorer__intro">{intro}</p>}
+		<ul role="list">
+			{
+				areas.map((a) => (
+					<li>
+						<a href={`/submarkets/${a.slug}/`} class:list={['explorer__name', { 'is-on': a.slug === first.slug }]} data-area={a.slug} data-cta={`explorer-${a.slug}`}>
+							{a.name}
+						</a>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+
+	<div class="explorer__stage">
+		<div class="explorer__photo" aria-hidden="true">
+			<img src={first.src} srcset={first.srcset || undefined} sizes="(max-width: 1000px) 100vw, 58vw" alt="" width="1200" height="900" loading="lazy" />
+			<img alt="" width="1200" height="900" sizes="(max-width: 1000px) 100vw, 58vw" hidden />
+		</div>
+		<p class="explorer__place">{first.place}</p>
+
+		<div class="explorer__card">
+			<div class="explorer__head">
+				<h3 class="explorer__title" aria-live="polite">{first.name}</h3>
+				<div class="explorer__age" role="group" aria-label="Building age">
+					<button type="button" data-group="rso" aria-pressed="true">Before 1978</button>
+					<button type="button" data-group="post1978" aria-pressed="false">1978 or later</button>
+				</div>
+			</div>
+
+			<dl class="explorer__facts">
+				<div><dt>Median price per unit</dt><dd data-out="ppu">{first.rso ? `$${first.rso.ppu.toLocaleString('en-US')}` : ''}</dd></div>
+				<div><dt>Typical cap rate</dt><dd data-out="cap">{first.rso?.cap ?? ''}</dd></div>
+				<div><dt>Sales counted, 2026</dt><dd data-out="sales">{first.rso?.sales ?? ''}</dd></div>
+			</dl>
+			<p class="explorer__none" hidden>Too few recorded sales here this year to quote a fair number. Ask us and we will pull the closest ones.</p>
+
+			<div class="explorer__size">
+				<label for="explorer-units"><span data-out="units">12</span> units at that median</label>
+				<input id="explorer-units" type="range" min="5" max="60" value="12" />
+				<output for="explorer-units" data-out="total">{first.rso ? `$${(first.rso.ppu * 12).toLocaleString('en-US')}` : ''}</output>
+				<p class="explorer__ula" data-out="ula"></p>
+			</div>
+
+			<div class="explorer__go">
+				<a class="btn btn-navy" href="/property-value/" data-cta="explorer-calculator">Price my own building</a>
+				<a class="explorer__more" href={`/submarkets/${first.slug}/`}>More on <span data-out="name">{first.name}</span> &rarr;</a>
+			</div>
+		</div>
+	</div>
+	<p class="explorer__note">
+		Median of LA County apartment sales of 5 to 99 units, January to November 2026, from our analysis of CoStar data. The unit slider is a simple illustration, not an
+		appraisal: rents, condition and location move the price of a real building.
+	</p>
+	<script type="application/json" id="explorer-data" set:html={JSON.stringify(areas).replace(/</g, '\\u003c')} />
+</section>
+
+<style>
+	.explorer {
+		display: grid;
+		grid-template-columns: minmax(0, 0.72fr) minmax(0, 1fr);
+		background: var(--night);
+		color: #dfe6ee;
+	}
+
+	.explorer__names {
+		padding: clamp(3rem, 6vw, 5.5rem) clamp(1.35rem, 3vw, 3.5rem) clamp(2rem, 4vw, 4rem) max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem));
+	}
+
+	.explorer h2 {
+		color: #fff;
+		max-width: 13ch;
+		margin-bottom: 0.9rem;
+	}
+
+	.explorer__intro {
+		max-width: 30rem;
+		color: #b9c7d6;
+	}
+
+	.explorer__names ul {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.05rem 1.15rem;
+		margin: 1.8rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.explorer__name {
+		display: block;
+		padding: 0.16rem 0;
+		font-family: var(--font-serif);
+		font-size: clamp(1.3rem, 1.75vw, 1.8rem);
+		line-height: 1.22;
+		letter-spacing: -0.015em;
+		color: #8ea3b9;
+		transition: color 0.25s ease;
+	}
+
+	.explorer__name:hover,
+	.explorer__name:focus-visible {
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.explorer__name.is-on {
+		color: var(--dusk);
+	}
+
+	.explorer__stage {
+		position: relative;
+		min-height: 46rem;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: clamp(1.25rem, 3vw, 3rem);
+	}
+
+	.explorer__photo {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+		isolation: isolate;
+	}
+
+	.explorer__photo img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	.explorer__photo img.is-in {
+		animation: explorer-in 0.9s var(--ease) both;
+	}
+
+	@keyframes explorer-in {
+		from {
+			clip-path: inset(0 0 0 100%);
+			scale: 1.12;
+		}
+		to {
+			clip-path: inset(0);
+			scale: 1;
+		}
+	}
+
+	.explorer__place {
+		position: absolute;
+		z-index: 1;
+		right: 0;
+		top: 0;
+		margin: 0;
+		padding: 0.5rem 0.9rem;
+		font-size: 0.88rem;
+		background: rgb(7 26 48 / 0.78);
+		color: #fff;
+	}
+
+	.explorer__place:empty {
+		display: none;
+	}
+
+	.explorer__card {
+		position: relative;
+		z-index: 1;
+		width: min(35rem, 100%);
+		padding: clamp(1.35rem, 2.4vw, 2.1rem);
+		background: #fff;
+		color: var(--ink);
+	}
+
+	.explorer__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 1.25rem;
+	}
+
+	.explorer__title {
+		margin: 0;
+		font-size: clamp(1.7rem, 2.6vw, 2.3rem);
+		font-weight: 400;
+	}
+
+	.explorer__age {
+		display: flex;
+		gap: 1.1rem;
+	}
+
+	.explorer__age button {
+		padding: 0.3rem 0;
+		font: 500 0.95rem var(--font-sans);
+		color: var(--ink-light);
+		background: none;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		cursor: pointer;
+	}
+
+	.explorer__age button[aria-pressed='true'] {
+		color: var(--navy-dark);
+		border-color: var(--gold);
+	}
+
+	.explorer__facts {
+		display: grid;
+		grid-template-columns: 1.2fr 1.25fr 0.8fr;
+		gap: 1rem;
+		margin: 1.2rem 0 0;
+		padding: 1.05rem 0;
+		border-block: 1px solid var(--border);
+	}
+
+	.explorer__facts dt {
+		font-size: 0.86rem;
+		line-height: 1.3;
+		color: var(--ink-light);
+	}
+
+	.explorer__facts dd {
+		margin: 0.25rem 0 0;
+		font-size: 1.12rem;
+		font-weight: 600;
+		color: var(--navy-dark);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.explorer__none {
+		margin: 1.2rem 0 0;
+		padding: 1.05rem 0;
+		border-block: 1px solid var(--border);
+	}
+
+	.explorer__size {
+		margin-top: 1.15rem;
+	}
+
+	.explorer__size label {
+		display: block;
+		font-weight: 500;
+	}
+
+	.explorer__size input {
+		width: 100%;
+		margin: 0.7rem 0 0.35rem;
+		accent-color: var(--navy-dark);
+		cursor: grab;
+	}
+
+	.explorer__size output {
+		display: block;
+		font-family: var(--font-serif);
+		font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+		line-height: 1;
+		letter-spacing: -0.03em;
+		color: var(--navy-dark);
+		font-variant-numeric: tabular-nums;
+	}
+
+	.explorer__ula {
+		min-height: 2.9em;
+		margin: 0.55rem 0 0;
+		font-size: 0.92rem;
+		line-height: 1.45;
+		color: var(--ink-light);
+	}
+
+	.explorer__go {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.9rem 1.5rem;
+		margin-top: 0.9rem;
+	}
+
+	.explorer__more {
+		font-weight: 600;
+	}
+
+	.explorer__note {
+		grid-column: 1 / -1;
+		margin: 0;
+		padding: 1rem max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem));
+		font-size: 0.86rem;
+		color: #a9b9ca;
+		border-top: 1px solid rgb(255 255 255 / 0.14);
+	}
+
+	[hidden] {
+		display: none !important;
+	}
+
+	@media (max-width: 1000px) {
+		.explorer {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.explorer__names {
+			padding: 3.25rem 0 1.25rem;
+		}
+
+		.explorer__names > :not(ul) {
+			margin-inline: 1.35rem;
+		}
+
+		.explorer h2 {
+			max-width: 16ch;
+		}
+
+		/* On a phone the names become one row to swipe. */
+		.explorer__names ul {
+			flex-wrap: nowrap;
+			overflow-x: auto;
+			gap: 1.4rem;
+			margin-top: 1.1rem;
+			padding: 0.4rem 1.35rem 0.8rem;
+			scrollbar-width: none;
+		}
+
+		.explorer__name {
+			white-space: nowrap;
+			font-size: 1.5rem;
+			padding: 0.5rem 0;
+		}
+
+		.explorer__stage {
+			min-height: 0;
+			padding: 0;
+		}
+
+		.explorer__photo {
+			position: relative;
+			inset: auto;
+			aspect-ratio: 16 / 10;
+		}
+
+		.explorer__card {
+			width: 100%;
+			padding: 1.5rem 1.35rem 1.75rem;
+		}
+
+		.explorer__note {
+			padding-inline: 1.35rem;
+		}
+	}
+
+	@media (max-width: 460px) {
+		.explorer__facts {
+			grid-template-columns: 1fr 1fr;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.explorer__photo img.is-in {
+			animation: none;
+		}
+	}
+</style>
+
+<script>
+	type Stat = { ppu: number; sales: number; cap: string | null } | null;
+	type Area = { slug: string; name: string; laCity: boolean; src?: string; srcset: string; place: string; rso: Stat; post1978: Stat };
+	const root = document.querySelector<HTMLElement>('.explorer');
+	if (root) {
+		const areas: Area[] = JSON.parse(document.getElementById('explorer-data')!.textContent!);
+		const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+		const names = [...root.querySelectorAll<HTMLAnchorElement>('.explorer__name')];
+		const ages = [...root.querySelectorAll<HTMLButtonElement>('.explorer__age button')];
+		const photos = [...root.querySelectorAll<HTMLImageElement>('.explorer__photo img')];
+		const slider = root.querySelector<HTMLInputElement>('#explorer-units')!;
+		const money = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+		// Measure ULA lines for closings after June 30, 2026: 4% from just over $5.4M, 5.5% from $10.9M, on the whole price, City of LA only.
+		const ULA = { lower: 5_400_000, upper: 10_900_000 };
+		let area = areas.find((a) => a.slug === root.dataset.start)!;
+		let group: 'rso' | 'post1978' = 'rso';
+		let wanted: 'rso' | 'post1978' = 'rso';
+		let shown = 0;
+		let frame = 0;
+
+		const roll = (to: number) => {
+			window.cancelAnimationFrame(frame);
+			const from = shown;
+			const start = performance.now();
+			const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const step = (now: number) => {
+				const t = still ? 1 : Math.min(1, (now - start) / 450);
+				shown = from + (to - from) * (1 - Math.pow(1 - t, 3));
+				out('total').textContent = money(shown);
+				if (t < 1) frame = window.requestAnimationFrame(step);
+			};
+			frame = window.requestAnimationFrame(step);
+		};
+
+		const numbers = () => {
+			// Fall back to the other age group when this one has too few sales.
+			group = area[wanted] ? wanted : area.rso ? 'rso' : area.post1978 ? 'post1978' : wanted;
+			const s = area[group];
+			ages.forEach((b) => {
+				b.setAttribute('aria-pressed', String(b.dataset.group === group));
+				b.disabled = !area[b.dataset.group as 'rso' | 'post1978'];
+				b.style.opacity = b.disabled ? '0.4' : '';
+				b.title = b.disabled ? 'Too few sales this year' : '';
+			});
+			root.querySelector<HTMLElement>('.explorer__none')!.hidden = Boolean(s);
+			root.querySelector<HTMLElement>('.explorer__facts')!.hidden = !s;
+			root.querySelector<HTMLElement>('.explorer__size')!.hidden = !s;
+			if (!s) return;
+			out('ppu').textContent = money(s.ppu);
+			out('cap').textContent = s.cap ?? 'Too few reported';
+			out('sales').textContent = String(s.sales);
+			size();
+		};
+
+		const size = () => {
+			const s = area[group];
+			if (!s) return;
+			const units = Number(slider.value);
+			const total = s.ppu * units;
+			out('units').textContent = String(units);
+			roll(total);
+			const rate = total >= ULA.upper ? 0.055 : total > ULA.lower ? 0.04 : 0;
+			out('ula').textContent = !area.laCity
+				? `${area.name} is its own city, so Measure ULA does not apply here.`
+				: rate
+					? `Over the Measure ULA line: a sale at this price would owe about ${money(total * rate)} in that tax.`
+					: `Under the $5.4 million Measure ULA line, so that tax would not apply.`;
+		};
+
+		const select = (slug: string) => {
+			if (slug === area.slug) return;
+			area = areas.find((a) => a.slug === slug) ?? area;
+			names.forEach((n) => n.classList.toggle('is-on', n.dataset.area === area.slug));
+			root.querySelector('.explorer__title')!.textContent = area.name;
+			root.querySelector('.explorer__place')!.textContent = area.place;
+			out('name').textContent = area.name;
+			root.querySelector<HTMLAnchorElement>('.explorer__more')!.href = `/submarkets/${area.slug}/`;
+			numbers();
+			if (area.src) {
+				// The next photo slides over the current one once it has loaded.
+				const current = area;
+				const [front, back] = photos[1].hidden ? [photos[0], photos[1]] : photos[1].style.zIndex === '1' ? [photos[1], photos[0]] : [photos[0], photos[1]];
+				back.srcset = area.srcset;
+				back.src = area.src;
+				back.hidden = false;
+				back.decode().catch(() => {}).then(() => {
+					if (current !== area) return;
+					front.style.zIndex = '0';
+					back.style.zIndex = '1';
+					back.classList.remove('is-in');
+					void back.offsetWidth;
+					back.classList.add('is-in');
+				});
+			}
+		};
+
+		let pause = 0;
+		names.forEach((n) => {
+			n.addEventListener('pointerenter', (e) => {
+				if (e.pointerType !== 'mouse') return;
+				window.clearTimeout(pause);
+				pause = window.setTimeout(() => select(n.dataset.area!), 90);
+			});
+			n.addEventListener('pointerleave', () => window.clearTimeout(pause));
+			n.addEventListener('focus', () => n.matches(':focus-visible') && select(n.dataset.area!));
+			// With a finger the first tap picks the neighborhood; a second tap (or the link in the card) opens its page.
+			let touch = false;
+			n.addEventListener('pointerdown', (e) => (touch = e.pointerType !== 'mouse'));
+			n.addEventListener('click', (e) => {
+				if (!touch || n.classList.contains('is-on')) return;
+				e.preventDefault();
+				select(n.dataset.area!);
+				n.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
+			});
+		});
+		ages.forEach((b) =>
+			b.addEventListener('click', () => {
+				wanted = b.dataset.group as typeof wanted;
+				numbers();
+			}),
+		);
+		slider.addEventListener('input', size);
+		shown = (area[group]?.ppu ?? 0) * 12;
+		numbers();
+		if (window.matchMedia('(max-width: 1000px)').matches) {
+			const row = root.querySelector('ul')!;
+			const on = root.querySelector<HTMLElement>('.explorer__name.is-on')!;
+			row.scrollLeft = on.offsetLeft - 24;
+		}
+	}
+</script>

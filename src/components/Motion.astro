@@ -183,7 +183,7 @@
 			{ threshold: 0.2 },
 		);
 		const headings = [...document.querySelectorAll<HTMLElement>('main h2')].filter(
-			(h) => !h.children.length && h.textContent?.trim() && h.getBoundingClientRect().top >= window.innerHeight,
+			(h) => !h.children.length && !h.closest('a, article:has(img), figure, li') && h.textContent?.trim() && h.getBoundingClientRect().top >= window.innerHeight,
 		);
 		headings.forEach((heading) => {
 			const words = heading.textContent!.trim().split(/\s+/);
@@ -205,6 +205,34 @@
 	if (!still && 'IntersectionObserver' in window) {
 		if ('requestIdleCallback' in window) window.requestIdleCallback(splitHeadings, { timeout: 1500 });
 		else setTimeout(splitHeadings, 300);
+	}
+
+	// Articles on wide screens: the section list is open and marks the section being read.
+	const toc = document.querySelector<HTMLElement>('.post-toc');
+	if (toc && window.matchMedia('(min-width: 1240px)').matches) {
+		toc.querySelector('details')?.setAttribute('open', '');
+		const links = [...toc.querySelectorAll<HTMLAnchorElement>('a[href^="#"]')];
+		const spots = links.map((a) => document.getElementById(a.hash.slice(1)));
+		let waiting = false;
+		const mark = () => {
+			waiting = false;
+			let here = -1;
+			spots.forEach((el, i) => {
+				if (el && el.getBoundingClientRect().top < window.innerHeight * 0.35) here = i;
+			});
+			links.forEach((a, i) => a.classList.toggle('is-here', i === here));
+		};
+		window.addEventListener(
+			'scroll',
+			() => {
+				if (!waiting) {
+					waiting = true;
+					window.requestAnimationFrame(mark);
+				}
+			},
+			{ passive: true },
+		);
+		mark();
 	}
 
 	document.addEventListener('pointerdown', (event) => {

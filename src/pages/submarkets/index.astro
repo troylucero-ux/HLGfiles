@@ -1,6 +1,7 @@
 ---
 import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import CityExplorer from '../../components/CityExplorer.astro';
 import { submarkets } from '../../data/submarkets';
 import { closings } from '../../data/closings';
 import { formatPrice } from '../../lib/format';
@@ -18,8 +19,6 @@ const cards = submarkets.map((sm) => {
 	return { sm, sale: sm.cardPhoto ? undefined : sale?.images?.[0] ? sale : undefined };
 });
 const credits = submarkets.filter((sm) => sm.cardPhoto);
-// The "Find your neighborhood" row, in A to Z order so a name is easy to spot. Same look as the one on /submarket-reports/.
-const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 ---
 
 <BaseLayout
@@ -37,22 +36,7 @@ const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 		</div>
 	</section>
 
-	<nav class="report-jump" aria-label="Jump to a submarket">
-		<div class="container">
-			<span class="report-jump__label">Find your neighborhood:</span>
-			<ul>
-				{
-					jump.map((sm) => (
-						<li>
-							<a href={`/submarkets/${sm.slug}/`} data-cta={`submarkets-jump-${sm.slug}`}>
-								{sm.name}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</nav>
+	<CityExplorer heading="Find your neighborhood" intro="Pick a name to see what apartment buildings there sold for this year, then open its page for the local rules, our closed sales and more." />
 
 	<section class="section">
 		<div class="container submarket-grid">
@@ -151,9 +135,7 @@ const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 	}
 
 	.report-jump__label {
-		font-size: 0.78rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		font-weight: 700;
 		color: var(--gold-dark);
 	}
@@ -197,7 +179,7 @@ const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 		flex-direction: column;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		overflow: hidden;
 		color: var(--ink);
 		transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
@@ -257,10 +239,8 @@ const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 		right: 1rem;
 		bottom: 0.8rem;
 		color: #fff;
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 600;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
 		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
 		text-decoration: none;
 	}
@@ -279,7 +259,7 @@ const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		background: linear-gradient(135deg, var(--navy-dark), var(--navy));
+		background: var(--navy-dark);
 	}
 
 	.submarket-card__photo--empty::after {
@@ -311,9 +291,7 @@ const jump = [...submarkets].sort((a, b) => a.name.localeCompare(b.name));
 	}
 
 	.submarket-card__region {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--gold-dark);
 		font-weight: 600;
 	}

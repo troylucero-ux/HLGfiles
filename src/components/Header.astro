@@ -134,53 +134,82 @@ const navGroups = es ? navGroupsEs : [
 	},
 ];
 
+// The line and photo shown in each menu panel.
+const panels: Record<string, { line: string; scene: string }> = {
+	About: { line: "The people you'll work with", scene: 'downtown' },
+	Properties: { line: "On the market, and already sold", scene: 'westmoreland' },
+	Services: { line: "From first question to close of escrow", scene: 'harvard' },
+	Submarkets: { line: "What buildings sell for, by neighborhood", scene: 'valley' },
+	Resources: { line: "Calculators, guides and answers", scene: 'stairs' },
+	Servicios: { line: "De la primera pregunta al cierre", scene: 'harvard' },
+	Propiedades: { line: "En venta y ya vendidas", scene: 'westmoreland' },
+	Nosotros: { line: "Las personas con quienes trabajará", scene: 'downtown' },
+	Recursos: { line: "Calculadoras, guías y respuestas", scene: 'stairs' },
+};
+
 const simpleLinks = es ? simpleLinksEs : [{ href: '/contact/', label: 'Contact' }];
 ---
 
-<header class="site-header">
+<header class="site-header" id="site-header">
 	<div class="container site-header__inner">
 		<a href={text.logoHref} class="site-header__logo">
-			<picture>
+			<picture class="site-header__logo-light">
 				<source media="(min-width: 1240px)" srcset="/images/brand/hlg-eu-logo-light.svg" width="189" height="48" />
 				<img src="/images/brand/hlg-logo-light.svg" alt="Highlight Multifamily Group, Equity Union Commercial" width="81" height="48" />
 			</picture>
+			<picture class="site-header__logo-dark" aria-hidden="true">
+				<source media="(min-width: 1240px)" srcset="/images/brand/hlg-eu-logo-dark.svg" width="189" height="48" />
+				<img src="/images/brand/hlg-logo-dark.svg" alt="" width="81" height="48" />
+			</picture>
 		</a>
 
-		<nav class={es ? 'main-nav main-nav--es' : 'main-nav'} aria-label={text.navLabel}>
+		<nav class="main-nav" aria-label={text.navLabel}>
 			<button class="main-nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="main-nav-list">
 				<span class="visually-hidden">{text.menu}</span>
-				<span class="main-nav__toggle-bar"></span>
-				<span class="main-nav__toggle-bar"></span>
-				<span class="main-nav__toggle-bar"></span>
+				<span class="main-nav__bar"></span>
+				<span class="main-nav__bar"></span>
 			</button>
 			<ul class="main-nav__list" id="main-nav-list">
 				{
 					navGroups.map((group) => (
 						<li class="main-nav__group">
-							<span class="main-nav__group-label">{group.label}</span>
-							<ul class="main-nav__submenu">
-								{group.links.map((link) => (
-									<li>
-										<a href={link.href}>{link.label}</a>
-									</li>
-								))}
-							</ul>
+							<button type="button" class="main-nav__label" aria-expanded="false">
+								{group.label}
+							</button>
+							<div class="panel" style={`--panel: url(/images/scenes/${panels[group.label].scene}-sm.webp)`}>
+								<div class="container panel__inner">
+									<p class="panel__line">{panels[group.label].line}</p>
+									<ul class="panel__links">
+										{group.links.map((link) => (
+											<li>
+												<a href={link.href}>{link.label}</a>
+											</li>
+										))}
+									</ul>
+									<span class="panel__photo" aria-hidden="true" />
+								</div>
+							</div>
 						</li>
 					))
 				}
 				{
 					simpleLinks.map((link) => (
 						<li>
-							<a href={link.href}>{link.label}</a>
+							<a class="main-nav__label" href={link.href}>
+								{link.label}
+							</a>
 						</li>
 					))
 				}
+				<li class="main-nav__mobile">
+					<a href={text.switchHref} hreflang={text.switchLang} lang={text.switchLang}>{text.switchLabel}</a>
+				</li>
 			</ul>
 		</nav>
 
 		<div class="site-header__actions">
 			<a href={text.switchHref} class="site-header__lang" hreflang={text.switchLang} lang={text.switchLang}>{text.switchLabel}</a>
-			<a href={text.ctaHref} class="btn btn-navy site-header__cta">{text.cta}</a>
+			<a href={text.ctaHref} class="btn site-header__cta">{text.cta}</a>
 		</div>
 	</div>
 </header>
@@ -190,22 +219,41 @@ const simpleLinks = es ? simpleLinksEs : [{ href: '/contact/', label: 'Contact' 
 		position: sticky;
 		top: 0;
 		z-index: 100;
-		background: var(--paper);
+		height: var(--header-h);
+		background: #fff;
+		color: var(--navy-dark);
 		border-bottom: 1px solid var(--border);
+		transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+	}
+
+	/* Pages that open on a photo: the menu lies on the photo until the page is scrolled or a panel opens. */
+	:global(.over-photo) .site-header {
+		position: fixed;
+		inset: 0 0 auto;
+	}
+
+	:global(.over-photo) .site-header:not(.is-solid, .is-open) {
+		background: transparent;
+		border-color: transparent;
+		color: #fff;
 	}
 
 	.site-header__inner {
 		display: flex;
 		align-items: center;
 		justify-content: space-between;
-		gap: 1.25rem;
-		padding-block: 1.15rem;
+		gap: 1.5rem;
+		height: 100%;
 	}
 
 	.site-header__logo {
-		display: flex;
-		align-items: center;
+		display: grid;
 		flex-shrink: 0;
+	}
+
+	.site-header__logo picture {
+		grid-area: 1 / 1;
+		transition: opacity 0.35s ease;
 	}
 
 	.site-header__logo img {
@@ -213,226 +261,435 @@ const simpleLinks = es ? simpleLinksEs : [{ href: '/contact/', label: 'Contact' 
 		width: auto;
 	}
 
+	.site-header__logo-dark {
+		opacity: 0;
+	}
+
+	:global(.over-photo) .site-header:not(.is-solid, .is-open) .site-header__logo-dark {
+		opacity: 1;
+	}
+
+	:global(.over-photo) .site-header:not(.is-solid, .is-open) .site-header__logo-light {
+		opacity: 0;
+	}
+
 	.main-nav {
 		flex: 1;
+		height: 100%;
 	}
 
-	.main-nav__toggle {
-		display: none;
-		flex-direction: column;
-		gap: 4px;
-		background: none;
-		border: none;
-		cursor: pointer;
-		padding: 0.5rem;
-	}
-
-	.main-nav__toggle-bar {
-		width: 22px;
-		height: 2px;
-		background: var(--navy);
-	}
-
-	/* One tidy row: the menu collapses to the hamburger below 1200px instead of wrapping onto a second line. */
 	.main-nav__list {
 		display: flex;
-		flex-wrap: nowrap;
-		gap: clamp(1rem, 1.9vw, 1.75rem);
+		justify-content: center;
+		height: 100%;
 		list-style: none;
 		margin: 0;
 		padding: 0;
 	}
 
-	.main-nav__list > li > a,
-	.main-nav__group-label {
-		font-size: 0.78rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--navy-dark);
-		cursor: default;
-		white-space: nowrap;
+	.main-nav__list > li {
+		display: flex;
+		align-items: stretch;
 	}
 
-	.main-nav__list > li > a:hover {
-		color: var(--gold-dark);
-	}
-
-	.main-nav__group {
+	.main-nav__label {
 		position: relative;
+		display: flex;
+		align-items: center;
+		padding: 0 clamp(0.6rem, 1.05vw, 1.1rem);
+		font: 500 1rem/1 var(--font-sans);
+		color: inherit;
+		background: none;
+		border: 0;
+		white-space: nowrap;
+		cursor: pointer;
 	}
 
-	.main-nav__group:hover .main-nav__submenu,
-	.main-nav__group:focus-within .main-nav__submenu {
-		opacity: 1;
-		pointer-events: auto;
+	.main-nav__label:hover {
+		text-decoration: none;
 	}
 
-	/* Spanish labels are longer, so the dropdowns are wider and "(en inglés)" stays on one line. */
-	.main-nav--es .main-nav__submenu {
-		min-width: 300px;
-	}
-
-	.main-nav__submenu {
-		opacity: 0;
-		pointer-events: none;
-		position: absolute;
-		top: 100%;
-		left: 0;
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 2px;
-		box-shadow: 0 20px 40px -16px rgba(12, 46, 80, 0.2);
-		list-style: none;
-		margin: 0.75rem 0 0;
-		padding: 0.6rem 0;
-		min-width: 210px;
-		transition: opacity 0.15s ease;
-	}
-
-	/* Invisible bridge over the gap above the submenu so the hover chain
-	   doesn't break while the cursor travels from the nav label down to it. */
-	.main-nav__submenu::before {
+	.main-nav__label::after {
 		content: '';
 		position: absolute;
-		top: -0.75rem;
-		left: 0;
-		right: 0;
-		height: 0.75rem;
-		pointer-events: auto;
+		left: clamp(0.6rem, 1.05vw, 1.1rem);
+		right: clamp(0.6rem, 1.05vw, 1.1rem);
+		bottom: calc(50% - 1.05rem);
+		height: 1px;
+		background: currentColor;
+		transform: scaleX(0);
+		transform-origin: 0 50%;
+		transition: transform 0.35s var(--ease);
 	}
 
-	.main-nav__submenu a {
-		display: block;
-		padding: 0.55rem 1.25rem;
-		font-weight: 400;
-		font-size: 0.88rem;
-		font-family: var(--font-sans);
-		text-transform: none;
-		letter-spacing: 0;
+	.main-nav__label:hover::after,
+	.main-nav__group.is-open .main-nav__label::after {
+		transform: none;
+	}
+
+	.main-nav__list > .main-nav__mobile,
+	.main-nav__toggle {
+		display: none;
+	}
+
+	.panel {
 		color: var(--ink);
-		white-space: nowrap;
 	}
 
-	.main-nav__submenu a:hover {
-		background: var(--paper-alt);
-		text-decoration: none;
+	.panel__links {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	.panel__line {
+		margin: 0;
+		font-family: var(--font-serif);
+		color: var(--navy-dark);
 	}
 
 	.site-header__actions {
 		display: flex;
 		align-items: center;
-		gap: 1rem;
+		gap: 1.4rem;
 		flex-shrink: 0;
 	}
 
 	.site-header__lang {
-		font-size: 0.78rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
-		color: var(--navy-dark);
+		color: inherit;
+		font-weight: 500;
 		white-space: nowrap;
-	}
-
-	.site-header__lang:hover {
-		color: var(--gold-dark);
 	}
 
 	.site-header__cta {
-		white-space: nowrap;
-		font-size: 0.78rem;
-		letter-spacing: 0.05em;
-		padding: 0.6rem 1rem;
+		padding: 0.7rem 1.15rem;
+		font-size: 0.95rem;
+		background: var(--navy-dark);
+		color: #fff;
 	}
 
-	@media (max-width: 1199px) {
-		.main-nav__toggle {
-			display: flex;
-		}
+	.site-header__cta:hover {
+		background: var(--navy);
+	}
 
-		.main-nav__list {
-			display: none;
+	:global(.over-photo) .site-header:not(.is-solid, .is-open) .site-header__cta {
+		background: #fff;
+		color: var(--navy-dark);
+	}
+
+	@media (min-width: 1200px) {
+		.panel {
 			position: absolute;
 			left: 0;
 			right: 0;
 			top: 100%;
 			background: #fff;
 			border-bottom: 1px solid var(--border);
-			flex-direction: column;
-			gap: 0;
-			padding: 0.5rem 1.5rem 1rem;
-			max-height: calc(100vh - 11rem);
-			max-height: calc(100dvh - 11rem);
-			overflow-y: auto;
-			overscroll-behavior: contain;
+			visibility: hidden;
+			clip-path: inset(0 0 100% 0);
+			transition: clip-path 0.45s var(--ease), visibility 0s 0.45s;
 		}
 
-		.main-nav__list.is-open {
-			display: flex;
-		}
-
-		.main-nav__group-label {
-			display: block;
-			padding: 0.6rem 0;
-		}
-
-		.main-nav__submenu {
-			display: block;
-			opacity: 1;
+		.main-nav__group.is-open .panel {
 			visibility: visible;
-			pointer-events: auto;
-			position: static;
-			border: none;
-			box-shadow: none;
-			padding: 0 0 0 1rem;
-			margin: 0;
+			clip-path: inset(0);
+			transition: clip-path 0.45s var(--ease);
 		}
 
-		.main-nav__submenu a {
-			padding: 0.4rem 0;
+		.panel__inner {
+			display: grid;
+			grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.25fr) minmax(0, 1.1fr);
+			gap: 3rem;
+			padding-block: 2.6rem 2.9rem;
+		}
+
+		.panel__line {
+			font-size: 1.9rem;
+			line-height: 1.12;
+			max-width: 12ch;
+			letter-spacing: -0.02em;
+		}
+
+		.panel__links {
+			columns: 1;
+		}
+
+		.panel__links a {
+			display: block;
+			padding: 0.42rem 0;
+			font-size: 1.12rem;
+			font-weight: 500;
+			color: var(--navy-dark);
+			transition: translate 0.3s var(--ease), color 0.2s ease;
+		}
+
+		.panel__links a:hover,
+		.panel__links a:focus-visible {
+			translate: 0.5rem 0;
+			color: var(--gold-dark);
+			text-decoration: none;
+		}
+
+		.panel__photo {
+			min-height: 15rem;
+			background: var(--night) center / cover no-repeat;
+		}
+
+		/* Only fetched once a panel is opened. */
+		.main-nav__group.is-open .panel__photo {
+			background-image: var(--panel);
 		}
 	}
 
-	/* On phones the full-size button was wider than the screen and made every page scroll sideways. */
-	@media (max-width: 700px) {
-		.site-header__inner {
-			gap: 0.5rem;
-			padding-inline: 1rem;
+	@media (max-width: 1199px) {
+		.main-nav {
+			display: flex;
+			justify-content: flex-end;
+			order: 3;
+			flex: 0 0 auto;
 		}
 
 		.site-header__actions {
-			gap: 0.5rem;
-			min-width: 0;
+			margin-left: auto;
 		}
 
-		.site-header__cta {
-			white-space: normal;
-			font-size: 0.64rem;
-			line-height: 1.25;
-			letter-spacing: 0.04em;
-			padding: 0.5rem 0.65rem;
-			max-width: 8.25rem;
+		.main-nav__toggle {
+			display: grid;
+			align-content: center;
+			gap: 8px;
+			width: 44px;
+			height: 100%;
+			padding: 0 8px;
+			background: none;
+			border: 0;
+			color: inherit;
+			cursor: pointer;
+		}
+
+		.main-nav__bar {
+			height: 2px;
+			background: currentColor;
+			transition: transform 0.35s var(--ease);
+		}
+
+		.is-open .visually-hidden + .main-nav__bar {
+			transform: translateY(5px) rotate(45deg);
+		}
+
+		.is-open .main-nav__bar + .main-nav__bar {
+			transform: translateY(-5px) rotate(-45deg);
+		}
+
+		.main-nav__list {
+			position: fixed;
+			inset: var(--header-h) 0 0;
+			height: auto;
+			display: block;
+			overflow-y: auto;
+			overscroll-behavior: contain;
+			background: #fff;
+			color: var(--navy-dark);
+			padding: 0.5rem 1.35rem 7rem;
+			visibility: hidden;
+			opacity: 0;
+			translate: 0 -12px;
+			transition: opacity 0.25s ease, translate 0.35s var(--ease), visibility 0s 0.35s;
+		}
+
+		.site-header.is-open .main-nav__list {
+			visibility: visible;
+			opacity: 1;
+			translate: none;
+			transition: opacity 0.25s ease, translate 0.35s var(--ease);
+		}
+
+		.main-nav__list > li,
+		.main-nav__list > .main-nav__mobile {
+			display: block;
+			border-bottom: 1px solid var(--border);
+		}
+
+		.main-nav__label {
+			width: 100%;
+			justify-content: space-between;
+			padding: 1.05rem 0;
+			font: 400 1.75rem/1.1 var(--font-serif);
+			letter-spacing: -0.02em;
+		}
+
+		.main-nav__label::after {
+			display: none;
+		}
+
+		.main-nav__group > .main-nav__label::before {
+			content: '+';
+			order: 2;
+			font: 300 1.7rem/1 var(--font-sans);
+		}
+
+		.main-nav__group.is-open > .main-nav__label::before {
+			content: '\2212';
+		}
+
+		.panel {
+			display: grid;
+			grid-template-rows: 0fr;
+			transition: grid-template-rows 0.35s var(--ease);
+		}
+
+		.main-nav__group.is-open .panel {
+			grid-template-rows: 1fr;
+		}
+
+		.panel__inner {
+			overflow: hidden;
+			min-height: 0;
+			padding: 0;
+			margin: 0;
+			visibility: hidden;
+		}
+
+		.main-nav__group.is-open .panel__inner {
+			visibility: visible;
+		}
+
+		.panel__line,
+		.panel__photo {
+			display: none;
+		}
+
+		.panel__links a {
+			display: block;
+			padding: 0.62rem 0;
+			font-size: 1.08rem;
+			color: var(--ink);
+		}
+
+		.panel__links li:last-child {
+			padding-bottom: 1.1rem;
+		}
+
+		.main-nav__mobile {
+			border: 0 !important;
+		}
+
+		.main-nav__mobile a {
+			display: block;
+			padding: 1.2rem 0;
+			font-size: 1.08rem;
+			color: var(--navy-dark);
 		}
 	}
 
-	/* Very small phones: the sticky bar at the bottom already carries the valuation button. */
-	@media (max-width: 360px) {
-		.site-header__cta {
-			display: none;
+	@media (max-width: 700px) {
+		.site-header__inner {
+			gap: 0.6rem;
+			padding-inline: 1.1rem 0.6rem;
 		}
 
 		.site-header__logo img {
 			height: 42px;
 		}
+
+		.site-header__lang {
+			display: none;
+		}
+
+		.site-header__cta {
+			font-size: 0.86rem;
+			padding: 0.6rem 0.8rem;
+			white-space: normal;
+			text-align: center;
+			max-width: 10.5rem;
+			line-height: 1.2;
+		}
+	}
+
+	@media (max-width: 360px) {
+		.site-header__cta {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.panel,
+		.main-nav__list {
+			transition: none !important;
+		}
+	}
+
+	@media print {
+		.site-header {
+			position: static !important;
+		}
 	}
 </style>
 
 <script>
-	const toggle = document.getElementById('nav-toggle');
-	const list = document.getElementById('main-nav-list');
-	toggle?.addEventListener('click', () => {
-		const isOpen = list?.classList.toggle('is-open');
-		toggle.setAttribute('aria-expanded', String(!!isOpen));
+	const header = document.getElementById('site-header')!;
+	const toggle = document.getElementById('nav-toggle')!;
+	const groups = [...header.querySelectorAll<HTMLElement>('.main-nav__group')];
+	const wide = window.matchMedia('(min-width: 1200px)');
+
+	const solid = () => header.classList.toggle('is-solid', window.scrollY > 40);
+	window.addEventListener('scroll', solid, { passive: true });
+	solid();
+
+	const open = (group: HTMLElement | null) => {
+		groups.forEach((g) => {
+			const on = g === group;
+			g.classList.toggle('is-open', on);
+			g.querySelector('.main-nav__label')!.setAttribute('aria-expanded', String(on));
+		});
+		if (wide.matches) header.classList.toggle('is-open', Boolean(group));
+	};
+
+	// Computer: panels open on pointing (after a short pause, so crossing the menu does not flash them) or on click.
+	let timer = 0;
+	groups.forEach((group) => {
+		group.addEventListener('pointerenter', (e) => {
+			if (!wide.matches || e.pointerType !== 'mouse') return;
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => open(group), groups.some((g) => g.classList.contains('is-open')) ? 60 : 130);
+		});
+		group.addEventListener('pointerleave', (e) => {
+			if (!wide.matches || e.pointerType !== 'mouse') return;
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => open(null), 220);
+		});
+		let wasOpen = false;
+		const label = group.querySelector<HTMLElement>('.main-nav__label')!;
+		label.addEventListener('pointerdown', () => (wasOpen = group.classList.contains('is-open')));
+		label.addEventListener('click', (e) => {
+			window.clearTimeout(timer);
+			// With a mouse the panel is already open from pointing, so a click keeps it open.
+			const keep = wide.matches && (e as PointerEvent).pointerType === 'mouse';
+			if ((e as PointerEvent).detail === 0) wasOpen = group.classList.contains('is-open');
+			open(!wasOpen || keep ? group : null);
+		});
 	});
+	header.addEventListener('focusout', (e) => {
+		if (wide.matches && e.relatedTarget && !header.contains(e.relatedTarget as Node)) open(null);
+	});
+	document.addEventListener('keydown', (e) => {
+		if (e.key !== 'Escape' || !header.classList.contains('is-open')) return;
+		const current = groups.find((g) => g.classList.contains('is-open'));
+		if (wide.matches) {
+			open(null);
+			current?.querySelector<HTMLElement>('.main-nav__label')?.focus();
+		} else menu(false);
+	});
+
+	// Phones and tablets: a full-screen menu.
+	const menu = (on: boolean) => {
+		header.classList.toggle('is-open', on);
+		toggle.setAttribute('aria-expanded', String(on));
+		document.documentElement.style.overflow = on ? 'hidden' : '';
+		if (!on) open(null);
+	};
+	toggle.addEventListener('click', () => menu(!header.classList.contains('is-open')));
+	header.addEventListener('click', (e) => {
+		if (!wide.matches && (e.target as Element).closest('a')) menu(false);
+	});
+	wide.addEventListener('change', () => menu(false));
 </script>

@@ -5,6 +5,7 @@ import BOVForm from '../../components/BOVForm.astro';
 import { site } from '../../data/site';
 import { posts, type Post } from '../../data/posts';
 import { guideTopics } from '../../data/ownerGuides';
+import Cover from '../../components/Cover.astro';
 import { SUBMARKET_UPDATE } from '../../data/submarketUpdate';
 
 const bySlug = new Map(posts.map((p) => [p.slug, p]));
@@ -59,7 +60,7 @@ const listSchema = {
 				<div>
 					{t.first && (
 						<a href={`/insights/${t.first.slug}/`} class="og-start">
-							{t.first.image && <img src={t.first.image.src} alt={t.first.image.alt} width={t.first.image.width} height={t.first.image.height} loading="lazy" />}
+							<Cover slug={t.first.slug} sizes="(max-width: 700px) 100vw, 420px" />
 							<div>
 								<span>Start here</span>
 								<h3>{t.first.title}</h3>
@@ -165,7 +166,7 @@ const listSchema = {
 
 	.og-topic__about h2 {
 		font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding-top: 0.9rem;
 	}
 
@@ -187,7 +188,7 @@ const listSchema = {
 
 	.og-start {
 		display: grid;
-		grid-template-columns: 240px minmax(0, 1fr);
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
 		background: var(--paper);
 		border: 1px solid var(--border);
 		color: var(--ink);
@@ -211,10 +212,8 @@ const listSchema = {
 	}
 
 	.og-start span {
-		font-size: 0.7rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
 		color: var(--gold-dark);
 	}
 

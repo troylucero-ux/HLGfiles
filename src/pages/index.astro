@@ -2,11 +2,12 @@
 import { photoSizes, smallPhoto } from '../lib/photoSizes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BOVForm from '../components/BOVForm.astro';
+import CityExplorer from '../components/CityExplorer.astro';
+import Cover from '../components/Cover.astro';
 import SalesShowcase from '../components/SalesShowcase.astro';
 import { site } from '../data/site';
 import { closings } from '../data/closings';
 import { listings } from '../data/listings';
-import { submarkets } from '../data/submarkets';
 import { testimonials, press, ceoQuote } from '../data/site';
 import { formatPrice } from '../lib/format';
 import { MARKET_REPORT_NOV_2026 as MU } from '../data/marketReportNov2026';
@@ -24,27 +25,6 @@ const notableSales = featuredSaleSlugs
 	.map((slug) => closings.find((c) => c.slug === slug))
 	.filter((c): c is (typeof closings)[number] => Boolean(c))
 	.sort((a, b) => b.price - a.price);
-
-// Submarket tiles: the eight neighborhoods where we have the most closed apartment sales with a photo, each shown with one of
-// our own sales there (same rule as /submarkets/). Every other submarket appears as a text link underneath.
-const photoSale = (sm: (typeof submarkets)[number]) =>
-	sm.cardSaleSlug
-		? closings.find((c) => c.slug === sm.cardSaleSlug)
-		: closings
-				.filter((c) => c.submarket === sm.slug && c.type === 'apartment' && c.images?.[0])
-				.sort((a, b) => b.price - a.price)[0];
-const submarketTiles = submarkets
-	.map((sm) => {
-		const sale = photoSale(sm);
-		const src = sm.cardPhoto?.src ?? sale?.images?.[0];
-		const count = closings.filter((c) => c.submarket === sm.slug && c.type === 'apartment').length;
-		return { sm, src, alt: sm.cardPhoto?.alt ?? (sale ? `${sale.name}, ${sale.city}, apartment building sold by Highlight Multifamily Group` : sm.name), count };
-	})
-	.filter((t) => t.src)
-	.sort((a, b) => b.count - a.count)
-	.slice(0, 8);
-const tileSlugs = new Set(submarketTiles.map((t) => t.sm.slug));
-const otherSubmarkets = submarkets.filter((sm) => !tileSlugs.has(sm.slug));
 
 // Homepage testimonials: split "Name, Source or description" so the name can stand alone above its descriptor.
 const homeReviews = testimonials
@@ -172,40 +152,18 @@ const services = [
 	<section class="stat-bar">
 		<div class="container stat-bar__grid">
 			<div class="stat-bar__item">
-				<svg class="stat-bar__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-					<rect x="7" y="6" width="18" height="24" rx="1" />
-					<rect x="11" y="10" width="3" height="3" />
-					<rect x="18" y="10" width="3" height="3" />
-					<rect x="11" y="16" width="3" height="3" />
-					<rect x="18" y="16" width="3" height="3" />
-					<rect x="11" y="22" width="3" height="3" />
-					<rect x="18" y="22" width="3" height="3" />
-				</svg>
 				<span class="stat-bar__num" data-count>{site.stats.unitsSold}</span>
 				<span class="stat-bar__label">Units Sold</span>
 			</div>
 			<div class="stat-bar__item">
-				<svg class="stat-bar__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-					<path d="M5 22 L13 14 L18 19 L27 8" stroke-linecap="round" stroke-linejoin="round" />
-					<path d="M20 8 H27 V15" stroke-linecap="round" stroke-linejoin="round" />
-				</svg>
 				<span class="stat-bar__num" data-count>{site.stats.closedSalesVolume}</span>
 				<span class="stat-bar__label">In Closed Sales</span>
 			</div>
 			<div class="stat-bar__item">
-				<svg class="stat-bar__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-					<path d="M5 23 L11 9 H27 L21 23 Z" stroke-linejoin="round" />
-					<path d="M16 9 L13 23" stroke-linecap="round" />
-					<path d="M8 16 H24" stroke-linecap="round" />
-				</svg>
 				<span class="stat-bar__num" data-count>{site.stats.landSqFtSold}</span>
 				<span class="stat-bar__label">SF of Development Land Sold</span>
 			</div>
 			<div class="stat-bar__item">
-				<svg class="stat-bar__icon" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-					<path d="M8 12 H24 M20 8 L24 12 L20 16" stroke-linecap="round" stroke-linejoin="round" />
-					<path d="M24 20 H8 M12 16 L8 20 L12 24" stroke-linecap="round" stroke-linejoin="round" />
-				</svg>
 				<span class="stat-bar__num" data-count>{site.stats.exchangeSuccessRate}</span>
 				<span class="stat-bar__label">Success Rate on 1031 Exchanges</span>
 			</div>
@@ -236,10 +194,9 @@ const services = [
 
 	<div class="strip-peek" aria-hidden="true"><img alt="" width="300" height="200" /></div>
 
-	<section class="section who-section">
-		<div class="container who-we-are">
-			<div>
-				<span class="eyebrow">Who We Are</span>
+	<section class="who">
+		<div class="container who__grid">
+			<div class="who__text">
 				<h2>A Seasoned Team Apartment Owners Can Rely On</h2>
 				<p>
 					Highlight Multifamily Group brings more than 20 years of experience as investment sales brokers, alongside principal experience in
@@ -251,9 +208,9 @@ const services = [
 					Josh Kaplan and Troy Lucero lead Highlight with a shared focus: building long-term relationships to become trusted advisors to
 					apartment building owners across the Los Angeles Metro Area.
 				</p>
-				<a href="/about/" class="btn btn-outline">Meet the Team</a>
+				<a href="/about/" class="btn btn-navy">Meet the Team</a>
 			</div>
-			<div class="who-we-are__photo">
+			<div class="who__photo">
 				<img
 					src="/images/bio/josh-kaplan-troy-lucero-together.webp"
 					alt="Josh Kaplan and Troy Lucero, co-founders of Highlight Multifamily Group"
@@ -267,7 +224,6 @@ const services = [
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">Our Services</span>
 			<h2>How We Help LA Apartment Owners</h2>
 			<div class="services">
 				<ol class="services__list">
@@ -302,61 +258,21 @@ const services = [
 
 	<SalesShowcase sales={notableSales} />
 
-	<section class="section snapshot">
-		<div class="container">
-			<span class="eyebrow">LA Apartment Market</span>
-			<h2>What Los Angeles Apartment Buildings Are Selling For in 2026</h2>
-			<div class="snapshot__grid">
-				{
-					snapshot.map((s) => (
-						<div class="snapshot__item">
-							<span class="snapshot__num" data-count>
-								{s.num}
-							</span>
-							<span class="snapshot__label">{s.label}</span>
-						</div>
-					))
-				}
+	<CityExplorer intro="Pick a name. You will see what apartment buildings there sold for this year, and what that means for a building your size." />
+
+	<section class="market-line">
+		<div class="container market-line__inner">
+			<p>
+				Across Los Angeles County, older apartment buildings sold for a median of <strong>{snapshot[1].num} per unit</strong> this year, at a median cap rate of{' '}
+				<strong>{snapshot[2].num}</strong> and about <strong>{snapshot[3].num}</strong> of the asking price.
+			</p>
+			<div class="market-line__more">
+				<a href="/market-report/" class="btn btn-navy">Read the market report</a>
+				<a href="/submarkets/" class="market-line__link">All submarkets &rarr;</a>
 			</div>
-			<p class="snapshot__note">
+			<p class="market-line__note">
 				Los Angeles County apartment sales from January 2 to November 30, 2026. Older buildings are those built before 1978. Our analysis of CoStar sales data.
 			</p>
-			<a href="/market-report/" class="btn btn-gold">See the Latest Market Report</a>
-		</div>
-	</section>
-
-	<section class="section section-alt">
-		<div class="container">
-			<span class="eyebrow">Submarkets</span>
-				<h2>Deep LA Multifamily Submarket Expertise</h2>
-				<p class="submarket-intro">We work where the deals are: rent-stabilized apartment buildings from the Westside to the Valley, plus Pasadena, Burbank, Glendale, Long Beach and Inglewood. Pick a neighborhood for current prices, cap rates and the local rules.</p>
-				<div class="submarket-tiles">
-					{
-						submarketTiles.map(({ sm, src, alt }) => (
-							<a href={`/submarkets/${sm.slug}/`} class="submarket-tile">
-								<img src={src} {...photoSizes(src, '(max-width: 900px) 90vw, 560px')} alt={alt} width="600" height="750" loading="lazy" />
-								<span class="submarket-tile__text">
-									<span class="submarket-tile__region">{sm.region}</span>
-									<span class="submarket-tile__name">{sm.name}</span>
-									<span class="submarket-tile__go">View market →</span>
-								</span>
-							</a>
-						))
-					}
-				</div>
-				<div class="submarket-more">
-					<span class="submarket-more__label">Also covering</span>
-					<div class="submarket-strip">
-						{
-							otherSubmarkets.map((sm) => (
-								<a href={`/submarkets/${sm.slug}/`} class="submarket-chip">
-									{sm.name}
-								</a>
-							))
-						}
-					</div>
-				</div>
-				<a href="/submarkets/" class="btn btn-outline" style="margin-top: 2rem;">Explore All Submarkets</a>
 		</div>
 	</section>
 
@@ -364,15 +280,15 @@ const services = [
 		latestInsights.length > 0 && (
 			<section class="section">
 				<div class="container">
-					<span class="eyebrow">Latest Insights</span>
 					<h2>What LA Apartment Owners Need to Know Right Now</h2>
-					<div class="insight-grid">
-						{latestInsights.map((post) => (
-							<a class="insight-card" href={`/insights/${post.slug}/`}>
-								{post.image && <img src={post.image.src} alt="" width={post.image.width} height={post.image.height} loading="lazy" />}
-								<span class="insight-card__title">{post.title}</span>
-								<span class="insight-card__desc">{post.description}</span>
-								<span class="insight-card__more">Read the guide &rarr;</span>
+					<div class="mag">
+						{latestInsights.map((post, i) => (
+							<a class:list={['mag__item', { 'mag__item--lead': i === 0 }]} href={`/insights/${post.slug}/`}>
+								<Cover slug={post.slug} sizes={i === 0 ? '(max-width: 900px) 100vw, 760px' : '(max-width: 900px) 40vw, 260px'} />
+								<span class="mag__text">
+									<span class="mag__title">{post.title}</span>
+									<span class="mag__desc">{post.description}</span>
+								</span>
 							</a>
 						))}
 					</div>
@@ -386,35 +302,30 @@ const services = [
 
 	{
 		testimonials.length > 0 && (
-			<section class="section reviews-band">
+			<section class="voices" aria-labelledby="voices-heading">
 				<div class="container">
-					<span class="eyebrow">What Owners Say</span>
-					<h2>Trusted by LA Apartment Owners</h2>
-					<p class="reviews-badge">
-						<span class="reviews-badge__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
-						<span>5 Stars on Google</span>
-					</p>
-					<div class="testimonial-grid">
-						{homeReviews.map((t) => (
-							<figure class="testimonial-card">
-								<span class="testimonial-card__mark" aria-hidden="true">&ldquo;</span>
-								<blockquote>{t.quote}</blockquote>
+					<h2 id="voices-heading" class="voices__heading">Trusted by LA Apartment Owners</h2>
+					<div class="voices__stage">
+						{homeReviews.map((t, i) => (
+							<figure class:list={['voice', { 'is-on': i === 0 }]} id={`voice-${i}`}>
+								<blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
 								<figcaption>
-									<span class="testimonial-card__avatar" aria-hidden="true">{t.name.trim().charAt(0).toUpperCase()}</span>
-									<span class="testimonial-card__who">
-										<strong>{t.name}</strong>
-										{t.rest && <span>{t.rest}</span>}
-										{t.caseStudySlug && (
-											<a href={`/case-studies/${t.caseStudySlug}/`}>Read the case study &rarr;</a>
-										)}
-									</span>
+									<strong>{t.name}</strong>
+									{t.rest && <span>{t.rest}</span>}
+									{t.caseStudySlug && <a href={`/case-studies/${t.caseStudySlug}/`}>Read the case study &rarr;</a>}
 								</figcaption>
 							</figure>
 						))}
 					</div>
-					<div class="reviews-actions">
-						<a href="/property-value/" class="btn reviews-actions__primary">What&rsquo;s My Property Worth?</a>
-						<a href="/testimonials/" class="btn reviews-actions__secondary">Read All Reviews</a>
+					<div class="voices__foot">
+						<div class="voices__names" role="group" aria-label="Choose an owner">
+							{homeReviews.map((t, i) => (
+								<button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`voice-${i}`}>
+									{t.name}
+								</button>
+							))}
+						</div>
+						<a class="voices__all" href="/testimonials/">5 Stars on Google. Read all reviews &rarr;</a>
 					</div>
 				</div>
 			</section>
@@ -425,7 +336,6 @@ const services = [
 		press.length > 0 && (
 			<section class="section press-section">
 				<div class="container">
-					<span class="eyebrow">In the News</span>
 					<h2>Our Deals Make Headlines</h2>
 					<figure class="ceo-quote">
 						<blockquote>&ldquo;{ceoQuote.text}&rdquo;</blockquote>
@@ -451,7 +361,6 @@ const services = [
 	<section class="section section-alt strategy-section">
 		<div class="container strategy-grid">
 			<div>
-				<span class="eyebrow">Let's Talk Strategy</span>
 				<h2>Owning an Apartment Building Is Hard Enough. Selling It Shouldn't Be.</h2>
 				<p>
 					Whether you're weighing a sale, exploring a 1031 exchange, or navigating a trust or probate transition, we start with a conversation,
@@ -464,16 +373,11 @@ const services = [
 </BaseLayout>
 
 <style>
-	/* The homepage has many sections, so the space between them is about a third tighter than on the other pages. */
-	:global(main > .section) {
-		padding-block: clamp(3rem, 5.3vw, 4.75rem);
-	}
-
 	/* Homepage header: the headline sits between the sky and the downtown skyline. JavaScript fine-tunes
 	   --headline-end; the value here is close enough on its own. */
 	.hero {
 		--headline: clamp(2.875rem, 8.6vw, 8rem);
-		--headline-end: calc(4.9rem + 1.96 * var(--headline));
+		--headline-end: calc(4.9rem + var(--header-h) + 1.96 * var(--headline));
 		--pic-width: 101cqw;
 		--pic-left: -0.5cqw;
 		container-type: inline-size;
@@ -483,8 +387,8 @@ const services = [
 		color: #fff;
 		display: flex;
 		flex-direction: column;
-		min-height: clamp(44rem, calc(100svh - 5.4rem), 68rem);
-		padding-block: 2.4rem 2.2rem;
+		min-height: clamp(44rem, 100svh, 72rem);
+		padding-block: calc(var(--header-h) + 1.4rem) 2.2rem;
 	}
 
 	.hero__scene {
@@ -616,7 +520,7 @@ const services = [
 
 	@media (max-width: 700px) {
 		.hero {
-			--headline-end: calc(4.9rem + 2.94 * var(--headline));
+			--headline-end: calc(4.9rem + var(--header-h) + 2.94 * var(--headline));
 			--pic-width: 190cqw;
 			--pic-left: -45cqw;
 		}
@@ -655,7 +559,7 @@ const services = [
 		color: var(--ink);
 		background: #fff;
 		border: 1px solid transparent;
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	/* The suggestion script wraps the input in .bov-address, so the wrapper takes over the flex sizing. */
@@ -680,18 +584,6 @@ const services = [
 
 	.hero__form .btn {
 		flex: 0 0 auto;
-	}
-
-	.hero::after {
-		content: '';
-		position: absolute;
-		left: 2rem;
-		right: 2rem;
-		bottom: 0;
-		height: 1px;
-		background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
-		opacity: 0.5;
-		z-index: 5;
 	}
 
 	/* No z-index here: the headline and the address box need to stack with the scene layers. */
@@ -757,10 +649,8 @@ const services = [
 
 	.hero__link {
 		color: #fff;
-		font-size: 0.8rem;
+		font-size: 0.875rem;
 		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 		border-bottom: 1px solid rgba(255, 255, 255, 0.4);
 		padding-bottom: 0.2rem;
 	}
@@ -778,9 +668,10 @@ const services = [
 	}
 
 	.stat-bar__note {
-		margin: 1.5rem 0 0;
-		text-align: center;
-		font-size: 0.85rem;
+		max-width: var(--max-width);
+		margin: 1.4rem auto 0;
+		padding-inline: 2rem;
+		font-size: 0.92rem;
 	}
 
 	.stat-bar__note a {
@@ -796,118 +687,105 @@ const services = [
 	.stat-bar__grid {
 		display: grid;
 		grid-template-columns: repeat(4, 1fr);
-		text-align: center;
 	}
 
 	.stat-bar__item {
-		padding-inline: 1rem;
+		padding-inline: clamp(1rem, 2.2vw, 2.2rem);
 		border-left: 1px solid var(--border);
 	}
 
 	.stat-bar__item:first-child {
 		border-left: none;
-	}
-
-	.stat-bar__icon {
-		width: 34px;
-		height: 34px;
-		color: var(--gold);
-		margin-bottom: 0.6rem;
+		padding-left: 0;
 	}
 
 	.stat-bar__num {
 		display: block;
 		font-family: var(--font-serif);
-		font-size: clamp(2rem, 4vw, 2.85rem);
-		font-weight: 400;
+		font-size: clamp(2.4rem, 5.2vw, 4.6rem);
+		font-weight: 350;
+		line-height: 1;
+		letter-spacing: -0.035em;
 		color: var(--navy-dark);
 	}
 
 	.stat-bar__label {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 	}
 
-	/* The photo starts 42px to the side before it slides in; clip that so it never causes a sideways scroll. */
-	.who-section {
-		overflow-x: clip;
-	}
-
-	.who-we-are {
-		display: grid;
-		grid-template-columns: 1.3fr 1fr;
-		gap: 3rem;
-		align-items: center;
-	}
-
-	.who-we-are p {
-		max-width: 640px;
-	}
-
-	.who-we-are__photo {
+	.who {
 		position: relative;
-		display: flex;
-		flex-direction: column;
-		align-items: center;
+		background: var(--paper-alt);
+		overflow: clip;
 	}
 
-	/* A soft halo behind the cut-out photo gives it depth on the cream page. */
-	.who-we-are__photo::before {
+	.who__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+		gap: clamp(2rem, 6vw, 6rem);
+		align-items: end;
+	}
+
+	.who__text {
+		padding-block: clamp(3.25rem, 6vw, 5.75rem);
+	}
+
+	.who__text p {
+		max-width: 36rem;
+		font-size: 1.08rem;
+	}
+
+	/* The portrait is a cut-out, so it stands on the edge of the section with a dusk panel behind it. */
+	.who__photo {
+		position: relative;
+		align-self: stretch;
+		display: flex;
+		align-items: flex-end;
+		justify-content: center;
+		min-height: 30rem;
+		isolation: isolate;
+	}
+
+	.who__photo::before {
 		content: '';
 		position: absolute;
-		top: 2%;
-		left: 50%;
-		width: 112%;
-		aspect-ratio: 1;
-		transform: translateX(-50%);
-		border-radius: 50%;
-		background: radial-gradient(circle, var(--navy-tint) 0%, rgba(238, 242, 247, 0.55) 45%, rgba(238, 242, 247, 0) 70%);
+		z-index: -1;
+		inset: 0 calc(-1 * max(2rem, (100vw - var(--max-width)) / 2 + 2rem)) 0 0;
+		background: linear-gradient(0deg, rgb(7 26 48 / 0.35), rgb(7 26 48 / 0.1)), url('/images/scenes/towers.webp') 50% 20% / cover;
 	}
 
-	.who-we-are__photo img {
-		position: relative;
-		z-index: 1;
-		width: 100%;
-		max-width: 340px;
+	.who__photo img {
+		width: min(100%, 35rem);
 		height: auto;
-		display: block;
-		filter: drop-shadow(0 20px 28px rgba(12, 46, 80, 0.16));
 		transform: translateY(var(--py, 0px));
-		will-change: transform;
 	}
 
-	.who-we-are__photo::after {
-		content: '';
-		position: relative;
-		z-index: 1;
-		width: 110px;
-		height: 2px;
-		margin-top: 1.5rem;
-		background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
-		transition: transform 0.9s ease 0.6s;
+	@media (max-width: 900px) {
+		.who__grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0;
+		}
+
+		.who__text {
+			padding-bottom: 2rem;
+		}
+
+		.who__photo {
+			min-height: 0;
+			margin-inline: -1.35rem;
+			padding-top: 2.5rem;
+		}
+
+		.who__photo::before {
+			right: 0;
+		}
+
+		.who__photo img {
+			width: 78%;
+		}
 	}
 
-	/* On the way in: the text slides in from the left, the photo from the right, and the gold line draws out from the middle. */
-	.who-we-are > .reveal {
-		transform: translateX(-42px);
-		transition-duration: 0.9s;
-	}
-
-	.who-we-are > .who-we-are__photo.reveal {
-		transform: translateX(42px);
-	}
-
-	.who-we-are > .reveal.is-in {
-		transform: none;
-	}
-
-	.who-we-are__photo.reveal:not(.is-in)::after {
-		transform: scaleX(0);
-	}
-
-	/* Services: a numbered list beside one large photo that changes with the service being pointed at. */
 	.services {
 		display: grid;
 		grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -1081,300 +959,253 @@ const services = [
 		}
 	}
 
-	.submarket-intro {
-		max-width: 46rem;
-		margin-top: 1rem;
+	.market-line__inner {
+		display: grid;
+		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+		gap: 1.5rem clamp(2rem, 6vw, 6rem);
+		align-items: end;
+		padding-block: clamp(3rem, 5.5vw, 5rem);
+	}
+
+	.market-line p {
+		margin: 0;
+	}
+
+	.market-line__inner > p:first-child {
+		font-family: var(--font-serif);
+		font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+		line-height: 1.24;
+		letter-spacing: -0.02em;
+		color: var(--navy-dark);
+	}
+
+	.market-line strong {
+		font-weight: 450;
+		color: var(--gold-dark);
+	}
+
+	.market-line__more {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem 1.6rem;
+	}
+
+	.market-line__link {
+		font-weight: 600;
+	}
+
+	.market-line .market-line__note {
+		grid-column: 1 / -1;
+		font-size: 0.86rem;
 		color: var(--ink-light);
 	}
 
-	.submarket-tiles {
+	.mag {
 		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		gap: 1rem;
-		margin-top: 1.75rem;
+		grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+		gap: 0 clamp(2rem, 4.5vw, 4.5rem);
+		margin-top: 2.2rem;
 	}
 
-	.submarket-tile {
-		position: relative;
-		display: block;
-		aspect-ratio: 4 / 5;
-		overflow: hidden;
-		background: var(--navy-dark);
-		color: #fff;
+	.mag__item {
+		display: grid;
+		grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+		gap: 1.4rem;
+		align-items: center;
+		padding-block: 1.4rem;
+		border-top: 1px solid var(--border);
+		color: var(--ink);
 	}
 
-	.submarket-tile img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: transform 0.6s ease;
-	}
-
-	.submarket-tile::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(to top, rgba(10, 28, 52, 0.94) 0%, rgba(10, 28, 52, 0.7) 30%, rgba(10, 28, 52, 0) 70%);
-		transition: background 0.3s ease;
-	}
-
-	.submarket-tile__text {
-		position: absolute;
-		left: 1.25rem;
-		right: 1.25rem;
-		bottom: 1.1rem;
-		z-index: 1;
-		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
-	}
-
-	.submarket-tile__region {
-		font-size: 0.7rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--gold);
-		font-weight: 600;
-	}
-
-	.submarket-tile__name {
-		font-family: var(--font-serif);
-		font-size: 1.55rem;
-		line-height: 1.15;
-	}
-
-	.submarket-tile__go {
-		font-size: 0.8rem;
-		letter-spacing: 0.04em;
-		opacity: 0;
-		transform: translateY(4px);
-		transition: opacity 0.25s ease, transform 0.25s ease;
-	}
-
-	.submarket-tile:hover {
+	.mag__item:hover {
 		text-decoration: none;
 	}
 
-	.submarket-tile:hover img {
-		transform: scale(1.06);
-	}
-
-	.submarket-tile:hover .submarket-tile__go,
-	.submarket-tile:focus-visible .submarket-tile__go {
-		opacity: 1;
-		transform: none;
-	}
-
-	.submarket-more {
-		margin-top: 2.5rem;
-		padding-top: 1.5rem;
-		border-top: 1px solid rgba(10, 28, 52, 0.15);
-	}
-
-	.submarket-more__label {
+	.mag__item--lead {
+		grid-row: span 3;
 		display: block;
-		font-size: 0.7rem;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
-		color: var(--gold-dark);
-		font-weight: 600;
+		padding-top: 0;
+		border: 0;
+	}
+
+	.mag__item--lead + .mag__item {
+		border-top: 0;
+		padding-top: 0;
+	}
+
+	.mag :global(.cover) {
+		aspect-ratio: 3 / 2;
+	}
+
+	.mag__text,
+	.mag__title,
+	.mag__desc {
+		display: block;
+	}
+
+	.mag__title {
+		font-family: var(--font-serif);
+		font-size: 1.3rem;
+		line-height: 1.18;
+		letter-spacing: -0.012em;
+		color: var(--navy-dark);
+		text-wrap: balance;
+	}
+
+	.mag__item:hover .mag__title {
+		text-decoration: underline;
+		text-decoration-thickness: 1px;
+		text-underline-offset: 4px;
+	}
+
+	.mag__desc {
+		display: none;
+	}
+
+	.mag__item--lead .mag__title {
+		margin-top: 1.3rem;
+		font-size: clamp(1.7rem, 2.9vw, 2.5rem);
+		line-height: 1.08;
+	}
+
+	.mag__item--lead .mag__desc {
+		display: block;
+		max-width: 40rem;
+		margin-top: 0.7rem;
+		font-size: 1.06rem;
+	}
+
+	.insight-grid__more {
+		margin-top: 2rem;
 	}
 
 	@media (max-width: 900px) {
-		.submarket-tiles {
-			grid-template-columns: repeat(2, 1fr);
+		.mag {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.mag__item--lead + .mag__item {
+			border-top: 1px solid var(--border);
+			padding-top: 1.4rem;
+		}
+
+		.market-line__inner {
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 
-	@media (max-width: 560px) {
-		.submarket-tiles {
-			gap: 0.6rem;
-		}
-		.submarket-tile__name {
-			font-size: 1.2rem;
-		}
-		.submarket-tile__text {
-			left: 0.8rem;
-			right: 0.8rem;
-		}
-		.submarket-tile__go {
-			display: none;
-		}
-	}
-
-	.submarket-strip {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem 2rem;
-		margin-top: 1rem;
-	}
-
-	.submarket-chip {
-		font-family: var(--font-serif);
-		font-size: 1.15rem;
-		color: var(--navy-dark);
-		border-bottom: 1px solid transparent;
-		padding-bottom: 0.2rem;
-	}
-
-	.submarket-chip:hover {
-		color: var(--gold-dark);
-		border-color: var(--gold);
-		text-decoration: none;
-	}
-
-	/* Testimonials band */
-	.reviews-band {
+	.voices {
 		background: var(--navy-dark);
-		color: #fff;
+		color: #dfe6ee;
+		padding-block: clamp(3.25rem, 6vw, 5.75rem);
 	}
 
-	.reviews-band h2 {
-		color: #fff;
-	}
-
-	.reviews-band .eyebrow {
-		color: var(--gold-light);
-	}
-
-	.reviews-badge {
-		display: inline-flex;
-		align-items: center;
-		gap: 0.7rem;
-		margin: 1.25rem 0 0;
-		padding: 0.5rem 1.1rem;
-		border: 1px solid rgba(217, 196, 145, 0.45);
-		border-radius: 999px;
-		font-size: 0.78rem;
-		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
-		color: #fff;
-	}
-
-	.reviews-badge__stars {
-		color: var(--gold);
-		font-size: 1rem;
-		letter-spacing: 0.15em;
-	}
-
-	.testimonial-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 1.5rem;
-		margin-top: 2.5rem;
-	}
-
-	.testimonial-card {
-		position: relative;
-		margin: 0;
-		display: flex;
-		flex-direction: column;
-		padding: 2.75rem 1.75rem 1.5rem;
-		background: rgba(255, 255, 255, 0.05);
-		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-top: 2px solid var(--gold);
-	}
-
-	.testimonial-card__mark {
-		position: absolute;
-		top: 0.35rem;
-		left: 1.5rem;
-		font-family: var(--font-serif);
-		font-size: 4.5rem;
-		line-height: 1;
-		color: var(--gold);
-		opacity: 0.85;
-	}
-
-	.testimonial-card blockquote {
-		margin: 0 0 1.5rem;
-		flex: 1;
-		font-family: var(--font-serif);
-		font-size: 1.15rem;
-		font-style: italic;
-		font-weight: 400;
-		color: #fff;
-		line-height: 1.55;
-	}
-
-	.testimonial-card figcaption {
-		display: flex;
-		align-items: center;
-		gap: 0.85rem;
-		padding-top: 1.1rem;
-		border-top: 1px solid rgba(255, 255, 255, 0.14);
-	}
-
-	.testimonial-card__avatar {
-		flex: none;
-		display: grid;
-		place-items: center;
-		width: 2.5rem;
-		height: 2.5rem;
-		border-radius: 50%;
-		background: var(--gold);
-		color: var(--navy-dark);
-		font-family: var(--font-serif);
-		font-size: 1.2rem;
-		font-weight: 600;
-	}
-
-	.testimonial-card__who {
-		display: flex;
-		flex-direction: column;
-		gap: 0.1rem;
+	.voices__heading {
+		margin-bottom: 2rem;
 		font-family: var(--font-sans);
-		font-size: 0.8rem;
-		color: rgba(255, 255, 255, 0.75);
+		font-size: 1rem;
+		font-weight: 500;
+		letter-spacing: 0;
+		color: var(--dusk);
 	}
 
-	.testimonial-card__who strong {
-		font-size: 0.95rem;
+	/* All the quotes share one cell, so the section never changes height while reading. */
+	.voices__stage {
+		display: grid;
+	}
+
+	.voice {
+		grid-area: 1 / 1;
+		margin: 0;
+		visibility: hidden;
+		opacity: 0;
+		translate: 0 24px;
+		transition: opacity 0.25s ease, translate 0.25s ease, visibility 0s 0.25s;
+	}
+
+	.voice.is-on {
+		visibility: visible;
+		opacity: 1;
+		translate: none;
+		transition: opacity 0.6s ease 0.2s, translate 0.7s var(--ease) 0.2s;
+	}
+
+	.voice blockquote {
+		margin: 0;
+		max-width: 24em;
+		font-family: var(--font-serif);
+		font-size: clamp(1.65rem, 3.9vw, 3.5rem);
+		font-weight: 350;
+		line-height: 1.14;
+		letter-spacing: -0.024em;
 		color: #fff;
+		text-indent: -0.42em;
 	}
 
-	.testimonial-card__who a {
-		margin-top: 0.2rem;
-		color: var(--gold-light);
-		font-weight: 600;
-	}
-
-	.testimonial-card__who a:hover {
-		color: #fff;
-	}
-
-	.reviews-actions {
+	.voice figcaption {
 		display: flex;
 		flex-wrap: wrap;
-		gap: 1rem;
-		margin-top: 2.5rem;
+		gap: 0.3rem 1rem;
+		margin-top: 1.6rem;
 	}
 
-	.reviews-actions__primary {
-		background: var(--gold);
-		border-color: var(--gold);
-		color: var(--navy-dark);
+	.voice strong {
+		color: #fff;
+		font-weight: 600;
 	}
 
-	.reviews-actions__primary:hover {
-		background: var(--gold-light);
-		border-color: var(--gold-light);
-		color: var(--navy-dark);
+	.voices a {
+		color: var(--dusk);
 	}
 
-	.reviews-actions__secondary {
-		background: transparent;
-		border-color: rgba(255, 255, 255, 0.6);
+	.voices__foot {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		margin-top: 2.6rem;
+		padding-top: 1.1rem;
+		border-top: 1px solid rgb(255 255 255 / 0.2);
+	}
+
+	.voices__names {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1.8rem;
+	}
+
+	.voices__names button {
+		padding: 0.55rem 0;
+		font: 500 1rem var(--font-sans);
+		color: #9db2c8;
+		background: none;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		cursor: pointer;
+	}
+
+	.voices__names button:hover {
 		color: #fff;
 	}
 
-	.reviews-actions__secondary:hover {
-		background: rgba(255, 255, 255, 0.12);
-		border-color: #fff;
+	.voices__names button[aria-pressed='true'] {
 		color: #fff;
+		border-color: var(--dusk);
+	}
+
+	@media (max-width: 700px) {
+		.voice blockquote {
+			text-indent: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.voice {
+			transition: none !important;
+			translate: none;
+		}
 	}
 
 	.press-section {
@@ -1385,7 +1216,7 @@ const services = [
 		max-width: 46rem;
 		margin: 2rem auto 0;
 		padding-top: 1.75rem;
-		border-top: 1px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 	}
 
 	.ceo-quote blockquote {
@@ -1410,9 +1241,7 @@ const services = [
 	.ceo-quote__via {
 		display: block;
 		margin-top: 0.2rem;
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 	}
 
 	.press-strip {
@@ -1460,8 +1289,6 @@ const services = [
 	.press-logo--bisnow {
 		font-family: var(--font-sans);
 		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: 0.02em;
 	}
 
 	.press-logo--bisnow:hover {
@@ -1490,7 +1317,7 @@ const services = [
 		height: 200px;
 		overflow: hidden;
 		border: 2px solid var(--gold);
-		border-radius: 4px;
+		border-radius: 0;
 		background: var(--navy-dark);
 		box-shadow: 0 18px 45px rgba(0, 0, 0, 0.4);
 		z-index: 90;
@@ -1517,15 +1344,6 @@ const services = [
 	}
 
 	/* The stat icons draw themselves the first time they are seen. */
-	.stat-bar.draws .stat-bar__icon * {
-		stroke-dasharray: 130;
-		stroke-dashoffset: 130;
-		transition: stroke-dashoffset 1.4s ease;
-	}
-
-	.stat-bar.draws.is-drawn .stat-bar__icon * {
-		stroke-dashoffset: 0;
-	}
 
 	.closing-strip {
 		background: var(--navy-dark);
@@ -1577,9 +1395,7 @@ const services = [
 	}
 
 	.closing-strip__meta {
-		font-size: 0.74rem;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 		color: var(--gold-light);
 		white-space: nowrap;
 	}
@@ -1607,139 +1423,6 @@ const services = [
 		}
 	}
 
-	/* Market snapshot */
-	.snapshot {
-		background: var(--navy-dark);
-		color: #fff;
-	}
-
-	.snapshot h2 {
-		color: #fff;
-		max-width: 760px;
-	}
-
-	.snapshot .eyebrow {
-		color: var(--gold-light);
-	}
-
-	.snapshot__grid {
-		display: grid;
-		grid-template-columns: repeat(4, 1fr);
-		margin-top: 2rem;
-	}
-
-	.snapshot__item {
-		padding: 0.25rem 1.75rem;
-		border-left: 1px solid rgba(255, 255, 255, 0.18);
-	}
-
-	.snapshot__item:first-child {
-		border-left: none;
-		padding-left: 0;
-	}
-
-	.snapshot__num {
-		display: block;
-		font-family: var(--font-serif);
-		font-size: clamp(2rem, 4.2vw, 3.1rem);
-		font-weight: 400;
-		color: var(--gold-light);
-		line-height: 1.1;
-	}
-
-	.snapshot__label {
-		display: block;
-		margin-top: 0.6rem;
-		font-size: 0.78rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: #c3d1e0;
-	}
-
-	.snapshot__note {
-		max-width: 720px;
-		margin: 2.5rem 0 1.75rem;
-		font-size: 0.85rem;
-		color: #c3d1e0;
-	}
-
-	.snapshot .btn-gold {
-		background: var(--gold);
-		color: var(--navy-dark);
-		border-color: var(--gold);
-	}
-
-	.snapshot .btn-gold:hover {
-		background: var(--gold-light);
-		border-color: var(--gold-light);
-	}
-
-	/* Latest insights */
-	.insight-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-		gap: 1.75rem;
-		margin-top: 2rem;
-	}
-
-	.insight-card {
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
-		color: var(--ink);
-		border-top: 1px solid var(--border);
-		padding-top: 1.25rem;
-		transition: transform 0.25s ease;
-	}
-
-	.insight-card img {
-		width: 100%;
-		height: auto;
-		display: block;
-		border: 1px solid var(--border);
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-		transition: box-shadow 0.25s ease;
-	}
-
-	.insight-card:hover {
-		text-decoration: none;
-		transform: translateY(-4px);
-	}
-
-	.insight-card:hover img {
-		box-shadow: 0 18px 36px -22px rgba(12, 46, 80, 0.45);
-	}
-
-	.insight-card__title {
-		font-family: var(--font-serif);
-		font-size: 1.15rem;
-		font-weight: 500;
-		line-height: 1.3;
-		color: var(--navy-dark);
-	}
-
-	.insight-card__desc {
-		font-size: 0.9rem;
-		line-height: 1.55;
-		color: var(--ink-soft);
-	}
-
-	.insight-card__more {
-		margin-top: auto;
-		font-size: 0.78rem;
-		font-weight: 600;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: var(--gold-dark);
-	}
-
-	.insight-grid__more {
-		display: inline-block;
-		margin-top: 2.5rem;
-	}
-
-	/* Scroll reveal: the script adds .reveal only to blocks that start below the fold, so nothing is hidden if it fails. */
 	.reveal {
 		opacity: 0;
 		transform: translateY(22px);
@@ -1752,16 +1435,6 @@ const services = [
 	}
 
 	@media (max-width: 860px) {
-		.snapshot__grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			row-gap: 2rem;
-		}
-
-		.snapshot__item:nth-child(odd) {
-			border-left: none;
-			padding-left: 0;
-		}
-
 		.stat-bar__grid {
 			grid-template-columns: repeat(2, 1fr);
 			row-gap: 2rem;
@@ -1769,28 +1442,12 @@ const services = [
 
 		.stat-bar__item:nth-child(odd) {
 			border-left: none;
+			padding-left: 0;
 		}
 
 		/* With an odd number of stats, the last one sits centered on its own row. */
 		.stat-bar__item:last-child:nth-child(odd) {
 			grid-column: 1 / -1;
-		}
-
-		.who-we-are {
-			grid-template-columns: 1fr;
-		}
-
-		.who-we-are__photo {
-			order: -1;
-		}
-
-		.who-we-are > .reveal,
-		.who-we-are > .who-we-are__photo.reveal {
-			transform: translateY(22px);
-		}
-
-		.who-we-are__photo img {
-			max-width: 260px;
 		}
 
 		.strategy-grid {
@@ -1845,6 +1502,16 @@ const services = [
 		link.addEventListener('mouseenter', show);
 		link.addEventListener('focus', show);
 	});
+
+	// Owner quotes: pick a name to read what they said.
+	const voices = [...document.querySelectorAll('.voice')];
+	const voiceButtons = [...document.querySelectorAll<HTMLButtonElement>('.voices__names button')];
+	voiceButtons.forEach((button, i) =>
+		button.addEventListener('click', () => {
+			voices.forEach((v, n) => v.classList.toggle('is-on', n === i));
+			voiceButtons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
+		}),
+	);
 
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -1928,30 +1595,13 @@ const services = [
 		);
 		counters.forEach((el) => countObserver.observe(el));
 
-		const stats = document.querySelector<HTMLElement>('.stat-bar');
-		if (stats && stats.getBoundingClientRect().top >= window.innerHeight * 0.85) {
-			stats.classList.add('draws');
-			new IntersectionObserver(
-				(entries, observer) => {
-					if (!entries[0].isIntersecting) return;
-					stats.classList.add('is-drawn');
-					observer.disconnect();
-				},
-				{ threshold: 0.4 },
-			).observe(stats);
-		}
-
 		// Fade-and-rise for blocks that start below the fold. Groups are staggered.
 		const groups = [
 			'.stat-bar__grid > *',
-			'.who-we-are > *',
 			'.services > *',
-			'.snapshot .container > *',
-			'.snapshot__grid > *',
-			'.submarket-tiles > *',
-			'.submarket-more',
-			'.insight-grid > *',
-			'.testimonial-grid > *',
+			'.who__text > *',
+			'.market-line__inner > *',
+			'.mag > *',
 			'.ceo-quote',
 			'.press-strip',
 			'.strategy-grid > *',
@@ -1997,7 +1647,7 @@ const services = [
 		else window.setTimeout(setUpReveal, 300);
 
 		// The Who We Are photo drifts a little slower than the page while it is on screen.
-		const whoPhoto = document.querySelector<HTMLElement>('.who-we-are__photo img');
+		const whoPhoto = document.querySelector<HTMLElement>('.who__photo img');
 		if (whoPhoto) {
 			let ticking = false;
 			let visible = false;
@@ -2009,7 +1659,7 @@ const services = [
 				}
 				const r = whoPhoto.getBoundingClientRect();
 				const progress = Math.max(-1, Math.min(1, (r.top + r.height / 2 - window.innerHeight / 2) / window.innerHeight));
-				whoPhoto.style.setProperty('--py', `${(progress * -26).toFixed(1)}px`);
+				whoPhoto.style.setProperty('--py', `${(Math.max(0, progress) * 34).toFixed(1)}px`);
 			};
 			const onScroll = () => {
 				if (!ticking) {

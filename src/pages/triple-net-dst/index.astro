@@ -356,7 +356,6 @@ const toc = [
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">How We Help</span>
 			<h2>Two Paths to a Passive Investment</h2>
 			<div class="help-grid">
 				{
@@ -374,7 +373,6 @@ const toc = [
 
 	<section class="section section-alt" id="compare">
 		<div class="container">
-			<span class="eyebrow">Compare</span>
 			<h2>Apartments, NNN, or a DST: How They Differ</h2>
 			<p class="lead">
 				After selling an apartment building, an owner can stay in apartments, buy a triple-net property, buy into a DST, or combine them. None is best
@@ -438,7 +436,6 @@ const toc = [
 
 	<section class="section" id="examples">
 		<div class="container">
-			<span class="eyebrow">Examples</span>
 			<h2>Worked Examples</h2>
 			<p class="lead">
 				The numbers in the first two examples are made up to show how the math works. They are not offers, quotes, or market figures, and your own
@@ -533,7 +530,6 @@ const toc = [
 
 	<section class="section section-alt" id="tools">
 		<div class="container">
-			<span class="eyebrow">Free Tools</span>
 			<h2>Try the Numbers on Your Own Building</h2>
 			<p class="lead">
 				These calculators run in your browser. Nothing you type is sent to us. They simplify the rules and are for education only, so confirm
@@ -644,7 +640,6 @@ const toc = [
 
 	<section class="section" id="checklists">
 		<div class="container">
-			<span class="eyebrow">Due Diligence</span>
 			<h2>What to Check Before You Buy</h2>
 			<p class="lead">Use these lists with your NNN broker or DST professional, and bring your CPA and attorney into the conversation early.</p>
 			<div class="check-cols">
@@ -680,7 +675,6 @@ const toc = [
 
 	<section class="section section-alt">
 		<div class="container narrow">
-			<span class="eyebrow">Timing</span>
 			<h2>How This Fits Into Your 1031 Clock</h2>
 			<ExchangeTimeline />
 			<p>
@@ -698,7 +692,6 @@ const toc = [
 
 	<section class="section" id="glossary">
 		<div class="container">
-			<span class="eyebrow">Glossary</span>
 			<h2>Terms You Will Hear</h2>
 			<dl class="gloss">
 				{
@@ -715,7 +708,6 @@ const toc = [
 
 	<section class="section section-alt" id="faq">
 		<div class="container narrow">
-			<span class="eyebrow">Common Questions</span>
 			<h2>NNN & DST FAQs</h2>
 			<div class="faq-list">
 				{
@@ -756,7 +748,7 @@ const toc = [
 	}
 
 	.page-hero {
-		background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		color: #fff;
 		padding-block: clamp(3rem, 7vw, 5rem);
 	}
@@ -809,10 +801,8 @@ const toc = [
 	}
 
 	.toc a {
-		font-size: 0.82rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.05em;
-		text-transform: uppercase;
 		color: var(--navy);
 	}
 
@@ -831,8 +821,8 @@ const toc = [
 	.help-card {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.75rem;
 	}
 
@@ -889,9 +879,7 @@ const toc = [
 	.cmp thead th {
 		background: var(--navy-dark);
 		color: #fff;
-		font-size: 0.74rem;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 	}
 
 	.cmp tbody th {
@@ -932,7 +920,7 @@ const toc = [
 	.scen {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding: 1.25rem 1.35rem;
 	}
 
@@ -961,10 +949,8 @@ const toc = [
 		margin-right: 0.35rem;
 		padding: 0.1rem 0.5rem;
 		border-radius: 999px;
-		font-size: 0.68rem;
+		font-size: 0.875rem;
 		font-weight: 800;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 		color: #fff;
 		background: #3d7a55;
 	}
@@ -983,7 +969,7 @@ const toc = [
 		background: var(--navy-dark);
 		color: #d7e0ea;
 		padding: 1.5rem 1.6rem;
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.real h4 {
@@ -993,10 +979,8 @@ const toc = [
 	}
 
 	.real__tag {
-		font-size: 0.68rem;
+		font-size: 0.875rem;
 		font-weight: 800;
-		letter-spacing: 0.12em;
-		text-transform: uppercase;
 		color: var(--gold-light);
 	}
 
@@ -1015,7 +999,7 @@ const toc = [
 	.tool {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		margin-top: 1.75rem;
 		box-shadow: 0 18px 34px -28px rgb(12 46 80 / 0.5);
 	}
@@ -1063,7 +1047,7 @@ const toc = [
 		font-weight: 500;
 		padding: 0.6rem 0.75rem;
 		border: 1px solid #c9c3b4;
-		border-radius: 2px;
+		border-radius: 0;
 		background: var(--paper);
 		color: var(--ink);
 	}
@@ -1076,7 +1060,7 @@ const toc = [
 
 	.tool__out {
 		background: var(--navy-tint);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.25rem 1.4rem;
 		min-height: 8rem;
 		font-size: 0.92rem;
@@ -1099,10 +1083,8 @@ const toc = [
 
 	:global(.out-label) {
 		display: block;
-		font-size: 0.74rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.07em;
-		text-transform: uppercase;
 		color: var(--gold-dark);
 		margin-top: 0.9rem;
 	}
@@ -1143,9 +1125,7 @@ const toc = [
 	}
 
 	:global(.out-table thead th) {
-		font-size: 0.7rem;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 	}
 
@@ -1171,7 +1151,7 @@ const toc = [
 	.check-col {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding: 1.5rem 1.6rem;
 	}
 
@@ -1250,7 +1230,7 @@ const toc = [
 	.faq-item {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.15rem 1.5rem;
 	}
 
@@ -1326,10 +1306,8 @@ const toc = [
 		.cmp td::before {
 			content: attr(data-label);
 			display: block;
-			font-size: 0.68rem;
+			font-size: 0.875rem;
 			font-weight: 800;
-			letter-spacing: 0.08em;
-			text-transform: uppercase;
 			color: var(--gold-dark);
 			margin-bottom: 0.15rem;
 		}

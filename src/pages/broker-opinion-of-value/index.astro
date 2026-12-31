@@ -96,7 +96,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">How It Works</span>
 			<h2>Five Steps From Address to Answer</h2>
 			<ol class="steps">
 				{
@@ -117,7 +116,6 @@ const faqSchema = {
 	<section class="section section-alt">
 		<div class="container two-col">
 			<div>
-				<span class="eyebrow">What We Ask From You</span>
 				<h2>The Numbers That Matter</h2>
 				<ul class="checks">
 					{asks.map((a) => <li>{a}</li>)}
@@ -125,7 +123,6 @@ const faqSchema = {
 				<p class="note">Do not worry if you are missing some of this. Send what you have and we will work from there.</p>
 			</div>
 			<div>
-				<span class="eyebrow">What You Get</span>
 				<h2>An Answer You Can Plan Around</h2>
 				<ul class="checks">
 					{gets.map((g) => <li>{g}</li>)}
@@ -139,7 +136,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Questions</span>
 			<h2>Broker Opinion of Value FAQs</h2>
 			<div class="faq__list">
 				{
@@ -168,7 +164,7 @@ const faqSchema = {
 
 <style>
 	.bov-hero {
-		background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		color: #fff;
 		padding-block: clamp(3rem, 7vw, 5rem);
 	}
@@ -236,7 +232,7 @@ const faqSchema = {
 		flex-shrink: 0;
 		width: 42px;
 		height: 42px;
-		border-radius: 2px;
+		border-radius: 0;
 		background: var(--navy-tint);
 		color: var(--navy-dark);
 		display: flex;
@@ -299,7 +295,7 @@ const faqSchema = {
 	.faq__item {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		margin-bottom: 0.75rem;
 		padding: 0 1.25rem;
 	}

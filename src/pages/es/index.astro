@@ -171,7 +171,6 @@ const webPageSchema = {
 	<section class="section who-section">
 		<div class="container who-we-are">
 			<div>
-				<span class="eyebrow">Quiénes somos</span>
 				<h2>Un equipo con experiencia en el que los dueños pueden confiar</h2>
 				<p>
 					Highlight Multifamily Group aporta más de 20 años de experiencia como corredores de ventas de inversión, junto con experiencia como
@@ -201,7 +200,6 @@ const webPageSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">Nuestros servicios</span>
 			<h2>Cómo ayudamos a los dueños de apartamentos en Los Ángeles</h2>
 			<div class="services-grid">
 				{
@@ -222,7 +220,6 @@ const webPageSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Lo que le explicamos en español</span>
 			<h2>Todo el proceso, en palabras sencillas</h2>
 			<ul class="check-list">
 				<li>Cuánto vale su edificio, con una opinión de valor gratis y confidencial.</li>
@@ -237,7 +234,6 @@ const webPageSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">Artículos en español</span>
 			<h2>Lo que los dueños de edificios en Los Ángeles necesitan saber</h2>
 			<div class="article-grid">
 				{
@@ -258,7 +254,6 @@ const webPageSchema = {
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Ventas cerradas</span>
 			<h2>Ventas cerradas en Los Ángeles</h2>
 			<div class="sales-grid">
 				{
@@ -298,7 +293,6 @@ const webPageSchema = {
 
 	<section class="section reviews-band">
 		<div class="container">
-			<span class="eyebrow">Lo que dicen los dueños</span>
 			<h2>Dueños de apartamentos en Los Ángeles confían en nosotros</h2>
 			<p class="reviews-badge">
 				<span class="reviews-badge__stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span>
@@ -332,7 +326,6 @@ const webPageSchema = {
 
 	<section class="section press-section">
 		<div class="container">
-			<span class="eyebrow">En las noticias</span>
 			<h2>Nuestras ventas son noticia</h2>
 			<figure class="ceo-quote">
 				<blockquote>&ldquo;{ceoQuoteEs}&rdquo;</blockquote>
@@ -412,9 +405,7 @@ const webPageSchema = {
 	}
 
 	.stat-bar__label {
-		font-size: 0.8rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 		opacity: 0.85;
 	}
 
@@ -509,7 +500,7 @@ const webPageSchema = {
 		padding: 1.75rem;
 		background: #fff;
 		border: 1px solid var(--border);
-		border-top: 2px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		color: var(--ink);
 		transition: transform 0.25s ease, box-shadow 0.25s ease;
 	}
@@ -554,10 +545,8 @@ const webPageSchema = {
 	}
 
 	.service-card__cta {
-		font-size: 0.82rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
 		color: var(--navy);
 	}
 
@@ -636,7 +625,7 @@ const webPageSchema = {
 		align-content: start;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.5rem;
 		color: var(--ink);
 		transition: border-color 0.2s ease;
@@ -653,10 +642,8 @@ const webPageSchema = {
 	}
 
 	.article-card__date {
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 		color: var(--ink-light);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
 	}
 
 	.article-card__cta {
@@ -723,10 +710,8 @@ const webPageSchema = {
 		padding: 0.25rem 0.65rem;
 		background: var(--gold);
 		color: var(--navy-dark);
-		font-size: 0.7rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
 	}
 
 	.sale-card__price {
@@ -748,9 +733,7 @@ const webPageSchema = {
 	}
 
 	.sale-card__location {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.08em;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--gold-dark);
 	}
@@ -790,10 +773,8 @@ const webPageSchema = {
 		padding: 0.5rem 1.1rem;
 		border: 1px solid rgba(217, 196, 145, 0.45);
 		border-radius: 999px;
-		font-size: 0.78rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
 		color: #fff;
 	}
 
@@ -818,7 +799,7 @@ const webPageSchema = {
 		padding: 2.75rem 1.75rem 1.5rem;
 		background: rgba(255, 255, 255, 0.05);
 		border: 1px solid rgba(255, 255, 255, 0.12);
-		border-top: 2px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 	}
 
 	.testimonial-card__mark {
@@ -935,7 +916,7 @@ const webPageSchema = {
 		max-width: 46rem;
 		margin: 2rem auto 0;
 		padding-top: 1.75rem;
-		border-top: 1px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 	}
 
 	.ceo-quote blockquote {
@@ -960,9 +941,7 @@ const webPageSchema = {
 	.ceo-quote__via {
 		display: block;
 		margin-top: 0.2rem;
-		font-size: 0.75rem;
-		letter-spacing: 0.04em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 	}
 
 	.press-strip {
@@ -1010,8 +989,6 @@ const webPageSchema = {
 	.press-logo--bisnow {
 		font-family: var(--font-sans);
 		font-weight: 800;
-		text-transform: uppercase;
-		letter-spacing: 0.02em;
 	}
 
 	.press-logo--bisnow:hover {

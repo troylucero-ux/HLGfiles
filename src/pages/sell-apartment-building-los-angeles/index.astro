@@ -158,7 +158,6 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Real Sales</span>
 			<h2>What Owners Worry About, and What Happened</h2>
 			<div class="deals">
 				{
@@ -182,7 +181,6 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 	<section class="section section-alt">
 		<div class="container split">
 			<div>
-				<span class="eyebrow">Rent-Controlled Buildings</span>
 				<h2>Selling a Rent-Controlled Apartment Building</h2>
 				<p>
 					Your tenants can stay. Leases and rent rules carry over to the new owner, so you do not need an empty building to sell.
@@ -208,7 +206,6 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">How It Works</span>
 			<h2>From First Call to Closing</h2>
 			<ol class="steps">
 				{
@@ -243,7 +240,6 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">What You Keep</span>
 			<h2>What Comes Out of the Sale Price</h2>
 			<div class="costs">
 				{costs.map((c) => (<div><h3>{c.title}</h3><p>{c.body}</p></div>))}
@@ -254,7 +250,6 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Your Situation</span>
 			<h2>Which One Sounds Like You?</h2>
 			<div class="situations">
 				{situations.map((s) => (<a href={s.href}><strong>{s.title}</strong><span>{s.body}</span></a>))}
@@ -271,7 +266,6 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Questions</span>
 			<h2>Selling an Apartment Building: Common Questions</h2>
 			{
 				faqs.map((f) => (
@@ -287,14 +281,14 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 </BaseLayout>
 
 <style>
-	.hero { background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%); color: #fff; padding-block: clamp(1.75rem, 4vw, 3rem) clamp(2.75rem, 6vw, 4.5rem); }
+	.hero { background: linear-gradient(90deg, rgb(7 26 48 / 0.72), rgb(7 26 48 / 0.12) 70%), linear-gradient(180deg, rgb(7 26 48 / 0.45), rgb(7 26 48 / 0.15) 40%, rgb(7 26 48 / 0.8)), var(--scene, none) center 30% / cover, var(--navy-dark); color: #fff; padding-block: calc(var(--header-h) + clamp(1.75rem, 4vw, 3rem)) clamp(2.75rem, 6vw, 4.5rem); }
 	.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 1.5rem; }
 	.hero h1 { color: #fff; font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
 	.hero__lede { color: #d7e0ea; font-size: 1.15rem; line-height: 1.7; max-width: 38rem; }
 	.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
 	.hero__small { color: #d7e0ea; font-size: 0.9rem; margin: 1rem 0 0; }
 	.hero__photo { margin: 0; }
-	.hero__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; }
+	.hero__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0; }
 	.hero__photo figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: #d7e0ea; }
 	.hero__photo a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 	.btn-light { background: #fff; color: var(--navy-dark); border-color: #fff; }
@@ -309,7 +303,7 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 	.proof__note { font-size: 0.85rem; color: var(--ink-light); margin-top: 1.25rem; margin-bottom: 0; }
 
 	.deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2rem; }
-	.deal { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 2px; background: var(--paper); color: var(--ink); overflow: hidden; }
+	.deal { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 0; background: var(--paper); color: var(--ink); overflow: hidden; }
 	.deal:hover { text-decoration: none; border-color: var(--navy); }
 	.deal img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 	.deal__body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
@@ -322,7 +316,7 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 
 	.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
 	.split p { line-height: 1.75; }
-	.ask { background: var(--paper); border: 1px solid var(--border); border-radius: 2px; padding: 1.75rem; }
+	.ask { background: var(--paper); border: 1px solid var(--border); border-radius: 0; padding: 1.75rem; }
 	.ask h3 { color: var(--navy-dark); }
 	.ask ul { list-style: none; padding: 0; margin: 0 0 1.1rem; }
 	.ask li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); line-height: 1.55; }
@@ -347,7 +341,7 @@ const review = testimonials.find((t) => t.caseStudySlug === '6938-coldwater-cany
 	.costs p { line-height: 1.65; margin: 0; }
 
 	.situations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
-	.situations a { display: block; border: 1px solid var(--border); border-radius: 2px; padding: 1.25rem 1.35rem; background: var(--paper); }
+	.situations a { display: block; border: 1px solid var(--border); border-radius: 0; padding: 1.25rem 1.35rem; background: var(--paper); }
 	.situations a:hover { text-decoration: none; border-color: var(--navy); background: var(--navy-tint); }
 	.situations strong { display: block; font-size: 1.05rem; color: var(--navy-dark); margin-bottom: 0.3rem; }
 	.situations span { color: var(--ink-soft); line-height: 1.5; }

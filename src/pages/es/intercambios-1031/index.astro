@@ -164,7 +164,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Lo básico</span>
 			<h2>¿Qué es un intercambio 1031?</h2>
 			<p>
 				Un intercambio 1031, llamado así por la Sección 1031 del Código de Impuestos Internos, le permite vender una propiedad de inversión y diferir el
@@ -187,7 +186,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">El reloj</span>
 			<h2>Los plazos de 45 y 180 días</h2>
 			<p class="timeline-intro">
 				Cuando cierra el escrow de la propiedad que usted vende, empiezan a correr dos plazos del IRS en paralelo. Los dos son límites firmes, no pautas, y
@@ -203,7 +201,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Adónde puede cambiar</span>
 			<h2>Tres caminos comunes para los dueños de apartamentos en Los Ángeles</h2>
 			<div class="routes">
 				{
@@ -221,7 +218,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">Cómo funciona</span>
 			<h2>Nuestro proceso de intercambio 1031</h2>
 			<div class="steps">
 				{
@@ -241,7 +237,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Por qué funciona</span>
 			<h2>El tiempo es el mayor riesgo, así que lo compramos desde el principio</h2>
 			<p>
 				La mayoría de los intercambios que fallan lo hacen por el calendario, no por el precio. Dos cosas en nuestro enfoque le dan margen. Primero, lo
@@ -257,7 +252,6 @@ const faqSchema = {
 		exchangeDeals.length > 0 && (
 			<section class="section section-alt">
 				<div class="container">
-					<span class="eyebrow">Intercambios que hemos manejado</span>
 					<h2>Intercambios 1031 en la práctica</h2>
 					<div class="deal-grid">
 						{exchangeDeals.map((d) => (
@@ -279,7 +273,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Preguntas</span>
 			<h2>Preguntas frecuentes sobre el intercambio 1031</h2>
 			<div class="faq__list">
 				{
@@ -318,7 +311,7 @@ const faqSchema = {
 
 <style>
 	.page-hero {
-		background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		color: #fff;
 		padding-block: clamp(3rem, 7vw, 5rem);
 	}
@@ -358,15 +351,13 @@ const faqSchema = {
 	.rule {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 1px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.25rem 1.5rem;
 	}
 
 	.rule__label {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--gold-dark);
 		font-weight: 700;
 	}
@@ -387,7 +378,7 @@ const faqSchema = {
 	.route {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.75rem;
 		display: flex;
 		flex-direction: column;
@@ -423,7 +414,7 @@ const faqSchema = {
 		flex-shrink: 0;
 		width: 42px;
 		height: 42px;
-		border-radius: 2px;
+		border-radius: 0;
 		background: var(--navy-tint);
 		color: var(--navy-dark);
 		display: flex;
@@ -460,7 +451,7 @@ const faqSchema = {
 	.cs-preview {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.75rem;
 		color: var(--ink);
 		transition: border-color 0.2s ease, transform 0.2s ease;
@@ -494,7 +485,7 @@ const faqSchema = {
 		gap: 0.3rem;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.4rem;
 		color: var(--ink);
 		transition: border-color 0.2s ease;
@@ -506,9 +497,7 @@ const faqSchema = {
 	}
 
 	.deal__role {
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--gold-dark);
 		font-weight: 700;
 	}
@@ -534,7 +523,7 @@ const faqSchema = {
 	.faq__item {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		margin-bottom: 0.75rem;
 		padding: 0 1.25rem;
 	}

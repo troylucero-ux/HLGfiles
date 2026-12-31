@@ -565,7 +565,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		position: relative;
 		overflow: hidden;
 		color: #fff;
-		background: radial-gradient(120% 140% at 85% 0%, #1c5b99 0%, var(--navy) 38%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		padding-block: clamp(3rem, 7vw, 5rem) clamp(6.5rem, 12vw, 9rem);
 	}
 
@@ -586,10 +586,8 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 
 	.calc-hero__eyebrow {
 		display: inline-block;
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
 		color: var(--gold-light);
 		border: 1px solid rgb(255 255 255 / 0.25);
 		border-radius: 999px;
@@ -660,7 +658,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 	.calc-card {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-radius: 14px;
+		border-radius: 0;
 		box-shadow: 0 24px 60px -24px rgb(12 46 80 / 0.35), 0 2px 6px rgb(12 46 80 / 0.06);
 		padding: clamp(1.5rem, 3.5vw, 2.5rem);
 		position: relative;
@@ -737,7 +735,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		width: 100%;
 		padding: 0.85rem 1rem;
 		border: 1px solid #cfd8e3;
-		border-radius: 10px;
+		border-radius: 0;
 		font-size: 1rem;
 		font-family: var(--font-sans);
 		color: var(--ink);
@@ -800,13 +798,11 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		font-family: var(--font-sans);
 		font-size: 0.9rem;
 		font-weight: 700;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		text-decoration: none;
 		color: #fff;
-		background: linear-gradient(180deg, #1b5a9a 0%, var(--navy) 100%);
+		background: var(--navy-dark);
 		border: 0;
-		border-radius: 10px;
+		border-radius: 0;
 		padding: 1.05rem 1.5rem;
 		cursor: pointer;
 		box-shadow: 0 10px 22px -10px rgb(20 70 122 / 0.7);
@@ -918,8 +914,8 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 	.calc-result {
 		margin-top: 2rem;
 		padding: 1.75rem 1.25rem 1.5rem;
-		border-radius: 12px;
-		background: linear-gradient(180deg, var(--navy-tint) 0%, #fff 100%);
+		border-radius: 0;
+		background: var(--paper-alt);
 		border: 1px solid #d6e0ec;
 		text-align: center;
 	}
@@ -975,7 +971,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		color: var(--ink-light);
 		background: #fff;
 		border: 1px solid var(--border);
-		border-radius: 10px;
+		border-radius: 0;
 		padding: 0.75rem 1rem;
 	}
 
@@ -1011,7 +1007,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 	.calc-panel {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-radius: 14px;
+		border-radius: 0;
 		padding: 1.5rem 1.5rem 1.6rem;
 		box-shadow: 0 10px 30px -22px rgb(12 46 80 / 0.4);
 	}
@@ -1061,7 +1057,7 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 	}
 
 	.calc-panel--dark {
-		background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		border-color: transparent;
 		color: #d7e0ea;
 	}
@@ -1079,13 +1075,11 @@ const ownCitySlugs = submarkets.filter((sm) => sm.city).map((sm) => sm.slug);
 		display: block;
 		text-align: center;
 		text-decoration: none;
-		font-size: 0.82rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.07em;
-		text-transform: uppercase;
 		color: var(--navy-dark);
 		background: #fff;
-		border-radius: 10px;
+		border-radius: 0;
 		padding: 0.9rem 1rem;
 		transition: background-color 0.2s ease;
 	}

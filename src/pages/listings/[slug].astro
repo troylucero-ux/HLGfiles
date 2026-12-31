@@ -711,12 +711,10 @@ const videoSchema = listing.youtubeId
 	.lhero__status,
 	.lhero__new {
 		display: inline-block;
-		text-transform: uppercase;
-		font-size: 0.7rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.08em;
 		padding: 0.28rem 0.7rem;
-		border-radius: 1px;
+		border-radius: 0;
 	}
 
 	.lhero__status {
@@ -766,7 +764,7 @@ const videoSchema = listing.youtubeId
 	.lhero__tile {
 		position: relative;
 		overflow: hidden;
-		border-radius: 4px;
+		border-radius: 0;
 		background: var(--navy-tint);
 		min-height: 0;
 	}
@@ -813,7 +811,7 @@ const videoSchema = listing.youtubeId
 		color: #fff;
 		font-size: 0.75rem;
 		padding: 0.25rem 0.6rem;
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.lhero__more {
@@ -833,24 +831,22 @@ const videoSchema = listing.youtubeId
 		width: 100%;
 		height: clamp(260px, 38vw, 440px);
 		object-fit: cover;
-		border-radius: 4px;
+		border-radius: 0;
 	}
 
 	.lcard {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.4rem;
 		box-shadow: 0 18px 40px -30px rgb(12 46 80 / 0.4);
 	}
 
 	.lcard__label {
 		margin: 0;
-		font-size: 0.78rem;
+		font-size: 0.875rem;
 		color: var(--ink-light);
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
 		font-weight: 600;
 	}
 
@@ -955,7 +951,7 @@ const videoSchema = listing.youtubeId
 	.lwhy__grid li {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding: 1rem 1.1rem;
 	}
 
@@ -1076,7 +1072,7 @@ const videoSchema = listing.youtubeId
 		font-size: 0.85rem;
 		text-decoration: none;
 		padding: 0.6rem 1.25rem;
-		border-radius: 3px;
+		border-radius: 0;
 		transition: background-color 0.2s ease;
 	}
 
@@ -1148,7 +1144,7 @@ const videoSchema = listing.youtubeId
 		color: var(--navy-dark);
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 3px;
+		border-radius: 0;
 		padding: 0.6rem 1rem;
 		cursor: pointer;
 		transition: border-color 0.2s ease, background-color 0.2s ease;
@@ -1177,7 +1173,7 @@ const videoSchema = listing.youtubeId
 	.lmosaic__tile {
 		position: relative;
 		overflow: hidden;
-		border-radius: 4px;
+		border-radius: 0;
 		background: var(--navy-dark);
 		box-shadow: 0 1px 3px rgb(12 46 80 / 0.15);
 	}
@@ -1217,10 +1213,8 @@ const videoSchema = listing.youtubeId
 		position: absolute;
 		left: 1rem;
 		bottom: 0.9rem;
-		font-size: 0.8rem;
+		font-size: 0.875rem;
 		font-weight: 600;
-		letter-spacing: 0.08em;
-		text-transform: uppercase;
 		transform: translateY(8px);
 		opacity: 0;
 		transition: transform 0.45s ease, opacity 0.45s ease;
@@ -1314,7 +1308,7 @@ const videoSchema = listing.youtubeId
 		color: #fff;
 		background: transparent;
 		border: 1px solid rgb(255 255 255 / 0.6);
-		border-radius: 3px;
+		border-radius: 0;
 		padding: 0.45rem 1rem;
 		cursor: pointer;
 	}
@@ -1355,7 +1349,7 @@ const videoSchema = listing.youtubeId
 		max-height: calc(100vh - 15.5rem);
 		max-height: calc(100dvh - 15.5rem);
 		object-fit: contain;
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.lview__img--in {
@@ -1396,9 +1390,7 @@ const videoSchema = listing.youtubeId
 		margin: 0;
 		padding: 0.6rem 1rem 0.3rem;
 		text-align: center;
-		font-size: 0.85rem;
-		letter-spacing: 0.1em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 	}
 
 	.lview__strip {
@@ -1415,7 +1407,7 @@ const videoSchema = listing.youtubeId
 		height: 58px;
 		padding: 0;
 		border: 2px solid transparent;
-		border-radius: 3px;
+		border-radius: 0;
 		overflow: hidden;
 		opacity: 0.55;
 		cursor: pointer;
@@ -1474,7 +1466,7 @@ const videoSchema = listing.youtubeId
 
 	/* ---- Location ---- */
 	.llocation-sec {
-		background: linear-gradient(180deg, var(--paper) 0%, #f4f7fb 100%);
+		background: var(--paper-alt);
 	}
 
 	.llocation {
@@ -1486,10 +1478,8 @@ const videoSchema = listing.youtubeId
 
 	.llocation__eyebrow {
 		display: inline-block;
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
 		color: var(--gold-dark);
 		margin-bottom: 0.5rem;
 	}
@@ -1545,7 +1535,7 @@ const videoSchema = listing.youtubeId
 		padding: 0.65rem 0.8rem;
 		background: #fff;
 		border: 1px solid var(--border);
-		border-radius: 12px;
+		border-radius: 0;
 		font-size: 0.9rem;
 		line-height: 1.35;
 		color: var(--ink);
@@ -1617,7 +1607,7 @@ const videoSchema = listing.youtubeId
 	.llocation__mapwrap {
 		position: relative;
 		min-height: 360px;
-		border-radius: 16px;
+		border-radius: 0;
 		overflow: hidden;
 		border: 1px solid var(--border);
 		box-shadow: 0 22px 50px -28px rgb(12 46 80 / 0.45);
@@ -1638,7 +1628,7 @@ const videoSchema = listing.youtubeId
 		padding: clamp(1.25rem, 3vw, 2rem);
 		background: #fff;
 		border: 1px solid var(--border);
-		border-radius: 16px;
+		border-radius: 0;
 		box-shadow: 0 16px 40px -30px rgb(12 46 80 / 0.5);
 	}
 
@@ -1665,9 +1655,9 @@ const videoSchema = listing.youtubeId
 
 	.lwalk__tiles li {
 		position: relative;
-		background: linear-gradient(160deg, var(--navy-tint) 0%, #fff 100%);
+		background: var(--paper-alt);
 		border: 1px solid #d9e3ef;
-		border-radius: 14px;
+		border-radius: 0;
 		padding: 1rem 1.1rem 1.1rem;
 		transition: transform 0.2s ease, box-shadow 0.2s ease;
 	}
@@ -1717,7 +1707,7 @@ const videoSchema = listing.youtubeId
 		padding: 0.6rem 0.8rem;
 		background: #fbfcfe;
 		border: 1px solid var(--border);
-		border-radius: 12px;
+		border-radius: 0;
 		font-size: 0.93rem;
 	}
 
@@ -1790,7 +1780,7 @@ const videoSchema = listing.youtubeId
 		gap: 1rem;
 		align-items: flex-start;
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding: 1.25rem;
 		background: var(--paper);
 	}
@@ -1864,7 +1854,7 @@ const videoSchema = listing.youtubeId
 		width: 100%;
 		aspect-ratio: 3 / 2;
 		object-fit: cover;
-		border-radius: 2px;
+		border-radius: 0;
 		margin-bottom: 0.5rem;
 	}
 
@@ -1954,6 +1944,6 @@ const videoSchema = listing.youtubeId
 	.omm > :global(.om-gate-wrap) {
 		max-height: calc(100vh - 2rem);
 		overflow: auto;
-		border-radius: 16px;
+		border-radius: 0;
 	}
 </style>

@@ -54,7 +54,6 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 
 <section class="section section-alt lag">
 	<div class="container lag__narrow">
-		<span class="eyebrow">LA Rent Control</span>
 		<h2>Rent Control in {name}, in Plain English</h2>
 		<p>
 			{name} is inside the City of Los Angeles, so most older apartment buildings here fall under LA&rsquo;s Rent Stabilization Ordinance (RSO).
@@ -119,7 +118,6 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 	ppu && unitsToLower && unitsToUpper && (
 		<section class="section lag">
 			<div class="container lag__narrow">
-				<span class="eyebrow">Measure ULA</span>
 				<h2>How Many Units Before Measure ULA Hits {article} {name} Building?</h2>
 				<p>
 					Measure ULA, the City of LA&rsquo;s &ldquo;mansion tax,&rdquo; takes 4% of the <em>entire</em> price once a sale goes over $5.4 million, and
@@ -177,7 +175,6 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 
 <section class="section section-alt lag">
 	<div class="container lag__narrow">
-		<span class="eyebrow">Fresh Advice for Owners</span>
 		<h2>Three Moves to Make Before You List {article} {name} Building</h2>
 	</div>
 
@@ -231,7 +228,6 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 
 <section class="section lag">
 	<div class="container lag__narrow">
-		<span class="eyebrow">Prices Across LA</span>
 		<h2>What {name} Apartment Buildings Sell For</h2>
 		<p>
 			{
@@ -250,7 +246,6 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 
 <section class="section section-alt lag">
 	<div class="container lag__narrow">
-		<span class="eyebrow">Seller Checklist</span>
 		<h2>What to Gather Before Selling {article} {name} Apartment Building</h2>
 		<ul class="lag-check">
 			<li>Current rent roll with each tenant&rsquo;s move-in date and current rent</li>
@@ -302,7 +297,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 		background: var(--navy-dark);
 		color: #fff;
 		padding: 1rem 1.5rem;
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.lag-flow__q strong {
@@ -333,9 +328,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 		background: var(--gold);
 		color: var(--navy-dark);
 		font-weight: 700;
-		font-size: 0.8rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-size: 0.875rem;
 		padding: 0.25rem 0.9rem;
 		border-radius: 999px;
 		margin-bottom: 0.75rem;
@@ -350,7 +343,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 		background: var(--paper);
 		border: 1px solid var(--border);
 		border-top: 3px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.25rem 1.4rem;
 		height: calc(100% - 2.6rem);
 	}
@@ -406,8 +399,8 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 		margin: 2rem 0;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.75rem 2rem;
 	}
 
@@ -505,7 +498,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 	.lag-move {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.75rem 1.5rem;
 	}
 
@@ -535,7 +528,7 @@ const extraValue = midCap ? Math.round(extraYearly / midCap / 1000) * 1000 : nul
 
 	.lag-math {
 		background: var(--navy-tint);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 0.9rem 1rem;
 		font-size: 0.88rem;
 	}

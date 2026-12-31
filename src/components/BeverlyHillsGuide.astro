@@ -52,7 +52,6 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 <section class="section bhg">
 	<div class="container bhg__narrow">
-		<span class="eyebrow">Its Own City, Its Own Rules</span>
 		<h2>Selling an Apartment Building in Beverly Hills vs. the City of Los Angeles</h2>
 		<p>
 			Beverly Hills is its own city, and that matters when you sell. It has its own rent stabilization law, its own yearly rent increase, no city
@@ -102,7 +101,6 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 <section class="section section-alt bhg">
 	<div class="container bhg__narrow">
-		<span class="eyebrow">Beverly Hills Rent Control</span>
 		<h2>Beverly Hills Rent Control, in Plain English</h2>
 		<p>
 			Beverly Hills runs its own Rent Stabilization Ordinance, separate from LA&rsquo;s. It is split into two chapters, and which one covers a unit depends
@@ -162,7 +160,6 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 <section class="section bhg">
 	<div class="container bhg__narrow">
-		<span class="eyebrow">Transfer Taxes</span>
 		<h2>Beverly Hills Is Not Subject to Measure ULA</h2>
 		<p>
 			Measure ULA, often called the &ldquo;mansion tax,&rdquo; applies only to property in the City of Los Angeles. Beverly Hills is a separate city, so{' '}
@@ -222,7 +219,6 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 <section class="section section-alt bhg">
 	<div class="container bhg__narrow">
-		<span class="eyebrow">Fresh Advice for Owners</span>
 		<h2>Three Moves to Make Before You List a Beverly Hills Building</h2>
 	</div>
 
@@ -267,7 +263,6 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 <section class="section bhg">
 	<div class="container bhg__narrow">
-		<span class="eyebrow">Prices Across LA</span>
 		<h2>What Beverly Hills Apartment Buildings Sell For</h2>
 		<p>
 			Older buildings in Beverly Hills (built before 1978) sold for a median of {money(bhStats.pricePerUnit!.median)} per unit in {VALUATION_DATA_PERIOD}, across
@@ -284,7 +279,6 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 <section class="section section-alt bhg">
 	<div class="container bhg__narrow">
-		<span class="eyebrow">Seller Checklist</span>
 		<h2>What to Gather Before Selling a Beverly Hills Apartment Building</h2>
 		<ul class="bhg-check">
 			<li>Current rent roll with each tenant&rsquo;s move-in date, move-in rent, and current rent</li>
@@ -332,7 +326,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 	.bhg-compare__grid {
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		background: var(--paper);
 		overflow: hidden;
 	}
@@ -360,9 +354,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 	.bhg-compare__row--head > span {
 		color: #fff;
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		font-weight: 600;
 	}
 
@@ -387,7 +379,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 		background: var(--navy-dark);
 		color: #fff;
 		padding: 1rem 1.5rem;
-		border-radius: 2px;
+		border-radius: 0;
 		font-size: 1rem;
 		position: relative;
 	}
@@ -420,9 +412,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 		background: var(--gold);
 		color: var(--navy-dark);
 		font-weight: 700;
-		font-size: 0.8rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-size: 0.875rem;
 		padding: 0.25rem 0.9rem;
 		border-radius: 999px;
 		margin-bottom: 0.75rem;
@@ -437,7 +427,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 		background: var(--paper);
 		border: 1px solid var(--border);
 		border-top: 3px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.25rem 1.4rem;
 		height: calc(100% - 2.6rem);
 	}
@@ -551,8 +541,8 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 		margin: 2rem 0;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.75rem 2rem;
 	}
 
@@ -573,7 +563,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 		display: flex;
 		height: 34px;
 		background: var(--paper-alt);
-		border-radius: 1px;
+		border-radius: 0;
 		overflow: hidden;
 	}
 
@@ -651,7 +641,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 	.bhg-move {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.75rem 1.5rem;
 	}
 
@@ -687,7 +677,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 	.bhg-math {
 		background: var(--navy-tint);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 0.9rem 1rem;
 		font-size: 0.88rem;
 	}
@@ -806,7 +796,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 		background: var(--paper);
 		border: 1px solid var(--border);
 		border-top: 3px solid var(--navy);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.4rem 1.5rem;
 	}
 
@@ -817,9 +807,7 @@ const extraValue = Math.round(extraYearly / midCap / 1000) * 1000;
 
 	.bhg-chapters__tag {
 		display: block;
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-size: 0.875rem;
 		font-weight: 700;
 		color: var(--ink-light);
 		margin-bottom: 0.3rem;

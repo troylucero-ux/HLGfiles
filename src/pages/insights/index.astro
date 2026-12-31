@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts, postFaqs } from '../../data/posts';
 import { site } from '../../data/site';
+import Cover from '../../components/Cover.astro';
 import { SUBMARKET_UPDATE } from '../../data/submarketUpdate';
 import { formatQuarter } from '../../lib/format';
 import { topics, topicsFor } from '../../lib/postTopics';
@@ -72,7 +73,7 @@ const topicChips = topics
 					<div class="post-grid" id="post-grid">
 						{cards.map((card) => (
 							<a href={card.href} class="post-card" data-topics={card.topicIds.join(' ')} data-search={card.search}>
-								{card.image && <img class:list={['post-card__image', { 'post-card__image--whole': card.href === SUBMARKET_UPDATE.href }]} src={card.image.src} alt={card.image.alt} width={card.image.width} height={card.image.height} loading="lazy" />}
+								<Cover slug={card.href === SUBMARKET_UPDATE.href ? 'la-submarket-update' : card.href.split('/')[2]} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 620px" />
 								<div class="post-card__body">
 									<span class="post-card__date">{formatQuarter(card.date)}</span>
 									<h2>{card.title}</h2>
@@ -115,6 +116,7 @@ const topicChips = topics
 			}
 			empty.hidden = shown !== 0;
 			const filtering = topic || terms.length;
+			grid.classList.toggle('is-filtered', Boolean(filtering));
 			status.textContent = filtering ? shown + (shown === 1 ? ' article' : ' articles') + ' found' : '';
 			try {
 				const url = new URL(location.href);
@@ -172,8 +174,8 @@ const topicChips = topics
 	.empty-state {
 		max-width: 640px;
 		background: var(--paper-alt);
-		border-top: 3px solid var(--gold);
-		border-radius: 1px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 2.75rem;
 	}
 
@@ -199,7 +201,7 @@ const topicChips = topics
 		color: var(--ink);
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.insights-search input:focus {
@@ -253,7 +255,7 @@ const topicChips = topics
 
 	.insights-empty {
 		background: var(--paper-alt);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding: 1.5rem 1.75rem;
 	}
 
@@ -279,7 +281,7 @@ const topicChips = topics
 		align-items: stretch;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		overflow: hidden;
 		color: var(--ink);
 		transition: border-color 0.2s ease, transform 0.2s ease;
@@ -324,10 +326,8 @@ const topicChips = topics
 	}
 
 	.post-card__date {
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 		color: var(--ink-light);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
 	}
 
 	.post-card__cta {

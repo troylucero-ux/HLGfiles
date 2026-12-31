@@ -69,7 +69,6 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 <section class="section smg">
 	<div class="container smg__narrow">
-		<span class="eyebrow">Its Own City, Its Own Rules</span>
 		<h2>Selling an Apartment Building in Santa Monica vs. the City of Los Angeles</h2>
 		<p>
 			Santa Monica is not part of the City of Los Angeles, and that matters when you sell. Its rent control law, its yearly rent increase, its
@@ -119,7 +118,6 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 <section class="section section-alt smg">
 	<div class="container smg__narrow">
-		<span class="eyebrow">Santa Monica Rent Control</span>
 		<h2>Santa Monica Rent Control, in Plain English</h2>
 		<p>
 			Santa Monica voters passed rent control in April 1979, and the city runs it through an elected Rent Control Board. It is separate from LA&rsquo;s
@@ -220,7 +218,6 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 <section class="section smg">
 	<div class="container smg__narrow">
-		<span class="eyebrow">Transfer Taxes</span>
 		<h2>Santa Monica vs. the City of Los Angeles: Which Costs More to Sell?</h2>
 		<p>
 			It depends on the price. Below $8 million, Santa Monica&rsquo;s transfer tax is far lower than the City of LA&rsquo;s, because LA&rsquo;s Measure ULA
@@ -281,7 +278,6 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 <section class="section section-alt smg">
 	<div class="container smg__narrow">
-		<span class="eyebrow">Fresh Advice for Owners</span>
 		<h2>Three Moves to Make Before You List a Santa Monica Building</h2>
 	</div>
 
@@ -331,7 +327,6 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 <section class="section smg">
 	<div class="container smg__narrow">
-		<span class="eyebrow">Prices Across LA</span>
 		<h2>What Santa Monica Apartment Buildings Sell For</h2>
 		<p>
 			Santa Monica&rsquo;s older, rent-controlled buildings sold for a median of {money(smStats.pricePerUnit!.median)} per unit in {VALUATION_DATA_PERIOD}, across
@@ -348,7 +343,6 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 <section class="section section-alt smg">
 	<div class="container smg__narrow">
-		<span class="eyebrow">Seller Checklist</span>
 		<h2>What to Gather Before Selling a Santa Monica Apartment Building</h2>
 		<ul class="smg-check">
 			<li>Current rent roll with each tenant&rsquo;s move-in date and current rent</li>
@@ -396,7 +390,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 	.smg-compare__grid {
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		background: var(--paper);
 		overflow: hidden;
 	}
@@ -424,9 +418,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 	.smg-compare__row--head > span {
 		color: #fff;
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		font-weight: 600;
 	}
 
@@ -451,7 +443,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 		background: var(--navy-dark);
 		color: #fff;
 		padding: 1rem 1.5rem;
-		border-radius: 2px;
+		border-radius: 0;
 		font-size: 1rem;
 		position: relative;
 	}
@@ -484,9 +476,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 		background: var(--gold);
 		color: var(--navy-dark);
 		font-weight: 700;
-		font-size: 0.8rem;
-		text-transform: uppercase;
-		letter-spacing: 0.06em;
+		font-size: 0.875rem;
 		padding: 0.25rem 0.9rem;
 		border-radius: 999px;
 		margin-bottom: 0.75rem;
@@ -501,7 +491,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 		background: var(--paper);
 		border: 1px solid var(--border);
 		border-top: 3px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.25rem 1.4rem;
 		height: calc(100% - 2.6rem);
 	}
@@ -615,8 +605,8 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 		margin: 2rem 0;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.75rem 2rem;
 	}
 
@@ -637,7 +627,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 		display: flex;
 		height: 34px;
 		background: var(--paper-alt);
-		border-radius: 1px;
+		border-radius: 0;
 		overflow: hidden;
 	}
 
@@ -715,7 +705,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 	.smg-move {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.75rem 1.5rem;
 	}
 
@@ -751,7 +741,7 @@ const soldHere = closings.filter((c) => c.submarket === 'santa-monica');
 
 	.smg-math {
 		background: var(--navy-tint);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 0.9rem 1rem;
 		font-size: 0.88rem;
 	}

@@ -1,0 +1,23 @@
+---
+// The cover picture of an article (our own building photos, no words on them). The graphics with numbers in them are still what
+// people see when an article is shared on social media.
+import { coverFor } from '../lib/scenes';
+
+interface Props {
+	slug: string;
+	enSlug?: string;
+	sizes?: string;
+	eager?: boolean;
+	class?: string;
+}
+const { slug, enSlug, sizes = '(max-width: 700px) 100vw, 420px', eager = false, class: className } = Astro.props;
+const cover = coverFor(slug, enSlug);
+---
+
+{
+	cover && (
+		<span class:list={['cover', className]}>
+			<img src={cover.src} srcset={cover.srcset} sizes={sizes} alt="" width="1200" height="800" loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} />
+		</span>
+	)
+}

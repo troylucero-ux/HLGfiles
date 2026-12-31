@@ -1,6 +1,7 @@
 ---
 import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import NightMap from '../../components/NightMap.astro';
 import YouTubeFacade from '../../components/YouTubeFacade.astro';
 import { closings, closingStats } from '../../data/closings';
 import { submarkets } from '../../data/submarkets';
@@ -20,16 +21,18 @@ const priceBands = [
 <BaseLayout
 	title="LA Apartment Closed Sales | Highlight Multifamily Group"
 	description={`Browse the apartment building and development site sales closed by Highlight Multifamily Group across the Los Angeles Metro Area, sorted by sale price.`}
+	darkTop
 >
-	<section class="page-hero">
-		<div class="container">
+	<section class="map-hero">
+		<div class="container map-hero__text">
 			<span class="eyebrow">Track Record</span>
 			<h1>LA Apartment Building Closed Sales</h1>
 			<p>
 				{site.stats.unitsSold} units and {site.stats.closedSalesVolume} in closed sale value across Los Angeles
-				multifamily and development land.
+				multifamily and development land. Each light is a building or site we have sold. Pick one.
 			</p>
 		</div>
+		<NightMap />
 	</section>
 
 	<section class="section">
@@ -112,9 +115,6 @@ const priceBands = [
 									{sale.acres ? ` • ${sale.acres} Acres` : ''}
 								</p>
 								<p class="closing-card__price">Sold for {formatPrice(sale.price)}</p>
-								<a href={`/closed-sales/${sale.slug}/`} class="closing-card__link">
-									View sale details &rarr;
-								</a>
 								{sale.caseStudySlug && (
 									<a href={`/case-studies/${sale.caseStudySlug}/`} class="closing-card__link">
 										Read the case study &rarr;
@@ -131,16 +131,58 @@ const priceBands = [
 </BaseLayout>
 
 <style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: clamp(3rem, 6vw, 4.5rem);
-		border-bottom: 1px solid var(--border);
+	.map-hero {
+		position: relative;
+		overflow: clip;
+		background: #0a2341;
+		color: #dfe6ee;
 	}
 
-	.page-hero p {
-		max-width: 700px;
-		font-size: 1.1rem;
-		color: var(--ink-soft);
+	/* The title lies over the ocean side of the map on a computer and above the map on a phone. */
+	.map-hero__text {
+		position: relative;
+		z-index: 2;
+		padding-top: calc(var(--header-h) + 2.5rem);
+		pointer-events: none;
+	}
+
+	.map-hero h1 {
+		max-width: 11ch;
+		margin-bottom: 1rem;
+		color: #fff;
+		font-size: clamp(2.5rem, 4.6vw, 4.3rem);
+		font-weight: 350;
+		line-height: 0.99;
+		letter-spacing: -0.03em;
+	}
+
+	.map-hero .eyebrow {
+		color: var(--dusk);
+	}
+
+	.map-hero p {
+		max-width: 22rem;
+		font-size: 1.05rem;
+	}
+
+	@media (min-width: 1101px) {
+		.map-hero__text {
+			position: absolute;
+			inset: 0 auto auto 50%;
+			translate: -50% 0;
+			width: 100%;
+		}
+
+		.map-hero h1,
+		.map-hero p {
+			text-shadow: 0 0 24px #0a2341, 0 0 8px #0a2341;
+		}
+	}
+
+	@media (max-width: 1100px) {
+		.map-hero {
+			padding-bottom: 2rem;
+		}
 	}
 
 	.filters {
@@ -160,9 +202,7 @@ const priceBands = [
 	}
 
 	.filters__group label {
-		font-size: 0.75rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 		font-weight: 700;
 	}
@@ -170,7 +210,7 @@ const priceBands = [
 	.filters__group select {
 		padding: 0.55rem 0.75rem;
 		border: 1px solid var(--border);
-		border-radius: 1px;
+		border-radius: 0;
 		font-family: var(--font-sans);
 		min-width: 190px;
 	}
@@ -196,7 +236,7 @@ const priceBands = [
 	.closing-card {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.5rem;
 		scroll-margin-top: 6rem;
 		transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
@@ -224,9 +264,7 @@ const priceBands = [
 	}
 
 	.closing-card__location {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 	}
 

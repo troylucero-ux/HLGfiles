@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BOVForm from '../../../components/BOVForm.astro';
 import { postsEs, formatTrimestre } from '../../../data/postsEs';
 import { ES } from '../../../data/esSlugs';
+import Cover from '../../../components/Cover.astro';
 import { site } from '../../../data/site';
 
 const en = `${site.url}/insights/`;
@@ -74,7 +75,7 @@ const topicChips = topics.map((t) => ({ ...t, count: cards.filter((c) => c.topic
 				{
 					cards.map(({ post, topicIds, search }) => (
 						<a href={`/es/insights/${post.slug}/`} class="post-card" data-topics={topicIds.join(' ')} data-search={search}>
-							{post.image && <img class="post-card__image" src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="lazy" />}
+							<Cover slug={post.slug} enSlug={post.enSlug} sizes="(max-width: 700px) 100vw, (max-width: 1100px) 50vw, 620px" />
 							<div class="post-card__body">
 								<span class="post-card__date">{formatTrimestre(post.date)}</span>
 								<h2>{post.title}</h2>
@@ -184,7 +185,7 @@ const topicChips = topics.map((t) => ({ ...t, count: cards.filter((c) => c.topic
 		color: var(--ink);
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.insights-search input:focus {
@@ -240,7 +241,7 @@ const topicChips = topics.map((t) => ({ ...t, count: cards.filter((c) => c.topic
 		max-width: 980px;
 		margin-top: 1.5rem;
 		background: var(--paper-alt);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding: 1.5rem 1.75rem;
 	}
 
@@ -277,7 +278,7 @@ const topicChips = topics.map((t) => ({ ...t, count: cards.filter((c) => c.topic
 		overflow: hidden;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		color: var(--ink);
 		transition: border-color 0.2s ease, transform 0.2s ease;
 	}
@@ -315,10 +316,8 @@ const topicChips = topics.map((t) => ({ ...t, count: cards.filter((c) => c.topic
 	}
 
 	.post-card__date {
-		font-size: 0.75rem;
+		font-size: 0.875rem;
 		color: var(--ink-light);
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
 	}
 
 	.post-card__cta {

@@ -133,7 +133,7 @@ const imageAlt = `${sale.name}, ${sale.city}, ${sale.state}: ${kind} (closed sal
 const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} image={image}>
+<BaseLayout title={seoTitle} description={seoDescription} image={image} darkTop>
 	{videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
 
 	<header class={heroWide ? 'sold-hero' : 'sold-hero sold-hero--compact'}>
@@ -371,9 +371,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		background: var(--gold);
 		color: var(--navy-dark);
 		font-weight: 700;
-		font-size: 0.8rem;
-		letter-spacing: 0.22em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 		padding: 0.4rem 0.85rem 0.4rem 1rem;
 	}
 
@@ -381,9 +379,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		border-left: 2px solid rgb(217 196 145 / 0.7);
 		padding-left: 0.9rem;
 		font-weight: 700;
-		font-size: 0.78rem;
-		letter-spacing: 0.16em;
-		text-transform: uppercase;
+		font-size: 0.875rem;
 		color: var(--gold-light);
 	}
 
@@ -406,7 +402,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 	/* Compact header for sales whose photos are too small to run full width without looking blurry. */
 	.sold-hero--compact {
 		min-height: 0;
-		background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4.5rem, 8vw, 6rem);
 		align-items: center;
 	}
@@ -425,7 +421,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		max-height: 340px;
 		object-fit: cover;
 		border: 3px solid var(--gold);
-		border-radius: 3px;
+		border-radius: 0;
 		box-shadow: 0 14px 34px rgb(0 0 0 / 0.35);
 	}
 
@@ -446,8 +442,8 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		background: var(--navy-dark);
 		color: #fff;
 		padding: 1.1rem 1.2rem;
-		border-radius: 3px;
-		border-top: 3px solid var(--gold);
+		border-radius: 0;
+		border-top: 1px solid var(--navy-dark);
 		box-shadow: 0 12px 30px rgb(12 46 80 / 0.22);
 	}
 
@@ -458,9 +454,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 	}
 
 	.sold-stats__card dt {
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.09em;
+		font-size: 0.875rem;
 		font-weight: 700;
 		opacity: 0.8;
 	}
@@ -507,17 +501,15 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		padding: 1.75rem 1.75rem 1.25rem;
 		background: var(--paper-alt);
 		border-left: 4px solid var(--gold);
-		border-radius: 2px;
+		border-radius: 0;
 		font-size: 1.08rem;
 		line-height: 1.75;
 	}
 
 	.sold-story__label {
 		display: block;
-		text-transform: uppercase;
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.12em;
 		color: var(--gold-dark);
 	}
 
@@ -544,7 +536,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		width: 100%;
 		aspect-ratio: 4 / 3;
 		object-fit: cover;
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.sold-gallery__staged {
@@ -566,7 +558,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		font-weight: 600;
 		letter-spacing: 0.04em;
 		padding: 0.2rem 0.55rem;
-		border-radius: 2px;
+		border-radius: 0;
 	}
 
 	.sold-gallery__grid .sold-gallery__wide {
@@ -580,20 +572,18 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 	}
 
 	.sold-cta {
-		background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		color: #fff;
 		padding: 1.75rem;
-		border-radius: 3px;
-		border-top: 4px solid var(--gold);
+		border-radius: 0;
+		border-top: 1px solid var(--navy-dark);
 		box-shadow: 0 14px 34px rgb(12 46 80 / 0.25);
 	}
 
 	.sold-cta__label {
 		display: block;
-		text-transform: uppercase;
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.12em;
 		color: var(--gold-light);
 	}
 
@@ -616,7 +606,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		color: var(--navy-dark);
 		font-weight: 700;
 		padding: 0.85rem 1rem;
-		border-radius: 2px;
+		border-radius: 0;
 		text-decoration: none;
 		transition: background 0.2s ease;
 	}
@@ -643,7 +633,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		padding: 1.5rem;
 		background: var(--paper-alt);
 		border-left: 4px solid var(--gold);
-		border-radius: 2px;
+		border-radius: 0;
 		color: var(--ink);
 	}
 
@@ -691,7 +681,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		gap: 0.2rem;
 		padding: 1rem 1.25rem;
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		font-family: var(--font-serif);
 		font-weight: 500;
 		color: var(--navy-dark);
@@ -732,7 +722,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		align-items: center;
 		justify-content: center;
 		aspect-ratio: 3 / 2;
-		background: linear-gradient(160deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		color: var(--gold-light);
 		font-family: var(--font-sans);
 		font-weight: 900;

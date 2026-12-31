@@ -13,7 +13,6 @@ const { section } = Astro.props;
 
 <section class="section nl">
 	<div class="container nl__narrow">
-		<span class="eyebrow">{section.eyebrow}</span>
 		<h2>{section.heading}</h2>
 		{section.intro.map((p) => <p>{p}</p>)}
 	</div>
@@ -76,8 +75,8 @@ const { section } = Astro.props;
 		gap: 0.4rem;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.25rem 1.5rem;
 	}
 
@@ -102,8 +101,8 @@ const { section } = Astro.props;
 
 	.nl-card {
 		background: var(--paper-alt);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.5rem;
 	}
 

@@ -7,6 +7,7 @@ import LanguageSwitch from '../../../components/LanguageSwitch.astro';
 import ArticleVisual from '../../../components/ArticleVisual.astro';
 import ValuationCompare from '../../../components/ValuationCompare.astro';
 import { postsEs, formatTrimestre } from '../../../data/postsEs';
+import Cover from '../../../components/Cover.astro';
 import { site } from '../../../data/site';
 import { toParts, stripLinks } from '../../../lib/inlineLinks';
 // A paragraph written as "**Label** text" shows the label in bold on its own line, with the text starting below it.
@@ -69,15 +70,21 @@ const articleSchema = {
 	{enUrl && <link rel="alternate" hreflang="en" href={enUrl} slot="head" />}
 	{enUrl && <link rel="alternate" hreflang="x-default" href={enUrl} slot="head" />}
 
-	<article class="section">
-		<div class="container post-detail">
+	<article>
+		<header class="art-head">
+		<div class="container">
 			<Breadcrumbs items={[{ label: 'Inicio', href: '/es/' }, { label: 'Artículos en español', href: '/es/insights/' }, { label: post.title }]} />
-			<span class="eyebrow">Artículos</span>
 			<h1>{post.title}</h1>
+			<p class="art-head__lede">{post.description}</p>
+			<div class="art-head__meta">
 			{byline && <p class="post-detail__byline">Por <a href={byline.path}>{byline.name}</a>, {site.name}</p>}
 			<p class="post-detail__date">{formatTrimestre(post.date)}{updatedFormatted && ` | Actualizado el ${updatedFormatted}`}</p>
 			{post.enSlug && <LanguageSwitch to="en" href={`/insights/${post.enSlug}/`} />}
-			{post.image && <img class="post-detail__image" src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="eager" />}
+			</div>
+		</div>
+		<Cover class="art-head__cover" slug={post.slug} enSlug={post.enSlug} sizes="100vw" eager />
+		</header>
+		<div class="container post-detail">
 
 			{post.highlights && post.highlights.length > 0 && (
 				<aside class="post-highlights" aria-labelledby="los-highlights">
@@ -162,15 +169,13 @@ const articleSchema = {
 		width: 100%;
 		height: auto;
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		margin: 0 0 2rem;
 	}
 
 	.post-detail__date {
 		color: var(--ink-light);
-		font-size: 0.85rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		margin-top: -0.5rem;
 	}
 
@@ -180,11 +185,11 @@ const articleSchema = {
 		padding: 1.5rem 1.6rem 1.35rem;
 		background: var(--navy-tint);
 		border-left: 6px solid var(--gold);
-		border-radius: 10px;
+		border-radius: 0;
 	}
 	.post-highlights + .post-detail__body { margin-top: 0; }
 	.post-highlights__head { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1rem; }
-	.post-highlights__head img { flex: none; border-radius: 7px; }
+	.post-highlights__head img { flex: none; border-radius: 0; }
 	.post-highlights h2 { margin: 0; font-size: 1.35rem; color: var(--navy-dark); }
 	.post-highlights__head p { margin: 0.1rem 0 0; font-size: 0.9rem; color: var(--ink-light); }
 	.post-highlights ol { list-style: none; margin: 0; padding: 0; counter-reset: hl; }

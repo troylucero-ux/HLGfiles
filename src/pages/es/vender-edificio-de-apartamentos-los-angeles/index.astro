@@ -82,7 +82,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Por qué importa el idioma</span>
 			<h2>Entienda cada paso antes de decidir</h2>
 			<p>
 				Vender un edificio involucra dinero, impuestos, inquilinos y contratos. Cuando la conversación es en un segundo idioma, es fácil asentir con
@@ -99,7 +98,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container narrow">
-			<span class="eyebrow">Lo que le explicamos en español</span>
 			<h2>Todo el proceso, en palabras sencillas</h2>
 			<ul class="check-list">
 				{explain.map((item) => <li>{item}</li>)}
@@ -109,7 +107,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Para familias</span>
 			<h2>Ayudamos a sus padres a vender el edificio de la familia</h2>
 			<p>
 				Muchas veces los dueños son padres que compraron el edificio hace muchos años, y sus hijos ayudan con la decisión. Estamos acostumbrados a
@@ -125,7 +122,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Guías en español</span>
 			<h2>Lea más sobre cómo vender</h2>
 			<ul class="check-list">
 				{guides.map((g) => <li><a href={`/es/insights/${g.slug}/`}>{g.title}</a></li>)}
@@ -136,7 +132,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container narrow">
-			<span class="eyebrow">Preguntas frecuentes</span>
 			<h2>Preguntas sobre vender con un corredor que habla español</h2>
 			<div class="faq-list">
 				{
@@ -223,7 +218,7 @@ const faqSchema = {
 	.faq-item {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.15rem 1.5rem;
 	}
 

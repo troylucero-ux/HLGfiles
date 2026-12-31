@@ -60,7 +60,6 @@ if (unassigned.length) sections.push({ id: 'mas', title: 'Más guías', keys: []
 
 	<section class="section res-tools" aria-labelledby="herramientas">
 		<div class="container">
-			<span class="eyebrow">Herramientas gratuitas</span>
 			<h2 id="herramientas">Haga las cuentas</h2>
 			<ul class="tool-grid" role="list">
 				{tools.map((t) => (
@@ -78,7 +77,6 @@ if (unassigned.length) sections.push({ id: 'mas', title: 'Más guías', keys: []
 
 	<section class="section section-alt" aria-labelledby="guias">
 		<div class="container">
-			<span class="eyebrow">Guías en español</span>
 			<h2 id="guias">Busque por tema</h2>
 			<ul class="guide-grid" role="list">
 				{sections.map((s) => (
@@ -112,16 +110,14 @@ if (unassigned.length) sections.push({ id: 'mas', title: 'Más guías', keys: []
 <style>
 	.res-hero {
 		color: #fff;
-		background: radial-gradient(120% 140% at 85% 0%, #1c5b99 0%, var(--navy) 38%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		padding-block: 2.25rem clamp(3rem, 6vw, 4.5rem);
 	}
 
 	.res-hero__eyebrow {
 		display: inline-block;
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.18em;
-		text-transform: uppercase;
 		color: var(--gold-light);
 		margin-bottom: 0.9rem;
 	}
@@ -161,7 +157,7 @@ if (unassigned.length) sections.push({ id: 'mas', title: 'Más guías', keys: []
 		padding: 1.5rem 1.6rem 1.35rem;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		color: var(--ink);
 	}
 
@@ -197,7 +193,7 @@ if (unassigned.length) sections.push({ id: 'mas', title: 'Más guías', keys: []
 
 	.guide-card h3 {
 		font-size: 1.2rem;
-		border-top: 3px solid var(--gold);
+		border-top: 1px solid var(--navy-dark);
 		padding-top: 0.7rem;
 		margin: 0 0 0.6rem;
 	}
@@ -218,10 +214,8 @@ if (unassigned.length) sections.push({ id: 'mas', title: 'Más guías', keys: []
 
 	.guide-card ul li span {
 		display: block;
-		font-size: 0.68rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.14em;
-		text-transform: uppercase;
 		color: var(--gold-dark);
 		margin-bottom: 0.2rem;
 	}

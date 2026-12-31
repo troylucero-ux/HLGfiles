@@ -169,7 +169,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">By Month</span>
 			<h2>What Sold: Monthly Sales Volume</h2>
 			<p class="chart-note">Dollar volume of apartment sales in Los Angeles County, in millions of dollars. The last month is partial if the report ends before month-end.</p>
 			<div class="mr-card mr-anim chart-card">
@@ -224,7 +223,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Cap Rates</span>
 			<h2>Cap Rates vs. the 10-Year Treasury</h2>
 			<p class="chart-note">
 				Median cap rate for older buildings, by month, next to the 10-year Treasury yield on the same scale. A cap rate is a year's net income divided by the price.
@@ -298,7 +296,6 @@ const faqSchema = {
 	<section class="section section-alt">
 		<div class="container two-col">
 			<div>
-				<span class="eyebrow">By Quarter</span>
 				<h2>Older Buildings, Quarter by Quarter</h2>
 				<div class="mr-card mr-anim">
 					<div class="table-wrap">
@@ -326,7 +323,6 @@ const faqSchema = {
 				</div>
 			</div>
 			<div>
-				<span class="eyebrow">By Building Size</span>
 				<h2>Older Buildings by Number of Units</h2>
 				<div class="mr-card mr-anim">
 					<div class="table-wrap">
@@ -359,7 +355,6 @@ const faqSchema = {
 	<section class="section">
 		<div class="container two-col">
 			<div>
-				<span class="eyebrow">Price vs. Asking</span>
 				<h2>How Far Below Asking Buildings Sold</h2>
 				<div class="mr-card mr-anim ask">
 					<div class="ask__big">
@@ -382,7 +377,6 @@ const faqSchema = {
 				<p class="fine">Based on {R.asking.sales.toLocaleString('en-US')} sales with a recorded asking price.</p>
 			</div>
 			<div>
-				<span class="eyebrow">By Price Range</span>
 				<h2>Where the Sales Happened</h2>
 				<div class="mr-card mr-anim">
 					<ul class="bands" role="list">
@@ -404,7 +398,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">Market Context</span>
 			<h2>Rates, Vacancy, and Rents</h2>
 			<ul class="ctx" role="list">
 				<li class="mr-anim">
@@ -445,7 +438,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Questions</span>
 			<h2>About This Report</h2>
 			<div class="faq__list">
 				{
@@ -472,7 +464,7 @@ const faqSchema = {
 		background:
 			radial-gradient(circle at 85% 10%, rgb(182 148 74 / 0.28), transparent 45%),
 			radial-gradient(circle at 10% 110%, rgb(255 255 255 / 0.08), transparent 40%),
-			linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+			var(--navy-dark);
 		color: #fff;
 		padding-block: clamp(3rem, 7vw, 5rem) clamp(5.5rem, 10vw, 7rem);
 	}
@@ -600,8 +592,8 @@ const faqSchema = {
 	.tiles li {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 2px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.25rem 1.35rem 1.35rem;
 		box-shadow: 0 18px 34px -22px rgb(12 46 80 / 0.55);
 	}
@@ -633,7 +625,7 @@ const faqSchema = {
 	.mr-card {
 		background: #fff;
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.25rem 1.5rem;
 		margin-top: 1.25rem;
 		box-shadow: 0 18px 34px -28px rgb(12 46 80 / 0.5);
@@ -687,7 +679,7 @@ const faqSchema = {
 		display: inline-block;
 		width: 0.9rem;
 		height: 0.9rem;
-		border-radius: 3px;
+		border-radius: 0;
 	}
 
 	.sw--navy {
@@ -847,9 +839,7 @@ const faqSchema = {
 	}
 
 	th {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 	}
 
@@ -872,7 +862,7 @@ const faqSchema = {
 		width: 5.5rem;
 		height: 5px;
 		margin-top: 0.3rem;
-		border-radius: 3px;
+		border-radius: 0;
 		background: var(--navy-tint);
 		position: relative;
 		overflow: hidden;
@@ -884,7 +874,7 @@ const faqSchema = {
 		inset: 0 auto 0 0;
 		width: var(--w);
 		background: var(--gold);
-		border-radius: 3px;
+		border-radius: 0;
 		transform-origin: left;
 	}
 
@@ -913,7 +903,7 @@ const faqSchema = {
 		display: flex;
 		gap: 2px;
 		height: 3rem;
-		border-radius: 3px;
+		border-radius: 0;
 		overflow: hidden;
 	}
 
@@ -987,7 +977,7 @@ const faqSchema = {
 		align-items: center;
 		gap: 0.75rem;
 		padding: 0.55rem 0.4rem;
-		border-radius: 3px;
+		border-radius: 0;
 		outline: none;
 	}
 
@@ -1005,7 +995,7 @@ const faqSchema = {
 	.bands__track {
 		position: relative;
 		height: 14px;
-		border-radius: 7px;
+		border-radius: 0;
 		background: var(--navy-tint);
 		overflow: hidden;
 	}
@@ -1014,7 +1004,7 @@ const faqSchema = {
 		position: absolute;
 		inset: 0 auto 0 0;
 		width: var(--w);
-		border-radius: 7px;
+		border-radius: 0;
 		background: linear-gradient(90deg, var(--navy), #3d6fa3);
 		transform-origin: left;
 	}
@@ -1046,7 +1036,7 @@ const faqSchema = {
 		background: #fff;
 		border: 1px solid var(--border);
 		border-left: 3px solid var(--gold);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.25rem 1.4rem;
 	}
 
@@ -1061,10 +1051,8 @@ const faqSchema = {
 	.ctx__l {
 		display: block;
 		margin-top: 0.4rem;
-		font-size: 0.78rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 		color: var(--gold-dark);
 	}
 
@@ -1108,7 +1096,7 @@ const faqSchema = {
 	.faq__item {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		margin-bottom: 0.75rem;
 		padding: 0 1.25rem;
 	}
@@ -1132,7 +1120,7 @@ const faqSchema = {
 		z-index: 50;
 		max-width: 16rem;
 		padding: 0.45rem 0.7rem;
-		border-radius: 3px;
+		border-radius: 0;
 		background: #0c2e50;
 		color: #fff;
 		font-size: 0.78rem;

@@ -490,7 +490,6 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 
 	<section class="section">
 		<div class="container sales-data">
-			<span class="eyebrow">2026 Sales Data</span>
 			<h2>{sm.name} Multifamily Sales So Far This Year</h2>
 			<p class="sales-data__intro">
 				{cityGuide
@@ -553,7 +552,6 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		relatedListings.length > 0 && (
 			<section class="section section-alt">
 				<div class="container">
-					<span class="eyebrow">Active Inventory</span>
 					<h2>Available Listings in {sm.name}</h2>
 					<div class="closing-grid">
 						{relatedListings.map((listing) => (
@@ -577,7 +575,6 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		relatedClosings.length > 0 && (
 			<section class="section">
 				<div class="container">
-					<span class="eyebrow">Track Record</span>
 					<h2>Closed Sales in {sm.name}</h2>
 					<div class="closing-grid">
 						{relatedClosings.map((sale) => (
@@ -598,7 +595,6 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		relatedCaseStudies.length > 0 && (
 			<section class="section">
 				<div class="container">
-					<span class="eyebrow">Case Studies</span>
 					<h2>{sm.name} Case Studies</h2>
 					<div class="closing-grid">
 						{relatedCaseStudies.map((cs) => (
@@ -617,7 +613,6 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		ownerGuides.length > 0 && (
 			<section class="section">
 				<div class="container">
-					<span class="eyebrow">Guides for Owners</span>
 					<h2>Thinking of Selling an Apartment Building in {shortName}?</h2>
 					<div class="closing-grid">
 						{ownerGuides.map((g) => (
@@ -634,7 +629,6 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 
 	<section class="section section-alt">
 		<div class="container faq">
-			<span class="eyebrow">Frequently Asked Questions</span>
 			<h2>{shortName} Multifamily FAQs</h2>
 			<div class="faq__list">
 				{
@@ -683,7 +677,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	.page-hero {
 		background:
 			linear-gradient(135deg, rgba(20, 70, 122, 0.88) 0%, rgba(12, 46, 80, 0.92) 100%),
-			var(--hero-img, linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%)) center / cover no-repeat;
+			var(--hero-img, var(--navy-dark)) center / cover no-repeat;
 		color: #fff;
 		padding-block: clamp(3rem, 7vw, 5rem);
 	}
@@ -744,10 +738,8 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		color: var(--navy-dark);
 		border-radius: 999px;
 		padding: 0.15rem 0.6rem;
-		font-size: 0.72rem;
+		font-size: 0.875rem;
 		font-weight: 800;
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
 	}
 
 	.page-hero {
@@ -757,7 +749,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	.hero-stats {
 		margin-top: 2.5rem;
 		background: #fff;
-		border-radius: 6px 6px 0 0;
+		border-radius: 0;
 		color: var(--navy-dark);
 		padding: 0.4rem 0 0.9rem;
 	}
@@ -787,9 +779,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	.hero-stats__label {
 		display: block;
 		margin-top: 0.2rem;
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		font-weight: 600;
 		color: var(--gold-dark);
 	}
@@ -811,8 +801,8 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 
 	.score-card {
 		background: var(--paper);
-		border-top: 3px solid var(--gold);
-		border-radius: 1px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.5rem 1.5rem 1.4rem;
 		text-align: center;
 	}
@@ -844,9 +834,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	.score-card__label {
 		display: block;
 		margin-top: 0.4rem;
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--ink-light);
 		font-weight: 600;
 	}
@@ -877,8 +865,8 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	.sales-data__group {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 1px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.75rem 2rem;
 	}
 
@@ -902,9 +890,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	}
 
 	.sales-data__label {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--gold-dark);
 		font-weight: 600;
 	}
@@ -956,7 +942,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 	.faq__item {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		margin-bottom: 0.75rem;
 		padding: 0 1.25rem;
 	}
@@ -993,7 +979,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 
 	.detail-card {
 		background: var(--paper);
-		border-radius: 1px;
+		border-radius: 0;
 		padding: 1.5rem 1.5rem 1.25rem;
 	}
 
@@ -1039,7 +1025,7 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 		gap: 0.3rem;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.5rem;
 		color: var(--navy-dark);
 		font-family: var(--font-serif);
@@ -1056,14 +1042,12 @@ const nearby = (nearbyMap[sm.slug] ?? []).map((slug) => submarkets.find((x) => x
 
 	.closing-card__status {
 		display: inline-block;
-		text-transform: uppercase;
-		font-size: 0.62rem;
+		font-size: 0.875rem;
 		font-weight: 700;
-		letter-spacing: 0.04em;
 		background: var(--navy-tint);
 		color: var(--navy-dark);
 		padding: 0.15rem 0.5rem;
-		border-radius: 1px;
+		border-radius: 0;
 		vertical-align: middle;
 		margin-left: 0.4rem;
 	}

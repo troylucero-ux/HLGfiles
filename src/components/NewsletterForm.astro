@@ -23,6 +23,8 @@ const text =
 ---
 
 <div class="newsletter">
+	<img class="newsletter__sky" src="/images/hero/dtla-skyline-sky.webp" alt="" width="2000" height="1335" loading="lazy" />
+	<img class="newsletter__city" src="/images/hero/dtla-skyline-front-mobile.webp" srcset="/images/hero/dtla-skyline-front-mobile.webp 1400w, /images/hero/dtla-skyline-front.webp 2000w" sizes="100vw" alt="" width="2000" height="1335" loading="lazy" />
 	<div class="container newsletter__inner">
 		<p class="newsletter__title">{text.title}</p>
 		<form class="newsletter__form" id="newsletter-form">
@@ -35,41 +37,69 @@ const text =
 </div>
 
 <style>
+	/* The skyline from the homepage closes every page. */
 	.newsletter {
-		border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+		position: relative;
+		isolation: isolate;
+		overflow: hidden;
+		background: var(--navy-dark);
+	}
+
+	.newsletter > img {
+		position: absolute;
+		z-index: -2;
+		left: 0;
+		top: 50%;
+		width: 100%;
+		max-width: none;
+		height: auto;
+		translate: 0 -46%;
+	}
+
+	.newsletter::after {
+		content: '';
+		position: absolute;
+		z-index: -1;
+		inset: 0;
+		background: linear-gradient(180deg, rgb(12 46 80 / 0.3) 0, rgb(12 46 80 / 0) 30%, rgb(12 46 80 / 0.55) 62%, var(--navy-dark) 96%);
 	}
 
 	.newsletter__inner {
 		display: flex;
-		flex-wrap: wrap;
+		flex-direction: column;
 		align-items: center;
-		justify-content: space-between;
-		gap: 1.25rem 3rem;
-		padding-block: 2.25rem;
+		text-align: center;
+		gap: 1.6rem;
+		padding-block: clamp(5rem, 13vw, 12rem) clamp(2.5rem, 5vw, 4.5rem);
 	}
 
 	.newsletter__title {
 		margin: 0;
 		font-family: var(--font-serif);
-		font-size: 1.45rem;
-		line-height: 1.3;
+		font-size: clamp(2.1rem, 5vw, 4.4rem);
+		font-weight: 350;
+		line-height: 1;
+		letter-spacing: -0.03em;
+		max-width: 17ch;
+		text-wrap: balance;
 		color: #fff;
+		text-shadow: 0 2px 30px rgb(7 26 48 / 0.6);
 	}
 
 	.newsletter__form {
 		display: flex;
 		flex-wrap: wrap;
 		gap: 0.6rem;
-		flex: 0 1 28rem;
+		width: min(34rem, 100%);
 	}
 
 	.newsletter__form input {
 		flex: 1 1 12rem;
 		min-width: 0;
 		padding: 0.8rem 1rem;
-		border: 1px solid rgba(255, 255, 255, 0.3);
-		border-radius: 2px;
-		background: rgba(255, 255, 255, 0.07);
+		border: 1px solid rgba(255, 255, 255, 0.45);
+		border-radius: 0;
+		background: rgb(12 46 80 / 0.75);
 		color: #fff;
 		font: inherit;
 		font-size: 1rem;
@@ -85,14 +115,14 @@ const text =
 	}
 
 	.newsletter__btn {
-		background: var(--gold);
-		border-color: var(--gold);
+		background: #fff;
+		border-color: #fff;
 		color: var(--navy-dark);
 	}
 
 	.newsletter__btn:hover {
-		background: var(--gold-light);
-		border-color: var(--gold-light);
+		background: var(--dusk);
+		border-color: var(--dusk);
 		color: var(--navy-dark);
 	}
 
@@ -104,6 +134,19 @@ const text =
 
 	#newsletter-status:empty {
 		display: none;
+	}
+
+	@media (max-width: 700px) {
+		.newsletter > img {
+			width: 230%;
+			left: -65%;
+			top: 0;
+			translate: none;
+		}
+
+		.newsletter__inner {
+			padding-block: 13rem 2.5rem;
+		}
 	}
 </style>
 

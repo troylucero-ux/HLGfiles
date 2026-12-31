@@ -161,7 +161,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">The Basics</span>
 			<h2>What Is a 1031 Exchange?</h2>
 			<p>
 				A 1031 exchange, named for Section 1031 of the Internal Revenue Code, lets you sell an investment property and defer the capital gains tax, including
@@ -184,7 +183,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">The Clock</span>
 			<h2>The 45- and 180-Day Deadlines</h2>
 			<p class="timeline-intro">
 				Once your relinquished property closes escrow, two IRS deadlines start running in parallel. Both are hard cutoffs, not guidelines, which is why we start
@@ -200,7 +198,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container">
-			<span class="eyebrow">Where You Can Exchange</span>
 			<h2>Three Common Routes for LA Apartment Owners</h2>
 			<div class="routes">
 				{
@@ -218,7 +215,6 @@ const faqSchema = {
 
 	<section class="section section-alt">
 		<div class="container">
-			<span class="eyebrow">How It Works</span>
 			<h2>Our 1031 Exchange Process</h2>
 			<div class="steps">
 				{
@@ -238,7 +234,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Why It Works</span>
 			<h2>Time Is the Biggest Risk, So We Buy Time Up Front</h2>
 			<p>
 				Most failed exchanges fail on the calendar, not on price. Two things in our approach give you room. First, we get you comfortable making offers on
@@ -253,7 +248,6 @@ const faqSchema = {
 		exchangeCaseStudies.length > 0 && (
 			<section class="section section-alt">
 				<div class="container">
-					<span class="eyebrow">Case Studies</span>
 					<h2>1031 Exchanges in Practice</h2>
 					<div class="cs-preview-grid">
 						{exchangeCaseStudies.map((cs) => (
@@ -284,7 +278,6 @@ const faqSchema = {
 
 	<section class="section">
 		<div class="container narrow">
-			<span class="eyebrow">Questions</span>
 			<h2>1031 Exchange FAQs</h2>
 			<div class="faq__list">
 				{
@@ -337,7 +330,7 @@ const faqSchema = {
 	}
 
 	.page-hero {
-		background: linear-gradient(135deg, var(--navy) 0%, var(--navy-dark) 100%);
+		background: var(--navy-dark);
 		color: #fff;
 		padding-block: clamp(3rem, 7vw, 5rem);
 	}
@@ -377,15 +370,13 @@ const faqSchema = {
 	.rule {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-top: 3px solid var(--gold);
-		border-radius: 1px;
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
 		padding: 1.25rem 1.5rem;
 	}
 
 	.rule__label {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--gold-dark);
 		font-weight: 700;
 	}
@@ -406,7 +397,7 @@ const faqSchema = {
 	.route {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.75rem;
 		display: flex;
 		flex-direction: column;
@@ -442,7 +433,7 @@ const faqSchema = {
 		flex-shrink: 0;
 		width: 42px;
 		height: 42px;
-		border-radius: 2px;
+		border-radius: 0;
 		background: var(--navy-tint);
 		color: var(--navy-dark);
 		display: flex;
@@ -479,7 +470,7 @@ const faqSchema = {
 	.cs-preview {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.75rem;
 		color: var(--ink);
 		transition: border-color 0.2s ease, transform 0.2s ease;
@@ -513,7 +504,7 @@ const faqSchema = {
 		gap: 0.3rem;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		padding: 1.4rem;
 		color: var(--ink);
 		transition: border-color 0.2s ease;
@@ -525,9 +516,7 @@ const faqSchema = {
 	}
 
 	.deal__role {
-		font-size: 0.7rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--gold-dark);
 		font-weight: 700;
 	}
@@ -553,7 +542,7 @@ const faqSchema = {
 	.faq__item {
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		margin-bottom: 0.75rem;
 		padding: 0 1.25rem;
 	}

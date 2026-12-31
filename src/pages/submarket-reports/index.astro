@@ -1,4 +1,5 @@
 ---
+import Cover from '../../components/Cover.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts } from '../../data/posts';
 import { REPORTS_UPDATED } from '../../data/reportsUpdated';
@@ -67,11 +68,7 @@ const cards = order
 			{
 				cards.map(({ area, name, post }) => (
 					<article class="report-card">
-						{post.image && (
-							<div class="report-card__photo">
-								<img src={post.image.src} alt={post.image.alt} width={post.image.width} height={post.image.height} loading="lazy" />
-							</div>
-						)}
+					<Cover slug={post.slug} />
 						<div class="report-card__body">
 							<span class="report-card__eyebrow">2026 vs 2025, through {REPORT_THROUGH_SHORT}</span>
 							<h2>
@@ -118,9 +115,7 @@ const cards = order
 	}
 
 	.report-jump__label {
-		font-size: 0.78rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		font-weight: 700;
 		color: var(--gold-dark);
 	}
@@ -164,7 +159,7 @@ const cards = order
 		flex-direction: column;
 		background: var(--paper);
 		border: 1px solid var(--border);
-		border-radius: 2px;
+		border-radius: 0;
 		overflow: hidden;
 		transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
 	}
@@ -196,9 +191,7 @@ const cards = order
 	}
 
 	.report-card__eyebrow {
-		font-size: 0.72rem;
-		text-transform: uppercase;
-		letter-spacing: 0.05em;
+		font-size: 0.875rem;
 		color: var(--gold-dark);
 		font-weight: 600;
 	}
