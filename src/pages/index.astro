@@ -2,22 +2,23 @@
 import { photoSizes, smallPhoto } from '../lib/photoSizes';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BOVForm from '../components/BOVForm.astro';
+import VoicesDeck from '../components/VoicesDeck.astro';
 import CityExplorer from '../components/CityExplorer.astro';
 import Cover from '../components/Cover.astro';
 import Services from '../components/Services.astro';
-import SalesShowcase from '../components/SalesShowcase.astro';
+import SalesPanels from '../components/SalesPanels.astro';
 import { site } from '../data/site';
 import { closings } from '../data/closings';
 import { listings } from '../data/listings';
-import { testimonials, press, ceoQuote } from '../data/site';
+import { press, ceoQuote } from '../data/site';
 import { formatPrice } from '../lib/format';
 import { MARKET_REPORT_NOV_2026 as MU } from '../data/marketReportNov2026';
 import { posts } from '../data/posts';
 
-// The deals featured on the homepage, highest price first. Add or swap slugs here (from src/data/closings.ts).
+// The deals featured on the homepage, highest price first. Photos fill a large panel, so pick sales with one at least 1,000 px wide. Add or swap slugs here (from src/data/closings.ts).
 const featuredSaleSlugs = [
 	'131-171-s-burlington-ave-los-angeles-ca-90057',
-	'236-s-bonnie-brae-st-los-angeles-ca-90057',
+	'12770-caswell-avenue-los-angeles-ca-90066',
 	'1136-s-alvarado-st-los-angeles-ca-90006',
 	'11747-mayfield-ave-los-angeles-ca-90049',
 	'453-s-gramercy-pl-los-angeles-ca-90020',
@@ -26,16 +27,6 @@ const notableSales = featuredSaleSlugs
 	.map((slug) => closings.find((c) => c.slug === slug))
 	.filter((c): c is (typeof closings)[number] => Boolean(c))
 	.sort((a, b) => b.price - a.price);
-
-// Homepage testimonials: split "Name, Source or description" so the name can stand alone above its descriptor.
-const homeReviews = testimonials
-	.filter((t) => t.featured)
-	.map((t) => {
-		const i = t.attribution.indexOf(', ');
-		const name = i > 0 ? t.attribution.slice(0, i) : t.attribution;
-		const rest = i > 0 ? t.attribution.slice(i + 2) : '';
-		return { ...t, name, rest, isGoogle: rest === 'Google Review' };
-	});
 
 // Selected closings for the scrolling strip: California apartment sales, highest first.
 const stripSales = closings.filter((c) => c.state === 'CA' && c.type === 'apartment' && c.units).slice(0, 14);
@@ -226,7 +217,7 @@ const services = [
 
 	<Services services={services} />
 
-	<SalesShowcase sales={notableSales} />
+	<SalesPanels sales={notableSales} />
 
 	<CityExplorer intro="Pick a name. You will see what apartment buildings there sold for this year, and what that means for a building your size." />
 
@@ -270,37 +261,7 @@ const services = [
 		)
 	}
 
-	{
-		testimonials.length > 0 && (
-			<section class="voices" aria-labelledby="voices-heading">
-				<div class="container">
-					<h2 id="voices-heading" class="voices__heading">Trusted by LA Apartment Owners</h2>
-					<div class="voices__stage">
-						{homeReviews.map((t, i) => (
-							<figure class:list={['voice', { 'is-on': i === 0 }]} id={`voice-${i}`}>
-								<blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-								<figcaption>
-									<strong>{t.name}</strong>
-									{t.rest && <span>{t.rest}</span>}
-									{t.caseStudySlug && <a href={`/case-studies/${t.caseStudySlug}/`}>Read the case study &rarr;</a>}
-								</figcaption>
-							</figure>
-						))}
-					</div>
-					<div class="voices__foot">
-						<div class="voices__names" role="group" aria-label="Choose an owner">
-							{homeReviews.map((t, i) => (
-								<button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`voice-${i}`}>
-									{t.name}
-								</button>
-							))}
-						</div>
-						<a class="voices__all" href="/testimonials/">5 Stars on Google. Read all reviews &rarr;</a>
-					</div>
-				</div>
-			</section>
-		)
-	}
+	<VoicesDeck />
 
 	{
 		press.length > 0 && (
@@ -909,119 +870,6 @@ const services = [
 		}
 	}
 
-	.voices {
-		background: var(--navy-dark);
-		color: #dfe6ee;
-		padding-block: clamp(3.25rem, 6vw, 5.75rem);
-	}
-
-	.voices__heading {
-		margin-bottom: 2rem;
-		font-family: var(--font-sans);
-		font-size: 1rem;
-		font-weight: 500;
-		letter-spacing: 0;
-		color: var(--dusk);
-	}
-
-	/* All the quotes share one cell, so the section never changes height while reading. */
-	.voices__stage {
-		display: grid;
-	}
-
-	.voice {
-		grid-area: 1 / 1;
-		margin: 0;
-		visibility: hidden;
-		opacity: 0;
-		translate: 0 24px;
-		transition: opacity 0.25s ease, translate 0.25s ease, visibility 0s 0.25s;
-	}
-
-	.voice.is-on {
-		visibility: visible;
-		opacity: 1;
-		translate: none;
-		transition: opacity 0.6s ease 0.2s, translate 0.7s var(--ease) 0.2s;
-	}
-
-	.voice blockquote {
-		margin: 0;
-		max-width: 24em;
-		font-family: var(--font-serif);
-		font-size: clamp(1.65rem, 3.9vw, 3.5rem);
-		font-weight: 350;
-		line-height: 1.14;
-		letter-spacing: -0.024em;
-		color: #fff;
-		text-indent: -0.42em;
-	}
-
-	.voice figcaption {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem 1rem;
-		margin-top: 1.6rem;
-	}
-
-	.voice strong {
-		color: #fff;
-		font-weight: 600;
-	}
-
-	.voices a {
-		color: var(--dusk);
-	}
-
-	.voices__foot {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		justify-content: space-between;
-		gap: 1rem 2rem;
-		margin-top: 2.6rem;
-		padding-top: 1.1rem;
-		border-top: 1px solid rgb(255 255 255 / 0.2);
-	}
-
-	.voices__names {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.3rem 1.8rem;
-	}
-
-	.voices__names button {
-		padding: 0.55rem 0;
-		font: 500 1rem var(--font-sans);
-		color: #9db2c8;
-		background: none;
-		border: 0;
-		border-bottom: 2px solid transparent;
-		cursor: pointer;
-	}
-
-	.voices__names button:hover {
-		color: #fff;
-	}
-
-	.voices__names button[aria-pressed='true'] {
-		color: #fff;
-		border-color: var(--dusk);
-	}
-
-	@media (max-width: 700px) {
-		.voice blockquote {
-			text-indent: 0;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.voice {
-			transition: none !important;
-			translate: none;
-		}
-	}
-
 	.press-section {
 		text-align: center;
 	}
@@ -1304,16 +1152,6 @@ const services = [
 		strip.addEventListener('mouseleave', hide);
 		window.addEventListener('scroll', hide, { passive: true });
 	}
-
-	// Owner quotes: pick a name to read what they said.
-	const voices = [...document.querySelectorAll('.voice')];
-	const voiceButtons = [...document.querySelectorAll<HTMLButtonElement>('.voices__names button')];
-	voiceButtons.forEach((button, i) =>
-		button.addEventListener('click', () => {
-			voices.forEach((v, n) => v.classList.toggle('is-on', n === i));
-			voiceButtons.forEach((b, n) => b.setAttribute('aria-pressed', String(n === i)));
-		}),
-	);
 
 	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 

@@ -122,11 +122,27 @@ export const googleReviews = {
 	rating: 5,
 };
 
-export const testimonials = [
+// `pull` is the phrase shown large: it must be word for word from the quote. `fact` only repeats what the review or our records say.
+// Google reviews were last copied on December 31, 2026.
+export const testimonials: {
+	quote: string;
+	attribution: string;
+	pull: string;
+	fact?: string;
+	photo?: string;
+	photoName?: string;
+	caseStudySlug?: string;
+	verified?: boolean;
+	featured?: boolean;
+}[] = [
 	{
 		quote:
 			"Josh and Troy from the Highlight Group at Equity Union represented me in the sale of my apartment building in Los Angeles and brought multiple qualified offers to the table. Before closing, the team helped me identify several good options for my 1031 Exchange. The team's connection with brokers in Austin also greatly helped me transition smoothly into apartment ownership in Texas. I highly recommend them if you're buying or selling multifamily property.",
 		attribution: 'L., Google Review',
+		pull: 'brought multiple qualified offers to the table',
+		fact: 'Sold in Los Angeles, bought in Texas',
+		photo: '/images/listings/131-171-s-burlington-ave-los-angeles-ca-90057/the-burlington-portfolio-los-angeles-ca-1.webp',
+		photoName: 'The Burlington Portfolio, Westlake',
 		caseStudySlug: 'the-burlington-portfolio-westlake-apartments',
 		verified: true,
 	},
@@ -134,6 +150,8 @@ export const testimonials = [
 		quote:
 			'I have done business with other agencies in the past, but none of them are even comparable. I credit Josh and Troy for helping me pick the perfect time to list my property, and for making the sale a complete success.',
 		attribution: 'Martine M., Seller of 6938 Coldwater Canyon Ave',
+		pull: 'none of them are even comparable',
+		fact: 'Sold 6938 Coldwater Canyon Ave',
 		caseStudySlug: '6938-coldwater-canyon-ave-north-hollywood-apartments',
 		verified: true,
 		featured: true,
@@ -142,17 +160,22 @@ export const testimonials = [
 		quote:
 			"I had a 14-unit building in Koreatown that I'd owned for years and finally decided it was time to sell. A friend referred me to Troy Lucero and Josh Kaplan at Highlight Real Estate Group and I'm really glad they did. These guys know the LA multifamily market inside and out. They got me strong offers, walked me through everything, and were always straight with me. Selling a building like this can be stressful but they made it a lot smoother than I expected. If you own apartments in LA and are thinking about selling, give them a call. I'll definitely be going back to them when I'm ready to make my next move.",
 		attribution: 'Steve C., Google Review',
+		pull: 'These guys know the LA multifamily market inside and out.',
+		fact: 'Sold 14 units in Koreatown',
 		verified: true,
 	},
 	{
 		quote:
 			"We just sold our 12-unit apartment building in Los Angeles with Troy and Josh at Highlight Real Estate Group, and honestly, we couldn't be happier with how everything went. Our family had owned this property for over 15 years, so this wasn't just a transaction for us, it was a big moment. We needed people we could actually trust, and Troy and Josh delivered on that completely. They were always easy to get ahold of, walked us through every offer that came and summarized all the key points every time so we actually understood what we were looking at and never made us feel rushed or pressured. You can tell they really know the LA multifamily and investment property market. If you own an apartment building in Los Angeles and are thinking about selling, we'd absolutely point you in their direction. They made a stressful process feel manageable, and that meant a lot to our family.",
 		attribution: 'Gustavo M., Google Review',
+		pull: 'We needed people we could actually trust, and Troy and Josh delivered on that completely.',
+		fact: 'Sold 12 units in Los Angeles',
 		verified: true,
 	},
 	{
 		quote: "I really appreciated Troy and Josh's advice with regard to the LA apartment market. Highly recommend these guys if you want a broker who actually listens.",
 		attribution: 'Jorge M., Google Review',
+		pull: 'a broker who actually listens',
 		verified: true,
 		featured: true,
 	},
@@ -160,6 +183,10 @@ export const testimonials = [
 		quote:
 			'Josh Kaplan and Troy Lucero at Highlight Real Estate Group helped us close on a 9-unit apartment building in Arlington Heights, Los Angeles. Highly recommend this team for anyone buying or selling an apartment building in Los Angeles.',
 		attribution: 'Eman D., Google Review',
+		pull: 'helped us close on a 9-unit apartment building',
+		fact: '9 units in Arlington Heights',
+		photo: '/images/listings/1513-arlington-ave-los-angeles-ca-90019/1513-arlington-ave.webp',
+		photoName: '1513 Arlington Ave, Arlington Heights',
 		verified: true,
 		featured: true,
 		caseStudySlug: '1513-arlington-ave-arlington-heights-apartments',
@@ -168,6 +195,55 @@ export const testimonials = [
 		quote:
 			'Troy and Josh did an excellent job representing us in the purchase of two apartment buildings in Santa Monica. Most recently, they helped us acquire a 6 unit property in Santa Monica as well. They were knowledgeable, responsive, and made the entire process smooth and straightforward. I would highly recommend them to anyone looking to purchase an apartment property.',
 		attribution: 'Arsine P., Google Review',
+		pull: 'made the entire process smooth and straightforward',
+		fact: 'Bought in Santa Monica',
+		// The 6-unit purchase in this review: 2820 3rd St (confirmed by Troy, December 31, 2026).
+		photo: '/images/listings/2820-3rd-st-santa-monica-ca-90405/gallery/mls-front-view.webp',
+		photoName: '2820 3rd St, Santa Monica',
+		verified: true,
+	},
+	{
+		quote:
+			"Troy and Josh did a great job selling our 7 unit apartment building in Los Angeles. Troy kept me closely informed and was very responsive, and even through a tough escrow he was honest and upfront the whole way. I'd recommend them to any multifamily owner looking for an experienced investment sale broker. These guys are the BEST!!!",
+		attribution: 'Wanda, Google Review',
+		pull: 'honest and upfront the whole way',
+		fact: 'Sold 7 units in Los Angeles',
+		// 4412-4414 Lockwood Ave (confirmed by Troy, December 31, 2026).
+		photo: '/images/listings/4412-4414-lockwood-ave-los-angeles-ca-90029/4412-4414-lockwood-ave-los-angeles-ca.webp',
+		photoName: '4412-4414 Lockwood Ave, East Hollywood',
+		caseStudySlug: '4412-4414-lockwood-ave-east-hollywood-apartments',
+		verified: true,
+	},
+	{
+		quote:
+			"We had originally started working with another agent to sell our 24-unit apartment building in Pico Union, Los Angeles, and we decided to make a change. We are so glad we did. Josh Kaplan and Troy Lucero at Highlight Multifamily Group gave us a noticeably better level of service. They were knowledgeable, responsive, and honest with us from start to finish, guiding us through the sale of our apartment building with confidence. They clearly understand the Los Angeles multifamily market. If you are thinking of selling an apartment building in Los Angeles, we recommend Highlight Multifamily Group.",
+		attribution: 'Martha R., Google Review',
+		pull: 'a noticeably better level of service',
+		fact: 'Sold 24 units in Pico Union',
+		// Troy confirmed on December 31, 2026 that this was 1136 S Alvarado St.
+		photo: '/images/listings/1136-s-alvarado-st-los-angeles-ca-90006/1136-s-alvarado-st-los-angeles-ca.webp',
+		photoName: '1136 S Alvarado St, Pico-Union',
+		verified: true,
+	},
+	{
+		quote:
+			"I highly recommend Josh and Troy! They are honest, knowledgeable, and straightforward in their advice. Whether it comes to selling or holding, I have complete confidence in their guidance and trust that they always have my best interests in mind. Their professionalism, transparency, and integrity truly set them apart!",
+		attribution: 'Diana N., Google Review',
+		pull: 'I have complete confidence in their guidance',
+		verified: true,
+	},
+	{
+		quote:
+			"Working with Josh Kaplan and Troy Lucero was an absolute pleasure. They helped my mom with her real estate needs, and I couldn't be more grateful for how patient, attentive, and caring they were throughout the entire process. They kept us informed every step of the way and truly had her best interests at heart. Highly recommend!",
+		attribution: 'Jennifer P., Google Review',
+		pull: 'truly had her best interests at heart',
+		verified: true,
+	},
+	{
+		quote:
+			"The Highlight Multifamily Group team is one of the best in Los Angeles. I highly recommend them!",
+		attribution: 'Hwk L., Google Review',
+		pull: 'one of the best in Los Angeles',
 		verified: true,
 	},
 ];

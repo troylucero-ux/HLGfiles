@@ -1,0 +1,483 @@
+---
+// Owner reviews as a stack of cards: drag the top one away, or pick a name. The key phrase gets a gold marker stroke.
+import { photoSizes } from '../lib/photoSizes';
+import { pick, STAR } from '../lib/reviews';
+const cards = pick(['Martine M.', 'L.', 'Wanda', 'Arsine P.', 'Eman D.', 'Martha R.', 'Diana N.', 'Jorge M.']);
+---
+
+<section class="deck" id="reviews" aria-labelledby="deck-heading">
+	<div class="container deck__grid">
+		<div class="deck__side">
+			<span class="deck__stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 24 24"><path d={STAR} /></svg>)}</span>
+			<h2 id="deck-heading">Trusted by LA Apartment Owners</h2>
+			<ul class="deck__names">
+				{cards.map((r, i) => (
+					<li>
+						<button type="button" aria-pressed={i === 0 ? 'true' : 'false'}>
+							<b>{r.name}</b>
+							{r.fact && <span>{r.fact}</span>}
+						</button>
+					</li>
+				))}
+			</ul>
+			<a class="deck__all" href="/testimonials/">5 Stars on Google. Read all reviews &rarr;</a>
+		</div>
+		<div class="deck__stage">
+			<div class="deck__cards">
+				{cards.map((r, i) => (
+					<figure class:list={['rev', `rev--${['white', 'dusk', 'navy'][i % 3]}`, { 'has-photo': r.photo, 'rev--short': !r.photo && r.quote.length < 260, 'rev--long': r.quote.length > 420, 'rev--xl': r.quote.length > 500, 'is-on': i === 0 }]} style={`--d:${i}`} inert={i > 0}>
+						{r.photo && (
+							<div class="rev__photo">
+								<img src={r.photo} {...photoSizes(r.photo, '(max-width: 900px) 90vw, 420px')} alt={r.photoName} width="800" height="600" loading="lazy" draggable="false" />
+							</div>
+						)}
+						<div class="rev__text">
+							<p class="rev__pull" aria-hidden="true"><mark>{r.shown}</mark></p>
+							<blockquote>&ldquo;{r.quote}&rdquo;</blockquote>
+							<figcaption>
+								<b>{r.name}</b>
+								{r.isGoogle && <span>Google Review</span>}
+								{r.caseStudySlug && <a href={`/case-studies/${r.caseStudySlug}/`} draggable="false">Read the case study &rarr;</a>}
+							</figcaption>
+						</div>
+					</figure>
+				))}
+			</div>
+			<div class="deck__move">
+				<button type="button" data-step="-1" aria-label="Previous review">&larr;</button>
+				<button type="button" data-step="1" aria-label="Next review">&rarr;</button>
+				<span aria-hidden="true">Drag a card<i>, or pick a name</i></span>
+			</div>
+		</div>
+	</div>
+</section>
+
+<style>
+	.deck {
+		position: relative;
+		overflow: clip;
+		padding-block: clamp(3.5rem, 7vw, 6.5rem);
+		background: linear-gradient(100deg, rgb(7 26 48 / 0.96) 20%, rgb(7 26 48 / 0.62)), url('/images/scenes/clouds.webp') 50% 60% / cover;
+		color: #dfe6ee;
+	}
+
+	.deck__grid {
+		display: grid;
+		grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr);
+		gap: clamp(2.5rem, 6vw, 6rem);
+		align-items: center;
+	}
+
+	.deck h2 {
+		margin: 0.9rem 0 1.6rem;
+		color: #fff;
+	}
+
+	.deck__stars {
+		display: flex;
+		gap: 0.3rem;
+	}
+
+	.deck__stars svg {
+		width: 1.6rem;
+		fill: var(--dusk);
+	}
+
+	.deck__names {
+		margin: 0 0 1.6rem;
+		padding: 0;
+		list-style: none;
+	}
+
+	.deck__names li {
+		margin: 0;
+	}
+
+	.deck__names button {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0 1rem;
+		width: 100%;
+		padding: 0.6rem 0;
+		font: 400 1rem/1.4 var(--font-sans);
+		text-align: left;
+		color: #a9bccf;
+		background: linear-gradient(var(--dusk), var(--dusk)) 0 100% / 0 1px no-repeat;
+		border: 0;
+		border-bottom: 1px solid rgb(255 255 255 / 0.18);
+		cursor: pointer;
+		transition: background-size 0.6s var(--ease), color 0.25s ease;
+	}
+
+	.deck__names b {
+		font-family: var(--font-serif);
+		font-size: 1.3rem;
+		font-weight: 400;
+	}
+
+	.deck__names button:hover,
+	.deck__names button[aria-pressed='true'] {
+		color: #fff;
+	}
+
+	.deck__names button[aria-pressed='true'] {
+		background-size: 100% 1px;
+	}
+
+	.deck__all {
+		color: var(--dusk);
+	}
+
+	/* All cards share one cell, so the stack is as tall as its longest review. */
+	.deck__cards {
+		display: grid;
+		padding: 3.4rem 3rem 0 0;
+	}
+
+	.rev {
+		grid-area: 1 / 1;
+		position: relative;
+		z-index: calc(20 - var(--d));
+		display: grid;
+		margin: 0;
+		min-height: 33rem;
+		background: #fff;
+		color: var(--ink);
+		box-shadow: 0 24px 60px rgb(3 12 24 / 0.35);
+		transform-origin: 50% 100%;
+		transform: translate(calc(min(var(--d), 3) * 1rem + var(--x, 0px)), calc(min(var(--d), 3) * -1.05rem)) rotate(calc(min(var(--d), 3) * 1.1deg + var(--r, 0deg)));
+		opacity: clamp(0, calc(4 - var(--d)), 1);
+		transition: transform 0.75s var(--ease), opacity 0.4s ease;
+		user-select: none;
+		touch-action: pan-y;
+		cursor: grab;
+	}
+
+	.rev.is-held {
+		transition: none;
+		cursor: grabbing;
+	}
+
+	.rev.has-photo {
+		grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+	}
+
+	.rev--dusk {
+		background: var(--dusk);
+	}
+
+	.rev--navy {
+		background: var(--navy);
+		color: #e8eef5;
+	}
+
+	.rev__photo {
+		overflow: hidden;
+	}
+
+	.rev__photo img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		pointer-events: none;
+	}
+
+	.rev__text {
+		display: flex;
+		flex-direction: column;
+		padding: clamp(1.6rem, 3vw, 2.9rem);
+		transition: opacity 0.35s ease;
+	}
+
+	.rev__photo {
+		transition: opacity 0.35s ease;
+	}
+
+	.rev:not(.is-on) :is(.rev__text, .rev__photo) {
+		opacity: 0;
+	}
+
+	.rev__pull {
+		margin: 0 0 1.4rem;
+		max-width: 14ch;
+		font-family: var(--font-serif);
+		font-size: clamp(2.1rem, 4.1vw, 4rem);
+		font-weight: 380;
+		line-height: 1.1;
+		letter-spacing: -0.028em;
+		color: var(--navy-dark);
+	}
+
+	.rev--short .rev__pull {
+		max-width: 11ch;
+		font-size: clamp(2.7rem, 5.6vw, 5.4rem);
+		line-height: 1.03;
+	}
+
+	.has-photo .rev__pull {
+		font-size: clamp(1.9rem, 2.6vw, 2.7rem);
+	}
+
+	.rev__pull::first-letter {
+		text-transform: uppercase;
+	}
+
+	/* The marker stroke is drawn when the card reaches the top. */
+	.rev__pull mark {
+		color: inherit;
+		background: linear-gradient(rgb(240 180 140 / 0.75), rgb(240 180 140 / 0.75)) 0 82% / 0 0.36em no-repeat;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+		transition: background-size 0s 0.4s;
+	}
+
+	.rev.is-on .rev__pull mark {
+		background-size: 100% 0.36em;
+		transition: background-size 1.1s cubic-bezier(0.65, 0, 0.2, 1) 0.4s;
+	}
+
+	.rev--dusk .rev__pull mark {
+		background-image: linear-gradient(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.6));
+	}
+
+	.rev--navy .rev__pull {
+		color: #fff;
+	}
+
+	.rev--navy .rev__pull mark {
+		background-image: linear-gradient(rgb(240 180 140 / 0.42), rgb(240 180 140 / 0.42));
+	}
+
+	.rev blockquote {
+		margin: 0 0 1.5rem;
+		max-width: 38rem;
+		font-size: 1.08rem;
+		line-height: 1.6;
+	}
+
+	.rev--dusk blockquote,
+	.rev--dusk figcaption {
+		color: #1c2b3d;
+	}
+
+	/* A long review next to a photo gets a slimmer photo, so it does not stretch the whole stack. */
+	@media (min-width: 1101px) {
+		.rev--long.has-photo {
+			grid-template-columns: minmax(0, 0.44fr) minmax(0, 1fr);
+		}
+
+		.rev--long.has-photo .rev__text {
+			padding: 2.2rem 2.2rem 1.8rem;
+		}
+
+		.rev--long.has-photo .rev__pull {
+			max-width: none;
+			margin-bottom: 1rem;
+		}
+
+		.rev--long.has-photo blockquote {
+			font-size: 1rem;
+			line-height: 1.52;
+		}
+	}
+
+	.rev figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.2rem 1rem;
+		margin-top: auto;
+		padding-top: 1rem;
+		border-top: 1px solid rgb(12 46 80 / 0.18);
+	}
+
+	.rev--navy figcaption {
+		border-color: rgb(255 255 255 / 0.25);
+	}
+
+	.rev figcaption b {
+		font-size: 1.1rem;
+	}
+
+	.rev figcaption a {
+		margin-left: auto;
+	}
+
+	.rev--navy figcaption a {
+		color: var(--dusk);
+	}
+
+	.rev--dusk figcaption a {
+		color: var(--navy-dark);
+	}
+
+	.deck__move {
+		position: relative;
+		z-index: 30;
+		display: flex;
+		align-items: center;
+		gap: 0.6rem;
+		margin-top: 1.4rem;
+	}
+
+	.deck__move button {
+		width: 3rem;
+		height: 3rem;
+		font-size: 1.2rem;
+		color: #fff;
+		background: none;
+		border: 1px solid rgb(255 255 255 / 0.4);
+		cursor: pointer;
+		transition: background 0.25s ease, color 0.25s ease;
+	}
+
+	.deck__move button:hover {
+		background: var(--dusk);
+		color: var(--navy-dark);
+	}
+
+	.deck__move span {
+		margin-left: 0.6rem;
+		font-size: 0.95rem;
+	}
+
+	.deck__move i {
+		font-style: normal;
+	}
+
+	@media (max-width: 1100px) {
+		.rev.has-photo {
+			grid-template-columns: minmax(0, 1fr);
+			grid-template-rows: 13rem auto;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.deck__grid {
+			grid-template-columns: minmax(0, 1fr);
+			gap: 0.5rem;
+		}
+
+		.deck__names,
+		.deck__move i {
+			display: none;
+		}
+
+		.deck h2 {
+			margin-bottom: 0.8rem;
+		}
+
+		.deck__cards {
+			padding: 3.4rem 1rem 0 0;
+		}
+
+		.rev {
+			--step: 0.6rem;
+			min-height: 0;
+			transform: translate(calc(min(var(--d), 3) * 0.45rem + var(--x, 0px)), calc(min(var(--d), 3) * -0.8rem)) rotate(calc(min(var(--d), 3) * 0.8deg + var(--r, 0deg)));
+		}
+
+		.rev.has-photo {
+			grid-template-rows: 9.5rem auto;
+		}
+
+		/* The longest review would stretch every card on a phone; it stays on the Testimonials page. */
+		.rev--xl {
+			display: none;
+		}
+
+		.rev figcaption a {
+			margin-left: 0;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.deck *,
+		.rev__pull mark {
+			transition: none !important;
+		}
+	}
+</style>
+
+<script>
+	const deck = document.querySelector<HTMLElement>('.deck');
+	if (deck) {
+		const cards = [...deck.querySelectorAll<HTMLElement>('.rev')];
+		// The cards in use at this screen size, in order.
+		const live = () => cards.filter((card) => getComputedStyle(card).display !== 'none');
+		const names = [...deck.querySelectorAll<HTMLButtonElement>('.deck__names button')];
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		let top = 0;
+
+		const settle = () =>
+			cards.forEach((card, i) => {
+				const set = live();
+				const depth = card === cards[top] ? 0 : Math.max(1, (set.indexOf(card) - set.indexOf(cards[top]) + set.length) % set.length);
+				card.style.setProperty('--d', String(depth));
+				card.classList.toggle('is-on', depth === 0);
+				card.inert = depth !== 0;
+				names[i].setAttribute('aria-pressed', String(depth === 0));
+			});
+
+		// The top card flies off to one side, then the stack moves up and it rejoins at the back.
+		const go = (next: number, side = -1) => {
+			const leaving = cards[top];
+			if (next === top) return;
+			top = next;
+			const from = getComputedStyle(leaving).transform;
+			leaving.classList.remove('is-held');
+			leaving.style.removeProperty('--x');
+			leaving.style.removeProperty('--r');
+			settle();
+			if (still) return;
+			leaving.animate(
+				[
+					{ transform: from, zIndex: 25, opacity: 1 },
+					{ transform: `translate(${side * 85}%, -4%) rotate(${side * 11}deg)`, zIndex: 25, opacity: 0 },
+				],
+				{ duration: 520, easing: 'cubic-bezier(0.35, 0, 0.6, 1)' },
+			);
+		};
+		const step = (n: number, side?: number) => {
+			const set = live();
+			const at = Math.max(0, set.indexOf(cards[top]));
+			go(cards.indexOf(set[(at + n + set.length) % set.length]), side ?? (n > 0 ? -1 : 1));
+		};
+		settle();
+
+		names.forEach((button, i) => button.addEventListener('click', () => go(i)));
+		deck.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => step(Number(b.dataset.step))));
+
+		cards.forEach((card) => {
+			let start = 0;
+			let x = 0;
+			let held = false;
+			card.addEventListener('pointerdown', (e) => {
+				if (e.button || (e.target as HTMLElement).closest('a')) return;
+				held = true;
+				start = e.clientX;
+				x = 0;
+				card.setPointerCapture(e.pointerId);
+			});
+			card.addEventListener('pointermove', (e) => {
+				if (!held) return;
+				x = e.clientX - start;
+				card.classList.add('is-held');
+				card.style.setProperty('--x', `${x}px`);
+				card.style.setProperty('--r', `${x * 0.025}deg`);
+			});
+			const drop = () => {
+				if (!held) return;
+				held = false;
+				if (Math.abs(x) > 90) return step(1, Math.sign(x));
+				card.classList.remove('is-held');
+				card.style.removeProperty('--x');
+				card.style.removeProperty('--r');
+			};
+			card.addEventListener('pointerup', drop);
+			card.addEventListener('pointercancel', drop);
+		});
+	}
+</script>

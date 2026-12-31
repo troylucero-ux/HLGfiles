@@ -1,0 +1,287 @@
+---
+// Closed sales as a row of tall photos: the one being pointed at opens wide, the others fold to slivers. On phones they stack, and a tap opens one.
+import type { closings } from '../data/closings';
+import { submarkets } from '../data/submarkets';
+import { photoSizes } from '../lib/photoSizes';
+import { formatPrice } from '../lib/format';
+const { sales } = Astro.props as { sales: (typeof closings)[number][] };
+---
+
+<section class="sold" id="sales">
+	<div class="container sold__head">
+		<h2>Closed Transactions in Los Angeles</h2>
+		<a href="/closed-sales/">View all closed sales &rarr;</a>
+	</div>
+	<div class="sold__row">
+		{
+			sales.map((sale, i) => {
+				const hood = submarkets.find((sm) => sm.slug === sale.submarket)?.name ?? sale.city;
+				return (
+					<a class={`sold__panel${i === 0 ? ' is-on' : ''}`} href={`/closed-sales/${sale.slug}/`}>
+						<span class="sold__pic">
+							<img src={sale.images![0]} {...photoSizes(sale.images![0], '(max-width: 900px) 100vw, 1200px')} alt={`${sale.name}, ${hood}, sold by Highlight Multifamily Group`} width="1200" height="800" loading="lazy" />
+						</span>
+						<span class="sold__small" aria-hidden="true">
+							<b>{formatPrice(sale.price)}</b>
+							{hood}
+						</span>
+						<span class="sold__full">
+							<span class="sold__price">{formatPrice(sale.price)}</span>
+							<span class="sold__facts">
+								<b>{sale.name}</b>
+								<span>
+									{hood}
+									{sale.units ? `, ${sale.units} units` : ''}
+									{sale.sqft ? `, ${sale.sqft.toLocaleString()} SF` : ''}
+								</span>
+							</span>
+							<span class="sold__go" aria-hidden="true">See this sale &rarr;</span>
+						</span>
+					</a>
+				);
+			})
+		}
+	</div>
+</section>
+
+<style>
+	.sold {
+		--slide: cubic-bezier(0.65, 0, 0.12, 1);
+		padding-block: clamp(3.25rem, 6vw, 5.75rem);
+		overflow-x: clip;
+	}
+
+	.sold__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5rem 2rem;
+		margin-bottom: 2rem;
+	}
+
+	.sold__head h2 {
+		margin: 0;
+	}
+
+	.sold__row {
+		display: flex;
+		gap: 6px;
+		height: clamp(25rem, calc(100vh - 21rem), 46rem);
+		padding-inline: 6px;
+	}
+
+	.sold__panel {
+		position: relative;
+		flex: 1 1 0;
+		min-width: 0;
+		overflow: hidden;
+		background: var(--night);
+		color: #fff;
+		transition: flex-grow 0.95s var(--slide);
+	}
+
+	.sold__panel.is-on {
+		flex-grow: 6.4;
+	}
+
+	.sold__panel:hover {
+		color: #fff;
+		text-decoration: none;
+	}
+
+	.sold__panel:focus-visible {
+		outline: 3px solid var(--dusk);
+		outline-offset: -6px;
+	}
+
+	/* The photo keeps its open width, so a panel uncovers it instead of stretching it. */
+	.sold__pic {
+		position: absolute;
+		inset: 0 auto 0 50%;
+		width: max(100%, 62vw);
+		translate: -50% 0;
+	}
+
+	.sold__pic img {
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		filter: brightness(0.62) saturate(0.7);
+		scale: 1.12;
+		transition: filter 0.95s ease, scale 1.3s var(--slide);
+	}
+
+	.is-on .sold__pic img {
+		filter: none;
+		scale: 1;
+	}
+
+	.sold__panel::after {
+		content: '';
+		position: absolute;
+		inset: 45% 0 0;
+		background: linear-gradient(0deg, rgb(7 26 48 / 0.9), transparent);
+	}
+
+	.sold__small,
+	.sold__full {
+		position: absolute;
+		z-index: 1;
+		left: 1.25rem;
+		bottom: 1.5rem;
+	}
+
+	.sold__small {
+		display: grid;
+		font-size: 0.95rem;
+		line-height: 1.3;
+		white-space: nowrap;
+		transition: opacity 0.4s ease 0.45s;
+	}
+
+	.sold__small b {
+		font-family: var(--font-serif);
+		font-size: clamp(1.3rem, 1.7vw, 1.75rem);
+		font-weight: 400;
+	}
+
+	.is-on .sold__small {
+		opacity: 0;
+		transition: opacity 0.15s ease;
+	}
+
+	.sold__full {
+		left: clamp(1.25rem, 2.6vw, 3rem);
+		bottom: clamp(1.25rem, 2.4vw, 2.6rem);
+		right: clamp(1.25rem, 2.6vw, 3rem);
+		display: grid;
+		grid-template-columns: auto minmax(0, 1fr) auto;
+		align-items: end;
+		gap: 0.75rem 2rem;
+		width: calc(56vw - 4rem);
+		opacity: 0;
+		translate: 0 24px;
+		pointer-events: none;
+		transition: opacity 0.15s ease, translate 0s 0.2s;
+	}
+
+	.is-on .sold__full {
+		opacity: 1;
+		translate: none;
+		transition: opacity 0.5s ease 0.5s, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.5s;
+	}
+
+	.sold__price {
+		font-family: var(--font-serif);
+		font-size: clamp(3.2rem, 6.4vw, 7rem);
+		font-weight: 350;
+		line-height: 0.86;
+		letter-spacing: -0.035em;
+	}
+
+	.sold__facts {
+		display: grid;
+		line-height: 1.4;
+	}
+
+	.sold__facts b {
+		font-size: 1.15rem;
+		font-weight: 600;
+	}
+
+	.sold__go {
+		padding-bottom: 0.1rem;
+		border-bottom: 1px solid var(--dusk);
+		white-space: nowrap;
+	}
+
+	@media (max-width: 1200px) {
+		.sold__go {
+			display: none;
+		}
+
+		.sold__full {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+
+	@media (max-width: 900px) {
+		.sold__row {
+			flex-direction: column;
+			height: auto;
+			gap: 4px;
+			padding: 0;
+		}
+
+		.sold__panel {
+			flex: none;
+			height: 5.6rem;
+			transition: height 0.7s var(--slide);
+		}
+
+		.sold__panel.is-on {
+			height: min(25rem, 100vw);
+		}
+
+		.sold__pic {
+			inset: 50% 0 auto;
+			width: 100%;
+			height: min(25rem, 100vw);
+			translate: 0 -50%;
+		}
+
+		.sold__small {
+			left: 1.35rem;
+			right: 1.35rem;
+			bottom: 1.6rem;
+			display: flex;
+			align-items: baseline;
+			justify-content: space-between;
+			font-size: 1rem;
+		}
+
+		.sold__small b {
+			font-size: 1.7rem;
+		}
+
+		.sold__full {
+			left: 1.35rem;
+			right: 1.35rem;
+			bottom: 1.35rem;
+			width: auto;
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.sold__price {
+			font-size: clamp(3.4rem, 17vw, 5rem);
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.sold * {
+			transition: none !important;
+		}
+	}
+</style>
+
+<script>
+	const panels = [...document.querySelectorAll<HTMLElement>('.sold__panel')];
+	const wide = window.matchMedia('(min-width: 901px)');
+	const open = (panel: HTMLElement) => panels.forEach((p) => p.classList.toggle('is-on', p === panel));
+	let timer = 0;
+	panels.forEach((panel) => {
+		panel.addEventListener('pointerenter', (e) => {
+			if (e.pointerType !== 'mouse' || !wide.matches) return;
+			window.clearTimeout(timer);
+			timer = window.setTimeout(() => open(panel), 90);
+		});
+		panel.addEventListener('focus', () => panel.matches(':focus-visible') && open(panel));
+		// Touch: the first tap opens the photo, the next one follows the link.
+		panel.addEventListener('click', (e) => {
+			if (panel.classList.contains('is-on')) return;
+			e.preventDefault();
+			open(panel);
+		});
+	});
+</script>
