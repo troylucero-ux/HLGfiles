@@ -173,6 +173,21 @@ const first = areas.find((a) => a.slug === start) ?? areas[0];
 		isolation: isolate;
 	}
 
+	/* Wide monitors: names, photo and card keep to the content line; the dark band itself still runs edge to edge. */
+	@media (min-width: 1500px) {
+		.explorer {
+			padding-inline: calc((100vw - var(--max-width)) / 2 + 2rem);
+		}
+
+		.explorer .explorer__names {
+			padding-left: 0;
+		}
+
+		.explorer .explorer__note {
+			padding-inline: 0;
+		}
+	}
+
 	.explorer__photo img {
 		position: absolute;
 		inset: 0;

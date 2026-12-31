@@ -761,6 +761,23 @@ const services = [
 		transform: translateY(var(--py, 0px));
 	}
 
+	/* Wide monitors: the city photo stops at the content line, like the photo in the section below, instead of running to the edge. */
+	@media (min-width: 1500px) {
+		.who__grid {
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+			gap: 4rem;
+		}
+
+		.who__photo {
+			margin-top: clamp(3.25rem, 6vw, 5.75rem);
+			overflow: clip;
+		}
+
+		.who__photo::before {
+			right: 0;
+		}
+	}
+
 	@media (max-width: 900px) {
 		.who__grid {
 			grid-template-columns: minmax(0, 1fr);

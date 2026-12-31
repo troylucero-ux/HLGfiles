@@ -237,9 +237,11 @@ const lights = closings
 	.night__tools {
 		position: absolute;
 		z-index: 2;
-		right: max(6rem, calc((100vw - var(--max-width)) / 2 + 2rem));
-		bottom: 2rem;
-		width: 17rem;
+		right: 6rem;
+		bottom: 1.25rem;
+		width: 19rem;
+		padding: 0.75rem 1rem;
+		background: rgb(10 35 65 / 0.9);
 		color: #fff;
 	}
 
@@ -276,6 +278,7 @@ const lights = closings
 		.night__tools {
 			position: static;
 			width: auto;
+			background: none;
 			padding: 1.1rem 1.35rem 0;
 		}
 	}
