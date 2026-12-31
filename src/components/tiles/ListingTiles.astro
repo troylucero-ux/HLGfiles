@@ -1,0 +1,334 @@
+---
+// The Listings page: large photo tiles. Moving the mouse across a photo flips through the building's photos; on a phone, swipe.
+import { cards } from '../../lib/listingCards';
+import { photoSizes } from '../../lib/photoSizes';
+const open = cards.filter((c) => !c.escrow).length;
+---
+
+<section class="lots-wrap">
+	<div class="container">
+		<div class="lots__bar" role="group" aria-label="Filter listings by status">
+			<button type="button" data-show="all" aria-pressed="true">All ({cards.length})</button>
+			{open < cards.length && <>
+			<button type="button" data-show="open" aria-pressed="false">Available ({open})</button>
+			<button type="button" data-show="escrow" aria-pressed="false">In escrow ({cards.length - open})</button>
+			</>}
+			<span class="lots__hint" aria-hidden="true">Move across a photo to look around</span>
+		</div>
+		<div class="lots">
+			{
+				cards.map((c, i) => (
+					<article class:list={['lot', { 'lot--lead': i === 0, 'lot--escrow': c.escrow }]} data-status={c.escrow ? 'escrow' : 'open'}>
+						<div class="lot__media">
+							<a class="lot__track" href={c.href} tabindex="-1" aria-hidden="true">
+								{c.photos.map((p, n) => (
+									<img src={p.src} {...photoSizes(p.src, i === 0 ? '(max-width: 900px) 100vw, 1320px' : '(max-width: 900px) 100vw, 660px')} alt={n === 0 ? `${c.name}, ${c.city}, ${c.state}, apartment building for sale` : ''} data-caption={p.caption} width="1200" height="800" loading="lazy" />
+								))}
+							</a>
+							<span class="lot__dots" aria-hidden="true">{c.photos.map((_, n) => <i class={n === 0 ? 'is-on' : ''} />)}</span>
+							<span class="lot__caption" aria-hidden="true"></span>
+							{c.flag && <span class="lot__flag">{c.flag}</span>}
+							<p class="lot__price">{c.price}</p>
+						</div>
+						<div class="lot__body">
+							<div>
+								<h2><a href={c.href}>{c.name}</a></h2>
+								<p>{c.place}, {c.city}, {c.state} {c.zip}</p>
+							</div>
+							<dl>
+								{c.figures.map(([n, t]) => (
+									<div><dt>{t}</dt><dd>{n}</dd></div>
+								))}
+							</dl>
+							<a class="lot__go" href={c.href} aria-label={`View ${c.name}`}>{c.escrow ? 'View the details' : 'View details and offering memorandum'} &rarr;</a>
+						</div>
+					</article>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<style>
+	.lots-wrap {
+		padding-block: clamp(2.5rem, 5vw, 4.5rem);
+	}
+
+	.lots__bar {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.2rem 1.8rem;
+		align-items: baseline;
+		margin-bottom: 1.8rem;
+	}
+
+	.lots__bar button {
+		padding: 0.5rem 0;
+		border: 0;
+		border-bottom: 2px solid transparent;
+		background: none;
+		font: 500 1.05rem var(--font-sans);
+		color: var(--ink-light);
+		cursor: pointer;
+	}
+
+	.lots__bar button[aria-pressed='true'] {
+		border-color: var(--dusk);
+		color: var(--navy-dark);
+	}
+
+	.lots__hint {
+		margin-left: auto;
+		color: var(--ink-light);
+	}
+
+	.lots {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: clamp(2.5rem, 4.5vw, 4.5rem) clamp(1.25rem, 2.4vw, 2.25rem);
+	}
+
+	.lot--lead {
+		grid-column: 1 / -1;
+	}
+
+	.lot[hidden] {
+		display: none;
+	}
+
+	.lot__media {
+		position: relative;
+		overflow: hidden;
+		background: var(--navy-dark);
+	}
+
+	.lot__track {
+		display: flex;
+		aspect-ratio: 3 / 2.1;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+		overscroll-behavior-x: contain;
+	}
+
+	.lot--lead .lot__track {
+		aspect-ratio: 2.05;
+	}
+
+	.lot__track img {
+		flex: 0 0 100%;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		scroll-snap-align: start;
+	}
+
+	.lot__media::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(rgb(7 26 48 / 0.4), transparent 18%, transparent 68%, rgb(7 26 48 / 0.35));
+		pointer-events: none;
+	}
+
+	.lot__dots {
+		position: absolute;
+		z-index: 1;
+		inset: 1rem 1rem auto;
+		display: flex;
+		gap: 5px;
+	}
+
+	.lot__dots i {
+		flex: 1;
+		height: 3px;
+		background: rgb(255 255 255 / 0.4);
+		transition: background 0.2s ease;
+	}
+
+	.lot__dots i.is-on {
+		background: #fff;
+	}
+
+	.lot__caption {
+		position: absolute;
+		z-index: 1;
+		right: 1.2rem;
+		bottom: 1rem;
+		color: #fff;
+		font-weight: 500;
+		text-shadow: 0 1px 10px rgb(7 26 48 / 0.9);
+	}
+
+	.lot__flag {
+		position: absolute;
+		z-index: 1;
+		top: 1.9rem;
+		left: 1rem;
+		padding: 0.35rem 0.8rem;
+		background: var(--dusk);
+		font-weight: 600;
+		color: var(--navy-dark);
+	}
+
+	.lot__price {
+		position: absolute;
+		z-index: 2;
+		left: 0;
+		bottom: 0;
+		margin: 0;
+		padding: 0.9rem 1.5rem 0.55rem 0;
+		background: #fff;
+		font-family: var(--font-serif);
+		font-size: clamp(2.1rem, 3.5vw, 3.3rem);
+		font-weight: 350;
+		line-height: 1;
+		letter-spacing: -0.035em;
+		color: var(--navy-dark);
+	}
+
+	.lot--lead .lot__price {
+		font-size: clamp(2.4rem, 6.4vw, 6rem);
+	}
+
+	.lot--escrow .lot__track img {
+		filter: grayscale(0.85) contrast(1.02);
+	}
+
+	.lot__body {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.1rem;
+		padding-top: 0.9rem;
+	}
+
+	.lot h2 {
+		margin: 0;
+		font-size: clamp(1.45rem, 2.1vw, 1.95rem);
+		font-weight: 420;
+		line-height: 1.12;
+		letter-spacing: -0.02em;
+	}
+
+	.lot h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.lot__body p {
+		margin: 0.25rem 0 0;
+		color: var(--ink-light);
+	}
+
+	.lot dl {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.8rem clamp(1.3rem, 2.6vw, 2.6rem);
+		margin: 0;
+		padding-top: 1rem;
+		border-top: 1px solid var(--border);
+	}
+
+	.lot dl div {
+		display: flex;
+		flex-direction: column-reverse;
+	}
+
+	.lot dd {
+		margin: 0;
+		font-family: var(--font-serif);
+		font-size: 1.55rem;
+		line-height: 1.15;
+		letter-spacing: -0.02em;
+		color: var(--navy-dark);
+	}
+
+	.lot dt {
+		font-size: 0.92rem;
+		font-weight: 400;
+		color: var(--ink-light);
+	}
+
+	.lot__go {
+		justify-self: start;
+		font-weight: 600;
+	}
+
+	@media (min-width: 901px) {
+		.lot--lead .lot__body {
+			grid-template-columns: minmax(0, 1fr) auto;
+			align-items: start;
+			column-gap: 3rem;
+		}
+
+		.lot--lead dl {
+			padding-top: 0;
+			border: 0;
+		}
+
+		.lot--lead h2 {
+			font-size: 2.6rem;
+		}
+	}
+
+	@media (max-width: 900px) {
+		.lots {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.lots__hint {
+			display: none;
+		}
+
+		.lot .lot__track {
+			aspect-ratio: 4 / 3.2;
+		}
+
+		.lot__price,
+		.lot--lead .lot__price {
+			font-size: 2.3rem;
+		}
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.lot__track {
+			overflow: hidden;
+			scroll-snap-type: none;
+		}
+	}
+</style>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.lot__media').forEach((media) => {
+		const track = media.querySelector<HTMLElement>('.lot__track')!;
+		const pics = [...track.querySelectorAll('img')];
+		const dots = [...media.querySelectorAll('.lot__dots i')];
+		const caption = media.querySelector('.lot__caption')!;
+		let at = 0;
+		const mark = (n: number) => {
+			if (n === at) return;
+			at = n;
+			dots.forEach((d, i) => d.classList.toggle('is-on', i === n));
+			caption.textContent = pics[n].dataset.caption ?? '';
+		};
+		const go = (n: number) => {
+			track.scrollLeft = n * track.clientWidth;
+			mark(n);
+		};
+		media.addEventListener('pointerenter', () => pics.forEach((p) => (p.loading = 'eager')), { once: true });
+		media.addEventListener('pointermove', (e) => {
+			if (e.pointerType !== 'mouse') return;
+			const box = media.getBoundingClientRect();
+			go(Math.max(0, Math.min(pics.length - 1, Math.floor(((e.clientX - box.left) / box.width) * pics.length))));
+		});
+		media.addEventListener('pointerleave', (e) => e.pointerType === 'mouse' && go(0));
+		track.addEventListener('scroll', () => mark(Math.round(track.scrollLeft / track.clientWidth)), { passive: true });
+	});
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('.lots__bar button')];
+	buttons.forEach((b) =>
+		b.addEventListener('click', () => {
+			buttons.forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+			document.querySelectorAll<HTMLElement>('.lot').forEach((l) => (l.hidden = b.dataset.show !== 'all' && l.dataset.status !== b.dataset.show));
+		}),
+	);
+</script>

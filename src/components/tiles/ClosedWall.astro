@@ -1,0 +1,310 @@
+---
+// The Closed Sales page: a wall of photos from edge to edge. Rows are filled like a photo album, and the photo being pointed at slides
+// open while its neighbors make room. Sales with only a small photo become color tiles, so no photo is stretched past its size.
+import { closings } from '../../data/closings';
+import { submarkets } from '../../data/submarkets';
+import { photoSizes } from '../../lib/photoSizes';
+import { formatPrice } from '../../lib/format';
+import sizesData from '../../data/photoSizes.json';
+import SaleFilter from './SaleFilter.astro';
+
+const widthOf = (src?: string) => (src ? ((sizesData as Record<string, { width: number }>)[src]?.width ?? 0) : 0);
+const hood = Object.fromEntries(submarkets.map((s) => [s.slug, s.name]));
+const beat = [1.65, 2.1, 1.35, 0.95, 1.55, 1.2, 1.75, 1.05];
+const paints = ['navy', 'dusk', 'mist'];
+let painted = 0;
+const tiles = closings.map((sale, i) => {
+	const small = widthOf(sale.images?.[0]) < 480;
+	return { sale, small, r: small ? 0.92 : beat[i % beat.length], paint: small ? paints[painted++ % 3] : '', place: (sale.submarket && hood[sale.submarket]) || (sale.state === 'CA' ? sale.city : `${sale.city}, ${sale.state}`) };
+});
+// First arrangement, for a computer screen. The script lays the rows out again for the real width and after every filter.
+const rows: (typeof tiles)[] = [[]];
+let sum = 0;
+tiles.forEach((t) => {
+	if (sum > 3.7) {
+		rows.push([]);
+		sum = 0;
+	}
+	rows.at(-1)!.push(t);
+	sum += t.r;
+});
+---
+
+<section class="wall-wrap">
+	<div class="container wall__head">
+		<SaleFilter />
+		<a class="wall__map" href="/closed-sales/map/">Open the street map &rarr;</a>
+	</div>
+	<div class="wall" id="wall">
+		{
+			rows.map((row) => (
+				<div class="wall__row">
+					{row.map(({ sale, small, r, paint, place }) => (
+						<article class:list={['tile', { 'tile--small': small }, paint && `tile--${paint}`]} id={sale.slug} style={`--r:${r}`} data-r={r} data-sale={sale.slug} data-price={sale.price} data-type={sale.type} data-hood={sale.submarket ?? ''}>
+							{sale.images?.[0] && <img src={sale.images[0]} {...photoSizes(sale.images[0], '(max-width: 700px) 70vw, 45vw')} alt={`${sale.name}, ${sale.city}, ${sale.state}, ${sale.units ? `${sale.units}-unit apartment building` : 'development site'} sold by Highlight Multifamily Group`} width="900" height="600" loading="lazy" />}
+							<div class="tile__text">
+								<p class="tile__price">{formatPrice(sale.price)}</p>
+								<h2><a href={`/closed-sales/${sale.slug}/`}>{sale.name}</a></h2>
+								<p class="tile__meta">{place}, {sale.units ? `${sale.units} units` : 'development site'}</p>
+								{sale.caseStudySlug && <a class="tile__case" href={`/case-studies/${sale.caseStudySlug}/`}>Read the case study &rarr;</a>}
+							</div>
+						</article>
+					))}
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.wall-wrap {
+		padding-block: clamp(3.25rem, 6vw, 5.75rem) 3px;
+	}
+
+	.wall__head {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: end;
+		justify-content: space-between;
+		gap: 1rem 2rem;
+		margin-bottom: clamp(2rem, 4vw, 3.25rem);
+	}
+
+	.wall__map {
+		font-weight: 600;
+	}
+
+	.wall {
+		--h: clamp(13.5rem, 25vw, 29rem);
+		display: grid;
+		gap: 3px;
+		padding-inline: 3px;
+	}
+
+	.wall__row {
+		display: flex;
+		gap: 3px;
+		height: var(--h);
+	}
+
+	.tile {
+		position: relative;
+		flex: var(--r) 1 0;
+		min-width: 0;
+		container-type: inline-size;
+		overflow: hidden;
+		background: var(--navy-dark);
+		color: #fff;
+		transition: flex-grow 0.75s var(--ease);
+	}
+
+	.tile[hidden] {
+		display: none;
+	}
+
+	.tile img {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+		transition: scale 1.2s var(--ease);
+	}
+
+	.tile:not(.tile--small)::after {
+		content: '';
+		position: absolute;
+		inset: 30% 0 0;
+		background: linear-gradient(transparent, rgb(7 26 48 / 0.86));
+		pointer-events: none;
+	}
+
+	.tile__text {
+		position: absolute;
+		z-index: 1;
+		inset: auto 0 0;
+		padding: 1.15rem 1.25rem;
+	}
+
+	.tile :is(p, h2) {
+		margin: 0;
+	}
+
+	.tile__price {
+		font-family: var(--font-serif);
+		font-size: clamp(1.7rem, 13cqi, 3.7rem);
+		font-weight: 330;
+		line-height: 1;
+		letter-spacing: -0.035em;
+	}
+
+	.tile h2 {
+		margin-top: 0.45rem;
+		overflow: hidden;
+		font-family: var(--font-sans);
+		font-size: 1rem;
+		font-weight: 600;
+		line-height: 1.3;
+		letter-spacing: 0;
+		color: inherit;
+		text-overflow: ellipsis;
+	}
+
+	.tile h2 a {
+		color: inherit;
+		text-decoration: none;
+	}
+
+	.tile h2 a::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	.tile h2 a:focus-visible {
+		outline: 0;
+	}
+
+	.tile:has(h2 a:focus-visible) {
+		outline: 3px solid var(--dusk);
+		outline-offset: -3px;
+	}
+
+	.tile__meta {
+		font-size: 0.95rem;
+		line-height: 1.35;
+	}
+
+	.tile__case {
+		position: relative;
+		z-index: 2;
+		display: inline-block;
+		margin-top: 0.4rem;
+		font-size: 0.95rem;
+		font-weight: 500;
+		color: var(--dusk);
+	}
+
+	/* Color tiles: the words on top, the small photo below at its own size. */
+	.tile--small img {
+		inset: auto 0 0;
+		height: 46%;
+	}
+
+	.tile--small .tile__text {
+		inset: 0 0 auto;
+	}
+
+	.tile--small .tile__price {
+		font-size: clamp(1.9rem, 17cqi, 4rem);
+	}
+
+	.tile--navy {
+		background: var(--navy);
+	}
+
+	.tile--dusk {
+		background: var(--dusk);
+		color: var(--navy-dark);
+	}
+
+	.tile--mist {
+		background: #e3e8ee;
+		color: var(--navy-dark);
+	}
+
+	.tile:is(.tile--dusk, .tile--mist) .tile__case {
+		color: var(--navy-dark);
+		text-decoration: underline;
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.tile:hover {
+			flex-grow: calc(var(--r) + 1.15);
+		}
+
+		.tile:not(.tile--small):hover img {
+			scale: 1.04;
+		}
+	}
+
+	@media (max-width: 700px) {
+		.tile__text {
+			padding: 0.85rem 0.9rem;
+		}
+
+		.tile h2 {
+			font-size: 0.95rem;
+		}
+
+		.tile__meta {
+			font-size: 0.875rem;
+		}
+
+		.tile__case {
+			display: none;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.tile,
+		.tile img {
+			transition: none;
+		}
+	}
+</style>
+
+<script>
+	const wall = document.getElementById('wall')!;
+	const tiles = [...wall.querySelectorAll<HTMLElement>('.tile')];
+	let shape = '';
+	const lay = () => {
+		const probe = wall.querySelector<HTMLElement>('.wall__row');
+		const height = probe?.offsetHeight || 300;
+		const phone = innerWidth <= 700;
+		const target = Math.max(1.5, wall.clientWidth / height);
+		const shown = tiles.filter((t) => !t.hidden);
+		const key = `${target.toFixed(1)}|${shown.map((t) => t.id).join()}`;
+		if (key === shape) return;
+		shape = key;
+		const rows: HTMLElement[][] = [];
+		let row: HTMLElement[] = [];
+		let sum = 0;
+		shown.forEach((t, i) => {
+			const r = Number(t.dataset.r);
+			row.push(t);
+			sum += r;
+			// On a phone: one wide photo, then two pairs.
+			const full = phone ? i % 5 === 0 || i % 5 === 2 || i % 5 === 4 : sum >= target * 0.9;
+			if (full) {
+				rows.push(row);
+				row = [];
+				sum = 0;
+			}
+		});
+		if (row.length) rows.push(row);
+		wall.replaceChildren(
+			...rows.map((items, n) => {
+				const div = document.createElement('div');
+				div.className = 'wall__row';
+				// Astro scopes styles with an attribute, so new rows copy it from an existing tile.
+				for (const a of items[0].attributes) if (a.name.startsWith('data-astro-cid')) div.setAttribute(a.name, '');
+				div.append(...items);
+				const used = items.reduce((s, t) => s + Number(t.dataset.r), 0);
+				if (n === rows.length - 1 && !phone && used < target * 0.7) {
+					const space = document.createElement('span');
+					space.style.flex = `${(target - used).toFixed(2)} 1 0`;
+					div.append(space);
+				}
+				return div;
+			}),
+		);
+	};
+	lay();
+	document.addEventListener('sales:filter', lay);
+	let timer = 0;
+	addEventListener('resize', () => {
+		clearTimeout(timer);
+		timer = window.setTimeout(lay, 150);
+	});
+</script>

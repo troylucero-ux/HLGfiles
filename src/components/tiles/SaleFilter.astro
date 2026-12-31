@@ -1,0 +1,94 @@
+---
+// The closed sales filter, written as a sentence. It hides every [data-sale] that does not match and dims its light on the map.
+import { closings } from '../../data/closings';
+import { submarkets } from '../../data/submarkets';
+const hoods = submarkets.filter((s) => closings.some((c) => c.submarket === s.slug)).sort((a, b) => a.name.localeCompare(b.name));
+---
+
+<form class="ask" id="sale-filter" aria-label="Filter closed sales">
+	{'Show me '}
+	<select name="type" aria-label="Type of property"><option value="">every sale</option><option value="apartment">apartment buildings</option><option value="development-site">development sites</option></select>
+	{' in '}
+	<select name="hood" aria-label="Neighborhood"><option value="">any neighborhood</option>{hoods.map((h) => <option value={h.slug}>{h.name}</option>)}</select>
+	{' at '}
+	<select name="price" aria-label="Price range"><option value="">any price</option><option value="0-2">under $2 million</option><option value="2-5">$2 to $5 million</option><option value="5-15">$5 to $15 million</option><option value="15-999">$15 million and up</option></select>
+</form>
+<p class="ask__none" id="sale-none" hidden>No closed sales match that. <button type="button" id="sale-reset">Show every sale</button></p>
+
+<style>
+	.ask {
+		font-family: var(--font-serif);
+		font-size: clamp(1.6rem, 2.9vw, 2.75rem);
+		font-weight: 380;
+		line-height: 1.45;
+		letter-spacing: -0.02em;
+		color: var(--navy-dark);
+	}
+
+	.ask select {
+		field-sizing: content;
+		max-width: 100%;
+		padding: 0 1.1em 0 0;
+		border: 0;
+		border-bottom: 2px solid var(--dusk);
+		border-radius: 0;
+		background: linear-gradient(transparent 62%, rgb(240 180 140 / 0.38) 62%) no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%230c2e50' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 0.2em center / 0.45em;
+		font: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		cursor: pointer;
+		appearance: none;
+	}
+
+	.ask select:focus-visible {
+		outline: 2px solid var(--navy);
+		outline-offset: 4px;
+	}
+
+	.ask option {
+		font: 400 1rem var(--font-sans);
+		letter-spacing: 0;
+	}
+
+	.ask__none {
+		margin: 2rem 0 0;
+		font-size: 1.1rem;
+	}
+
+	.ask__none button {
+		padding: 0;
+		border: 0;
+		background: none;
+		font: inherit;
+		font-weight: 600;
+		color: var(--navy);
+		text-decoration: underline;
+		cursor: pointer;
+	}
+</style>
+
+<script>
+	const form = document.getElementById('sale-filter') as HTMLFormElement;
+	const none = document.getElementById('sale-none')!;
+	const sales = [...document.querySelectorAll<HTMLElement>('[data-sale]')];
+	const lights = new Map([...document.querySelectorAll<SVGAElement>('.light')].map((l) => [l.getAttribute('href')?.split('/')[2], l]));
+	const run = () => {
+		const pick = new FormData(form);
+		const [lo, hi] = String(pick.get('price') || '0-9999').split('-').map((n) => Number(n) * 1e6);
+		let any = false;
+		sales.forEach((s) => {
+			const price = Number(s.dataset.price);
+			const ok = (!pick.get('type') || s.dataset.type === pick.get('type')) && (!pick.get('hood') || s.dataset.hood === pick.get('hood')) && price >= lo && price < hi;
+			s.hidden = !ok;
+			any ||= ok;
+			lights.get(s.dataset.sale)?.classList.toggle('is-off', !ok);
+		});
+		none.hidden = any;
+		document.dispatchEvent(new Event('sales:filter'));
+	};
+	form.addEventListener('change', run);
+	document.getElementById('sale-reset')?.addEventListener('click', () => {
+		form.reset();
+		run();
+	});
+</script>

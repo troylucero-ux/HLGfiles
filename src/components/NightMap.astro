@@ -5,7 +5,12 @@ import { closings } from '../data/closings';
 import { closingCoordinates } from '../data/closingCoordinates';
 import { submarkets } from '../data/submarkets';
 import { smallPhoto } from '../lib/photoSizes';
-import { formatPrice } from '../lib/format';
+import { formatPrice, formatPriceFull } from '../lib/format';
+import { listingCoordinates } from '../data/listingCoordinates';
+import type { Listing } from '../data/listings';
+
+// With `forSale`, the listings are the bright lights, with price tags, and the closed sales stay behind them as faint ones.
+const { forSale } = Astro.props as { forSale?: Listing[] };
 
 const W = 1500;
 const H = 930;
@@ -35,9 +40,24 @@ for (let lng = -118.56; lng < -118.36; lng += 0.0087) grid.push(line([[lng, 34.1
 
 const labels: [string, number, number][] = [
 	['Santa Monica', -118.499, 34.033], ['Venice', -118.468, 33.988], ['West LA', -118.444, 34.05], ['Culver City', -118.396, 34.012], ['Beverly Hills', -118.402, 34.074], ['Hollywood', -118.33, 34.1],
-	['Koreatown', -118.322, 34.0725], ['Silver Lake', -118.266, 34.0905], ['Downtown', -118.246, 34.042], ['South LA', -118.312, 33.985], ['Inglewood', -118.354, 33.957], ['Pasadena', -118.139, 34.153],
+	['Koreatown', -118.322, 34.0725], ['Silver Lake', -118.266, 34.0905], ['Downtown', -118.246, 34.042], ['South LA', -118.318, 33.998], ['Inglewood', -118.354, 33.957], ['Pasadena', -118.139, 34.153],
 	['Van Nuys', -118.449, 34.19], ['North Hollywood', -118.377, 34.172], ['Burbank', -118.312, 34.186], ['Glendale', -118.252, 34.147],
 ];
+
+const tags = (forSale ?? [])
+	.filter((l) => listingCoordinates[l.slug])
+	.map((l) => {
+		const g = listingCoordinates[l.slug];
+		const escrow = l.status === 'in-escrow';
+		return { slug: l.slug, name: l.name, x: x(g.lng), y: y(g.lat), left: g.side === 'left', dy: g.dy ?? 0, escrow, price: l.askingPrice ? formatPriceFull(l.askingPrice) : 'Ask for price', place: l.neighborhood ?? l.city, units: l.units, img: smallPhoto(l.image) };
+	});
+// What the map shows first, as x, y, width and height: the middle of the city, where most of the sales are. Everything is one button away.
+const home = forSale ? [30, 40, 1370, 850] : [195, 335, 1030, 638];
+const phoneHome = forSale ? [688, 234, 580, 735] : [740, 430, 460, 566];
+const all = forSale ? [30, -110, 1700, 1110] : [-60, -165, 1700, 1165];
+const TW = 136;
+const TH = 52;
+const names = forSale ? labels.filter(([t]) => !['Koreatown', 'Silver Lake', 'Van Nuys', 'North Hollywood', 'South LA', 'Inglewood', 'Culver City'].includes(t)) : labels;
 
 const hood = Object.fromEntries(submarkets.map((s) => [s.slug, s.name]));
 const lights = closings
@@ -46,22 +66,23 @@ const lights = closings
 		const g = closingCoordinates[c.slug];
 		return { slug: c.slug, name: c.name, x: x(g.lng), y: y(g.lat), r: +(3.2 + Math.sqrt(c.price / 1e6) * 1.35).toFixed(1), price: c.price, label: formatPrice(c.price), place: (c.submarket && hood[c.submarket]) || c.city, units: c.units, img: smallPhoto(c.images?.[0]) };
 	})
-	.filter((l) => l.x > 10 && l.x < W - 10 && l.y > 10 && l.y < H - 10)
+	.filter((l) => l.x > -100 && l.x < W + 100 && l.y > -150 && l.y < 1100)
 	.sort((a, b) => b.r - a.r);
 ---
 
-<div class="night" id="night-map">
+<div class:list={['night', { 'night--sale': forSale }]} id="night-map" style={`--k:${(home[2] / W).toFixed(3)}`} data-home={home.join()} data-phone={phoneHome.join()} data-all={all.join()}>
 	<div class="night__scroll">
-		<svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label="Map of Los Angeles with a light at each of our closed sales">
+		<svg viewBox={home.join(' ')} preserveAspectRatio="xMidYMid meet" role="group" aria-label={forSale ? 'Map of Los Angeles with a light and a price tag at each building for sale' : 'Map of Los Angeles with a light at each of our closed sales'}>
 			<defs>
 				<radialGradient id="glow"><stop offset="0" stop-color="#ffd9a8" stop-opacity="0.95" /><stop offset="0.25" stop-color="#f4b076" stop-opacity="0.42" /><stop offset="1" stop-color="#f0a060" stop-opacity="0" /></radialGradient>
 			</defs>
-			<path class="night__sea" d={`${line(coast)}V${H + 20}H-300V${y(34.0)}Z`} />
+			<path class="night__sea" d={`${line(coast)}V1700H-900V${y(34.0)}Z`} />
 			<path class="night__grid" d={grid.join('')} />
 			{freeways.map((f) => <path class="night__road" d={line(f)} />)}
 			<path class="night__coast" d={line(coast)} />
+			{forSale && lights.map((l) => <circle class="faint" cx={l.x} cy={l.y} r="2.6" />)}
 			{
-				lights.map((l, i) => (
+				!forSale && lights.map((l, i) => (
 					<a class="light" href={`/closed-sales/${l.slug}/`} aria-label={`${l.name}, ${l.place}, sold for ${l.label}`} data-price={l.price} data-name={l.name} data-meta={`${l.place}${l.units ? `, ${l.units} units` : ', development site'}`} data-label={l.label} data-img={l.img} style={`--d:${(i % 17) * 70}ms`}>
 						<circle class="light__glow" cx={l.x} cy={l.y} r={l.r * 5} fill="url(#glow)" />
 						<circle class="light__hit" cx={l.x} cy={l.y} r={Math.max(13, l.r + 5)} />
@@ -71,18 +92,41 @@ const lights = closings
 			}
 			<g class="night__labels" aria-hidden="true">
 				<text class="night__ocean" x={x(-118.533)} y={y(33.985)}>Pacific Ocean</text>
-				{labels.map(([t, lng, lat]) => <text x={x(lng)} y={y(lat)}>{t}</text>)}
+				{names.map(([t, lng, lat]) => <text x={x(lng)} y={y(lat)}>{t}</text>)}
 			</g>
+			{
+				tags.map((t, i) => {
+					const tx = t.left ? t.x - 20 - TW : t.x + 20;
+					const ty = t.y - TH / 2 + t.dy;
+					return (
+						<a class:list={['light', 'tag', { 'tag--escrow': t.escrow }]} href={`/listings/${t.slug}/`} aria-label={`${t.name}, ${t.place}, ${t.price}${t.escrow ? ', in escrow' : ''}`} data-name={t.name} data-meta={`${t.place}${t.units ? `, ${t.units} units` : ''}`} data-line={t.escrow ? `${t.price}, in escrow` : t.price} data-img={t.img} style={`--d:${300 + i * 160}ms`}>
+							<circle class="light__glow" cx={t.x} cy={t.y} r="46" fill="url(#glow)" />
+							<g class="tag__sign" style={`transform-origin:${t.x}px ${t.y}px`}>
+							<path class="tag__line" d={`M${t.x} ${t.y}L${t.left ? tx + TW : tx} ${ty + TH / 2}`} />
+							<rect class="tag__box" x={tx} y={ty} width={TW} height={TH} />
+							<text class="tag__price" x={tx + 12} y={ty + 22}>{t.price}</text>
+							<text class="tag__place" x={tx + 12} y={ty + 41}>{t.escrow ? 'In escrow' : t.place}</text>
+							</g>
+							<circle class="light__core" cx={t.x} cy={t.y} r="7" />
+						</a>
+					);
+				})
+			}
 		</svg>
 	</div>
 	<div class="night__card" aria-hidden="true">
 		<img alt="" width="300" height="200" hidden />
 		<strong></strong><span></span><b></b>
 	</div>
+	{forSale ? (
+		<div class="night__key"><i></i>For sale now<i class="is-faint"></i>Closed by us<button type="button" class="night__all">See the whole map</button></div>
+	) : (
 	<div class="night__tools">
 		<label for="night-price">Show sales from <output for="night-price">any price</output></label>
 		<input id="night-price" type="range" min="0" max="12" step="1" value="0" aria-valuetext="any price" />
+		<button type="button" class="night__all">See the whole map</button>
 	</div>
+	)}
 </div>
 
 <style>
@@ -90,10 +134,49 @@ const lights = closings
 		position: relative;
 	}
 
-	svg {
+	.night__scroll svg {
 		display: block;
 		width: 100%;
-		height: auto;
+		height: clamp(36rem, 62vw, 100svh);
+		cursor: grab;
+		touch-action: pan-y;
+		user-select: none;
+	}
+
+	.night__scroll svg.is-dragging {
+		cursor: grabbing;
+	}
+
+	/* --k is how much of the full map is showing. Lights, words and price tags are scaled by it, so they stay the same size on screen. */
+	.light circle {
+		transform-box: fill-box;
+		transform-origin: center;
+		transform: scale(var(--k));
+	}
+
+	/* A quiet text link, so the map keeps the attention. */
+	.night__all {
+		display: block;
+		margin-top: 0.35rem;
+		padding: 0.25rem 0;
+		border: 0;
+		background: none;
+		font: 400 0.9rem var(--font-sans);
+		color: #c3d0de;
+		text-decoration: underline;
+		text-decoration-color: rgb(195 208 222 / 0.45);
+		text-underline-offset: 4px;
+		cursor: pointer;
+		transition: color 0.2s ease;
+	}
+
+	.night__all:is(:hover, :focus-visible) {
+		color: #fff;
+		text-decoration-color: currentColor;
+	}
+
+	.night__key .night__all {
+		margin: 0 0 0 1.4rem;
 	}
 
 	.night__sea {
@@ -122,18 +205,18 @@ const lights = closings
 	}
 
 	.night__labels {
-		font: 500 16px var(--font-sans);
+		font: 500 calc(17px * var(--k)) var(--font-sans);
 		fill: #9db2c8;
 		text-anchor: middle;
 		pointer-events: none;
 		paint-order: stroke;
 		stroke: #0a2341;
 		stroke-opacity: 0.8;
-		stroke-width: 4px;
+		stroke-width: calc(4px * var(--k));
 	}
 
 	.night__ocean {
-		font: italic 400 24px var(--font-serif);
+		font: italic 400 calc(25px * var(--k)) var(--font-serif);
 		fill: #55759a;
 	}
 
@@ -183,6 +266,92 @@ const lights = closings
 	.light.is-out {
 		opacity: 0.1;
 		pointer-events: none;
+	}
+
+	.faint {
+		fill: #ffe9cc;
+		opacity: 0.3;
+	}
+
+	.tag__sign {
+		transform: scale(var(--k));
+	}
+
+	.tag__box {
+		fill: #fff;
+		transition: fill 0.25s ease;
+	}
+
+	.tag__line {
+		stroke: #fff;
+		stroke-width: 1.5;
+	}
+
+	.tag__price {
+		font: 500 20px var(--font-serif);
+		fill: var(--navy-dark);
+	}
+
+	.tag__place {
+		font: 500 14px var(--font-sans);
+		fill: #55616e;
+	}
+
+	.tag:is(:hover, :focus-visible, .is-on) .tag__box {
+		fill: var(--dusk);
+	}
+
+	.tag:is(:hover, :focus-visible, .is-on) .tag__place {
+		fill: var(--navy-dark);
+	}
+
+	.tag--escrow .tag__box {
+		fill: #0a2341;
+		stroke: #8fa5bd;
+	}
+
+	.tag--escrow .tag__price {
+		fill: #fff;
+	}
+
+	.tag--escrow .tag__place {
+		fill: #c3d0de;
+	}
+
+	.tag--escrow .light__glow {
+		opacity: 0.3;
+	}
+
+	.light.is-off {
+		opacity: 0.12;
+	}
+
+	.night__key {
+		position: absolute;
+		z-index: 2;
+		right: 6rem;
+		bottom: 1.25rem;
+		display: flex;
+		align-items: center;
+		gap: 0.55rem;
+		margin: 0;
+		color: #fff;
+	}
+
+	.night__key i {
+		width: 11px;
+		height: 11px;
+		border-radius: 50%;
+		background: #ffe9cc;
+		box-shadow: 0 0 12px 5px rgb(244 176 118 / 0.6);
+	}
+
+	.night__key .is-faint {
+		width: 6px;
+		height: 6px;
+		margin-left: 1.1rem;
+		opacity: 0.5;
+		box-shadow: none;
 	}
 
 	.night__card {
@@ -261,18 +430,13 @@ const lights = closings
 	}
 
 	@media (max-width: 1100px) {
-		.night__scroll {
-			overflow-x: auto;
-			scrollbar-width: none;
+		.night__scroll svg {
+			height: 31rem;
 		}
 
-		svg {
-			width: 100%;
-			min-width: max(860px, 100%);
-		}
-
-		.night__labels {
-			font-size: 20px;
+		.night__key {
+			position: static;
+			padding: 1.1rem 1.35rem 0;
 		}
 
 		.night__tools {
@@ -280,6 +444,20 @@ const lights = closings
 			width: auto;
 			background: none;
 			padding: 1.1rem 1.35rem 0;
+		}
+
+		.night__all {
+			padding: 0.65rem 0;
+		}
+
+		.night__key {
+			flex-wrap: wrap;
+		}
+
+		.night__key .night__all {
+			flex-basis: 100%;
+			margin: 0;
+			text-align: left;
 		}
 	}
 
@@ -296,7 +474,6 @@ const lights = closings
 		const card = night.querySelector<HTMLElement>('.night__card')!;
 		const [img, name, meta, price] = ['img', 'strong', 'span', 'b'].map((s) => card.querySelector<HTMLElement>(s)!);
 		const lights = [...night.querySelectorAll<SVGAElement>('.light')];
-		const scroller = night.querySelector<HTMLElement>('.night__scroll')!;
 		const hide = () => {
 			card.classList.remove('is-on');
 			lights.forEach((l) => l.classList.remove('is-on'));
@@ -307,7 +484,7 @@ const lights = closings
 			if (l.dataset.img) (img as HTMLImageElement).src = l.dataset.img;
 			name.textContent = l.dataset.name!;
 			meta.textContent = l.dataset.meta!;
-			price.textContent = `Sold for ${l.dataset.label}`;
+			price.textContent = l.dataset.line ?? `Sold for ${l.dataset.label}`;
 			const box = night.getBoundingClientRect();
 			const dot = l.querySelector('.light__core')!.getBoundingClientRect();
 			const w = card.offsetWidth;
@@ -333,23 +510,112 @@ const lights = closings
 				}
 			});
 		});
-		scroller.addEventListener('scroll', hide, { passive: true });
+
+		// The "See the whole map" link and dragging. A view is x, y, width, height on the map; its shape always matches the space on screen.
+		const map = night.querySelector<SVGSVGElement>('.night__scroll svg')!;
+		const box = (key: string) => night.dataset[key]!.split(',').map(Number);
+		const small = () => innerWidth <= 1100;
+		const fit = ([bx, by, bw, bh]: number[], cover = true) => {
+			const scale = Math[cover ? 'max' : 'min'](map.clientWidth / bw, map.clientHeight / bh);
+			const w = map.clientWidth / scale;
+			const h = map.clientHeight / scale;
+			return [bx + (bw - w) / 2, by + (bh - h) / 2, w, h];
+		};
+		const zoomAll = night.querySelector<HTMLButtonElement>('.night__all')!;
+		const start = () => fit(box(small() ? 'phone' : 'home'), false);
+		const whole = () => fit(box('all'), innerWidth <= 700);
+		let view = start();
+		let isHome = true;
+		let frame = 0;
+		const draw = (v: number[]) => {
+			view = v;
+			map.setAttribute('viewBox', v.map((n) => n.toFixed(1)).join(' '));
+			const size = small() ? (night.classList.contains('night--sale') ? 0.8 : 0.88) : Math.min(1.3, Math.max(0.9, map.clientWidth / 1440));
+			night.style.setProperty('--k', ((size * v[2]) / map.clientWidth).toFixed(3));
+		};
+		const limit = ([vx, vy, vw, vh]: number[]) => {
+			const [ax, ay, aw, ah] = box('all');
+			const keep = (p: number, size: number, from: number, len: number) => (size >= len ? from + (len - size) / 2 : Math.min(Math.max(p, from), from + len - size));
+			return [keep(vx, vw, ax, aw), keep(vy, vh, ay, ah), vw, vh];
+		};
+		const state = () => {
+			// The page title lies over the map on a computer. It steps aside while someone is looking around.
+			night.parentElement?.classList.toggle('is-exploring', !isHome && view[2] < whole()[2] - 2);
+			zoomAll.textContent = isHome ? 'See the whole map' : 'Back to the closer view';
+		};
+		const fly = (to: number[], homeView = false) => {
+			hide();
+			cancelAnimationFrame(frame);
+			isHome = homeView;
+			const from = [...view];
+			const t0 = performance.now();
+			const ms = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 750;
+			const step = (now: number) => {
+				const t = Math.min(1, Math.max(0, (now - t0) / ms));
+				const e = 1 - Math.pow(1 - t, 3);
+				draw(from.map((a, i) => a + (to[i] - a) * e));
+				if (t < 1) frame = requestAnimationFrame(step);
+				else state();
+			};
+			frame = requestAnimationFrame(step);
+		};
+		zoomAll.addEventListener('click', () => (isHome ? fly(whole()) : fly(start(), true)));
+		draw(view);
+		state();
+		let width = innerWidth;
+		addEventListener('resize', () => {
+			if (innerWidth === width) return;
+			width = innerWidth;
+			isHome = true;
+			draw(start());
+			state();
+		});
+
+		let grab: { x: number; y: number; view: number[]; moved: boolean } | null = null;
+		map.addEventListener('dragstart', (e) => e.preventDefault());
+		map.addEventListener('pointerdown', (e) => e.button === 0 && (grab = { x: e.clientX, y: e.clientY, view: [...view], moved: false }));
+		map.addEventListener('pointermove', (e) => {
+			if (!grab) return;
+			const dx = e.clientX - grab.x;
+			const dy = e.clientY - grab.y;
+			if (!grab.moved) {
+				if (Math.hypot(dx, dy) < 6) return;
+				grab.moved = true;
+				cancelAnimationFrame(frame);
+				map.setPointerCapture(e.pointerId);
+				map.classList.add('is-dragging');
+				hide();
+			}
+			const per = view[2] / map.clientWidth;
+			isHome = false;
+			draw(limit([grab.view[0] - dx * per, grab.view[1] - dy * per, view[2], view[3]]));
+		});
+		const drop = () => {
+			map.classList.remove('is-dragging');
+			if (grab?.moved) {
+				state();
+				// A drag that ends on a light must not open it.
+				map.addEventListener('click', (e) => (e.preventDefault(), e.stopPropagation()), { capture: true, once: true });
+				setTimeout(() => map.dispatchEvent(new Event('click')), 0);
+			}
+			grab = null;
+		};
+		map.addEventListener('pointerup', drop);
+		map.addEventListener('pointercancel', drop);
 
 		const steps = [0, 1, 1.5, 2, 2.5, 3, 4, 5, 6, 8, 10, 15, 20];
-		const slider = night.querySelector<HTMLInputElement>('#night-price')!;
+		const slider = night.querySelector<HTMLInputElement>('#night-price');
 		const output = night.querySelector('output')!;
-		slider.addEventListener('input', () => {
-			const min = steps[Number(slider.value)] * 1e6;
+		slider?.addEventListener('input', () => {
+			const min = steps[Number(slider!.value)] * 1e6;
 			const text = min ? `$${min / 1e6} million up` : 'any price';
 			output.textContent = text;
-			slider.setAttribute('aria-valuetext', text);
+			slider!.setAttribute('aria-valuetext', text);
 			lights.forEach((l) => {
 				const out = Number(l.dataset.price) < min;
 				l.classList.toggle('is-out', out);
 				l.setAttribute('tabindex', out ? '-1' : '0');
 			});
 		});
-		// On phones the map is wider than the screen: start with Koreatown in the middle.
-		scroller.scrollLeft = (scroller.scrollWidth - scroller.clientWidth) * 0.62;
 	}
 </script>
