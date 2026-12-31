@@ -304,3 +304,6 @@ a:hover > .cover img, a:hover .cover img { scale: 1.045; }
 /* Readability: topic counts at full strength, and links inside a line of text are underlined. */
 #main .chip__n { opacity: 1; color: inherit; }
 #main .closing-card__location a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* The thank-you pages are centered, so their headline is too. */
+#main > .ty-hero h1 { margin-inline: auto; }
