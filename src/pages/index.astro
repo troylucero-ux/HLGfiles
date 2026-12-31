@@ -85,8 +85,9 @@ const services = [
 		title: 'Broker Opinion of Value',
 		body: 'A free, no-pressure BOV grounded in real closed comps, not guesswork.',
 		href: '/broker-opinion-of-value/',
-		photo: '/images/listings/5455-inglewood-blvd-culver-city-ca-90230/5455-inglewood-blvd-culver-city-ca.webp',
-		place: '5455 Inglewood Blvd, Culver City',
+		photo: '/images/hero/453-s-gramercy-pl-hero.webp',
+		srcset: '/images/hero/453-s-gramercy-pl-hero-mobile.webp 750w, /images/hero/453-s-gramercy-pl-hero.webp 1600w',
+		place: '453 S Gramercy Pl, Koreatown',
 	},
 	{
 		title: 'Multifamily Sales',
@@ -99,8 +100,8 @@ const services = [
 		title: '1031 Exchanges',
 		body: 'We plan your exchange before you list, bring in an experienced broker if you are buying out of state, and build an optional 30-day escrow extension into every counter offer. Almost all of our exchange clients find their replacement property before their sale closes.',
 		href: '/1031-exchanges/',
-		photo: '/images/listings/dallas-flats-dallas-tx/dallas-flats-dallas-tx.webp',
-		place: 'Dallas Flats, Dallas, Texas',
+		photo: '/images/listings/131-171-s-burlington-ave-los-angeles-ca-90057/the-burlington-portfolio-los-angeles-ca-1.webp',
+		place: 'The Burlington Portfolio, Westlake',
 	},
 	{
 		title: 'Trust & Probate Sales',
@@ -120,8 +121,8 @@ const services = [
 		title: 'Triple Net (NNN) & DSTs',
 		body: 'Introductions to trusted NNN brokers and DST professionals for owners exchanging into a passive, zero-management investment.',
 		href: '/triple-net-dst/',
-		photo: '/images/listings/12770-caswell-avenue-los-angeles-ca-90066/12770-caswell-avenue.webp',
-		place: '12770 Caswell Avenue, West LA',
+		photo: '/images/listings/2820-3rd-st-santa-monica-ca-90405/gallery/mls-front-view.webp',
+		place: '2820 3rd St, Santa Monica',
 	},
 ];
 ---
@@ -289,7 +290,7 @@ const services = [
 					{
 						services.map((s, i) => (
 							<figure class={i === 0 ? 'is-on' : undefined}>
-								<img src={s.photo} {...photoSizes(s.photo, '(max-width: 900px) 100vw, 1100px')} alt="" width="1200" height="800" loading="lazy" />
+								<img src={s.photo} {...(s.srcset ? { srcset: s.srcset, sizes: '(max-width: 900px) 100vw, 1100px' } : photoSizes(s.photo, '(max-width: 900px) 100vw, 1100px'))} alt="" width="1200" height="800" loading="lazy" />
 								<figcaption>{s.place}</figcaption>
 							</figure>
 						))
