@@ -316,7 +316,7 @@ const situationPics = [
 					<p class="hero__small">{t.small}</p>
 				</div>
 				<figure class="hero__photo">
-					<img src="/images/bio/josh-kaplan-troy-lucero-together.webp" srcset="/images/bio/josh-kaplan-troy-lucero-together-480.webp 480w, /images/bio/josh-kaplan-troy-lucero-together.webp 860w" sizes="(max-width: 860px) 90vw, 400px" alt={t.photoAlt} width="860" height="860" fetchpriority="high" />
+					<img src="/images/bio/josh-kaplan-troy-lucero-together.webp" srcset="/images/bio/josh-kaplan-troy-lucero-together-480.webp 480w, /images/bio/josh-kaplan-troy-lucero-together.webp 860w" sizes="(max-width: 760px) 270px, 480px" alt={t.photoAlt} width="860" height="860" fetchpriority="high" />
 					<figcaption><a href="/josh-kaplan/">Josh Kaplan</a> {t.and} <a href="/troy-lucero/">Troy Lucero</a></figcaption>
 				</figure>
 			</div>
@@ -487,7 +487,7 @@ const situationPics = [
 </BaseLayout>
 
 <style>
-	.hero { position: relative; display: flex; align-items: flex-end; min-height: min(56rem, 100svh); overflow: clip; background: linear-gradient(90deg, rgb(7 26 48 / 0.8), rgb(7 26 48 / 0.12) 72%), linear-gradient(180deg, rgb(7 26 48 / 0.5), rgb(7 26 48 / 0.12) 34%, rgb(7 26 48 / 0.9) 84%), var(--scene, none) center 30% / cover, var(--navy-dark); color: #fff; padding-block: calc(var(--header-h) + 1.5rem) 1.6rem; }
+	.hero { position: relative; display: flex; align-items: flex-end; min-height: min(56rem, 100svh); overflow: clip; background: linear-gradient(90deg, rgb(7 26 48 / 0.8), rgb(7 26 48 / 0.12) 72%), linear-gradient(180deg, rgb(7 26 48 / 0.5), rgb(7 26 48 / 0.12) 34%, rgb(7 26 48 / 0.9) 84%), var(--pic, var(--scene, none)) center 30% / cover, var(--navy-dark); color: #fff; padding-block: calc(var(--header-h) + 1.5rem) 1.6rem; }
 	.hero > .container { width: 100%; }
 	.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(17rem, min(33vw, 62vh), 31rem)); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-top: 1rem; }
 	.hero__grid > div { padding-bottom: clamp(1.5rem, 4vh, 3rem); }
@@ -520,7 +520,7 @@ const situationPics = [
 	.worry summary::-webkit-details-marker { display: none; }
 	.worry summary:hover, .worry[open] summary { color: #fff; }
 	.worry summary:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
-	.worry summary i { position: relative; flex: none; width: clamp(1.3rem, 2.2vw, 2rem); aspect-ratio: 1; }
+	.worry summary i { font-style: normal; position: relative; flex: none; width: clamp(1.3rem, 2.2vw, 2rem); aspect-ratio: 1; }
 	.worry summary i::before, .worry summary i::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: rotate 0.4s var(--ease); }
 	.worry summary i::after { rotate: 90deg; }
 	.worry[open] summary i::after { rotate: 0deg; }
@@ -627,6 +627,7 @@ const situationPics = [
 	}
 	@media (max-width: 760px) {
 		.hero { min-height: 0; }
+		.quote { background-image: linear-gradient(180deg, rgb(7 26 48 / 0.86), rgb(7 26 48 / 0.92)), url('/images/scenes/lockwood-sm.webp'); }
 		.hero__grid, .worry__in { grid-template-columns: minmax(0, 1fr); }
 		.hero__grid > div { padding-bottom: 0; }
 		.hero__photo { max-width: 19rem; margin-inline: auto; }
@@ -634,6 +635,7 @@ const situationPics = [
 		.proof { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 		.worry__in { gap: 1.2rem; }
 	}
+	@media (max-width: 700px) { .hero { --pic: var(--scene-sm); } }
 	@media (max-width: 560px) {
 		.steps { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
 		.steps li { padding-right: 0; }

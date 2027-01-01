@@ -37,6 +37,7 @@ const floors = Array.from({ length: FLOORS }, (_, i) => {
 	};
 });
 const TALL = 104;
+const note = '5431-5441 Lemon Grove Ave, sold by us. The lines and the building are an illustration, not a proposed or approved project.';
 ---
 
 <section class="story" data-step="0" data-use="site">
@@ -66,7 +67,7 @@ const TALL = 104;
 			</svg>
 		</div>
 		<div class="story__veil"></div>
-		<p class="story__note">5431-5441 Lemon Grove Ave, sold by us. The lines and the building are an illustration, not a proposed or approved project.</p>
+		<p class="story__note">{note}</p>
 	</div>
 
 	<div class="story__text">
@@ -95,6 +96,7 @@ const TALL = 104;
 									<button type="button" data-set="site" aria-pressed="true">Development</button>
 								</div>
 							)}
+							<p class="story__note-small">{note}</p>
 						</div>
 					</div>
 				</div>
@@ -111,6 +113,8 @@ const TALL = 104;
 	.story__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 26 48 / 0.84), rgb(7 26 48 / 0.5) 34%, rgb(7 26 48 / 0) 62%), linear-gradient(180deg, rgb(7 26 48 / 0.62), rgb(7 26 48 / 0) 30%, rgb(7 26 48 / 0) 62%, rgb(7 26 48 / 0.78)); }
 	.story__note { position: absolute; right: max(1.5rem, calc((100vw - var(--max-width)) / 2 + 2rem)); top: calc(var(--header-h) + 1.1rem); max-width: 30rem; margin: 0; text-align: right; text-wrap: balance; text-shadow: 0 1px 6px rgb(7 26 48 / 0.9); font-size: 0.85rem; line-height: 1.45; color: #dfe6ee; opacity: 0; transition: opacity 0.6s ease; }
 	.story:not([data-step='0']) .story__note { opacity: 1; }
+
+	.story__card .story__note-small { display: none; margin-top: 1.1rem; font-size: 0.82rem; line-height: 1.45; color: #c9d4e0; }
 
 	.story__text { position: relative; margin-top: -100vh; margin-top: -100svh; }
 	.story__block { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 1rem) 3rem; }
@@ -164,8 +168,13 @@ const TALL = 104;
 		.story__block { align-items: flex-end; padding-bottom: 8.6rem; }
 		.story__block--hero { padding-bottom: 2.2rem; }
 		.story__card h2 { margin-bottom: 0.8rem; }
-		.story__note { left: 1.35rem; right: 1.35rem; top: calc(var(--header-h) + 0.7rem); text-align: left; font-size: 0.78rem; }
+		.story__card { text-shadow: 0 1px 3px rgb(7 26 48 / 0.9), 0 0 14px rgb(7 26 48 / 0.85); }
+		.story__uses { text-shadow: none; }
+		/* The text scrolls up the whole screen here, so the note travels with it instead of staying at the top. */
+		.story__note { display: none; }
+		.story__card .story__note-small { display: block; max-width: 19rem; }
 	}
+	@media (max-width: 700px) { .story__scene { background-image: var(--scene-sm); } }
 	@media (prefers-reduced-motion: reduce) {
 		.story * { transition: none !important; }
 	}
