@@ -210,23 +210,24 @@ const webPageSchema = {
 	<link slot="head" rel="alternate" hreflang="en" href={`${site.url}/`} />
 	<link slot="head" rel="alternate" hreflang="es" href={`${site.url}/es/`} />
 	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/`} />
-	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front.webp" imagesrcset="/images/hero/dtla-skyline-front-mobile.webp 1400w, /images/hero/dtla-skyline-front.webp 2000w" imagesizes="101vw" media="(min-width: 701px)" fetchpriority="high" />
-	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-skyline-front-mobile.webp" media="(max-width: 700px)" fetchpriority="high" />
+	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-sunset-front-2000.webp" imagesrcset="/images/hero/dtla-sunset-front-1400.webp 1400w, /images/hero/dtla-sunset-front-2000.webp 2000w, /images/hero/dtla-sunset-front-2800.webp 2800w" imagesizes="101vw" media="(min-width: 701px)" fetchpriority="high" />
+	<link slot="head" rel="preload" as="image" href="/images/hero/dtla-sunset-front-phone.webp" media="(max-width: 700px)" fetchpriority="high" />
 
-	<section class="hero">
-		<!-- Layers, back to front: sky, drifting clouds, [headline], city and mountains, a navy veil, then the address box. -->
+	<section class:list={['hero', es && 'hero--es']}>
+		<!-- Layers, back to front: sky, drifting clouds, [headline], city, a navy veil, then the address box. -->
 		<div class="hero__scene" aria-hidden="true">
-			<img class="hero__pic hero__pic--sky" src="/images/hero/dtla-skyline-sky.webp" alt="" width="2000" height="1335" />
+			<img class="hero__pic hero__pic--sky" src="/images/hero/dtla-sunset-sky.webp" alt="" width="1600" height="900" />
+			<div class="hero__shade"></div>
 			<div class="hero__clouds"><i class="is-far"></i><i class="is-near"></i></div>
 			<picture>
-				<source media="(max-width: 700px)" srcset="/images/hero/dtla-skyline-front-mobile.webp" />
-				<img class="hero__pic hero__pic--city" src="/images/hero/dtla-skyline-front.webp" srcset="/images/hero/dtla-skyline-front-mobile.webp 1400w, /images/hero/dtla-skyline-front.webp 2000w" sizes="101vw" alt="" width="2000" height="1335" fetchpriority="high" />
+				<source media="(max-width: 700px)" srcset="/images/hero/dtla-sunset-front-phone.webp" width="900" height="973" />
+				<img class="hero__pic hero__pic--city" src="/images/hero/dtla-sunset-front-2000.webp" srcset="/images/hero/dtla-sunset-front-1400.webp 1400w, /images/hero/dtla-sunset-front-2000.webp 2000w, /images/hero/dtla-sunset-front-2800.webp 2800w" sizes="101vw" alt="" width="2000" height="1124" fetchpriority="high" />
 			</picture>
 			<div class="hero__veil"></div>
 		</div>
 		<div class="container hero__inner">
 			<span class="eyebrow">{t.eyebrow}</span>
-			<h1>{t.h1[0]}<br />{t.h1[1]}</h1>
+			<h1>{t.h1[0]}{' '}<br />{t.h1[1]}</h1>
 			<p class="hero__sub">{t.sub}</p>
 			<form class="hero__form js-hero-form" action={t.formAction} method="get">
 				<input type="hidden" name="intent" value="bov" />
@@ -385,10 +386,11 @@ const webPageSchema = {
 		--headline-end: calc(4.9rem + var(--header-h) + 1.96 * var(--headline));
 		--pic-width: 101cqw;
 		--pic-left: -0.5cqw;
+		--pic-height: calc(var(--pic-width) * 1349 / 2400);
 		container-type: inline-size;
 		isolation: isolate;
 		position: relative;
-		background: var(--navy-dark);
+		background: linear-gradient(180deg, rgb(97, 73, 128) 45%, #0a2442 75%);
 		color: #fff;
 		display: flex;
 		flex-direction: column;
@@ -408,24 +410,32 @@ const webPageSchema = {
 		left: var(--pic-left);
 		width: var(--pic-width);
 		max-width: none;
-		height: auto;
-		aspect-ratio: 2000 / 1335;
-		/* 0.31 is how far down the photo the mountain peaks are. */
-		top: calc(var(--headline-end) - 0.08 * var(--headline) - 0.31 * var(--pic-width) * 1335 / 2000);
-		transform-origin: 50% 31%;
+		height: var(--pic-height);
+		/* 0.32 is how far down the photo the tallest tower starts. */
+		top: calc(var(--headline-end) - 0.1 * var(--headline) - 0.32 * var(--pic-height));
+		transform-origin: 50% 35%;
 	}
 
 	.hero__pic--sky {
 		z-index: 0;
-		-webkit-mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 68%, transparent 100%);
-		mask-image: linear-gradient(180deg, transparent 0, #000 18%, #000 68%, transparent 100%);
+		-webkit-mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 78%, transparent 100%);
+		mask-image: linear-gradient(180deg, transparent 0, #000 16%, #000 78%, transparent 100%);
 	}
 
 	.hero__pic--city {
 		z-index: 3;
-		-webkit-mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
-		mask-image: linear-gradient(180deg, #000 68%, transparent 100%);
+		-webkit-mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
+		mask-image: linear-gradient(180deg, #000 78%, transparent 100%);
 		animation: city-lift 1.2s cubic-bezier(0.2, 0.65, 0.3, 1) both;
+	}
+
+	/* Darkens the top of the sky so the menu and headline stand out. */
+	.hero__shade {
+		position: absolute;
+		z-index: 1;
+		inset: 0 0 auto;
+		height: 45%;
+		background: linear-gradient(180deg, rgba(10, 36, 66, 0.5), rgba(10, 36, 66, 0));
 	}
 
 	.hero__clouds {
@@ -450,13 +460,13 @@ const webPageSchema = {
 
 	.hero__clouds .is-far {
 		background-image: url('/images/hero/hero-clouds-far.webp');
-		opacity: 0.3;
+		opacity: 0.28;
 		animation: cloud-drift 80s linear infinite;
 	}
 
 	.hero__clouds .is-near {
 		background-image: url('/images/hero/hero-clouds-near.webp');
-		opacity: 0.4;
+		opacity: 0.3;
 		animation: cloud-drift 40s linear infinite;
 	}
 
@@ -466,8 +476,8 @@ const webPageSchema = {
 		left: 0;
 		right: 0;
 		bottom: 0;
-		height: 46%;
-		background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.8) 48%, rgba(10, 36, 66, 0.95));
+		height: 44%;
+		background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.5) 38%, rgba(10, 36, 66, 0.86) 70%, rgba(10, 36, 66, 0.95));
 	}
 
 	@keyframes cloud-drift {
@@ -526,13 +536,19 @@ const webPageSchema = {
 	@media (max-width: 700px) {
 		.hero {
 			--headline-end: calc(4.9rem + var(--header-h) + 2.94 * var(--headline));
-			--pic-width: 190cqw;
-			--pic-left: -45cqw;
+			--pic-width: 215cqw;
+			--pic-left: -57cqw;
+		}
+
+		/* The phone file is the middle 52% of the photo. */
+		.hero__pic--city {
+			left: calc(var(--pic-left) + 0.24 * var(--pic-width));
+			width: calc(0.52 * var(--pic-width));
 		}
 
 		.hero__veil {
-			height: 66%;
-			background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.86) 22%, rgba(10, 36, 66, 0.96));
+			height: 60%;
+			background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.55) 22%, rgba(10, 36, 66, 0.93) 48%, rgba(10, 36, 66, 0.97));
 		}
 	}
 
@@ -639,6 +655,58 @@ const webPageSchema = {
 		color: #fff;
 		max-width: 40rem;
 		line-height: 1.6;
+		text-shadow: 0 1px 3px rgba(5, 20, 45, 0.8), 0 1px 14px rgba(5, 20, 45, 0.8);
+	}
+
+	/* Wide, short windows: one-line headline, so the form does not cover the buildings. */
+	@media (min-aspect-ratio: 12 / 5) and (min-width: 1100px) {
+		.hero {
+			--headline: clamp(3.5rem, 6.3vw, 9.5rem);
+			--headline-end: calc(4.9rem + var(--header-h) + 0.98 * var(--headline));
+		}
+
+		.hero h1 {
+			white-space: nowrap;
+		}
+
+		.hero h1 br {
+			display: none;
+		}
+
+		.hero__sub {
+			max-width: 46rem;
+			text-wrap: balance;
+			margin-bottom: 1rem;
+		}
+
+		.hero__veil {
+			height: 42%;
+			background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.72) 42%, rgba(10, 36, 66, 0.95));
+		}
+	}
+
+	/* The Spanish sentence is longer, so it gets wider lines and more shading. */
+	.hero--es .hero__sub {
+		max-width: 46rem;
+		text-wrap: balance;
+	}
+
+	@media (min-aspect-ratio: 12 / 5) and (min-width: 1100px) {
+		.hero--es .hero__sub {
+			max-width: 64rem;
+		}
+	}
+
+	@media (max-width: 700px) {
+		.hero--es .hero__sub {
+			font-size: 1.02rem;
+			line-height: 1.5;
+		}
+
+		.hero--es .hero__veil {
+			height: 66%;
+			background: linear-gradient(180deg, rgba(10, 36, 66, 0), rgba(10, 36, 66, 0.68) 24%, rgba(10, 36, 66, 0.93) 50%, rgba(10, 36, 66, 0.97));
+		}
 	}
 
 	.hero__actions {
