@@ -2,11 +2,10 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts, postFaqs } from '../../data/posts';
 import { site } from '../../data/site';
-import Cover from '../../components/Cover.astro';
+import InsightsBody from '../../components/pages/InsightsBody.astro';
 import { SUBMARKET_UPDATE } from '../../data/submarketUpdate';
 import { formatQuarter } from '../../lib/format';
 import { topics, topicsFor } from '../../lib/postTopics';
-import { coverFor } from '../../lib/scenes';
 
 // Every card carries its topics and a lowercase search string (title, URL words, description, section headings, and FAQ questions). The page filters
 // them in the browser, so all articles stay in the HTML for search engines.
@@ -16,18 +15,15 @@ const articleCards = posts.filter((p) => !p.reportArea).map((post) => {
 	const search = [post.slug.replace(/-/g, ' '), post.title, post.description, ...post.sections.map((sec) => sec.heading), ...(postFaqs[post.slug] ?? []).map((faq) => faq.q)]
 		.join(' ')
 		.toLowerCase();
-	return { ...post, href: `/insights/${post.slug}/`, cta: 'Read the article', topicIds: topicsFor(titleText, allText), search };
+	return { ...post, href: `/insights/${post.slug}/`, cover: post.slug, topicIds: topicsFor(titleText, allText), search };
 });
 // The monthly submarket reports show as one update card, placed by the date of the last refresh.
-const cards = [...articleCards, { ...SUBMARKET_UPDATE, topicIds: ['valuation', 'market'] }].sort((a, b) => b.date.localeCompare(a.date));
+const cards = [...articleCards, { ...SUBMARKET_UPDATE, cover: 'la-submarket-update', topicIds: ['valuation', 'market'] }]
+	.sort((a, b) => b.date.localeCompare(a.date))
+	.map((c) => ({ ...c, when: formatQuarter(c.date) }));
 const topicChips = topics
 	.map((t) => ({ ...t, count: cards.filter((c) => c.topicIds.includes(t.id)).length }))
 	.filter((t) => t.count > 0);
-const coverSlug = (href: string) => (href === SUBMARKET_UPDATE.href ? 'la-submarket-update' : href.split('/')[2]);
-const topicName = Object.fromEntries(topics.map((t) => [t.id, t.label]));
-// The newest four open the page; the library below starts with this many and shows the rest on request.
-const latest = cards.slice(0, 4);
-const FIRST = 12;
 ---
 
 <BaseLayout
@@ -38,270 +34,29 @@ const FIRST = 12;
 	<link rel="alternate" hreflang="es" href={`${site.url}/es/insights/`} slot="head" />
 	<link rel="alternate" hreflang="x-default" href={`${site.url}/insights/`} slot="head" />
 
-	<section class="page-hero front">
-		<div class="front__pics" aria-hidden="true">
-			{latest.map((c) => {
-				const pic = coverFor(coverSlug(c.href));
-				return pic && <img src={pic.src} srcset={pic.srcset} sizes="100vw" alt="" width="1200" height="800" loading="lazy" fetchpriority="low" />;
-			})}
-		</div>
-		<div class="container">
-			<span class="eyebrow">Insights</span>
-			<h1>LA Multifamily Market Insights</h1>
-			<p>Legislative updates, submarket trends, and practical guidance for apartment building owners across Los Angeles.</p>
-			<p class="lang-link"><a href="/es/insights/" hreflang="es" lang="es">Artículos en español: guías para vender, impuestos, control de rentas y la Medida ULA &rarr;</a></p>
-			<p class="front__label" id="newest">Newest articles</p>
-			<ol class="front__stories" role="list" aria-labelledby="newest">
-				{latest.map((c) => (
-					<li>
-						<a href={c.href}>
-							<strong>{c.title}</strong>
-						</a>
-					</li>
-				))}
-			</ol>
-		</div>
-	</section>
-
-	<section class="section">
-		<div class="container">
-			<div class="tools" id="insights-tools">
-				<label for="insights-q">What do you want to know?</label>
-				<input id="insights-q" type="search" placeholder="SB 721, 1031, rent increase" autocomplete="off" />
-				<div class="tabs" role="group" aria-label="Filter by topic">
-					<button type="button" class="tab" data-topic="" aria-pressed="true">All <span>{cards.length}</span></button>
-					{topicChips.map((t) => (
-						<button type="button" class="tab" data-topic={t.id} aria-pressed="false">{t.label} <span>{t.count}</span></button>
-					))}
-				</div>
-				<p class="found" id="insights-status" aria-live="polite"></p>
-			</div>
-			<div class="library">
-				<a class="look" href={cards[0].href} tabindex="-1" aria-hidden="true">
-					<span class="look__pic"></span>
-					<span class="look__text"></span>
-					<span class="look__cta">Read the article &rarr;</span>
-				</a>
-				<div class="rows" id="post-grid">
-					{cards.map((card, n) => (
-						<a href={card.href} class:list={['entry', { 'is-late': n >= FIRST }]} data-topics={card.topicIds.join(' ')} data-search={card.search}>
-							<Cover class="entry__pic" slug={coverSlug(card.href)} sizes="(max-width: 999px) 130px, 44vw" />
-							<span class="entry__text">
-								<span class="entry__meta">{formatQuarter(card.date)}{card.topicIds[0] && `, ${topicName[card.topicIds[0]]}`}</span>
-								<h2>{card.title}</h2>
-								<p>{card.description}</p>
-							</span>
-						</a>
-					))}
-					<button type="button" class="btn btn-outline rows__more" id="insights-more" hidden>Show all {cards.length} articles</button>
-					<div class="nothing" id="insights-empty" hidden>
-						<p>No articles match that search. Try a shorter phrase or pick a topic above, or <a href="/contact/">ask us directly</a>.</p>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="next" aria-label="Market data and tools">
-		{[
+	<InsightsBody
+		cards={cards}
+		topics={topicChips}
+		next={[
 			{ href: '/market-report/', pic: 'downtown', title: 'LA market report', text: 'Prices, cap rates and sale prices next to asking, updated every month.' },
 			{ href: '/submarket-reports/', pic: 'valley', title: 'Your neighborhood', text: 'Fourteen submarkets, this year next to last year.' },
 			{ href: '/property-value/', pic: 'harvard', title: 'Your building', text: 'A quick value range from your rents and recent sales.' },
-		].map((n) => (
-			<a href={n.href}>
-				<img src={`/images/scenes/${n.pic}-sm.webp`} alt="" width="900" height="600" loading="lazy" />
-				<span><strong>{n.title}</strong><span>{n.text}</span></span>
-			</a>
-		))}
-	</section>
+		]}
+		t={{
+			eyebrow: 'Insights',
+			title: 'LA Multifamily Market Insights',
+			intro: 'Legislative updates, submarket trends, and practical guidance for apartment building owners across Los Angeles.',
+			other: { href: '/es/insights/', lang: 'es', text: 'Artículos en español: guías para vender, impuestos, control de rentas y la Medida ULA' },
+			newest: 'Newest articles',
+			label: 'What do you want to know?',
+			example: 'SB 721, 1031, rent increase',
+			filter: 'Filter by topic',
+			all: 'All',
+			read: 'Read the article',
+			more: 'Show all # articles',
+			empty: 'No articles match that search. Try a shorter phrase or pick a topic above, or <a href="/contact/">ask us directly</a>.',
+			nextLabel: 'Market data and tools',
+			live: { one: 'article found', many: 'articles found', param: 'topic' },
+		}}
+	/>
 </BaseLayout>
-
-<script>
-	// The four newest articles: pointing at a headline brings up its photo behind the page title.
-	const stories = [...document.querySelectorAll<HTMLAnchorElement>('.front__stories a')];
-	const pics = [...document.querySelectorAll<HTMLImageElement>('.front__pics img')];
-	const show = (n: number) => {
-		stories.forEach((s, i) => s.classList.toggle('is-on', i === n));
-		pics.forEach((p, i) => p.classList.toggle('is-on', i === n));
-	};
-	const wide = matchMedia('(min-width: 1000px)');
-	stories.forEach((s, i) => {
-		['pointerenter', 'focus'].forEach((e) => s.addEventListener(e, () => show(i)));
-		['pointerleave', 'blur'].forEach((e) => s.addEventListener(e, () => show(-1)));
-	});
-
-	// The library: search, topics, and a large picture of the article being pointed at.
-	const rows = document.getElementById('post-grid')!;
-	const cards = [...rows.querySelectorAll<HTMLAnchorElement>('.entry')];
-	const input = document.getElementById('insights-q') as HTMLInputElement;
-	const tabs = [...document.querySelectorAll<HTMLButtonElement>('.tab')];
-	const status = document.getElementById('insights-status')!;
-	const empty = document.getElementById('insights-empty')!;
-	const more = document.getElementById('insights-more')!;
-	const look = document.querySelector<HTMLAnchorElement>('.look')!;
-	const lookPic = look.querySelector<HTMLElement>('.look__pic')!;
-	const lookText = look.querySelector<HTMLElement>('.look__text')!;
-	let topic = '';
-	let all = false;
-	let on: HTMLElement | undefined;
-
-	const feature = (card?: HTMLAnchorElement) => {
-		if (!card || card === on || !wide.matches) return;
-		on?.classList.remove('is-on');
-		on = card;
-		card.classList.add('is-on');
-		look.href = card.href;
-		lookText.textContent = card.querySelector('p')!.textContent;
-		const img = card.querySelector('img');
-		if (!img) return;
-		const big = new Image();
-		big.alt = '';
-		big.sizes = '44vw';
-		big.srcset = img.srcset;
-		big.src = img.src;
-		big.decode().catch(() => {}).then(() => {
-			if (on !== card) return;
-			while (lookPic.children.length > 1) lookPic.firstElementChild!.remove();
-			lookPic.append(big);
-		});
-	};
-
-	const apply = () => {
-		const terms = input.value.toLowerCase().split(/\s+/).filter(Boolean);
-		const filtering = Boolean(topic || terms.length);
-		let shown = 0;
-		for (const c of cards) {
-			const hit = (!topic || c.dataset.topics!.split(' ').includes(topic)) && terms.every((t) => c.dataset.search!.includes(t));
-			if (hit) shown++;
-			c.hidden = !hit || (!filtering && !all && c.classList.contains('is-late'));
-		}
-		empty.hidden = shown !== 0;
-		more.hidden = filtering || all || !cards.some((c) => c.hidden);
-		look.style.visibility = shown ? '' : 'hidden';
-		status.textContent = filtering ? `${shown} ${shown === 1 ? 'article' : 'articles'} found` : '';
-		if (!on || on.hidden) feature(cards.find((c) => !c.hidden));
-		try {
-			const url = new URL(location.href);
-			topic ? url.searchParams.set('topic', topic) : url.searchParams.delete('topic');
-			input.value.trim() ? url.searchParams.set('q', input.value.trim()) : url.searchParams.delete('q');
-			history.replaceState(null, '', url);
-		} catch {}
-	};
-	const setTopic = (id: string) => {
-		topic = id;
-		tabs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === id)));
-	};
-	tabs.forEach((b) => b.addEventListener('click', () => {
-		setTopic(b.dataset.topic!);
-		apply();
-	}));
-	// Typing a search looks through every article, so a topic picked earlier is cleared.
-	input.addEventListener('input', () => {
-		if (input.value.trim() && topic) setTopic('');
-		apply();
-	});
-	more.addEventListener('click', () => {
-		all = true;
-		apply();
-		cards.find((c) => c.classList.contains('is-late'))?.focus({ preventScroll: true });
-	});
-	cards.forEach((c) => ['pointerenter', 'focus'].forEach((e) => c.addEventListener(e, () => feature(c))));
-	// While scrolling without pointing at a row, the picture follows the row in the middle of the screen.
-	const middle = new IntersectionObserver((entries) => {
-		if (!rows.matches(':hover')) entries.forEach((e) => e.isIntersecting && feature(e.target as HTMLAnchorElement));
-	}, { rootMargin: '-45% 0px -50% 0px' });
-	cards.forEach((c) => middle.observe(c));
-
-	const params = new URLSearchParams(location.search);
-	const wanted = params.get('topic');
-	if (wanted && tabs.some((b) => b.dataset.topic === wanted)) setTopic(wanted);
-	if (params.get('q')) input.value = params.get('q')!;
-	apply();
-	wide.addEventListener('change', () => feature(cards.find((c) => !c.hidden)));
-</script>
-
-<style>
-	.lang-link { margin-top: 1rem; font-weight: 600; }
-
-	/* ---------- Newest four, over their own photos ---------- */
-	:global(#main) > .front { min-height: min(54rem, 100svh); padding-bottom: clamp(1.5rem, 4vh, 3rem); }
-	:global(#main) > .front h1 { font-size: clamp(2.7rem, min(6.4vw, 10.5vh), 6rem); max-width: 14ch; }
-	.front__pics { position: absolute; inset: 0; }
-	.front__pics img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; filter: brightness(0.5); opacity: 0; scale: 1.06; transition: opacity 0.8s ease, scale 3s var(--ease); }
-	.front__pics img.is-on { opacity: 1; scale: 1; }
-		.front__stories { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(1rem, 2.2vw, 2.2rem); margin: 0; padding: 0; list-style: none; }
-	:global(#main) > .front .front__label { margin: clamp(1.6rem, 6vh, 4.5rem) 0 0.9rem; font-size: 0.95rem; color: #ffdcc2; }
-	.front__stories a { position: relative; display: block; height: 100%; padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.4); color: #fff; }
-	.front__stories a:hover { text-decoration: none; }
-	.front__stories a::before { content: ''; position: absolute; left: 0; top: -2px; width: 100%; height: 3px; background: var(--dusk); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease); }
-	.front__stories a.is-on::before { transform: none; }
-	.front__stories strong { font-family: var(--font-serif); font-size: clamp(1.12rem, 1.55vw, 1.45rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.01em; }
-
-	/* ---------- Library ---------- */
-	.tools label { display: block; font-family: var(--font-serif); font-size: clamp(1.15rem, 1.6vw, 1.4rem); color: #974a27; }
-	.tools input { width: 100%; padding: 0.35rem 0 0.7rem; border: 0; border-bottom: 2px solid var(--navy-dark); border-radius: 0; background: none; font-family: var(--font-serif); font-size: clamp(1.6rem, 4.4vw, 3.7rem); font-weight: 350; letter-spacing: -0.03em; color: var(--navy-dark); }
-	.tools input::placeholder { color: #8795a5; opacity: 1; }
-	.tools input:focus { outline: none; border-color: #b0603a; }
-	.tabs { display: flex; flex-wrap: wrap; gap: 0.1rem 1.7rem; margin-top: 1.1rem; }
-	.tab { padding: 0.5rem 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 1rem; color: #57697d; cursor: pointer; transition: color 0.25s ease, border-color 0.25s ease; }
-	.tab span { font-size: 0.85rem; }
-	.tab:hover { color: var(--navy-dark); }
-	.tab[aria-pressed='true'] { color: var(--navy-dark); border-color: #b0603a; }
-	.tab:focus-visible, .entry:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
-	.found { min-height: 1.6em; margin: 0.9rem 0 0; color: var(--ink-light); }
-	.library { display: grid; grid-template-columns: minmax(0, 1fr); margin-top: 0.8rem; }
-	.look { display: none; }
-	.entry { display: grid; grid-template-columns: 6.9rem minmax(0, 1fr); gap: 1.1rem; align-items: start; padding: 1.25rem 0; border-top: 1px solid var(--border); color: var(--ink); }
-	.entry:hover { text-decoration: none; }
-	.entry[hidden], .rows__more[hidden], .nothing[hidden] { display: none; }
-	.entry :global(.entry__pic) { aspect-ratio: 1; }
-	.entry__meta { display: block; margin-bottom: 0.3rem; font-size: 0.9rem; color: var(--ink-light); }
-	.entry h2 { margin: 0; font-size: 1.24rem; font-weight: 420; line-height: 1.2; letter-spacing: -0.012em; }
-	.entry p { display: none; }
-	.rows__more { margin-top: 1.8rem; cursor: pointer; }
-	.nothing { padding: 2rem 0; font-size: 1.15rem; }
-	@media (min-width: 1000px) {
-		.library { grid-template-columns: minmax(0, 0.82fr) minmax(0, 1fr); gap: clamp(2.5rem, 5vw, 5.5rem); align-items: start; margin-top: 1.5rem; }
-		.look { position: sticky; top: calc(var(--header-h) + 1.5rem); display: block; color: var(--ink); }
-		.look:hover { text-decoration: none; }
-		.look__pic { position: relative; display: block; height: min(58vh, 34rem); overflow: hidden; background: var(--night); }
-		.look__pic :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: look-in 0.75s var(--ease); }
-		@keyframes look-in { from { opacity: 0; scale: 1.07; } }
-		.look__text { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 4.8em; margin-top: 1rem; font-size: 1.02rem; line-height: 1.6; }
-		.look__cta { display: inline-block; margin-top: 0.5rem; font-weight: 600; color: #974a27; }
-		.entry { display: block; padding: clamp(1.05rem, 1.6vw, 1.45rem) 0; }
-		.entry :global(.entry__pic) { display: none; }
-		.entry__text { display: block; transition: translate 0.5s var(--ease); }
-		.entry h2 { font-size: clamp(1.45rem, 2.15vw, 1.95rem); line-height: 1.13; letter-spacing: -0.022em; color: #57697d; transition: color 0.3s ease; }
-		.entry.is-on h2 { color: var(--navy-dark); }
-		.entry.is-on .entry__text { translate: 1.1rem; }
-		.entry { position: relative; }
-		.entry::before { content: ''; position: absolute; left: 0; top: 1.5rem; bottom: 1.5rem; width: 3px; background: #b0603a; transform: scaleY(0); transition: transform 0.5s var(--ease); }
-		.entry.is-on::before { transform: none; }
-	}
-
-	/* ---------- Three ways to the numbers ---------- */
-	.next { display: flex; gap: 3px; height: clamp(19rem, 46vh, 28rem); background: #fff; }
-	.next a { position: relative; flex: 1 1 20%; display: flex; align-items: flex-end; overflow: hidden; color: #fff; transition: flex-grow 0.8s var(--ease); }
-	.next a:hover { text-decoration: none; }
-	.next img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-	.next a::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.88), rgb(7 26 48 / 0.15)); }
-	.next a > span { position: relative; z-index: 1; padding: clamp(1.25rem, 2.6vw, 2.5rem); }
-	.next strong { display: block; margin-bottom: 0.4rem; font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.9rem); font-weight: 350; line-height: 1.03; letter-spacing: -0.03em; }
-	.next a > span > span { display: block; min-height: 3em; max-width: 24rem; line-height: 1.5; }
-	@media (hover: hover) { .next a:is(:hover, :focus-visible) { flex-grow: 1.9; } }
-
-	@media (max-width: 999px) {
-		.front__stories { grid-template-columns: 1fr 1fr; }
-		.front__pics { display: none; }
-	}
-	@media (max-width: 700px) {
-		.front__stories { grid-template-columns: 1fr; gap: 1rem; }
-		.front__stories a { padding-top: 0.8rem; }
-		.tabs { flex-wrap: nowrap; margin-inline: -1.35rem; padding-inline: 1.35rem; overflow-x: auto; scrollbar-width: none; }
-		.tab { flex: none; }
-		.next { flex-direction: column; height: auto; }
-		.next a { min-height: 11.5rem; flex: none; }
-	}
-	@media (prefers-reduced-motion: reduce) { .front__pics img, .front__stories a::before, .entry__text, .entry::before, .next a { transition: none; } .look__pic :global(img) { animation: none !important; } }
-</style>

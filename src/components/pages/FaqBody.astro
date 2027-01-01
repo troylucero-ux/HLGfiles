@@ -1,0 +1,250 @@
+---
+// The FAQ page, shared by /faqs/ and /es/preguntas-frecuentes/ so the two always look and work the same. Each page passes its own questions and words.
+import ExchangeTimeline from '../ExchangeTimeline.astro';
+import { toParts } from '../../lib/inlineLinks';
+
+interface Props {
+	lang: 'en' | 'es';
+	categories: { category: string; items: { q: string; a: string }[] }[];
+	slugify: (s: string) => string;
+	t: {
+		eyebrow: string; title: string; intro: string; label: string; example: string; below: string; tries: string[]; topics: string;
+		other: { href: string; lang: string; text: string };
+		timelineFor: string;
+		still: string; chat: string;
+		live: { one: string; many: string; none: string; noneTitle: string; notHere: string; skip: string };
+	};
+}
+const { lang, categories, slugify, t } = Astro.props;
+
+// The photo behind each topic's name (public/images/scenes), in the order of the topics. Both languages have the same topics in the same order.
+const PHOTOS = ['harvard', 'wilshire', 'avenue', 'morrison', 'city', 'ocean', 'courtyard', 'stairs', 'gramercy', 'downtown', 'clouds'];
+const total = categories.reduce((n, c) => n + c.items.length, 0);
+---
+
+<section class="page-hero ask">
+	<div class="container">
+		<span class="eyebrow">{t.eyebrow}</span>
+		<h1 class:list={{ long: t.title.length > 40 }}>{t.title}</h1>
+		<p>{t.intro}</p>
+		<form class="ask__box" role="search" id="ask" hidden>
+			<label for="ask-q">{t.label}</label>
+			<input id="ask-q" type="search" autocomplete="off" placeholder={t.example} />
+			<p id="ask-status" aria-live="polite">{total} {t.below} {t.tries.map((w) => <><button type="button">{w}</button>{' '}</>)}</p>
+		</form>
+		<p class="lang-link"><a href={t.other.href} hreflang={t.other.lang} lang={t.other.lang}>{t.other.text} &rarr;</a></p>
+	</div>
+</section>
+
+<section class="section answers" data-t={JSON.stringify(t.live)}>
+	<div class="container answers__grid">
+		<nav class="topics" aria-label={t.topics}>
+			{categories.map((cat) => <a href={`#${slugify(cat.category)}`}>{cat.category}<span>{cat.items.length}</span></a>)}
+		</nav>
+
+		<div class="answers__list">
+			{
+				categories.map((cat, i) => (
+					<div class="topic" id={slugify(cat.category)}>
+						<div class="topic__head">
+							<img src={`/images/scenes/${PHOTOS[i % PHOTOS.length]}-sm.webp`} alt="" width="900" height="600" loading="lazy" />
+							<h2>{cat.category}</h2>
+						</div>
+						{cat.items.map((f) => (
+							<details class="qa">
+								<summary><span>{f.q}</span><i aria-hidden="true"></i></summary>
+								<div class="qa__in">
+									<p>
+										{toParts(f.a).map((part) =>
+											part.href ? (
+												part.href.startsWith('http') ? (
+													<a href={part.href} target="_blank" rel="noopener noreferrer">
+														{part.text}
+													</a>
+												) : (
+													<a href={part.href}>{part.text}</a>
+												)
+											) : (
+												part.text
+											)
+										)}
+									</p>
+									{f.q === t.timelineFor && <ExchangeTimeline lang={lang} />}
+								</div>
+							</details>
+						))}
+					</div>
+				))
+			}
+		</div>
+	</div>
+</section>
+
+<section class="still" id="still">
+	<div class="container">
+		<h2 id="still-title">{t.live.notHere}</h2>
+		<p set:html={t.still} />
+		<button type="button" class="btn" id="still-chat" hidden>{t.chat}</button>
+	</div>
+</section>
+
+
+<style>
+	.lang-link { margin-top: 1rem; font-weight: 600; }
+	:global(#main) .ask h1.long { max-width: 24ch; font-size: clamp(2.1rem, min(4.3vw, 8vh), 4rem); }
+	:global(#main) .ask { min-height: min(46rem, 88svh); }
+	:global(#main) .ask .ask__box { max-width: 52rem; margin: clamp(1.4rem, 4vh, 2.6rem) 0 0; }
+	.ask__box[hidden] { display: none; }
+	.ask__box label { display: block; margin-bottom: 0.2rem; color: #ffdcc2; }
+	.ask__box input { width: 100%; padding: 0.5rem 0 0.7rem; border: 0; border-bottom: 2px solid rgb(255 255 255 / 0.75); border-radius: 0; background: none; font-family: var(--font-serif); font-size: clamp(1.45rem, 3.4vw, 2.9rem); font-weight: 350; letter-spacing: -0.025em; color: #fff; }
+	.ask__box input::placeholder { color: rgb(255 255 255 / 0.62); opacity: 1; }
+	.ask__box input:focus { outline: none; border-color: var(--dusk); }
+	.ask__box input::-webkit-search-cancel-button { filter: invert(1) grayscale(1) brightness(2); }
+	:global(#main) .ask__box p { margin: 0.9rem 0 0; font-size: 1rem; max-width: none; }
+	.ask__box p :global(button) { margin-left: 0.6rem; padding: 0.15rem 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.6); background: none; font: inherit; color: #fff; cursor: pointer; }
+	.ask__box p :global(button:hover) { color: var(--dusk); border-color: var(--dusk); }
+
+	.answers__grid { display: grid; grid-template-columns: minmax(0, 18rem) minmax(0, 1fr); gap: clamp(2rem, 6vw, 6.5rem); align-items: start; }
+	.topics { position: sticky; top: calc(var(--header-h) + 1.5rem); max-height: calc(100vh - var(--header-h) - 2.5rem); overflow-y: auto; }
+	.topics a { display: flex; justify-content: space-between; gap: 1rem; padding: clamp(0.38rem, 1.05vh, 0.65rem) 0; border-bottom: 1px solid var(--border); font-size: 1.02rem; line-height: 1.3; color: #57697d; transition: color 0.3s ease, padding 0.4s var(--ease); }
+	.topics a span { color: var(--ink-light); font-variant-numeric: tabular-nums; }
+	.topics a:hover, .topics a.is-here { color: var(--navy-dark); text-decoration: none; }
+	.topics a.is-here { padding-left: 0.8rem; font-weight: 600; box-shadow: inset 3px 0 0 #b0603a; }
+	.topics a.is-none { opacity: 0.4; }
+
+	.topic { scroll-margin-top: calc(var(--header-h) + 1.25rem); }
+	.topic + .topic { margin-top: clamp(3rem, 6vw, 5.5rem); }
+	.topic__head { position: relative; display: flex; align-items: flex-end; height: clamp(8.5rem, 17vw, 14rem); overflow: hidden; background: var(--night); }
+	.topic__head img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 42%; }
+	.topic__head::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.85), rgb(7 26 48 / 0.1)); }
+	.topic__head h2 { position: relative; z-index: 1; margin: 0; padding: 1.2rem 1.5rem; font-size: clamp(1.9rem, 3.9vw, 3.4rem); font-weight: 350; line-height: 1; letter-spacing: -0.03em; color: #fff; }
+	.qa { border-bottom: 1px solid var(--border); }
+	.qa summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: clamp(1rem, 1.6vw, 1.4rem); list-style: none; cursor: pointer; font-family: var(--font-serif); font-size: clamp(1.25rem, 2.05vw, 1.75rem); font-weight: 400; line-height: 1.18; letter-spacing: -0.015em; color: var(--navy-dark); transition: color 0.3s ease; }
+	.qa summary::-webkit-details-marker { display: none; }
+	.qa summary:hover, .qa[open] summary { color: #974a27; }
+	.qa summary:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
+	.qa summary i { position: relative; flex: none; width: 1.1rem; aspect-ratio: 1; font-style: normal; }
+	.qa summary i::before, .qa summary i::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: rotate 0.4s var(--ease); }
+	.qa summary i::after { rotate: 90deg; }
+	.qa[open] summary i::after { rotate: 0deg; }
+	.qa__in { padding: 0 2.6rem 1.6rem 0; }
+	.qa[open] .qa__in { animation: qa-in 0.5s var(--ease); }
+	@keyframes qa-in { from { opacity: 0; transform: translateY(-8px); } }
+	.qa p { max-width: 44rem; margin: 0; font-size: 1.1rem; line-height: 1.7; }
+	.qa :global(mark) { background: #ffe2cd; color: inherit; }
+	.topic[hidden], .qa[hidden] { display: none; }
+	.answers.is-searching .topic__head { height: auto; background: none; }
+	.answers.is-searching .topic__head img, .answers.is-searching .topic__head::after { display: none; }
+	.answers.is-searching .topic__head h2 { padding: 0 0 0.6rem; font-size: 1.1rem; font-weight: 450; letter-spacing: 0; color: #974a27; }
+	.answers.is-searching .topic + .topic { margin-top: 2.5rem; }
+
+	.still { padding-block: clamp(3.5rem, 7vw, 6rem); background: linear-gradient(180deg, rgb(7 26 48 / 0.78), rgb(7 26 48 / 0.92)), url('/images/scenes/wilshire-sm.webp') center / cover, var(--night); color: #e6ecf3; }
+	.still h2 { margin: 0 0 1rem; font-size: clamp(2.2rem, 5vw, 4.4rem); font-weight: 350; line-height: 1; color: #fff; }
+	.still p { font-size: 1.15rem; }
+	.still :global(a) { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+	.still .btn { margin-top: 0.6rem; background: #fff; border-color: #fff; color: var(--navy-dark); cursor: pointer; }
+	.still .btn:hover { background: var(--dusk); border-color: var(--dusk); }
+
+	@media (max-width: 900px) {
+		.answers__grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+		.topics { position: static; max-height: none; display: flex; flex-wrap: wrap; gap: 0 1.3rem; }
+		.topics a { padding: 0.5rem 0; border: 0; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--border); }
+		.topics a span { display: none; }
+		.topics a.is-here { padding-left: 0; box-shadow: none; }
+		.qa__in { padding-right: 0; }
+		:global(#main) .ask { min-height: 0; }
+	}
+	@media (prefers-reduced-motion: reduce) { .qa__in { animation: none !important; } .topics a, .qa summary { transition: none; } }
+</style>
+
+<script>
+	const box = document.querySelector<HTMLFormElement>('#ask')!;
+	const input = box.querySelector('input')!;
+	const status = document.querySelector<HTMLElement>('#ask-status')!;
+	const area = document.querySelector<HTMLElement>('.answers')!;
+	const topics = [...document.querySelectorAll<HTMLElement>('.topic')];
+	const links = [...document.querySelectorAll<HTMLAnchorElement>('.topics a')];
+	const items = [...document.querySelectorAll<HTMLDetailsElement>('.qa')].map((el) => ({ el, q: el.querySelector<HTMLElement>('summary span')!, plain: el.querySelector('summary span')!.textContent!, text: el.textContent!.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase() }));
+	// The few sentences this script writes, in the language of the page.
+	const t = JSON.parse(area.dataset.t!) as Record<'one' | 'many' | 'none' | 'noneTitle' | 'notHere' | 'skip', string>;
+	// Lowercase without accents, so "deposito" finds "depósito".
+	const flat = (x: string) => x.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+	const still = document.querySelector<HTMLElement>('#still-title')!;
+	const idle = [...status.childNodes];
+	// Small words carry no meaning in a search ("can I sell with tenants in place?" looks for "sell", "tenants" and "place").
+	const SKIP = new Set(t.skip.split(' '));
+	box.hidden = false;
+
+	const search = () => {
+		const typed = flat(input.value).replace(/[^a-z0-9$.%\s-]/g, ' ');
+		const words = typed.split(/\s+/).map((w) => w.replace(/[.-]+$/, '')).filter((w) => w.length > 1 && !SKIP.has(w));
+		const on = words.length > 0;
+		const hits = (i: (typeof items)[number]) => words.filter((w) => i.text.includes(w.replace(/s$/, ''))).length;
+		const best = on ? Math.max(...items.map(hits)) : 0;
+		// Every word if an answer has them all; otherwise the closest answers, as long as they match more than one word or are only a handful.
+		const close = best > 1 || items.filter((i) => hits(i) === 1).length <= 8;
+		const need = best > 0 && close ? best : Math.max(1, words.length);
+		let shown = 0;
+		for (const i of items) {
+			const ok = !on || hits(i) >= need;
+			i.el.hidden = !ok;
+			if (ok) shown++;
+			i.q.textContent = i.plain;
+			if (on && ok) {
+				const re = new RegExp(`(${words.map((w) => w.replace(/s$/, '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|')})`, 'i');
+				let at = 0;
+				i.q.replaceChildren(...flat(i.plain).split(re).map((part, k) => {
+					const own = i.plain.slice(at, (at += part.length));
+					return k % 2 ? Object.assign(document.createElement('mark'), { textContent: own }) : own;
+				}));
+			}
+			if (!on) i.el.open = false;
+		}
+		if (on && shown <= 2) items.forEach((i) => (i.el.open = !i.el.hidden));
+		topics.forEach((t, n) => {
+			t.hidden = !t.querySelector('.qa:not([hidden])');
+			links[n].classList.toggle('is-none', t.hidden);
+		});
+		area.classList.toggle('is-searching', on);
+		if (on) status.textContent = shown ? `${shown} ${shown === 1 ? t.one : t.many}` : t.none;
+		else status.replaceChildren(...idle);
+		still.textContent = on && !shown ? t.noneTitle : t.notHere;
+	};
+	input.addEventListener('input', search);
+	box.addEventListener('submit', (e) => {
+		e.preventDefault();
+		search();
+		if (input.value.trim()) (area.querySelector('.qa:not([hidden])') ? area : still).scrollIntoView({ block: 'start' });
+	});
+	status.addEventListener('click', (e) => {
+		const b = (e.target as HTMLElement).closest('button');
+		if (!b) return;
+		input.value = b.textContent!;
+		search();
+		area.scrollIntoView({ block: 'start' });
+	});
+	links.forEach((a) => a.addEventListener('click', () => {
+		if (!input.value) return;
+		input.value = '';
+		search();
+	}));
+
+	// The chat opens with the visitor's question already typed; they press Send.
+	const chat = document.querySelector<HTMLButtonElement>('#still-chat')!;
+	const toggle = document.querySelector<HTMLButtonElement>('#chat-toggle');
+	const chatInput = document.querySelector<HTMLInputElement>('#chat-input');
+	if (toggle && chatInput) {
+		chat.hidden = false;
+		chat.addEventListener('click', () => {
+			if (toggle.getAttribute('aria-expanded') !== 'true') toggle.click();
+			if (input.value.trim()) chatInput.value = input.value.trim();
+			chatInput.focus();
+		});
+	}
+
+	const seen = new IntersectionObserver(
+		(entries) => entries.forEach((e) => e.isIntersecting && links.forEach((a) => a.classList.toggle('is-here', a.hash === `#${e.target.id}`))),
+		{ rootMargin: '-25% 0px -70% 0px' },
+	);
+	topics.forEach((t) => seen.observe(t));
+</script>
