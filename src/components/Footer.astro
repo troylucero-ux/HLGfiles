@@ -270,7 +270,9 @@ const year = new Date().getFullYear();
 
 	@media (max-width: 860px) {
 		.site-footer__grid {
-			grid-template-columns: 1fr 1fr;
+			grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
 		}
+		.site-footer__col { overflow-wrap: anywhere; }
+		.site-footer__col [class*='social'] { flex-wrap: wrap; }
 	}
 </style>

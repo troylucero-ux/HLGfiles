@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BOVForm from '../../components/BOVForm.astro';
+import ValueSheet from '../../components/ValueSheet.astro';
 
 const steps = [
 	{
@@ -88,43 +89,36 @@ const faqSchema = {
 				sold for. It is free, confidential, and there is no pressure to do anything with it.
 			</p>
 			<div class="bov-hero__cta">
-				<a href="#bov-form" class="btn btn-light" data-cta="bov-page-hero-request">Get Your Free Opinion of Value</a>
-				<a href="/property-value/" class="btn btn-outline-light" data-cta="bov-page-hero-calculator">Try the Free Value Calculator</a>
+				<a href="#bov-form" class="btn" data-cta="bov-page-hero-request">Get Your Free Opinion of Value</a>
+				<a href="/property-value/" class="btn" data-cta="bov-page-hero-calculator">Try the Free Value Calculator</a>
 			</div>
 		</div>
 	</section>
 
-	<section class="section">
-		<div class="container">
-			<h2>Five Steps From Address to Answer</h2>
-			<ol class="steps">
+	<ValueSheet steps={steps} />
+
+	<section class="give">
+		<div class="give__have">
+			<h2>The Numbers That Matter</h2>
+			<p class="give__how">Check off what you already have.</p>
+			<div class="give__list" role="group" aria-label="What we ask for">
 				{
-					steps.map((s, i) => (
-						<li class="step">
-							<span class="step__num">{i + 1}</span>
-							<div>
-								<h3>{s.title}</h3>
-								<p>{s.body}</p>
-							</div>
-						</li>
+					asks.map((a) => (
+						<label>
+							<input type="checkbox" />
+							<span class="give__box" aria-hidden="true" />
+							<span>{a}</span>
+						</label>
 					))
 				}
-			</ol>
-		</div>
-	</section>
-
-	<section class="section section-alt">
-		<div class="container two-col">
-			<div>
-				<h2>The Numbers That Matter</h2>
-				<ul class="checks">
-					{asks.map((a) => <li>{a}</li>)}
-				</ul>
-				<p class="note">Do not worry if you are missing some of this. Send what you have and we will work from there.</p>
 			</div>
+			<p class="give__status" aria-live="polite" data-none="Do not worry if you are missing some of this. Send what you have and we will work from there.">Do not worry if you are missing some of this. Send what you have and we will work from there.</p>
+			<a class="btn btn-navy" href="#bov-form" data-cta="bov-page-checklist">Get Your Free Opinion of Value</a>
+		</div>
+		<div class="give__get">
 			<div>
 				<h2>An Answer You Can Plan Around</h2>
-				<ul class="checks">
+				<ul role="list">
 					{gets.map((g) => <li>{g}</li>)}
 				</ul>
 				<p class="note">
@@ -135,23 +129,25 @@ const faqSchema = {
 	</section>
 
 	<section class="section">
-		<div class="container narrow">
-			<h2>Broker Opinion of Value FAQs</h2>
-			<div class="faq__list">
+		<div class="container ask">
+			<div class="ask__head">
+				<h2>Broker Opinion of Value FAQs</h2>
+				<p class="more">
+					Prefer to start on your own? Use the <a href="/property-value/">free property value calculator</a>, see where Measure ULA applies with the{' '}
+					<a href="/measure-ula-calculator/">transfer tax calculator</a>, or read <a href="/insights/how-to-value-an-apartment-building-in-los-angeles/">how buyers value an LA apartment building</a>.
+					Se habla español: <a href="/es/vender-edificio-de-apartamentos-los-angeles/" lang="es">vea nuestra página en español</a>.
+				</p>
+			</div>
+			<div>
 				{
-					faqs.map((f) => (
-						<details class="faq__item">
+					faqs.map((f, n) => (
+						<details class="faq-item" open={n === 0}>
 							<summary>{f.q}</summary>
 							<p>{f.a}</p>
 						</details>
 					))
 				}
 			</div>
-			<p class="more">
-				Prefer to start on your own? Use the <a href="/property-value/">free property value calculator</a>, see where Measure ULA applies with the{' '}
-				<a href="/measure-ula-calculator/">transfer tax calculator</a>, or read <a href="/insights/how-to-value-an-apartment-building-in-los-angeles/">how buyers value an LA apartment building</a>.
-				Se habla español: <a href="/es/vender-edificio-de-apartamentos-los-angeles/" lang="es">vea nuestra página en español</a>.
-			</p>
 		</div>
 	</section>
 
@@ -163,164 +159,51 @@ const faqSchema = {
 </BaseLayout>
 
 <style>
-	.bov-hero {
-		background: var(--navy-dark);
-		color: #fff;
-		padding-block: clamp(3rem, 7vw, 5rem);
-	}
+	.bov-hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 
-	.bov-hero h1 {
-		color: #fff;
-		max-width: 800px;
-	}
+	.give { display: grid; grid-template-columns: 1fr 1fr; }
+	.give > div { padding-block: clamp(3.5rem, 7vw, 6.5rem); }
+	.give__have { padding-left: max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem)); padding-right: clamp(2rem, 5vw, 5rem); }
+	.give__get { padding-left: clamp(2rem, 5vw, 5rem); padding-right: max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem)); background: linear-gradient(180deg, rgb(7 26 48 / 0.72), rgb(7 26 48 / 0.93)), url('/images/scenes/wilshire.webp') center / cover, var(--night); color: #e6ecf3; }
+	.give h2 { max-width: 12ch; margin: 0 0 1rem; }
+	.give__get h2 { color: #fff; }
+	.give__how { margin: 0 0 1.4rem; }
+	.give__list label { display: grid; grid-template-columns: 1.7rem 1fr; gap: 1rem; padding: 0.95rem 0; border-top: 1px solid var(--border); line-height: 1.5; color: var(--navy-dark); cursor: pointer; }
+	.give__list input { position: absolute; opacity: 0; width: 1.7rem; height: 1.7rem; }
+	.give__box { display: grid; place-items: center; width: 1.7rem; height: 1.7rem; border: 1.5px solid #8496a9; transition: background 0.25s ease, border-color 0.25s ease; }
+	.give__box::after { content: ''; width: 0.8rem; height: 0.42rem; margin-top: -0.2rem; border: solid #fff; border-width: 0 0 2px 2px; rotate: -45deg; scale: 0; transition: scale 0.3s var(--ease); }
+	.give__list label:hover .give__box { border-color: var(--navy-dark); }
+	.give__list input:checked + .give__box { background: var(--navy-dark); border-color: var(--navy-dark); }
+	.give__list input:checked + .give__box::after { scale: 1; }
+	.give__list input:focus-visible + .give__box { outline: 3px solid var(--dusk); outline-offset: 2px; }
+	.give__status { min-height: 3.4em; margin: 1.4rem 0 1.2rem; padding-top: 1.2rem; border-top: 1px solid var(--navy-dark); font-family: var(--font-serif); font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.4; color: var(--navy-dark); }
+	.give__get ul { margin: 0; padding: 0; list-style: none; }
+	.give__get li { padding-block: 0.95rem; border-top: 1px solid rgb(255 255 255 / 0.28); font-family: var(--font-serif); font-size: clamp(1.2rem, 1.75vw, 1.55rem); line-height: 1.25; letter-spacing: -0.01em; color: #fff; }
+	.give__get .note { margin: 1rem 0 0; }
+	.give__get a { color: #fff; }
 
-	.bov-hero p {
-		color: #d7e0ea;
-		max-width: 720px;
-		font-size: 1.08rem;
-	}
+	.ask { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+	.ask__head { position: sticky; top: calc(var(--header-h) + 2rem); }
+	.ask h2 { margin: 0 0 1.2rem; }
+	.ask .more { margin: 0; line-height: 1.7; }
+	.ask summary { cursor: pointer; }
+	.ask details p { margin: 0.9rem 0 0.4rem; max-width: 42rem; line-height: 1.7; }
 
-	.bov-hero__cta {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-
-	.bov-hero :global(.eyebrow) {
-		color: var(--gold-light);
-	}
-
-	.btn-light {
-		background: #fff;
-		color: var(--navy-dark);
-		border-color: #fff;
-	}
-
-	.btn-light:hover {
-		background: var(--gold-light);
-		border-color: var(--gold-light);
-		color: var(--navy-dark);
-	}
-
-	.btn-outline-light {
-		background: transparent;
-		color: #fff;
-		border-color: rgb(255 255 255 / 0.85);
-	}
-
-	.btn-outline-light:hover {
-		background: rgb(255 255 255 / 0.14);
-		color: #fff;
-	}
-
-	.steps {
-		list-style: none;
-		padding: 0;
-		margin: 2rem 0 0;
-		display: grid;
-		gap: 1.5rem;
-		max-width: 780px;
-	}
-
-	.step {
-		display: flex;
-		gap: 1.25rem;
-	}
-
-	.step__num {
-		flex-shrink: 0;
-		width: 42px;
-		height: 42px;
-		border-radius: 0;
-		background: var(--navy-tint);
-		color: var(--navy-dark);
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		font-family: var(--font-serif);
-		font-size: 1.1rem;
-	}
-
-	.step h3 {
-		margin: 0 0 0.25rem;
-	}
-
-	.step p {
-		margin: 0;
-		line-height: 1.65;
-	}
-
-	.two-col {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: clamp(1.5rem, 4vw, 3.5rem);
-	}
-
-	.checks {
-		list-style: none;
-		padding: 0;
-		margin: 1rem 0 0;
-	}
-
-	.checks li {
-		position: relative;
-		padding: 0.55rem 0 0.55rem 1.7rem;
-		border-bottom: 1px solid var(--border);
-		line-height: 1.55;
-	}
-
-	.checks li::before {
-		content: '';
-		position: absolute;
-		left: 0.15rem;
-		top: 1.05rem;
-		width: 0.6rem;
-		height: 0.35rem;
-		border-left: 2px solid var(--gold-dark);
-		border-bottom: 2px solid var(--gold-dark);
-		transform: rotate(-45deg);
-	}
-
-	.note {
-		font-size: 0.9rem;
-		color: var(--ink-light);
-		margin-top: 1rem;
-	}
-
-	.narrow {
-		max-width: 820px;
-	}
-
-	.faq__item {
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 0;
-		margin-bottom: 0.75rem;
-		padding: 0 1.25rem;
-	}
-
-	.faq__item summary {
-		cursor: pointer;
-		font-family: var(--font-serif);
-		font-size: 1.1rem;
-		color: var(--navy-dark);
-		padding-block: 1rem;
-	}
-
-	.faq__item p {
-		margin: 0 0 1rem;
-		line-height: 1.7;
-	}
-
-	.more {
-		margin-top: 1.5rem;
-		line-height: 1.7;
-	}
-
-	@media (max-width: 760px) {
-		.two-col {
-			grid-template-columns: 1fr;
-		}
+	@media (max-width: 860px) {
+		.give, .ask { grid-template-columns: minmax(0, 1fr); }
+		.give > div { padding-inline: 1.35rem; }
+		.ask__head { position: static; }
 	}
 </style>
+
+<script>
+	// The checklist only answers back on the page. Nothing is saved or sent.
+	const boxes = [...document.querySelectorAll<HTMLInputElement>('.give__list input')];
+	const status = document.querySelector<HTMLElement>('.give__status')!;
+	boxes.forEach((box) =>
+		box.addEventListener('change', () => {
+			const n = boxes.filter((b) => b.checked).length;
+			status.textContent = n === 0 ? status.dataset.none! : n === boxes.length ? 'You have everything we ask for. Send it over whenever you are ready.' : `${n} of ${boxes.length}. That is enough to start, and we can fill in the rest as we go.`;
+		}),
+	);
+</script>

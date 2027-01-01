@@ -251,6 +251,7 @@
 		}
 	},
 	"scenes": {
+    "site": { "src": "/images/land/los-angeles-development-site-aerial.webp" },
 		"city": {
 			"src": "/images/listings/331-s-harvard-blvd-los-angeles-ca-90020/gallery/om-aerial.webp"
 		},

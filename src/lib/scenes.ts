@@ -11,7 +11,7 @@ const byPath: [RegExp, keyof typeof data.scenes][] = [
 	[/^\/case-studies\/$/, 'gramercy'],
 	[/^\/listings\/$/, 'valley'],
 	[/^\/closed-sales\/map\//, 'city'],
-	[/^\/land-for-development\//, 'roofs'],
+	[/^\/land-for-development\//, 'site'],
 	[/^\/broker-opinion-of-value\//, 'harvard'],
 	[/^\/(es\/intercambios-1031|1031-exchanges)\//, 'avenue'],
 	[/^\/(es\/ventas-de-fideicomisos-y-herencias|trust-and-estate-sales)\//, 'courtyard'],
@@ -33,7 +33,8 @@ const byPath: [RegExp, keyof typeof data.scenes][] = [
 
 export function sceneFor(pathname: string): { large: string; small: string } | undefined {
 	const name = byPath.find(([re]) => re.test(pathname))?.[1];
-	return name && { large: `/images/scenes/${name}.webp`, small: `/images/scenes/${name}-sm.webp` };
+	// The land page moves its camera across the whole photo, so phones need the full one too.
+	return name && { large: `/images/scenes/${name}.webp`, small: `/images/scenes/${name}${name === 'site' ? '' : '-sm'}.webp` };
 }
 
 // Spanish articles share the cover of the English article they mirror; the four written in Spanish first borrow one.

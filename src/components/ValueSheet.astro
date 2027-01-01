@@ -1,0 +1,186 @@
+---
+// Broker Opinion of Value page: the five steps, next to a sample report that fills in as each step is read. The building and every
+// number on the sheet are made up and add up: $21,000 a month = $252,000 a year, $150,000 after expenses, 6.0% to 6.6% cap rate.
+// The address box only changes the title on the sheet and fills the address in the form below. Nothing is sent from here.
+interface Props {
+	steps: { title: string; body: string }[];
+}
+const { steps } = Astro.props;
+const rents = [['Unit 1', '1 bed', '$1,420'], ['Unit 2', '1 bed', '$1,595'], ['Unit 3', '2 bed', '$1,880'], ['Unit 4', '2 bed', '$2,150'], ['8 more units', '', '$13,955']];
+const sold = [['Sale A', 188, '$188K'], ['Sale B', 197, '$197K'], ['Sale C', 206, '$206K']] as const;
+const at = (k: number) => `${((k - 180) / (215 - 180)) * 100}%`;
+---
+
+<section class="sheet-wrap" data-step="1">
+	<div class="container sheet-grid">
+		<div class="sheet-steps">
+			<h2>Five Steps From Address to Answer</h2>
+			<ol role="list">
+				{
+					steps.map((s, i) => (
+						<li class:list={['sheet-step', { 'is-on': i === 0 }]} data-n={i + 1}>
+							<span class="sheet-step__n" aria-hidden="true">{i + 1}</span>
+							<div>
+								<h3>{s.title}</h3>
+								<p>{s.body}</p>
+								{i === 0 && (
+									<div class="sheet-try">
+										<label for="sheet-address">Try it: type your address and it goes on the sheet</label>
+										<input id="sheet-address" type="text" placeholder="123 Main St, Los Angeles" autocomplete="off" maxlength="70" />
+									</div>
+								)}
+							</div>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+
+		<div class="sheet-side">
+			<figure class="sheet" aria-label="A sample Broker Opinion of Value with made-up numbers">
+				<div class="sheet__top">
+					<span>Broker Opinion of Value</span>
+					<span class="sheet__tag">Sample</span>
+				</div>
+				<p class="sheet__address" data-address>Your building</p>
+				<div class="sheet__part" data-part="2">
+					<h4>Rent roll</h4>
+					<dl>{rents.map(([u, t, r]) => <div><dt>{u}{t && <i>{t}</i>}</dt><dd>{r}</dd></div>)}</dl>
+					<p class="sheet__sum"><span>Rent for a year</span><b>$252,000</b></p>
+				</div>
+				<div class="sheet__row">
+					<div class="sheet__part" data-part="3">
+						<h4>The building</h4>
+						<svg viewBox="0 0 160 92" aria-hidden="true">
+							<path d="M10 82V22h140v60M4 82h152M10 40h140M10 60h46v22M104 60h46v22M10 22l4-6h132l4 6" pathLength="1" />
+							<path d="M24 28h14v8H24zM52 28h14v8H52zM94 28h14v8H94zM122 28h14v8h-14zM24 46h14v8H24zM52 46h14v8H52zM94 46h14v8H94zM122 46h14v8h-14zM72 62h16v20H72z" pathLength="1" />
+						</svg>
+						<p>12 units, built 1964. Retrofit done, roof needs work.</p>
+					</div>
+					<div class="sheet__part" data-part="4">
+						<h4>What similar buildings sold for</h4>
+						<div class="sheet__scale">
+							{sold.map(([n, k, v]) => <span style={`left:${at(k)}`}><i></i><b>{v}</b>{n}</span>)}
+						</div>
+						<p>Price per unit, with a 6.0% to 6.6% cap rate.</p>
+					</div>
+				</div>
+				<div class="sheet__part sheet__answer" data-part="5">
+					<h4>Where it would likely sell</h4>
+					<p class="sheet__range">$2.27M to $2.5M</p>
+					<p>Under the $5.4 million Measure ULA line.</p>
+				</div>
+				<figcaption>A made-up building, to show what the report covers.</figcaption>
+			</figure>
+		</div>
+	</div>
+</section>
+
+<style>
+	.sheet-wrap { background: var(--paper-alt); }
+	.sheet-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 33rem); gap: clamp(2rem, 6vw, 6.5rem); }
+	.sheet-steps { padding-block: clamp(3.5rem, 7vw, 6.5rem) 32vh; }
+	.sheet-steps h2 { max-width: 12ch; margin: 0 0 clamp(2rem, 6vh, 4rem); }
+	.sheet-steps ol { margin: 0; padding: 0; list-style: none; }
+	.sheet-step { display: grid; grid-template-columns: clamp(3rem, 6.5vw, 6rem) 1fr; align-items: start; padding-block: clamp(1.8rem, 6.5vh, 4.2rem); border-top: 1px solid #c9d2dc; }
+	.sheet-step__n { font-family: var(--font-serif); font-size: clamp(2.6rem, 5.4vw, 5rem); font-weight: 300; line-height: 0.85; letter-spacing: -0.04em; color: #768a9f; transition: color 0.4s ease; }
+	.sheet-step.is-on .sheet-step__n { color: #b0603a; }
+	.sheet-step h3 { margin: 0 0 0.6rem; font-size: clamp(1.5rem, 2.3vw, 2.1rem); font-weight: 400; line-height: 1.1; letter-spacing: -0.02em; }
+	.sheet-step p { margin: 0; max-width: 33rem; font-size: 1.06rem; line-height: 1.65; }
+	.sheet-try { max-width: 30rem; margin-top: 1.5rem; }
+	.sheet-try label { display: block; margin-bottom: 0.3rem; font-size: 0.95rem; font-weight: 600; color: var(--navy-dark); }
+	.sheet-try input { width: 100%; padding: 0.7rem 0; border: 0; border-bottom: 2px solid var(--navy-dark); border-radius: 0; background: none; font-family: var(--font-serif); font-size: clamp(1.25rem, 1.8vw, 1.55rem); color: var(--navy-dark); }
+	.sheet-try input::placeholder { color: #66788b; opacity: 1; }
+	.sheet-try input:focus { outline: none; border-color: #b0603a; box-shadow: none; }
+
+	.sheet-side { position: relative; }
+	.sheet { position: sticky; top: calc(var(--header-h) + 2vh); margin: clamp(3.5rem, 7vw, 6.5rem) 0 4rem; padding: clamp(1.2rem, 2.6vh, 2rem) 2rem clamp(1rem, 2vh, 1.5rem); background: #fff; color: var(--navy-dark); box-shadow: 0 1px 0 #dfe5ec, 0 34px 70px -38px rgb(7 26 48 / 0.55); font-size: 0.92rem; line-height: 1.4; }
+	.sheet::before { content: ''; position: absolute; inset: 0 auto 0 0; width: 5px; background: linear-gradient(180deg, var(--dusk), #8f6f8e 55%, var(--navy-dark)); transform-origin: 0 0; scale: 1 0.2; transition: scale 0.8s var(--ease); }
+	.sheet-wrap[data-step='2'] .sheet::before { scale: 1 0.4; }
+	.sheet-wrap[data-step='3'] .sheet::before { scale: 1 0.6; }
+	.sheet-wrap[data-step='4'] .sheet::before { scale: 1 0.8; }
+	.sheet-wrap[data-step='5'] .sheet::before { scale: 1; }
+	.sheet p { margin: 0; }
+	.sheet__top { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+	.sheet__tag { font-weight: 500; color: #6b5a33; }
+	.sheet__address { padding-block: 0.35rem clamp(0.5rem, 1.5vh, 0.9rem); font-family: var(--font-serif); font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.1; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+	.sheet h4 { margin: 0 0 0.35rem; font-family: var(--font-sans); font-size: 0.88rem; font-weight: 600; letter-spacing: 0; }
+	.sheet__part { padding-block: clamp(0.5rem, 1.5vh, 0.95rem); border-top: 1px solid var(--border); }
+	.sheet__part > :not(h4) { opacity: 0.08; filter: blur(3px); transform: translateY(8px); transition: opacity 0.7s ease, filter 0.7s ease, transform 0.8s var(--ease); }
+	.sheet__part.is-in > :not(h4) { opacity: 1; filter: none; transform: none; }
+	.sheet dl { margin: 0; }
+	.sheet dl div { display: flex; justify-content: space-between; padding-block: 0.1rem; }
+	.sheet dt i { margin-left: 0.6rem; font-style: normal; color: var(--ink-light); }
+	.sheet dd { margin: 0; font-variant-numeric: tabular-nums; }
+	.sheet__sum { display: flex; justify-content: space-between; margin-top: 0.3rem !important; padding-top: 0.3rem; border-top: 1px dashed #b9c5d1; }
+	.sheet__row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 1.6rem; }
+	.sheet svg { display: block; width: 100%; max-width: 9.5rem; margin-bottom: 0.4rem; }
+	.sheet svg path { fill: none; stroke: var(--navy-dark); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.8s ease 0.2s; }
+	.sheet .is-in svg path { stroke-dashoffset: 0; }
+	.sheet__part[data-part='3'] p, .sheet__part[data-part='4'] p { font-size: 0.85rem; color: var(--ink); }
+	.sheet__scale { position: relative; height: 4.5rem; margin: 0.9rem 0 0.2rem; }
+	.sheet__scale::before { content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 2px; background: linear-gradient(90deg, #c9d2dc, var(--navy-dark) 50%, #c9d2dc); }
+	.sheet__scale span { position: absolute; top: 0; display: grid; justify-items: center; translate: -50%; font-size: 0.78rem; line-height: 1.35; }
+	.sheet__scale i { width: 12px; height: 12px; margin-bottom: 0.4rem; border-radius: 50%; background: #b0603a; box-shadow: 0 0 0 3px #fff; }
+	.sheet__answer { border-top: 2px solid var(--navy-dark); }
+	.sheet__range { font-family: var(--font-serif); font-size: clamp(2rem, 3.3vw, 3rem); font-weight: 350; line-height: 1.05; letter-spacing: -0.03em; }
+	.sheet figcaption { margin-top: 0.4rem; font-size: 0.82rem; color: var(--ink-light); }
+
+	/* Short, wide screens: a tighter sheet, so all of it stays in view. */
+	@media (min-width: 901px) and (max-height: 760px) {
+		.sheet { font-size: 0.82rem; line-height: 1.3; padding-block: 0.8rem; }
+		.sheet__address { font-size: 1.4rem; }
+		.sheet svg { max-width: 7rem; }
+		.sheet__scale { height: 3.6rem; margin-top: 0.6rem; }
+		.sheet__range { font-size: 2rem; }
+	}
+	@media (max-width: 900px) {
+		.sheet-grid { display: block; }
+		.sheet-steps { padding-bottom: 1rem; }
+		.sheet-steps h2 { margin-bottom: 1.5rem; }
+		.sheet-step { grid-template-columns: 3.4rem 1fr; }
+		.sheet { position: relative; top: 0; margin: 0 0 3.5rem; padding-inline: 1.4rem; }
+	}
+	@media (prefers-reduced-motion: reduce) { .sheet * { transition: none !important; } }
+	@media print { .sheet__part > * { opacity: 1 !important; filter: none !important; } }
+</style>
+
+<script>
+	const wrap = document.querySelector<HTMLElement>('.sheet-wrap');
+	if (wrap) {
+		const steps = [...wrap.querySelectorAll<HTMLElement>('.sheet-step')];
+		const parts = [...wrap.querySelectorAll<HTMLElement>('[data-part]')];
+		const wide = window.matchMedia('(min-width: 901px)');
+		const show = (n: number) => {
+			wrap.dataset.step = String(n);
+			steps.forEach((s, i) => s.classList.toggle('is-on', i + 1 === n));
+			parts.forEach((p) => p.classList.toggle('is-in', Number(p.dataset.part) <= n));
+		};
+		let queued = false;
+		const read = () => {
+			queued = false;
+			const mark = window.innerHeight * 0.5;
+			if (wide.matches) show(Math.max(1, steps.filter((s) => s.getBoundingClientRect().top < mark).length));
+			else {
+				// On phones the sheet comes after the steps and fills in while it scrolls past.
+				steps.forEach((s, i) => s.classList.toggle('is-on', s.getBoundingClientRect().top < mark && (steps[i + 1]?.getBoundingClientRect().top ?? Infinity) >= mark));
+				parts.forEach((p) => p.getBoundingClientRect().top < window.innerHeight * 0.82 && p.classList.add('is-in'));
+				wrap.dataset.step = String(1 + parts.filter((p) => p.classList.contains('is-in')).length);
+			}
+		};
+		addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(read); } }, { passive: true });
+		addEventListener('resize', read);
+		read();
+
+		const box = wrap.querySelector<HTMLInputElement>('#sheet-address')!;
+		const title = wrap.querySelector<HTMLElement>('[data-address]')!;
+		const field = document.querySelector<HTMLInputElement>('#bov-form input[name="address"]');
+		let copied = '';
+		box.addEventListener('input', () => {
+			const typed = box.value.trim();
+			title.textContent = typed || 'Your building';
+			// Keep the form in step, unless the visitor has already typed something else there.
+			if (field && (field.value === copied || !field.value)) field.value = copied = typed;
+		});
+	}
+</script>

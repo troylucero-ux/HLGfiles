@@ -1,0 +1,222 @@
+---
+// Land for Development, top of the page: one aerial of a development site we sold (5431-5441 Lemon Grove Ave). Scrolling brings the
+// camera down from the skyline to the lot, then draws what each step is about on the lot itself. The building is only a drawing.
+// Everything is placed in the photo's own pixels (1800 x 1000), so the lines stay on the lot at every screen size.
+interface Props {
+	capabilities: { title: string; body: string }[];
+}
+const { capabilities } = Astro.props;
+
+type P = [number, number];
+const lot: P[] = [[712, 653], [852, 589], [1046, 634], [938, 722]]; // left, back, right, front corners
+const mid: P = [887, 650];
+const inset = (p: P, k: number): P => [p[0] + (mid[0] - p[0]) * k, p[1] + (mid[1] - p[1]) * k];
+const up = (p: P, h: number): P => [p[0], p[1] - h];
+const pts = (...p: P[]) => p.map((q) => q.map((n) => n.toFixed(1)).join()).join(' ');
+const mix = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+
+const FLOOR = 17;
+const FLOORS = 5;
+const [L, B, R, F] = lot.map((p) => inset(p, 0.13));
+const lit = (n: number) => (n * 7) % 5 !== 0 && (n * 11) % 7 !== 2; // a fixed pattern of lit and dark windows
+const floors = Array.from({ length: FLOORS }, (_, i) => {
+	const lo = i * FLOOR;
+	const hi = lo + FLOOR;
+	const panes = (a: P, b: P, count: number, seed: number) =>
+		Array.from({ length: count }, (_, k) => {
+			const s = mix(a, b, (k + 0.24) / count);
+			const e = mix(a, b, (k + 0.76) / count);
+			return { on: lit(k + seed + i * 3), d: pts(up(s, lo + 4), up(e, lo + 4), up(e, hi - 4), up(s, hi - 4)) };
+		});
+	return {
+		left: pts(up(L, lo), up(F, lo), up(F, hi), up(L, hi)),
+		right: pts(up(F, lo), up(R, lo), up(R, hi), up(F, hi)),
+		top: pts(up(L, hi), up(B, hi), up(R, hi), up(F, hi)),
+		deck: pts(...[L, B, R, F].map((p) => up(inset(p, 0.09), hi))),
+		panes: [...panes(L, F, 9, 1), ...panes(F, R, 5, 4)],
+	};
+});
+const TALL = 104;
+---
+
+<section class="story" data-step="0" data-use="site">
+	<div class="story__stage">
+		<div class="story__scene" aria-hidden="true">
+			<svg viewBox="0 0 1800 1000" preserveAspectRatio="none">
+				<defs><clipPath id="lot-clip"><polygon points={pts(...lot)} /></clipPath></defs>
+				<image class="story__day" href="/images/land/lot-in-daylight.webp" x="690" y="569.5" width="380" height="172" clip-path="url(#lot-clip)" />
+				<polygon class="story__lot" points={pts(...lot)} pathLength="1" />
+				<g class="story__envelope">
+					{lot.map((p) => <line x1={p[0]} y1={p[1]} x2={p[0]} y2={p[1] - TALL} />)}
+					<polygon points={pts(...lot.map((p) => up(p, TALL)))} />
+				</g>
+				<g class="story__building">
+					{
+						floors.map((f, i) => (
+							<g class="story__floor" style={`--i:${i}`}>
+								<polygon class="wall-l" points={f.left} />
+								<polygon class="wall-r" points={f.right} />
+								{f.panes.map((w) => <polygon class:list={['pane', { 'pane--lit': w.on }]} points={w.d} />)}
+								<polygon class="roof" points={f.top} />
+								{i === FLOORS - 1 && <polygon class="deck" points={f.deck} />}
+							</g>
+						))
+					}
+				</g>
+			</svg>
+		</div>
+		<div class="story__veil"></div>
+		<p class="story__note">5431-5441 Lemon Grove Ave, sold by us. The lines and the building are an illustration, not a proposed or approved project.</p>
+	</div>
+
+	<div class="story__text">
+		<div class="story__block story__block--hero">
+			<div class="container">
+				<span class="eyebrow">Land for Development</span>
+				<h1>Marketing Land for Apartment Development Across LA</h1>
+				<p class="story__lede">We guide both landowners and developers through the sale of sites zoned or positioned for multifamily development.</p>
+				<div class="story__foot">
+					<p class="story__stat"><strong>135,000 SF</strong> of development land closed</p>
+					<a class="btn btn-light" href="#bov-form" data-cta="land-hero-valuation">Value My Site</a>
+				</div>
+			</div>
+		</div>
+		{
+			capabilities.map((c, i) => (
+				<div class="story__block" data-block={i + 1}>
+					<div class="container">
+						<div class="story__card">
+							{i === 0 && <h2>How We Market Development Sites</h2>}
+							<h3>{c.title}</h3>
+							<p>{c.body}</p>
+							{i === 1 && (
+								<div class="story__uses" role="group" aria-label="Compare the two ways to sell">
+									<button type="button" data-set="keep" aria-pressed="false">Existing use</button>
+									<button type="button" data-set="site" aria-pressed="true">Development</button>
+								</div>
+							)}
+						</div>
+					</div>
+				</div>
+			))
+		}
+	</div>
+</section>
+
+<style>
+	.story { position: relative; background: var(--night); color: #fff; }
+	.story__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+	.story__scene { position: absolute; left: 0; top: 0; width: max(100vw, 180vh); aspect-ratio: 1.8; transform-origin: 0 0; background: var(--scene) 0 0 / 100% 100% no-repeat; will-change: transform; }
+	.story__scene svg { display: block; width: 100%; height: 100%; overflow: visible; }
+	.story__veil { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(7 26 48 / 0.84), rgb(7 26 48 / 0.5) 34%, rgb(7 26 48 / 0) 62%), linear-gradient(180deg, rgb(7 26 48 / 0.62), rgb(7 26 48 / 0) 30%, rgb(7 26 48 / 0) 62%, rgb(7 26 48 / 0.78)); }
+	.story__note { position: absolute; right: max(1.5rem, calc((100vw - var(--max-width)) / 2 + 2rem)); top: calc(var(--header-h) + 1.1rem); max-width: 30rem; margin: 0; text-align: right; text-wrap: balance; text-shadow: 0 1px 6px rgb(7 26 48 / 0.9); font-size: 0.85rem; line-height: 1.45; color: #dfe6ee; opacity: 0; transition: opacity 0.6s ease; }
+	.story:not([data-step='0']) .story__note { opacity: 1; }
+
+	.story__text { position: relative; margin-top: -100vh; margin-top: -100svh; }
+	.story__block { min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding-block: calc(var(--header-h) + 1rem) 3rem; }
+	.story__block .container { width: 100%; }
+	.story__block--hero { align-items: flex-end; }
+	.story .eyebrow { display: block; margin-bottom: 1rem; padding: 0; border: 0; font-size: 1rem; font-weight: 500; color: #ffdcc2; }
+	.story h1 { max-width: 15ch; margin: 0 0 1.2rem; font-size: clamp(2.6rem, min(6.4vw, 11.5vh), 6.2rem); font-weight: 350; line-height: 0.97; letter-spacing: -0.032em; color: #fff; }
+	.story__lede { max-width: 38rem; margin: 0; font-size: clamp(1.05rem, 1.35vw, 1.2rem); line-height: 1.6; color: #e6ecf3; }
+	.story__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-top: 1.8rem; padding-top: 1.3rem; border-top: 1px solid rgb(255 255 255 / 0.35); }
+	.story__stat { margin: 0; font-size: 1.05rem; color: #e6ecf3; }
+	.story__stat strong { margin-right: 0.5rem; font-family: var(--font-serif); font-size: clamp(1.8rem, 2.8vw, 2.6rem); font-weight: 400; letter-spacing: -0.02em; color: var(--dusk); }
+	.btn-light { background: #fff; border-color: #fff; color: var(--navy-dark); }
+	.btn-light:hover { background: var(--dusk); border-color: var(--dusk); }
+	.story__card { max-width: 30rem; }
+	.story__card h2 { margin: 0 0 clamp(1.5rem, 5vh, 3rem); font-size: clamp(1.25rem, 1.7vw, 1.5rem); font-weight: 400; letter-spacing: -0.01em; color: #ffdcc2; }
+	.story__card h3 { margin: 0 0 1rem; font-size: clamp(2.3rem, min(4.6vw, 9vh), 4.2rem); font-weight: 350; line-height: 1; letter-spacing: -0.03em; color: #fff; }
+	.story__card p { margin: 0; font-size: clamp(1.08rem, 1.35vw, 1.22rem); line-height: 1.6; color: #e6ecf3; }
+	.story__uses { display: inline-flex; margin-top: 1.8rem; border: 1px solid rgb(255 255 255 / 0.55); }
+	.story__uses button { padding: 0.75rem 1.25rem; border: 0; background: transparent; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
+	.story__uses button[aria-pressed='true'] { background: #fff; color: var(--navy-dark); }
+	.story__uses button:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
+
+	/* What is drawn on the lot */
+	.story__day { opacity: 0; transition: opacity 0.9s ease; }
+	.story__lot { fill: none; stroke: #ffd08a; stroke-width: 4.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.6s var(--ease), fill 0.6s ease; }
+	.story__envelope { fill: rgb(255 226 190 / 0.1); stroke: #fff1de; stroke-width: 2.4; stroke-dasharray: 9 6; opacity: 0; transform: translateY(34px); transition: opacity 0.8s ease 0.5s, transform 1s var(--ease) 0.5s; }
+	.story__floor { opacity: 0; transform: translateY(-26px); transition: opacity 0.3s ease, transform 0.35s ease; }
+	.wall-l { fill: #e9dccd; }
+	.wall-r { fill: #b99f92; }
+	.roof { fill: #f6ece0; }
+	.deck { fill: #d8c9bb; }
+	.story[data-step='3'] .deck { fill: #6d5c74; }
+	.pane { fill: #4b5d78; transition: fill 0.5s ease; }
+
+	.story:not([data-step='0']) .story__lot { stroke-dashoffset: 0; }
+	.story:not([data-step='0']) .story__day { opacity: 1; }
+	.story__envelope polygon { fill: rgb(255 226 190 / 0.2); stroke-width: 3; stroke-dasharray: none; }
+	.story[data-step='1'] .story__envelope, .story[data-step='2'][data-use='site'] .story__envelope { opacity: 1; transform: none; }
+	.story[data-step='2'][data-use='site'] .story__floor, .story[data-step='3'] .story__floor { opacity: 1; transform: none; transition: opacity 0.45s ease calc(var(--i) * 0.16s + 0.15s), transform 0.6s var(--ease) calc(var(--i) * 0.16s + 0.15s); }
+	.story[data-step='2'] .story__building { opacity: 0.86; }
+	.story[data-step='2'][data-use='keep'] .story__lot { fill: rgb(255 208 138 / 0.2); }
+	.story[data-step='3'] .wall-l { fill: #55506b; }
+	.story[data-step='3'] .wall-r { fill: #393a57; }
+	.story[data-step='3'] .roof { fill: #8a7488; }
+	.story[data-step='3'] .pane { fill: #2a3350; }
+	.story[data-step='3'] .pane--lit { fill: #ffd79a; filter: drop-shadow(0 0 3px rgb(255 190 110 / 0.9)); }
+	.story .wall-l, .story .wall-r, .story .roof { transition: fill 0.8s ease; }
+
+	@media (max-width: 800px) {
+		.story__veil { background: linear-gradient(180deg, rgb(7 26 48 / 0.55), rgb(7 26 48 / 0) 20%, rgb(7 26 48 / 0) 34%, rgb(7 26 48 / 0.9) 56%, rgb(7 26 48 / 0.96)); }
+		.story__block { align-items: flex-end; padding-bottom: 8.6rem; }
+		.story__block--hero { padding-bottom: 2.2rem; }
+		.story__card h2 { margin-bottom: 0.8rem; }
+		.story__note { left: 1.35rem; right: 1.35rem; top: calc(var(--header-h) + 0.7rem); text-align: left; font-size: 0.78rem; }
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.story * { transition: none !important; }
+	}
+	@media print { .story__stage { display: none; } .story__text { margin: 0; } .story__block { min-height: 0; } .story * { color: #000 !important; } }
+</style>
+
+<script>
+	const story = document.querySelector<HTMLElement>('.story');
+	if (story) {
+		const scene = story.querySelector<HTMLElement>('.story__scene')!;
+		const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+		const ease = (t: number) => t * t * (3 - 2 * t);
+		let queued = false;
+
+		// Camera: which point of the photo sits where on the screen, and how close it is.
+		const draw = () => {
+			queued = false;
+			const vw = document.documentElement.clientWidth;
+			const vh = story.querySelector<HTMLElement>('.story__stage')!.clientHeight;
+			const into = -story.getBoundingClientRect().top / vh;
+			const phone = vw <= 800;
+			const t = still ? (into > 0.5 ? 1 : 0) : ease(Math.min(1, Math.max(0, into / 0.95)));
+			const late = still ? 0 : Math.min(1, Math.max(0, (into - 1) / 2));
+			const base = Math.max(vw, vh * 1.8);
+			const zoom = (phone ? 1 + 0.25 * t : 1 + 0.42 * t) + late * 0.14;
+			const w = base * zoom;
+			const h = w / 1.8;
+			const mix = (a: number, b: number) => a + (b - a) * t;
+			const x = mix(0.5, phone ? 0.5 : 0.68) * vw - mix(phone ? 0.34 : 0.5, 0.493) * w;
+			const y = mix(0.34, phone ? 0.31 : 0.6) * vh - mix(0.235, 0.61) * h;
+			const left = Math.min(0, Math.max(vw - w, x));
+			const top = Math.min(0, Math.max(vh - h, y));
+			scene.style.width = `${base}px`;
+			scene.style.transform = `translate(${left.toFixed(1)}px, ${top.toFixed(1)}px) scale(${zoom.toFixed(4)})`;
+			story.dataset.step = String(Math.max(0, Math.min(3, Math.floor(into + 0.38))));
+		};
+		const ask = () => {
+			if (!queued) {
+				queued = true;
+				requestAnimationFrame(draw);
+			}
+		};
+		addEventListener('scroll', ask, { passive: true });
+		addEventListener('resize', ask);
+		draw();
+
+		story.querySelectorAll<HTMLButtonElement>('[data-set]').forEach((button) =>
+			button.addEventListener('click', () => {
+				story.dataset.use = button.dataset.set!;
+				story.querySelectorAll('[data-set]').forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+			}),
+		);
+	}
+</script>

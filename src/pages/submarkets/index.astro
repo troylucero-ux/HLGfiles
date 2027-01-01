@@ -5,6 +5,15 @@ import CityExplorer from '../../components/CityExplorer.astro';
 import { submarkets } from '../../data/submarkets';
 import { closings } from '../../data/closings';
 import { formatPrice } from '../../lib/format';
+import { SALES_STATS, MIN_PRICE_COMPS_PAGE } from '../../data/valuationAssumptions';
+
+// The four parts of town a visitor can pick from.
+const SIDES: Record<string, string> = {
+	'Central LA': 'Central and Eastside', 'Eastside LA': 'Central and Eastside',
+	'Westside LA': 'Westside', 'West LA': 'Westside',
+	'San Fernando Valley': 'The Valleys', 'Verdugo Valley': 'The Valleys', 'San Gabriel Valley': 'The Valleys',
+	'South LA': 'South LA and the coast', 'Long Beach and South Bay': 'South LA and the coast', 'South Bay and Westside': 'South LA and the coast',
+};
 
 // Each card shows one of our own closed sales in that neighborhood: its highest-value apartment sale with a
 // photo, the same rule the neighborhood pages use for their hero image. A submarket can pin a different sale
@@ -16,8 +25,14 @@ const cards = submarkets.map((sm) => {
 		: closings
 				.filter((c) => c.submarket === sm.slug && c.type === 'apartment' && c.images?.[0])
 				.sort((a, b) => b.price - a.price)[0];
-	return { sm, sale: sm.cardPhoto ? undefined : sale?.images?.[0] ? sale : undefined };
+	const shown = sm.cardPhoto ? undefined : sale?.images?.[0] ? sale : undefined;
+	// Same number and the same minimum number of sales as "Find your neighborhood" above the tiles.
+	const ppu = SALES_STATS[sm.slug]?.rso?.pricePerUnit;
+	return { sm, sale: shown, side: SIDES[sm.region], price: ppu && ppu.compCount >= MIN_PRICE_COMPS_PAGE ? ppu.median : undefined };
 });
+const missing = cards.find((c) => !c.side);
+if (missing) throw new Error(`Region "${missing.sm.region}" needs a place in SIDES (src/pages/submarkets/index.astro)`);
+const sides = [...new Set(Object.values(SIDES))].filter((s) => cards.some((c) => c.side === s));
 const credits = submarkets.filter((sm) => sm.cardPhoto);
 ---
 
@@ -38,52 +53,57 @@ const credits = submarkets.filter((sm) => sm.cardPhoto);
 
 	<CityExplorer heading="Find your neighborhood" intro="Pick a name to see what apartment buildings there sold for this year, then open its page for the local rules, our closed sales and more." />
 
-	<section class="section">
-		<div class="container submarket-grid">
+	<section class="hoods-wrap">
+		<div class="hoods__bar">
+			<h2>Every neighborhood we cover</h2>
+			<div class="hoods__tools">
+				<div role="group" aria-label="Part of town" class="hoods__set">
+					<button type="button" data-side="" aria-pressed="true">All</button>
+					{sides.map((s) => <button type="button" data-side={s} aria-pressed="false">{s}</button>)}
+				</div>
+				<div role="group" aria-label="Order" class="hoods__set">
+					<button type="button" data-sort="map" aria-pressed="true">By area</button>
+					<button type="button" data-sort="high" aria-pressed="false">Highest price</button>
+					<button type="button" data-sort="low" aria-pressed="false">Lowest price</button>
+					<button type="button" data-sort="walk" aria-pressed="false">Most walkable</button>
+				</div>
+			</div>
+		</div>
+		<ul class="hoods" role="list">
 			{
-				cards.map(({ sm, sale }) => (
-					<article class="submarket-card">
+				cards.map(({ sm, sale, side, price }, i) => (
+					<li class="hood" data-side={side} data-price={price ?? ''} data-walk={sm.walkScore ?? ''} data-n={i}>
 						{sale ? (
-							<div class="submarket-card__photo">
-								<img
-									src={sale.images![0]} {...photoSizes(sale.images![0], '(max-width: 640px) 100vw, 420px')}
-									alt={`${sale.name}, ${sale.city}, ${sale.state}, ${sale.units ? `${sale.units}-unit apartment building` : 'property'} sold by Highlight Multifamily Group`}
-									width="600"
-									height="400"
-									loading="lazy"
-								/>
-								<a class="submarket-card__sale" href={`/closed-sales/${sale.slug}/`}>
-									Sold: {sale.name}
-									{sale.units ? `, ${sale.units} units` : ''}, {formatPrice(sale.price)}
-								</a>
-							</div>
+							<img src={sale.images![0]} {...photoSizes(sale.images![0], '(max-width: 700px) 50vw, 33vw')} alt={`${sale.name}, ${sale.city}, ${sale.state}, ${sale.units ? `${sale.units}-unit apartment building` : 'property'} sold by Highlight Multifamily Group`} width="600" height="750" loading="lazy" />
 						) : sm.cardPhoto ? (
-							<div class="submarket-card__photo">
-								<img src={sm.cardPhoto.src} {...photoSizes(sm.cardPhoto.src, '(max-width: 640px) 100vw, 420px')} alt={sm.cardPhoto.alt} width="600" height="400" loading="lazy" />
-								<span class="submarket-card__sale">{sm.cardPhoto.caption}</span>
-							</div>
-						) : (
-							<div class="submarket-card__photo submarket-card__photo--empty" aria-hidden="true">
-								<span>{sm.name}</span>
-							</div>
-						)}
-						<div class="submarket-card__body">
-							<span class="submarket-card__region">{sm.region}</span>
-							<h2>
-								<a class="submarket-card__link" href={`/submarkets/${sm.slug}/`}>
-									{sm.name}
-								</a>
-							</h2>
-							<p>{sm.blurb}</p>
-							{sm.walkScore !== undefined && (
-								<div class="submarket-card__meta">
-									<span>Walk Score {sm.walkScore}</span>
+							<img src={sm.cardPhoto.src} {...photoSizes(sm.cardPhoto.src, '(max-width: 700px) 50vw, 33vw')} alt={sm.cardPhoto.alt} width="600" height="750" loading="lazy" />
+						) : null}
+						<div class="hood__text">
+							<h3>
+								<a href={`/submarkets/${sm.slug}/`}>{sm.name}</a>
+							</h3>
+							<p class="hood__price">{price ? <><b>${price.toLocaleString('en-US')}</b> a unit</> : sm.region}</p>
+							<div class="hood__more">
+								<div>
+									<p>{sm.blurb}</p>
+									{sm.walkScore !== undefined && <p class="hood__walk">Walk Score {sm.walkScore}</p>}
+									{sale ? (
+										<a class="hood__sale" href={`/closed-sales/${sale.slug}/`}>
+											Sold: {sale.name}
+											{sale.units ? `, ${sale.units} units` : ''}, {formatPrice(sale.price)}
+										</a>
+									) : (
+										sm.cardPhoto && <span class="hood__sale">{sm.cardPhoto.caption}</span>
+									)}
 								</div>
-							)}
+							</div>
 						</div>
-					</article>
+					</li>
 				))
 			}
+		</ul>
+		<div class="container">
+			<p class="hoods__note">Prices are the median per unit for buildings of 5 to 99 units built before 1978 that sold from January to November 2026, from our analysis of CoStar data. An area with too few sales shows its region instead.</p>
 		</div>
 		{
 			credits.length > 0 && (
@@ -107,203 +127,107 @@ const credits = submarkets.filter((sm) => sm.cardPhoto);
 </BaseLayout>
 
 <style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: 3rem;
-		border-bottom: 1px solid var(--border);
-	}
+	.page-hero .page-hero__more { font-weight: 600; }
 
-	.page-hero p {
-		max-width: 700px;
-	}
+	.hoods-wrap { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(2.5rem, 5vw, 4rem); }
+	.hoods__bar { max-width: var(--max-width); margin: 0 auto clamp(1.8rem, 3.2vw, 2.75rem); padding-inline: 2rem; }
+	.hoods__bar h2 { margin: 0 0 1.1rem; }
+	.hoods__tools { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 3rem; }
+	.hoods__set { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+	.hoods__set button { padding: 0.45rem 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 1rem; color: #57697d; cursor: pointer; }
+	.hoods__set button:hover { color: var(--navy-dark); }
+	.hoods__set button[aria-pressed='true'] { color: var(--navy-dark); font-weight: 600; border-color: #b0603a; }
 
-	.page-hero .page-hero__more {
-		font-weight: 600;
-	}
+	/* Posters, edge to edge. Pointing at one opens it: the row makes room and the facts slide up. */
+	.hoods { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0 6px; list-style: none; }
+	.hood { position: relative; --n: 6; flex: 1 1 calc((100% - var(--n) * 6px) / (var(--n) + 1) + 1px); max-width: max(34rem, 36%); height: clamp(23rem, 31vw, 31rem); overflow: hidden; background: var(--night); color: #fff; transition: flex-grow 0.8s var(--ease); }
+	.hood[hidden] { display: none; }
+	.hood img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: saturate(0.82) brightness(0.92); transition: scale 1.4s var(--ease), filter 0.6s ease; }
+	.hood::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.94), rgb(7 26 48 / 0.5) 34%, rgb(7 26 48 / 0) 64%); pointer-events: none; }
+	.hood::before { content: ''; position: absolute; z-index: 1; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.9), rgb(7 26 48 / 0.72) 55%, rgb(7 26 48 / 0.1) 88%); opacity: 0; transition: opacity 0.5s ease; pointer-events: none; }
+	.hood__text { position: absolute; z-index: 1; inset: auto 0 0; padding: 1.3rem 1.35rem 1.2rem; }
+	.hood h3 { margin: 0; font-size: clamp(1.6rem, 2.25vw, 2.2rem); font-weight: 400; line-height: 1.02; letter-spacing: -0.025em; }
+	.hood h3 a { color: #fff; text-decoration: none; }
+	.hood h3 a::after { content: ''; position: absolute; inset: -40rem 0 0; }
+	.hood h3 a:focus-visible { outline: 3px solid var(--dusk); outline-offset: 4px; }
+	.hood p { margin: 0; }
+	.hood__price { margin-top: 0.45rem !important; color: #e6ecf3; }
+	.hood__price b { font-weight: 600; color: #ffdcc2; }
+	.hood__more { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease), opacity 0.4s ease; }
+	.hood__more > div { min-height: 0; overflow: hidden; width: 17.25rem; font-size: 0.97rem; line-height: 1.5; }
+	.hood__more p:first-child { padding-top: 0.8rem; }
+	.hood__walk { padding-top: 0.5rem; color: #c9d4e0; }
+	.hood__sale { position: relative; z-index: 2; display: inline-block; margin-top: 0.7rem; padding-top: 0.6rem; border-top: 1px solid rgb(255 255 255 / 0.4); font-size: 0.9rem; color: #fff; }
+	a.hood__sale { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(255 255 255 / 0.5); }
 
-	.report-jump {
-		background: var(--paper);
-		border-bottom: 1px solid var(--border);
-		padding-block: 1.25rem;
+	@media (hover: hover) and (pointer: fine) {
+		.hood:hover, .hood:focus-within { flex-grow: 8; }
+		.hood:hover img, .hood:focus-within img { scale: 1.04; filter: none; }
+		.hood:hover::before, .hood:focus-within::before { opacity: 1; }
+		.hood:hover .hood__more, .hood:focus-within .hood__more { grid-template-rows: 1fr; opacity: 1; }
 	}
+	.hoods__note, .submarket-credits { margin: 1.5rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--ink-light); }
+	.submarket-credits { margin-top: 0.8rem; font-size: 0.78rem; }
 
-	.report-jump .container {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.6rem 1rem;
-	}
+	@media (max-width: 1400px) { .hood { --n: 5; } }
+	@media (max-width: 1150px) { .hood { --n: 4; } }
+	@media (max-width: 900px) { .hood { --n: 3; } }
 
-	.report-jump__label {
-		font-size: 0.875rem;
-		font-weight: 700;
-		color: var(--gold-dark);
+	/* Touch screens have no pointing, so the facts are simply there. */
+	@media (hover: none), (pointer: coarse) {
+		.hood { height: auto; min-height: 25rem; flex-basis: calc((100% - var(--n) * 6px) / var(--n)); max-width: none; }
+		.hood__more > div { width: auto; }
+		.hood::before { opacity: 1; }
+		.hood__text { position: relative; min-height: 25rem; display: flex; flex-direction: column; justify-content: flex-end; }
+		.hood__more { grid-template-rows: 1fr; opacity: 1; }
+		.hood::after { background: linear-gradient(0deg, rgb(7 26 48 / 0.96), rgb(7 26 48 / 0.72) 45%, rgb(7 26 48 / 0) 82%); }
 	}
-
-	.report-jump ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	@media (max-width: 700px) {
+		.hoods__bar { padding-inline: 1.35rem; }
+		.hoods__set { gap: 0 1.2rem; }
+		.hoods { display: grid; grid-template-columns: 1fr 1fr; }
+		.hood, .hood__text { min-width: 0; min-height: 15.5rem; height: auto; }
+		.hood__text { position: relative; display: flex; flex-direction: column; justify-content: flex-end; padding: 1rem; }
+		.hood h3 { font-size: 1.4rem; }
+		.hood__price { font-size: 0.93rem; line-height: 1.35; }
+		.hood__more { display: none; }
+		.hood::before { opacity: 0; }
 	}
-
-	.report-jump a {
-		display: inline-block;
-		padding: 0.4rem 0.85rem;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: var(--navy-dark);
-		text-decoration: none;
-		transition: border-color 0.2s ease, background 0.2s ease;
-	}
-
-	.report-jump a:hover,
-	.report-jump a:focus-visible {
-		border-color: var(--gold);
-		background: var(--paper-alt);
-	}
-
-	.submarket-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-		gap: 1.75rem;
-	}
-
-	.submarket-card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 0;
-		overflow: hidden;
-		color: var(--ink);
-		transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-	}
-
-	.submarket-card:hover {
-		border-color: var(--gold);
-		box-shadow: 0 18px 40px -26px rgba(12, 46, 80, 0.35);
-		transform: translateY(-2px);
-	}
-
-	/* The neighborhood name is the card's main link, stretched over the whole card. The sale caption sits above it
-	   so it can link to its own page. */
-	.submarket-card__link {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.submarket-card__link::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-
-	.submarket-card__photo {
-		position: relative;
-		aspect-ratio: 3 / 2;
-		overflow: hidden;
-		background: var(--navy-tint);
-	}
-
-	.submarket-card__photo img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-		transition: transform 0.5s ease;
-	}
-
-	.submarket-card:hover .submarket-card__photo img {
-		transform: scale(1.03);
-	}
-
-	.submarket-card__photo::after {
-		content: '';
-		position: absolute;
-		inset: auto 0 0 0;
-		height: 50%;
-		background: linear-gradient(to top, rgba(12, 46, 80, 0.75), rgba(12, 46, 80, 0));
-		pointer-events: none;
-	}
-
-	.submarket-card__sale {
-		position: absolute;
-		z-index: 2;
-		left: 1rem;
-		right: 1rem;
-		bottom: 0.8rem;
-		color: #fff;
-		font-size: 0.875rem;
-		font-weight: 600;
-		text-shadow: 0 1px 3px rgba(0, 0, 0, 0.4);
-		text-decoration: none;
-	}
-
-	.submarket-card__sale:hover {
-		text-decoration: underline;
-	}
-
-	.submarket-credits {
-		margin: 2rem 0 0;
-		font-size: 0.78rem;
-		color: var(--ink-light);
-	}
-
-	.submarket-card__photo--empty {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: var(--navy-dark);
-	}
-
-	.submarket-card__photo--empty::after {
-		display: none;
-	}
-
-	.submarket-card__photo--empty span {
-		font-family: var(--font-serif);
-		font-size: 1.6rem;
-		color: #fff;
-		opacity: 0.9;
-	}
-
-	.submarket-card__body {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		padding: 1.5rem 1.75rem 1.75rem;
-	}
-
-	.submarket-card h2 {
-		font-size: 1.5rem;
-		margin: 0.2rem 0 0.45rem;
-	}
-
-	.submarket-card p {
-		margin: 0 0 0.5rem;
-		font-size: 0.96rem;
-	}
-
-	.submarket-card__region {
-		font-size: 0.875rem;
-		color: var(--gold-dark);
-		font-weight: 600;
-	}
-
-	.submarket-card__meta {
-		display: flex;
-		gap: 1.25rem;
-		margin-top: auto;
-		padding-top: 1rem;
-		border-top: 1px solid var(--border);
-		font-size: 0.78rem;
-		font-weight: 600;
-		color: var(--navy-dark);
-	}
+	@media (prefers-reduced-motion: reduce) { .hood, .hood::before, .hood * { transition: none !important; } }
 </style>
+
+<script>
+	const list = document.querySelector<HTMLElement>('.hoods')!;
+	const hoods = [...list.querySelectorAll<HTMLElement>('.hood')];
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('.hoods__set button')];
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	let side = '';
+	let sort = 'map';
+	const num = (el: HTMLElement, key: string, empty: number) => (el.dataset[key] ? Number(el.dataset[key]) : empty);
+	const order: Record<string, (a: HTMLElement, b: HTMLElement) => number> = {
+		map: (a, b) => num(a, 'n', 0) - num(b, 'n', 0),
+		high: (a, b) => num(b, 'price', -1) - num(a, 'price', -1),
+		low: (a, b) => num(a, 'price', 1e9) - num(b, 'price', 1e9),
+		walk: (a, b) => num(b, 'walk', -1) - num(a, 'walk', -1),
+	};
+	buttons.forEach((button) =>
+		button.addEventListener('click', () => {
+			if (button.dataset.sort) sort = button.dataset.sort;
+			else side = button.dataset.side!;
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.sort ? b.dataset.sort === sort : b.dataset.side === side)));
+			const from = new Map(hoods.filter((h) => !h.hidden).map((h) => [h, h.getBoundingClientRect()]));
+			hoods.sort(order[sort]).forEach((h) => {
+				h.hidden = side !== '' && h.dataset.side !== side;
+				list.append(h);
+			});
+			if (still) return;
+			// Each poster glides from where it was to where it now belongs.
+			hoods.forEach((h) => {
+				if (h.hidden) return;
+				const now = h.getBoundingClientRect();
+				const was = from.get(h);
+				h.animate(was ? [{ transform: `translate(${was.left - now.left}px, ${was.top - now.top}px)` }, { transform: 'none' }] : [{ opacity: 0 }, { opacity: 1 }], { duration: 650, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' });
+			});
+		}),
+	);
+</script>

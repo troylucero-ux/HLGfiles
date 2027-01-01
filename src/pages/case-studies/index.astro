@@ -1,8 +1,10 @@
 ---
 import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import BOVForm from '../../components/BOVForm.astro';
 import { caseStudies } from '../../data/caseStudies';
 import { closings } from '../../data/closings';
+import { caseStudyHooks, WAYS } from '../../data/caseStudyHooks';
 
 // A case study without photos of its own shows the photo of the closed sale it describes.
 const photoFor = (cs: (typeof caseStudies)[number]) => cs.images?.[0] ?? closings.find((c) => c.slug === cs.closingSlug)?.images?.[0];
@@ -14,8 +16,17 @@ const dealTypeLabels: Record<string, string> = {
 	'family-legacy': 'Family Legacy',
 	'buyer-rep': 'Buyer Representation',
 };
-// Only offer a filter that has at least one case study behind it.
-const filters = Object.entries(dealTypeLabels).filter(([key]) => caseStudies.some((cs) => (cs.dealType as string[]).includes(key)));
+const stories = caseStudies.map((cs) => {
+	const hook = caseStudyHooks[cs.slug];
+	if (!hook) throw new Error(`Case study ${cs.slug} needs a line in src/data/caseStudyHooks.ts`);
+	return { ...cs, hook, photo: photoFor(cs) };
+});
+const [lead, ...rest] = stories;
+// Large tiles go to the larger photos. Rows alternate between two and three tiles.
+const big = rest.filter((s) => !s.hook.small);
+const small = rest.filter((s) => s.hook.small);
+const wall = [2, 3, 2, 3, 2, 3, 2, 3, 2, 3].flatMap((n) => Array.from({ length: n }, () => (n === 2 ? (big.shift() ?? small.shift()) : (small.shift() ?? big.shift())))).filter((s) => s !== undefined);
+const ways = WAYS.filter(([key]) => stories.some((s) => s.hook.ways.includes(key)));
 ---
 
 <BaseLayout
@@ -30,153 +41,138 @@ const filters = Object.entries(dealTypeLabels).filter(([key]) => caseStudies.som
 		</div>
 	</section>
 
-	<section class="section">
-		<div class="container">
-			<div class="filters" role="group" aria-label="Filter case studies by deal type">
-				<button class="filter-chip is-active" data-filter="" aria-pressed="true">All</button>
-				{
-					filters.map(([key, label]) => (
-						<button class="filter-chip" data-filter={key} aria-pressed="false">
-							{label}
-						</button>
-					))
-				}
+	<section class="stories">
+		<div class="container stories__ask">
+			<h2 id="ways-heading">What stood in the way?</h2>
+			<div class="stories__ways" role="group" aria-labelledby="ways-heading">
+				<button type="button" data-way="" aria-pressed="true">Every story</button>
+				{ways.map(([key, label]) => <button type="button" data-way={key} aria-pressed="false">{label}</button>)}
 			</div>
+		</div>
 
-			<div class="cs-grid" id="cs-grid">
+		<div class="stories__wall" id="stories">
+			<a class="story-lead" href={`/case-studies/${lead.slug}/`} data-ways={lead.hook.ways.join()}>
+				<img src={lead.photo} {...photoSizes(lead.photo, '100vw')} alt={`${lead.title}, ${lead.location}`} width="1600" height="1000" loading="lazy" />
+				<span class="story-lead__in">
+					<span class="story-lead__figure">{lead.hook.figure}</span>
+					<span class="story-lead__means">{lead.hook.means}</span>
+					<span class="story-lead__foot">
+						<span>
+							<h3>{lead.title}</h3>
+							<span>{lead.location}</span>
+						</span>
+						<span class="story-lead__text">{lead.summary}</span>
+						<span class="story-lead__go">Read the story &rarr;</span>
+					</span>
+				</span>
+			</a>
+
+			<div class="container stories__grid">
 				{
-					caseStudies.map((cs) => (
-						<a href={`/case-studies/${cs.slug}/`} class="cs-card" data-deal-types={cs.dealType.join(',')}>
-							{photoFor(cs) && (
-								<img class="cs-card__image" src={photoFor(cs)} {...photoSizes(photoFor(cs), '(max-width: 640px) 100vw, 420px')} alt={`${cs.title}, ${cs.location}`} width="400" height="220" loading="lazy" />
-							)}
-							<span class="cs-card__location">{cs.location}</span>
-							<h2>{cs.title}</h2>
-							<p>{cs.summary}</p>
-							<span class="cs-card__tags">
-								{cs.dealType.map((t) => (
-									<span class="tag">{dealTypeLabels[t]}</span>
-								))}
+					wall.map((s, i) => (
+						<a class:list={['tale', { 'tale--wide': i % 5 < 2 }, i % 5 === 0 ? (i % 10 === 0 ? 'tale--7' : 'tale--5') : i % 5 === 1 ? (i % 10 === 1 ? 'tale--5' : 'tale--7') : 'tale--4']} href={`/case-studies/${s.slug}/`} data-ways={s.hook.ways.join()}>
+							<span class="tale__photo">
+								<img src={s.photo} {...photoSizes(s.photo, i % 5 < 2 ? '(max-width: 700px) 100vw, 760px' : '(max-width: 700px) 100vw, 430px')} alt={`${s.title}, ${s.location}`} width="760" height="500" loading="lazy" />
+								<span class="tale__lead">
+									<span class="tale__figure">{s.hook.figure}</span>
+									<span class="tale__means">{s.hook.means}</span>
+								</span>
 							</span>
+							<span class="tale__barrier"><b>In the way:</b> {s.hook.barrier}</span>
+							<h3>{s.title}</h3>
+							<span class="tale__place">{s.location}</span>
+							<span class="tale__text">{s.summary}</span>
+							<span class="tale__tags">{s.dealType.map((t) => <span>{dealTypeLabels[t]}</span>)}</span>
 						</a>
 					))
 				}
 			</div>
 		</div>
 	</section>
+
+	<section class="section section-alt" id="bov-form">
+		<div class="container">
+			<BOVForm heading="What Is Standing in Your Way?" subheading="Tell us about the building. We will show you what it could sell for, and how we would get there." />
+		</div>
+	</section>
 </BaseLayout>
 
 <style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: 3rem;
-		border-bottom: 1px solid var(--border);
-	}
+	.stories { padding-block: clamp(3rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6.5rem); }
+	.stories__ask { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+	.stories__ask h2 { margin: 0 0 1.1rem; }
+	.stories__ways { display: flex; flex-wrap: wrap; gap: 0.1rem clamp(1.1rem, 2.2vw, 2rem); }
+	.stories__ways button { padding: 0.35rem 0; border: 0; border-bottom: 2px solid transparent; background: none; font-family: var(--font-serif); font-size: clamp(1.15rem, 1.65vw, 1.5rem); letter-spacing: -0.01em; color: #5f7186; cursor: pointer; transition: color 0.2s ease, border-color 0.2s ease; }
+	.stories__ways button:hover { color: var(--navy-dark); }
+	.stories__ways button[aria-pressed='true'] { color: var(--navy-dark); border-color: #b0603a; }
+	.stories a:hover { text-decoration: none; }
 
-	.page-hero p {
-		max-width: 720px;
-	}
+	/* The largest deal leads, edge to edge. */
+	.story-lead { position: relative; display: flex; align-items: flex-end; min-height: min(46rem, 88vh); overflow: hidden; background: var(--night); color: #fff; }
+	.story-lead:hover { color: #fff; }
+	.story-lead > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; transition: scale 1.6s var(--ease); }
+	.story-lead::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.95), rgb(7 26 48 / 0.66) 38%, rgb(7 26 48 / 0.06) 78%); }
+	.story-lead__in { position: relative; z-index: 1; display: block; width: 100%; max-width: var(--max-width); margin-inline: auto; padding: 8rem 2rem clamp(1.75rem, 3.5vw, 3rem); }
+	.story-lead__figure { display: block; font-family: var(--font-serif); font-size: clamp(4rem, 12.5vw, 11.5rem); font-weight: 300; line-height: 0.84; letter-spacing: -0.05em; }
+	.story-lead__means { display: block; margin: 1.1rem 0 1.8rem; font-family: var(--font-serif); font-size: clamp(1.35rem, 2.6vw, 2.3rem); line-height: 1.15; letter-spacing: -0.02em; color: #ffdcc2; }
+	.story-lead__foot { display: grid; grid-template-columns: 1fr 1.5fr auto; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: end; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / 0.4); line-height: 1.5; color: #e6ecf3; }
+	.story-lead h3 { margin: 0; font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 450; color: #fff; }
+	.story-lead__go { font-weight: 600; white-space: nowrap; color: #fff; }
 
-	.filters {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.6rem;
-		margin-bottom: 2rem;
-	}
+	.stories__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: clamp(2.6rem, 4.5vw, 4.25rem) clamp(1.25rem, 2vw, 1.9rem); margin-top: clamp(2.5rem, 4.5vw, 4.25rem); }
+	.tale { display: block; color: var(--ink); }
+	.tale:hover { color: var(--ink); }
+	.tale--7 { grid-column: span 7; }
+	.tale--5 { grid-column: span 5; }
+	.tale--4 { grid-column: span 4; }
+	.tale__photo { position: relative; display: block; height: clamp(17rem, 31vw, 29rem); overflow: hidden; background: var(--night); }
+	.tale--4 .tale__photo { height: clamp(16rem, 23vw, 21rem); }
+	.tale__photo img { width: 100%; height: 100%; object-fit: cover; transition: scale 1.2s var(--ease), filter 0.5s ease; }
+	.tale__photo::after { content: ''; position: absolute; inset: 20% 0 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.92), rgb(7 26 48 / 0.5) 45%, transparent); }
+	.tale__lead { position: absolute; z-index: 1; left: 1.4rem; right: 1.4rem; bottom: 1.2rem; color: #fff; }
+	.tale__figure { display: block; font-family: var(--font-serif); font-size: clamp(2.5rem, 4.6vw, 4.4rem); font-weight: 350; line-height: 0.95; letter-spacing: -0.04em; }
+	.tale--4 .tale__figure { font-size: clamp(2.3rem, 3.3vw, 3.1rem); }
+	.tale__means { display: block; margin-top: 0.45rem; font-size: 1.05rem; line-height: 1.35; color: #ffdcc2; }
+	.tale__barrier { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--border); font-size: 0.97rem; line-height: 1.45; color: var(--navy-dark); }
+	.tale__barrier b { font-weight: 600; color: #974a27; }
+	.tale h3 { margin: 0.9rem 0 0.15rem; font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 450; line-height: 1.12; letter-spacing: -0.015em; }
+	.tale:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+	.tale__place { display: block; margin-bottom: 0.55rem; font-size: 0.93rem; color: var(--ink-light); }
+	.tale__text { display: block; line-height: 1.6; }
+	.tale__tags { display: flex; flex-wrap: wrap; gap: 0.1rem 0.9rem; margin-top: 0.55rem; font-size: 0.92rem; font-weight: 500; color: var(--gold-dark); }
+	.stories [hidden] { display: none; }
+	.is-picked .tale { grid-column: span 4; }
+	.is-picked .tale .tale__photo { height: clamp(16rem, 23vw, 21rem); }
+	.is-picked .tale .tale__figure { font-size: clamp(2.3rem, 3.3vw, 3.1rem); }
+	.is-picked .stories__grid:first-child, .is-picked .story-lead[hidden] + .stories__grid { margin-top: 0; }
+	@media (hover: hover) and (pointer: fine) { .tale:hover img, .story-lead:hover > img { scale: 1.045; } }
 
-	.filter-chip {
-		background: transparent;
-		border: 1px solid var(--border);
-		border-radius: 0;
-		padding: 0.5rem 1.1rem;
-		font-size: 0.875rem;
-		font-weight: 600;
-		cursor: pointer;
-		color: var(--navy-dark);
+	@media (max-width: 1000px) { .tale--7, .tale--5, .tale--4, .is-picked .tale { grid-column: span 6; } .tale .tale__photo { height: clamp(16rem, 40vw, 24rem); } .story-lead__foot { grid-template-columns: 1fr; align-items: start; } }
+	@media (max-width: 700px) {
+		.tale--7, .tale--5, .tale--4, .is-picked .tale { grid-column: 1 / -1; }
+		.tale .tale__photo, .is-picked .tale .tale__photo { height: 66vw; }
+		.story-lead__in { padding-inline: 1.35rem; }
+		.story-lead__figure { font-size: 23vw; }
+		.stories__ways { gap: 0.1rem 1.3rem; }
 	}
-
-	.filter-chip.is-active {
-		background: var(--navy-dark);
-		border-color: var(--navy-dark);
-		color: #fff;
-	}
-
-	.cs-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 1.75rem;
-	}
-
-	.cs-card {
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 0;
-		padding: 1.75rem;
-		color: var(--ink);
-		display: flex;
-		flex-direction: column;
-		gap: 0.6rem;
-		transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-	}
-
-	.cs-card:hover {
-		border-color: var(--gold);
-		box-shadow: 0 18px 40px -26px rgba(12, 46, 80, 0.35);
-		transform: translateY(-2px);
-		text-decoration: none;
-	}
-
-	.cs-card__image {
-		width: calc(100% + 3.5rem);
-		height: 200px;
-		object-fit: cover;
-		margin: -1.75rem -1.75rem 0.5rem;
-	}
-
-	.cs-card__location {
-		font-size: 0.875rem;
-		color: var(--ink-light);
-	}
-
-	.cs-card h2 {
-		font-family: var(--font-serif);
-		font-weight: 500;
-		font-size: 1.3rem;
-		margin: 0;
-	}
-
-	.cs-card__tags {
-		display: flex;
-		gap: 0.4rem;
-		flex-wrap: wrap;
-		margin-top: 0.5rem;
-	}
-
-	.tag {
-		font-size: 0.875rem;
-		font-weight: 700;
-		background: var(--navy-tint);
-		color: var(--navy-dark);
-		padding: 0.3rem 0.65rem;
-		border-radius: 0;
-	}
+	@media (prefers-reduced-motion: reduce) { .stories img { transition: none; } }
 </style>
 
 <script>
-	const chips = Array.from(document.querySelectorAll<HTMLButtonElement>('.filter-chip'));
-	const cards = Array.from(document.querySelectorAll<HTMLAnchorElement>('.cs-card'));
-
-	chips.forEach((chip) => {
-		chip.addEventListener('click', () => {
-			chips.forEach((c) => {
-				c.classList.toggle('is-active', c === chip);
-				c.setAttribute('aria-pressed', String(c === chip));
-			});
-			const filter = chip.dataset.filter;
-			cards.forEach((card) => {
-				const types = card.dataset.dealTypes?.split(',') ?? [];
-				card.style.display = !filter || types.includes(filter) ? '' : 'none';
-			});
-		});
-	});
+	const wall = document.querySelector<HTMLElement>('#stories')!;
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.stories__ways button');
+	const tales = wall.querySelectorAll<HTMLElement>('[data-ways]');
+	buttons.forEach((button) =>
+		button.addEventListener('click', () => {
+			const way = button.dataset.way!;
+			const change = () => {
+				buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+				wall.classList.toggle('is-picked', way !== '');
+				tales.forEach((t) => (t.hidden = way !== '' && !t.dataset.ways!.split(',').includes(way)));
+			};
+			// Crossfade where the browser can do it.
+			if ('startViewTransition' in document && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(change);
+			else change();
+		}),
+	);
 </script>

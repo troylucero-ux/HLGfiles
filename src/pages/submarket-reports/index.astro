@@ -1,12 +1,19 @@
 ---
-import Cover from '../../components/Cover.astro';
+import BOVForm from '../../components/BOVForm.astro';
+import { coverFor } from '../../lib/scenes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { posts } from '../../data/posts';
 import { REPORTS_UPDATED } from '../../data/reportsUpdated';
 import { REPORT_AREAS, REPORT_THROUGH, REPORT_THROUGH_SHORT, type ReportArea } from '../../data/submarketReportAreas';
 
-// One card per submarket report, in the order we want them shown. Each card reads its article, so the summary line and image stay current
-// when a report is refreshed.
+type Half = { sales: number; ppu: number | null; cap: number | null };
+type Data = { name: string; now: { all: Half; rso: Half }; last: { all: Half; rso: Half } };
+// The numbers on the board come straight from the report data files (src/data/submarketReport<Area>.ts), so a monthly refresh updates it.
+const files = Object.values(import.meta.glob('../../data/submarketReport[A-Z]*.ts', { eager: true })).flatMap((m) => Object.values(m as object)) as Data[];
+const dataFor = (name: string) => files.find((d) => d?.name === name && d.now?.rso);
+const FEW = 10; // with fewer sales than this in either year, no percentage is shown
+
+// One row per submarket report.
 const order: ReportArea[] = [
 	'koreatown',
 	'hollywood',
@@ -25,7 +32,30 @@ const order: ReportArea[] = [
 ];
 const cards = order
 	.map((area) => ({ area, name: REPORT_AREAS[area].name, post: posts.find((p) => p.reportArea === area) }))
-	.filter((c): c is { area: ReportArea; name: string; post: NonNullable<typeof c.post> } => Boolean(c.post));
+	.filter((c): c is { area: ReportArea; name: string; post: NonNullable<typeof c.post> } => Boolean(c.post))
+	.map((c) => {
+		const d = dataFor(c.name);
+		if (!d?.now.rso.ppu || !d.last.rso.ppu) throw new Error(`Submarket reports: no data for ${c.name}`);
+		const few = Math.min(d.now.rso.sales, d.last.rso.sales) < FEW;
+		return { ...c, d, few, now: d.now.rso.ppu, last: d.last.rso.ppu, move: few ? null : Math.round((d.now.rso.ppu / d.last.rso.ppu - 1) * 100), cover: coverFor(c.post.slug), cut: REPORT_AREAS[c.area].cut };
+	})
+	.sort((a, b) => b.now - a.now);
+
+const LOW = 100000;
+const HIGH = Math.ceil((Math.max(...cards.flatMap((c) => [c.now, c.last])) + 5000) / 50000) * 50000;
+const at = (n: number) => +(((n - LOW) / (HIGH - LOW)) * 100).toFixed(1);
+const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+const pct = (n: number | null) => (n == null ? 'Not enough data' : `${(n * 100).toFixed(1)}%`);
+const moved = (n: number | null) => (n == null ? 'Not compared' : n === 0 ? 'Flat' : `${n > 0 ? 'Up' : 'Down'} ${Math.abs(n)}%`);
+
+const rise = cards.filter((c) => (c.move ?? 0) > 0).sort((a, b) => b.move! - a.move!)[0];
+const busiest = [...cards].sort((a, b) => b.d.now.all.sales - a.d.now.all.sales)[0];
+const facts = [
+	{ label: 'Highest price per unit', name: cards[0].name, value: usd(cards[0].now) },
+	{ label: 'Most sales this year', name: busiest.name, value: String(busiest.d.now.all.sales) },
+	...(rise ? [{ label: 'Biggest rise from last year', name: rise.name, value: moved(rise.move) }] : []),
+];
+const first = cards[0];
 ---
 
 <BaseLayout
@@ -46,183 +76,199 @@ const cards = order
 		</div>
 	</section>
 
-	<nav class="report-jump" aria-label="Jump to a submarket report">
+	<section class="board-wrap">
 		<div class="container">
-			<span class="report-jump__label">Find your neighborhood:</span>
-			<ul>
-				{
-					cards.map(({ area, name, post }) => (
-						<li>
-							<a href={`/insights/${post.slug}/`} data-cta={`submarket-reports-jump-${area}`}>
-								{name}
-							</a>
-						</li>
-					))
-				}
-			</ul>
-		</div>
-	</nav>
+			<dl class="facts">
+				{facts.map((f) => (<div><dt>{f.label}</dt><dd><b>{f.value}</b>{f.name}</dd></div>))}
+			</dl>
 
-	<section class="section">
-		<div class="container report-grid">
-			{
-				cards.map(({ area, name, post }) => (
-					<article class="report-card">
-					<Cover slug={post.slug} />
-						<div class="report-card__body">
-							<span class="report-card__eyebrow">2026 vs 2025, through {REPORT_THROUGH_SHORT}</span>
-							<h2>
-								<a class="report-card__link" href={`/insights/${post.slug}/`} data-cta={`submarket-reports-${area}`}>
-									{name} apartment market report
-								</a>
-							</h2>
-							<p>{post.description}</p>
-							<span class="report-card__go">Read the report &rarr;</span>
+			<div class="board__head">
+				<h2>Find your neighborhood</h2>
+				<div class="board__sort" role="group" aria-label="Order the list by">
+					<button type="button" data-sort="price" aria-pressed="true">Price per unit</button>
+					<button type="button" data-sort="move" aria-pressed="false">Change from 2025</button>
+					<button type="button" data-sort="sales" aria-pressed="false">Number of sales</button>
+					<button type="button" data-sort="name" aria-pressed="false">A to Z</button>
+				</div>
+			</div>
+
+			<div class="board">
+				<div>
+					<div class="board__key" aria-hidden="true">
+						<span>Older buildings, median price per unit</span>
+						<span class="board__legend"><i class="dot dot--last"></i>2025 <i class="dot dot--now"></i>2026</span>
+					</div>
+					<ol class="board__rows" role="list">
+						{
+							cards.map((c, i) => (
+								<li data-price={c.now} data-move={c.move ?? -999} data-sales={c.d.now.all.sales} data-name={c.name}>
+									<a
+										href={`/insights/${c.post.slug}/`}
+										class:list={['row', { 'is-on': i === 0 }]}
+										data-cta={`submarket-reports-${c.area}`}
+										data-panel={JSON.stringify({ name: c.name, src: c.cover?.src, srcset: c.cover?.srcset, sales: c.d.now.all.sales, salesLast: c.d.last.all.sales, cap: pct(c.d.now.all.cap), capLast: pct(c.d.last.all.cap), price: usd(c.now), priceLast: usd(c.last), cut: c.cut })}
+									>
+										<h3>{c.name} <span>apartment market report</span></h3>
+										<span class="row__track" style={`--a:${at(Math.min(c.now, c.last))}%;--b:${at(Math.max(c.now, c.last))}%;--now:${at(c.now)}%;--last:${at(c.last)}%`}>
+											<i class="row__bar"></i>
+											<i class="dot dot--last"></i>
+											<i class="dot dot--now"></i>
+										</span>
+										<span class="row__price">{usd(c.now)}</span>
+										<span class:list={['row__move', { 'row__move--few': c.move == null }]}>{moved(c.move)}</span>
+										<span class="row__sales">{c.d.now.all.sales} sales</span>
+									</a>
+								</li>
+							))
+						}
+					</ol>
+					<p class="board__note">
+						Buildings of 5 to 99 units, January 1 to {REPORT_THROUGH}, against the same months of 2025. Older means built before 1978, or before 1979 in Santa Monica and before 1995 in Pasadena, where the local rent rules draw the line. "Not compared" marks an area with under {FEW} older-building sales in either year. Figures come from CoStar and are provisional while recent sales are still being reported.
+					</p>
+				</div>
+
+				<aside class="panel" aria-hidden="true">
+					<div class="panel__in">
+						<img src={first.cover?.src} srcset={first.cover?.srcset} sizes="(max-width: 1100px) 1px, 520px" alt="" width="1200" height="800" loading="lazy" />
+						<div class="panel__text">
+							<p class="panel__name" data-o="name">{first.name}</p>
+							<dl>
+								<div><dt>Sales</dt><dd><b data-o="sales">{first.d.now.all.sales}</b><span data-o="salesLast">{first.d.last.all.sales} in 2025</span></dd></div>
+								<div><dt>Median cap rate</dt><dd><b data-o="cap">{pct(first.d.now.all.cap)}</b><span data-o="capLast">{pct(first.d.last.all.cap)} in 2025</span></dd></div>
+								<div><dt>Per unit, built before <span data-o="cut">{first.cut}</span></dt><dd><b data-o="price">{usd(first.now)}</b><span data-o="priceLast">{usd(first.last)} in 2025</span></dd></div>
+							</dl>
+							<p class="panel__go">Open the full report &rarr;</p>
 						</div>
-					</article>
-				))
-			}
+					</div>
+				</aside>
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-alt" id="bov-form">
+		<div class="container">
+			<BOVForm heading="What Do These Numbers Mean for Your Building?" subheading="A median is only a starting point. Send us the address and we will price yours." />
 		</div>
 	</section>
 </BaseLayout>
 
 <style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: 3rem;
-		border-bottom: 1px solid var(--border);
-	}
+	.page-hero .page-hero__more { font-weight: 600; }
+	.board-wrap { padding-block: clamp(2.5rem, 5vw, 4.5rem) clamp(3.5rem, 6vw, 5.5rem); }
 
-	.page-hero p {
-		max-width: 760px;
-	}
+	.facts { display: grid; grid-template-columns: repeat(3, 1fr); margin: 0 0 clamp(3rem, 5.5vw, 5rem); }
+	.facts > div { padding-right: 1.5rem; }
+	.facts > div + div { padding-left: clamp(1.25rem, 2.5vw, 2.5rem); border-left: 1px solid var(--border); }
+	.facts dt { color: var(--ink); }
+	.facts dd { margin: 0; font-weight: 600; color: var(--navy-dark); }
+	.facts b { display: block; margin: 0.35rem 0 0.4rem; font-family: var(--font-serif); font-size: clamp(2.3rem, 5vw, 4.4rem); font-weight: 350; line-height: 1; letter-spacing: -0.04em; }
 
-	.page-hero .page-hero__more {
-		font-weight: 600;
-	}
+	.board__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.6rem 2.5rem; margin-bottom: 1.5rem; }
+	.board__head h2 { margin: 0; }
+	.board__sort { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+	.board__sort button { padding: 0.45rem 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; color: #57697d; cursor: pointer; }
+	.board__sort button:hover { color: var(--navy-dark); }
+	.board__sort button[aria-pressed='true'] { font-weight: 600; color: var(--navy-dark); border-color: #b0603a; }
 
-	.report-jump {
-		background: var(--paper);
-		border-bottom: 1px solid var(--border);
-		padding-block: 1.25rem;
-	}
+	.panel { cursor: pointer; }
+	.board { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: clamp(2rem, 3.5vw, 3.5rem); align-items: start; }
+	.board__key { display: flex; justify-content: space-between; gap: 1rem; padding-bottom: 0.7rem; font-size: 0.92rem; color: var(--ink-light); border-bottom: 1px solid var(--navy-dark); }
+	.board__legend { display: inline-flex; align-items: center; gap: 0.45rem; white-space: nowrap; }
+	.board__legend .dot + .dot, .board__legend .dot--now { margin-left: 0.7rem; }
+	.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; }
+	.dot--last { border: 2px solid #7c90a5; background: #fff; }
+	.dot--now { background: #b0603a; }
 
-	.report-jump .container {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: center;
-		gap: 0.6rem 1rem;
+	.board__rows { margin: 0; padding: 0; list-style: none; }
+	.row { position: relative; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.15fr) 5.6rem 6.5rem 4.7rem; align-items: center; gap: 0 1.1rem; padding: 0.95rem 0; border-bottom: 1px solid var(--border); color: var(--navy-dark); transition: padding 0.35s var(--ease), background 0.3s ease; }
+	.row:hover { text-decoration: none; }
+	.row h3 { margin: 0; font-size: clamp(1.3rem, 1.75vw, 1.6rem); font-weight: 450; line-height: 1.12; letter-spacing: -0.02em; }
+	.row h3 span { display: block; margin-top: 0.15rem; font-family: var(--font-sans); font-size: 0.86rem; font-weight: 400; letter-spacing: 0; color: var(--ink-light); }
+	.row__track { position: relative; height: 14px; background: linear-gradient(#dfe5ec, #dfe5ec) 0 50% / 100% 1px no-repeat; }
+	.row__bar { position: absolute; top: 6px; left: var(--a); width: calc(var(--b) - var(--a)); height: 2px; background: #b0603a; }
+	.row__track .dot { position: absolute; top: 1.5px; translate: -50%; }
+	.row__track .dot--last { left: var(--last); }
+	.row__track .dot--now { left: var(--now); scale: 1.15; }
+	.row__price { font-size: 1.08rem; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+	.row__move, .row__sales { font-size: 0.95rem; text-align: right; color: var(--ink); white-space: nowrap; }
+	.row__move--few { color: var(--ink-light); }
+	@media (min-width: 1101px) {
+		.row.is-on { padding-inline: 1rem; background: var(--paper-alt); }
+		.row.is-on::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: #b0603a; }
 	}
+	.row:focus-visible { outline: 3px solid var(--dusk); outline-offset: -3px; }
+	.board__note { margin: 1.2rem 0 0; font-size: 0.86rem; line-height: 1.6; color: var(--ink-light); }
 
-	.report-jump__label {
-		font-size: 0.875rem;
-		font-weight: 700;
-		color: var(--gold-dark);
-	}
+	.panel { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+	.panel__in { position: relative; display: flex; align-items: flex-end; height: clamp(29rem, calc(100vh - var(--header-h) - 6.5rem), 44rem); overflow: hidden; background: var(--night); color: #fff; }
+	.panel img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.panel img.is-in { animation: panel-in 0.75s var(--ease); }
+	@keyframes panel-in { from { opacity: 0; scale: 1.08; } }
+	.panel__in::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.96) 22%, rgb(7 26 48 / 0.66) 55%, rgb(7 26 48 / 0.05)); }
+	.panel__text { position: relative; z-index: 1; width: 100%; padding: 1.6rem 1.7rem; }
+	.panel__name { margin: 0 0 1rem; font-family: var(--font-serif); font-size: clamp(2rem, 3vw, 2.9rem); font-weight: 350; line-height: 1; letter-spacing: -0.03em; }
+	.panel dl { margin: 0; }
+	.panel dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid rgb(255 255 255 / 0.28); }
+	.panel dt { font-size: 0.95rem; color: #dfe6ee; }
+	.panel dd { margin: 0; text-align: right; }
+	.panel dd b { display: block; font-family: var(--font-serif); font-size: 1.45rem; font-weight: 400; line-height: 1.15; color: #ffdcc2; }
+	.panel dd span { font-size: 0.86rem; color: #c9d4e0; }
+	.panel__go { margin: 0.9rem 0 0; font-weight: 600; }
 
-	.report-jump ul {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.5rem;
-		list-style: none;
-		margin: 0;
-		padding: 0;
+	@media (max-width: 1100px) { .board { grid-template-columns: minmax(0, 1fr); } .panel { display: none; } }
+	@media (max-width: 700px) {
+		.facts { grid-template-columns: 1fr; }
+		.facts > div, .facts > div + div { padding: 0.9rem 0; border-left: 0; border-top: 1px solid var(--border); }
+		.facts b { font-size: 2.7rem; }
+		.board__key { flex-wrap: wrap; }
+		.row { grid-template-columns: 1fr auto; gap: 0.2rem 1rem; padding-block: 1.05rem; }
+		.row h3 { font-size: 1.35rem; }
+		.row h3 span { display: none; }
+		.row__price { font-size: 1.15rem; }
+		.row__track { grid-column: 1 / -1; grid-row: 2; margin: 0.55rem 6px 0.4rem; }
+		.row__sales { text-align: left; grid-row: 3; grid-column: 1; }
+		.row__move { grid-row: 3; grid-column: 2; }
 	}
-
-	.report-jump a {
-		display: inline-block;
-		padding: 0.4rem 0.85rem;
-		border: 1px solid var(--border);
-		border-radius: 999px;
-		font-size: 0.9rem;
-		font-weight: 600;
-		color: var(--navy-dark);
-		text-decoration: none;
-		transition: border-color 0.2s ease, background 0.2s ease;
-	}
-
-	.report-jump a:hover,
-	.report-jump a:focus-visible {
-		border-color: var(--gold);
-		background: var(--paper-alt);
-	}
-
-	.report-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-		gap: 1.75rem;
-	}
-
-	.report-card {
-		position: relative;
-		display: flex;
-		flex-direction: column;
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 0;
-		overflow: hidden;
-		transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-	}
-
-	.report-card:hover {
-		border-color: var(--gold);
-		box-shadow: 0 18px 40px -26px rgba(12, 46, 80, 0.35);
-		transform: translateY(-2px);
-	}
-
-	.report-card__photo {
-		aspect-ratio: 4 / 3;
-		overflow: hidden;
-		background: var(--navy-tint);
-	}
-
-	.report-card__photo img {
-		display: block;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.report-card__body {
-		display: flex;
-		flex-direction: column;
-		flex: 1;
-		padding: 1.4rem 1.6rem 1.6rem;
-	}
-
-	.report-card__eyebrow {
-		font-size: 0.875rem;
-		color: var(--gold-dark);
-		font-weight: 600;
-	}
-
-	.report-card h2 {
-		font-size: 1.35rem;
-		margin: 0.25rem 0 0.5rem;
-	}
-
-	/* The title is the card's main link, stretched over the whole card. */
-	.report-card__link {
-		color: inherit;
-		text-decoration: none;
-	}
-
-	.report-card__link::after {
-		content: '';
-		position: absolute;
-		inset: 0;
-	}
-
-	.report-card p {
-		margin: 0 0 0.75rem;
-		font-size: 0.93rem;
-		line-height: 1.55;
-	}
-
-	.report-card__go {
-		margin-top: auto;
-		font-weight: 600;
-		font-size: 0.9rem;
-		color: var(--navy-dark);
-	}
+	@media (prefers-reduced-motion: reduce) { .panel img { animation: none !important; } .row { transition: none; } }
 </style>
+
+<script>
+	const board = document.querySelector<HTMLElement>('.board')!;
+	const list = board.querySelector<HTMLElement>('.board__rows')!;
+	const items = [...list.querySelectorAll<HTMLElement>('li')];
+	const buttons = document.querySelectorAll<HTMLButtonElement>('.board__sort button');
+	const photo = board.querySelector<HTMLImageElement>('.panel img')!;
+	const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const out = (key: string) => board.querySelector<HTMLElement>(`[data-o="${key}"]`)!;
+
+	const open = (row: HTMLElement) => {
+		if (row.classList.contains('is-on')) return;
+		board.querySelector('.row.is-on')?.classList.remove('is-on');
+		row.classList.add('is-on');
+		const d = JSON.parse(row.dataset.panel!);
+		for (const key of ['name', 'sales', 'cap', 'price', 'cut']) out(key).textContent = d[key];
+		for (const key of ['salesLast', 'capLast', 'priceLast']) out(key).textContent = `${d[key]} in 2025`;
+		photo.classList.remove('is-in');
+		photo.srcset = d.srcset ?? '';
+		photo.src = d.src ?? '';
+		void photo.offsetWidth;
+		photo.classList.add('is-in');
+	};
+	board.querySelectorAll<HTMLElement>('.row').forEach((row) => {
+		row.addEventListener('pointerenter', (e) => e.pointerType === 'mouse' && open(row));
+		row.addEventListener('focus', () => open(row));
+	});
+	board.querySelector('.panel')!.addEventListener('click', () => board.querySelector<HTMLAnchorElement>('.row.is-on')?.click());
+
+	buttons.forEach((button) =>
+		button.addEventListener('click', () => {
+			const key = button.dataset.sort!;
+			buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+			const was = new Map(items.map((li) => [li, li.getBoundingClientRect().top]));
+			items.sort((a, b) => (key === 'name' ? a.dataset.name!.localeCompare(b.dataset.name!) : Number(b.dataset[key]) - Number(a.dataset[key])));
+			list.append(...items);
+			open(items[0].querySelector<HTMLElement>('.row')!);
+			if (!still) items.forEach((li) => li.animate([{ transform: `translateY(${was.get(li)! - li.getBoundingClientRect().top}px)` }, { transform: 'none' }], { duration: 600, easing: 'cubic-bezier(0.2, 0.7, 0.2, 1)' }));
+		}),
+	);
+</script>

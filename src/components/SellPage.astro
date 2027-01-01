@@ -9,6 +9,7 @@ import { site } from '../data/site';
 import { pick } from '../lib/reviews';
 import { PAGES_ES, esUrl } from '../data/esSlugs';
 import { closings } from '../data/closings';
+import { coverFor } from '../lib/scenes';
 
 const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
 const es = lang === 'es';
@@ -110,6 +111,9 @@ const t = {
 			{ title: 'Income taxes on the gain', body: 'Capital gains and depreciation recapture are settled on your tax returns. A 1031 exchange may defer them. Ask your CPA.' },
 		],
 		ula: 'Estimate My Transfer Taxes',
+		when: { title: 'Pick a listing date', label: 'If you listed on', contract: 'Under contract around', close: 'Closed around', to: 'to', note: 'Counted from the usual ranges above. Your building, buyer and loan can change it.' },
+		tax: { title: 'Transfer taxes at your price', label: 'Sale price', city: 'City of Los Angeles, 0.45%', county: 'LA County, 0.11%', ula: 'Measure ULA', total: 'Transfer taxes', under: 'Measure ULA does not apply at $5.4 million or less.', over: 'Above $5.4 million, Measure ULA is charged on the whole price.', top: 'From $10.9 million, the Measure ULA rate is 5.5% of the whole price.', note: 'For a building in the City of Los Angeles. Broker commission, loan payoff and income taxes are separate.' },
+		copy: ['Copy these questions', 'Copied'],
 		situationsHeading: 'Which One Sounds Like You?',
 		situations: [
 			{ href: '/insights/selling-la-apartment-building-with-tenants-rent-control/', title: 'My building is rent controlled', body: 'Pricing low rents, tenant rules, and choosing a broker' },
@@ -209,6 +213,9 @@ const t = {
 			{ title: 'Impuestos sobre la ganancia', body: 'Las ganancias de capital y la recuperación de la depreciación se pagan en su declaración de impuestos. Un intercambio 1031 puede diferirlas. Consulte con su contador.' },
 		],
 		ula: 'Calcule sus impuestos de transferencia (en inglés)',
+		when: { title: 'Escoja una fecha para anunciar', label: 'Si lo anuncia el', contract: 'En contrato alrededor del', close: 'Cierre alrededor del', to: 'al', note: 'Calculado con los plazos habituales de arriba. Su edificio, el comprador y el préstamo pueden cambiarlos.' },
+		tax: { title: 'Impuestos de transferencia según su precio', label: 'Precio de venta', city: 'Ciudad de Los Ángeles, 0.45%', county: 'Condado de Los Ángeles, 0.11%', ula: 'Medida ULA', total: 'Impuestos de transferencia', under: 'La Medida ULA no aplica a ventas de $5.4 millones o menos.', over: 'Por encima de $5.4 millones, la Medida ULA se cobra sobre el precio completo.', top: 'Desde $10.9 millones, la tasa de la Medida ULA es 5.5% del precio completo.', note: 'Para un edificio en la Ciudad de Los Ángeles. La comisión del corredor, el pago de su préstamo y los impuestos sobre la ganancia son aparte.' },
+		copy: ['Copiar estas preguntas', 'Copiadas'],
 		situationsHeading: '¿Cuál se parece a su caso?',
 		situations: [
 			{ href: esUrl('inquilinos'), title: 'Mi edificio tiene control de rentas', body: 'El precio con rentas bajas, las reglas para inquilinos y cómo escoger corredor' },
@@ -277,6 +284,13 @@ const serviceSchema = {
 };
 
 const [review] = pick(['Martine M.'], lang);
+
+// Pictures for "Which one sounds like you?", in the same order as the list in both languages.
+const situationPics = [
+	...['selling-la-apartment-building-with-tenants-rent-control', 'inherited-apartment-building-los-angeles-what-to-do', 'selling-a-fourplex-or-small-apartment-building-in-los-angeles', 'selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles'].map((s) => coverFor(s)?.src),
+	'/images/scenes/avenue-sm.webp',
+	coverFor('should-i-sell-my-la-apartment-building')?.src,
+];
 ---
 
 <BaseLayout lang={lang} title={t.title} description={t.description}>
@@ -306,33 +320,32 @@ const [review] = pick(['Martine M.'], lang);
 					<figcaption><a href="/josh-kaplan/">Josh Kaplan</a> {t.and} <a href="/troy-lucero/">Troy Lucero</a></figcaption>
 				</figure>
 			</div>
+			<div class="proof" role="group" aria-label={t.proofLabel}>
+				<div><strong>{site.stats.closedSalesVolume}</strong><span>{t.proof[0]}</span></div>
+				<div><strong>{site.stats.unitsSold}</strong><span>{t.proof[1]}</span></div>
+				<div><strong>{t.weeks}</strong><span>{t.proof[2]}</span></div>
+			</div>
+			<p class="proof__note">{t.proofNote} <a href="/about/#how-we-measure">{t.count}</a></p>
 		</div>
 	</section>
 
-	<section class="proof" aria-label={t.proofLabel}>
-		<div class="container proof__row">
-			<div><strong>{site.stats.closedSalesVolume}</strong><span>{t.proof[0]}</span></div>
-			<div><strong>{site.stats.unitsSold}</strong><span>{t.proof[1]}</span></div>
-			<div><strong>{t.weeks}</strong><span>{t.proof[2]}</span></div>
-		</div>
-		<p class="container proof__note">{t.proofNote} <a href="/about/#how-we-measure">{t.count}</a></p>
-	</section>
-
-	<section class="section">
+	<section class="worries">
 		<div class="container">
 			<h2>{t.dealsHeading}</h2>
-			<div class="deals">
+			<div class="worries__list">
 				{
-					deals.map((d) => (
-						<a class="deal" href={d.href} data-cta={`sell-page-deal-${d.sale.slug}`}>
-							<img src={d.image} {...photoSizes(d.image, '(max-width: 640px) 100vw, 560px')} alt={`${d.sale.name}, ${d.sale.city}${es ? ',' : ''} ${t.dealAlt}`} width="560" height="315" loading="lazy" />
-							<div class="deal__body">
-								<p class="deal__worry">{d.worry}</p>
-								<h3>{d.result}</h3>
-								<p>{d.body}</p>
-								<span class="deal__link">{d.sale.name}: {t.story} &rarr;</span>
+					deals.map((d, i) => (
+						<details class="worry" name="worry" open={i === 0}>
+							<summary><span>{d.worry}</span><i aria-hidden="true"></i></summary>
+							<div class="worry__in">
+								<img src={d.image} {...photoSizes(d.image, '(max-width: 760px) 100vw, 460px')} alt={`${d.sale.name}, ${d.sale.city}${es ? ',' : ''} ${t.dealAlt}`} width="560" height="373" loading="lazy" />
+								<div>
+									<h3>{d.result}</h3>
+									<p>{d.body}</p>
+									<a href={d.href} data-cta={`sell-page-deal-${d.sale.slug}`}>{d.sale.name}: {t.story} &rarr;</a>
+								</div>
 							</div>
-						</a>
+						</details>
 					))
 				}
 			</div>
@@ -340,7 +353,7 @@ const [review] = pick(['Martine M.'], lang);
 		</div>
 	</section>
 
-	<section class="section section-alt">
+	<section class="section">
 		<div class="container split">
 			<div>
 				<h2>{t.rentHeading}</h2>
@@ -349,22 +362,25 @@ const [review] = pick(['Martine M.'], lang);
 			</div>
 			<div class="ask">
 				<h3>{t.askHeading}</h3>
-				<ul>
+				<ol role="list">
 					{t.ask.map((q) => <li>{q}</li>)}
-				</ul>
-				<p>{t.askUs} <a href={t.closedHref}>{t.closed}</a>.</p>
+				</ol>
+				<div class="ask__foot">
+					<button type="button" class="ask__copy" data-copied={t.copy[1]} hidden>{t.copy[0]}</button>
+					<p>{t.askUs} <a href={t.closedHref}>{t.closed}</a>.</p>
+				</div>
 			</div>
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section section-alt">
 		<div class="container">
 			<h2>{t.stepsHeading}</h2>
-			<ol class="steps">
+			<ol class="steps" role="list">
 				{
 					t.steps.map((s, i) => (
 						<li>
-							<span class="steps__num">{i + 1}</span>
+							<span class="steps__num" aria-hidden="true">{i + 1}</span>
 							<span class="steps__when">{s.when}</span>
 							<h3>{s.title}</h3>
 							<p>{s.body}</p>
@@ -372,6 +388,21 @@ const [review] = pick(['Martine M.'], lang);
 					))
 				}
 			</ol>
+			<div class="when" data-lang={lang} hidden>
+				<div class="when__ask">
+					<h3>{t.when.title}</h3>
+					<label for="list-date">{t.when.label}</label>
+					<input id="list-date" type="date" />
+				</div>
+				<div class="when__line">
+					<div class="when__bar" aria-hidden="true"><i class="when__now"></i><i class="when__c"></i><i class="when__x"></i></div>
+					<dl>
+						<div><dt>{t.when.contract}</dt><dd data-out="contract"></dd></div>
+						<div><dt>{t.when.close}</dt><dd data-out="close"></dd></div>
+					</dl>
+				</div>
+				<p>{t.when.note}</p>
+			</div>
 			<p class="after">{t.timing} <a href={t.allSteps.href}>{t.allSteps.label}</a>.</p>
 		</div>
 	</section>
@@ -381,7 +412,7 @@ const [review] = pick(['Martine M.'], lang);
 			<section class="quote">
 				<div class="container">
 					<blockquote>
-						<p>“{review.quote}”</p>
+						<p>“{review.before}<mark>{review.pull}</mark>{review.after}”</p>
 						<footer>{es ? `${review.name} (traducido del inglés)` : review.attribution}</footer>
 					</blockquote>
 				</div>
@@ -389,129 +420,292 @@ const [review] = pick(['Martine M.'], lang);
 		)
 	}
 
-	<section class="section section-alt">
+	<section class="section">
 		<div class="container">
 			<h2>{t.costsHeading}</h2>
 			<div class="costs">
-				{t.costs.map((c) => (<div><h3>{c.title}</h3><p>{c.body}</p></div>))}
+				<div class="costs__list">
+					{t.costs.map((c) => (<div><h3>{c.title}</h3><p>{c.body}</p></div>))}
+				</div>
+				<div class="tax" data-under={t.tax.under} data-over={t.tax.over} data-top={t.tax.top}>
+					<h3>{t.tax.title}</h3>
+					<label for="tax-price">{t.tax.label}</label>
+					<output class="tax__price" for="tax-price" data-out="price">$3,500,000</output>
+					<div class="tax__slide">
+						<input id="tax-price" type="range" min="1000000" max="15000000" step="50000" value="3500000" />
+						<span style="left:31.4%" aria-hidden="true">$5.4M</span>
+						<span style="left:70.7%" aria-hidden="true">$10.9M</span>
+					</div>
+					<dl>
+						<div><dt>{t.tax.city}</dt><dd data-out="city">$15,750</dd></div>
+						<div><dt>{t.tax.county}</dt><dd data-out="county">$3,850</dd></div>
+						<div class="tax__ula"><dt>{t.tax.ula}<span data-out="rate"></span></dt><dd data-out="ula">$0</dd></div>
+						<div class="tax__total"><dt>{t.tax.total}</dt><dd data-out="total">$19,600</dd></div>
+					</dl>
+					<p class="tax__say" aria-live="polite" data-out="say">{t.tax.under}</p>
+					<p class="tax__note">{t.tax.note}</p>
+					<a href="/measure-ula-calculator/" class="btn" data-cta="sell-page-ula-calculator">{t.ula}</a>
+				</div>
 			</div>
-			<p class="after"><a href="/measure-ula-calculator/" class="btn btn-outline" data-cta="sell-page-ula-calculator">{t.ula}</a></p>
 		</div>
 	</section>
 
-	<section class="section">
+	<section class="section section-alt">
 		<div class="container">
 			<h2>{t.situationsHeading}</h2>
 			<div class="situations">
-				{t.situations.map((s) => (<a href={s.href}><strong>{s.title}</strong><span>{s.body}</span></a>))}
+				{t.situations.map((s, i) => (<a href={s.href}><strong>{s.title}</strong><span>{s.body}</span><span class="situations__pic">{situationPics[i] && <img src={situationPics[i]} alt="" width="560" height="373" loading="lazy" />}</span></a>))}
 			</div>
 		</div>
 	</section>
 
-	<section class="section section-alt" id={es ? 'formulario' : 'value'}>
+	<section class="section" id={es ? 'formulario' : 'value'}>
 		<div class="container">
 			<BOVForm heading={t.form[0]} subheading={t.form[1]} lang={lang} />
 			<p class="after center">{t.range} <a href="/property-value/">{t.calculator}</a>.{!es && (<>{' '}<a href={PAGES_ES.corredor} lang="es">Se habla español</a>.</>)}</p>
 		</div>
 	</section>
 
-	<section class="section">
-		<div class="container narrow">
-			<h2>{t.faqHeading}</h2>
-			{
-				t.faqs.map((f) => (
-					<details class="faq">
-						<summary>{f.q}</summary>
-						<p>{f.a}{f.link && (<>{' '}<a href={f.link.href}>{f.link.label}</a></>)}</p>
-					</details>
-				))
-			}
-			<p class="fine">{t.fine}</p>
+	<section class="section section-alt">
+		<div class="container questions">
+			<div class="questions__head">
+				<h2>{t.faqHeading}</h2>
+				<p class="fine">{t.fine}</p>
+			</div>
+			<div>
+				{
+					t.faqs.map((f, i) => (
+						<details class="faq-item" open={i === 0}>
+							<summary>{f.q}</summary>
+							<p>{f.a}{f.link && (<>{' '}<a href={f.link.href}>{f.link.label}</a></>)}</p>
+						</details>
+					))
+				}
+			</div>
 		</div>
 	</section>
 </BaseLayout>
 
 <style>
-	.hero { background: linear-gradient(90deg, rgb(7 26 48 / 0.72), rgb(7 26 48 / 0.12) 70%), linear-gradient(180deg, rgb(7 26 48 / 0.45), rgb(7 26 48 / 0.15) 40%, rgb(7 26 48 / 0.8)), var(--scene, none) center 30% / cover, var(--navy-dark); color: #fff; padding-block: calc(var(--header-h) + clamp(1.75rem, 4vw, 3rem)) clamp(2.75rem, 6vw, 4.5rem); }
-	.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 1.5rem; }
-	.hero h1 { color: #fff; font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
-	.hero__lede { color: #d7e0ea; font-size: 1.15rem; line-height: 1.7; max-width: 38rem; }
-	.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
-	.hero__small { color: #d7e0ea; font-size: 0.9rem; margin: 1rem 0 0; }
-	.hero__photo { margin: 0; }
-	.hero__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0; }
-	.hero__photo figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: #d7e0ea; }
+	.hero { position: relative; display: flex; align-items: flex-end; min-height: min(56rem, 100svh); overflow: clip; background: linear-gradient(90deg, rgb(7 26 48 / 0.8), rgb(7 26 48 / 0.12) 72%), linear-gradient(180deg, rgb(7 26 48 / 0.5), rgb(7 26 48 / 0.12) 34%, rgb(7 26 48 / 0.9) 84%), var(--scene, none) center 30% / cover, var(--navy-dark); color: #fff; padding-block: calc(var(--header-h) + 1.5rem) 1.6rem; }
+	.hero > .container { width: 100%; }
+	.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, clamp(17rem, min(33vw, 62vh), 31rem)); gap: clamp(1.5rem, 4vw, 4rem); align-items: end; margin-top: 1rem; }
+	.hero__grid > div { padding-bottom: clamp(1.5rem, 4vh, 3rem); }
+	.hero h1 { max-width: 13ch; margin: 0 0 1.2rem; color: #fff; font-size: clamp(2.7rem, min(5.9vw, 10.6vh), 5.6rem); font-weight: 350; line-height: 0.98; letter-spacing: -0.032em; }
+	.hero h1:lang(es) { max-width: 17ch; font-size: clamp(2.4rem, min(4.7vw, 9vh), 4.5rem); }
+	.hero__lede { color: #e6ecf3; font-size: clamp(1.05rem, 1.3vw, 1.18rem); line-height: 1.6; max-width: 38rem; margin: 0; }
+	.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+	.hero__small { color: #d7e0ea; font-size: 0.92rem; margin: 0.9rem 0 0; }
+	.hero__photo { position: relative; margin: 0; }
+	.hero__photo img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; object-position: 50% 0; -webkit-mask: linear-gradient(#000 80%, transparent); mask: linear-gradient(#000 80%, transparent); }
+	.hero__photo figcaption { position: absolute; left: 0; right: 0; bottom: 0.7rem; text-align: center; font-size: 0.95rem; color: #e6ecf3; }
 	.hero__photo a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
 	.btn-light { background: #fff; color: var(--navy-dark); border-color: #fff; }
-	.btn-light:hover { background: var(--gold-light); border-color: var(--gold-light); }
+	.btn-light:hover { background: var(--dusk); border-color: var(--dusk); }
 	.btn-ghost { color: #fff; border-color: rgb(255 255 255 / 0.85); }
 	.btn-ghost:hover { background: rgb(255 255 255 / 0.14); }
 
-	.proof { background: var(--paper-alt); border-bottom: 1px solid var(--border); padding-block: 2rem 1.25rem; }
-	.proof__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
-	.proof strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--navy-dark); line-height: 1.15; }
-	.proof span { color: var(--ink-soft); }
-	.proof__note { font-size: 0.85rem; color: var(--ink-light); margin-top: 1.25rem; margin-bottom: 0; }
+	.proof { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1rem 2rem; padding-top: 1.1rem; border-top: 1px solid rgb(255 255 255 / 0.38); }
+	.proof strong { display: block; font-family: var(--font-serif); font-weight: 350; font-size: clamp(1.9rem, 3.2vw, 2.9rem); line-height: 1.05; letter-spacing: -0.03em; color: #ffdcc2; }
+	.proof span { display: block; color: #e6ecf3; }
+	.proof__note { margin: 0.9rem 0 0; font-size: 0.85rem; color: #c9d4e0; }
+	.proof__note a { color: #fff; }
 
-	.deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2rem; }
-	.deal { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 0; background: var(--paper); color: var(--ink); overflow: hidden; }
-	.deal:hover { text-decoration: none; border-color: var(--navy); }
-	.deal img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
-	.deal__body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
-	.deal__worry { font-size: 1rem; color: var(--ink-soft); margin: 0 0 0.35rem; }
-	.deal h3 { color: var(--navy-dark); margin: 0 0 0.6rem; }
-	.deal__body p:not(.deal__worry) { line-height: 1.65; margin: 0 0 1rem; }
-	.deal__link { margin-top: auto; color: var(--navy); font-weight: 600; font-size: 0.95rem; }
-	.deal:hover .deal__link { text-decoration: underline; text-underline-offset: 3px; }
+	/* The four worries, as a list of questions. One opens at a time. */
+	.worries { padding-block: clamp(3.5rem, 7vw, 6.5rem); background: var(--night); color: #e6ecf3; }
+	.worries h2 { text-wrap: wrap; margin: 0 0 clamp(1.8rem, 4vw, 3rem); font-size: clamp(1.3rem, 1.9vw, 1.7rem); font-weight: 400; letter-spacing: -0.01em; color: #ffdcc2; }
+	.worry { border-top: 1px solid rgb(255 255 255 / 0.24); }
+	.worries__list { border-bottom: 1px solid rgb(255 255 255 / 0.24); }
+	.worry summary { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: clamp(1rem, 2.1vw, 1.7rem); list-style: none; cursor: pointer; font-family: var(--font-serif); font-size: clamp(1.75rem, 4.7vw, 4.3rem); font-weight: 320; line-height: 1.02; letter-spacing: -0.035em; color: #8ea3b9; transition: color 0.3s ease; }
+	.worry summary::-webkit-details-marker { display: none; }
+	.worry summary:hover, .worry[open] summary { color: #fff; }
+	.worry summary:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
+	.worry summary i { position: relative; flex: none; width: clamp(1.3rem, 2.2vw, 2rem); aspect-ratio: 1; }
+	.worry summary i::before, .worry summary i::after { content: ''; position: absolute; left: 0; right: 0; top: calc(50% - 1px); height: 2px; background: currentColor; transition: rotate 0.4s var(--ease); }
+	.worry summary i::after { rotate: 90deg; }
+	.worry[open] summary i::after { rotate: 0deg; }
+	.worry__in { display: grid; grid-template-columns: minmax(0, 27rem) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 4rem); align-items: center; padding: 0.3rem 0 clamp(1.8rem, 3.5vw, 3rem); }
+	.worry[open] .worry__in { animation: worry-in 0.7s var(--ease); }
+	@keyframes worry-in { from { opacity: 0; transform: translateY(18px); } }
+	.worry img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+	.worry h3 { margin: 0 0 0.8rem; font-size: clamp(1.6rem, 2.8vw, 2.5rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.025em; color: var(--dusk); }
+	.worry p { max-width: 36rem; margin: 0 0 1.1rem; font-size: 1.08rem; line-height: 1.65; }
+	.worry a { font-weight: 600; color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / 0.5); }
 	.fine { font-size: 0.88rem; color: var(--ink-light); margin: 1.5rem 0 0; }
+	.worries .fine { color: #a9b9ca; }
 
-	.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+	.split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 	.split p { line-height: 1.75; }
-	.ask { background: var(--paper); border: 1px solid var(--border); border-radius: 0; padding: 1.75rem; }
-	.ask h3 { color: var(--navy-dark); }
-	.ask ul { list-style: none; padding: 0; margin: 0 0 1.1rem; }
-	.ask li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); line-height: 1.55; }
-	.ask p { margin: 0; }
+	.ask { padding: clamp(1.5rem, 3vw, 2.75rem); background: linear-gradient(180deg, rgb(7 26 48 / 0.82), rgb(7 26 48 / 0.94)), url('/images/scenes/stairs-sm.webp') center / cover, var(--night); color: #e6ecf3; }
+	.ask h3 { margin: 0 0 1.1rem; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; color: #ffdcc2; }
+	.ask ol { list-style: none; padding: 0; margin: 0; }
+	.ask li { padding: 0.95rem 0; border-top: 1px solid rgb(255 255 255 / 0.26); font-family: var(--font-serif); font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.25; letter-spacing: -0.012em; color: #fff; }
+	.ask__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.9rem 1.6rem; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / 0.26); }
+	.ask__foot p { margin: 0; flex: 1 1 15rem; line-height: 1.5; }
+	.ask a { color: #fff; }
+	.ask__copy { padding: 0.75rem 1.15rem; border: 1px solid #fff; background: none; color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background 0.25s ease, color 0.25s ease; }
+	.ask__copy:hover, .ask__copy.is-done { background: #fff; color: var(--navy-dark); }
 
-	.steps { list-style: none; padding: 0; margin: 2.25rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
-	.steps li { border-top: 2px solid var(--navy-dark); padding-top: 1.1rem; }
-	.steps__num { font-family: var(--font-serif); font-size: 1.9rem; color: var(--navy); display: block; line-height: 1; margin-bottom: 0.7rem; }
-	.steps__when { display: block; font-size: 0.88rem; font-weight: 600; color: var(--gold-dark); margin-bottom: 0.3rem; }
-	.steps h3 { color: var(--navy-dark); font-size: 1.25rem; margin-bottom: 0.4rem; }
+	.steps { list-style: none; padding: 0; margin: clamp(2rem, 4vw, 3rem) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.steps li { position: relative; padding: 1.9rem 1.75rem 0 0; border-top: 1px solid var(--navy-dark); }
+	.steps li::before { content: ''; position: absolute; left: 0; top: -6px; width: 11px; height: 11px; border-radius: 50%; background: #b0603a; }
+	.steps__num { display: block; margin-bottom: 1rem; font-family: var(--font-serif); font-size: clamp(3rem, 5.2vw, 4.8rem); font-weight: 300; line-height: 0.85; letter-spacing: -0.04em; color: var(--navy-dark); }
+	.steps__when { display: block; margin-bottom: 0.35rem; font-size: 0.95rem; font-weight: 600; color: #974a27; }
+	.steps h3 { margin: 0 0 0.45rem; font-size: 1.35rem; font-weight: 450; color: var(--navy-dark); }
 	.steps p { line-height: 1.6; margin: 0; }
+	.when { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 1fr); gap: 1.5rem clamp(2rem, 5vw, 5rem); align-items: end; margin-top: clamp(2.2rem, 4vw, 3.25rem); padding: clamp(1.4rem, 2.6vw, 2.25rem); background: #fff; }
+	.when[hidden] { display: none; }
+	.when h3 { margin: 0 0 1.1rem; font-size: 1.5rem; font-weight: 450; }
+	.when label, .when dt { display: block; font-size: 0.95rem; color: var(--ink); }
+	.when input { width: 100%; padding: 0.5rem 0; border: 0; border-bottom: 2px solid var(--navy-dark); border-radius: 0; background: none; font: 600 1.15rem var(--font-sans); color: var(--navy-dark); }
+	.when__bar { position: relative; height: 12px; background: #dfe5ec; }
+	.when__bar i { position: absolute; top: 0; bottom: 0; }
+	.when__now { left: 0; width: 3px; background: var(--navy-dark); }
+	.when__c { left: 6.8%; width: 20.4%; background: var(--dusk); }
+	.when__x { left: 65%; right: 0; background: #b0603a; }
+	.when dl { position: relative; display: grid; grid-template-columns: 65% 35%; margin: 0.8rem 0 0; }
+	.when dl > div:first-child { padding-left: 6.8%; }
+	.when dl > div:first-child dt, .when dl > div:first-child dd { margin-left: 0; }
+	.when dd { margin: 0; font-family: var(--font-serif); font-size: clamp(1.25rem, 2.1vw, 1.85rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--navy-dark); }
+	.when > p { grid-column: 1 / -1; margin: 0; font-size: 0.88rem; color: var(--ink-light); }
 	.after { margin: 2rem 0 0; line-height: 1.7; }
 	.center { text-align: center; }
 
-	.quote { background: var(--navy-dark); color: #fff; padding-block: clamp(2.75rem, 6vw, 4.5rem); }
-	.quote blockquote { margin: 0 auto; max-width: 820px; text-align: center; }
-	.quote blockquote p { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.45; }
-	.quote footer { color: var(--gold-light); }
+	.quote { background: linear-gradient(180deg, rgb(7 26 48 / 0.86), rgb(7 26 48 / 0.92)), url('/images/scenes/lockwood.webp') center / cover, var(--night); color: #fff; padding-block: clamp(4rem, 9vw, 8rem); }
+	.quote blockquote { margin: 0; }
+	.quote blockquote p { max-width: 24em; margin: 0 0 1.6rem; font-family: var(--font-serif); font-size: clamp(1.6rem, 3.7vw, 3.3rem); font-weight: 330; line-height: 1.14; letter-spacing: -0.028em; }
+	.quote mark { background: none; color: var(--dusk); }
+	.quote footer { font-size: 1.05rem; color: #e6ecf3; }
 
-	.costs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
-	.costs h3 { color: var(--navy-dark); font-size: 1.25rem; }
-	.costs p { line-height: 1.65; margin: 0; }
+	.costs { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; margin-top: clamp(1.5rem, 3vw, 2.5rem); }
+	.costs__list > div { padding-block: 1.5rem; border-top: 1px solid var(--border); }
+	.costs__list h3 { margin: 0 0 0.45rem; color: var(--navy-dark); font-size: clamp(1.4rem, 2vw, 1.8rem); font-weight: 450; }
+	.costs__list p { line-height: 1.65; margin: 0; }
+	.tax { padding: clamp(1.5rem, 3vw, 2.5rem); background: var(--night); color: #dfe6ee; }
+	.tax h3 { margin: 0 0 1.3rem; font-size: 1.4rem; font-weight: 400; color: #fff; }
+	.tax label { display: block; font-size: 0.95rem; }
+	.tax__price { display: block; font-family: var(--font-serif); font-size: clamp(2.5rem, 5.2vw, 4.3rem); font-weight: 350; line-height: 1.05; letter-spacing: -0.04em; color: #fff; }
+	.tax__slide { position: relative; margin: 1rem 0 1.4rem; padding-bottom: 1.6rem; }
+	.tax__slide input { display: block; width: 100%; margin: 0; accent-color: var(--dusk); cursor: pointer; }
+	.tax__slide span { position: absolute; bottom: 0; translate: -50%; font-size: 0.85rem; color: #c9d4e0; }
+	.tax__slide span::before { content: ''; position: absolute; left: 50%; bottom: 100%; width: 1px; height: 0.5rem; background: #c9d4e0; }
+	.tax dl { margin: 0; }
+	.tax dl > div { display: flex; justify-content: space-between; gap: 1rem; padding: 0.6rem 0; border-top: 1px solid rgb(255 255 255 / 0.22); }
+	.tax dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; color: #fff; }
+	.tax__ula.is-due dt, .tax__ula.is-due dd { color: var(--dusk); }
+	.tax__total { align-items: baseline; }
+	.tax .tax__total dd { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 400; letter-spacing: -0.02em; }
+	.tax p { margin: 0.9rem 0 0; line-height: 1.5; }
+	.tax__say { min-height: 3em; color: #ffdcc2; }
+	.tax__note { font-size: 0.88rem; color: #b9c7d6; }
+	.tax .btn { margin-top: 1.4rem; background: #fff; border-color: #fff; color: var(--navy-dark); }
+	.tax .btn:hover { background: var(--dusk); border-color: var(--dusk); }
 
-	.situations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
-	.situations a { display: block; border: 1px solid var(--border); border-radius: 0; padding: 1.25rem 1.35rem; background: var(--paper); }
-	.situations a:hover { text-decoration: none; border-color: var(--navy); background: var(--navy-tint); }
-	.situations strong { display: block; font-size: 1.05rem; color: var(--navy-dark); margin-bottom: 0.3rem; }
-	.situations span { color: var(--ink-soft); line-height: 1.5; }
+	.situations { margin-top: clamp(1.5rem, 3vw, 2.5rem); border-bottom: 1px solid #c9d2dc; }
+	.situations a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 11rem; gap: 1rem clamp(1.5rem, 4vw, 4rem); align-items: center; padding-block: 0.9rem; border-top: 1px solid #c9d2dc; color: var(--ink); }
+	.situations a:hover { text-decoration: none; }
+	.situations strong { font-family: var(--font-serif); font-size: clamp(1.5rem, 2.9vw, 2.6rem); font-weight: 380; line-height: 1.06; letter-spacing: -0.028em; color: var(--navy-dark); transition: translate 0.5s var(--ease), color 0.3s ease; }
+	.situations > a > span { line-height: 1.5; }
+	.situations__pic { height: 5.4rem; overflow: hidden; background: var(--night); }
+	.situations img { display: block; width: 100%; height: 100%; object-fit: cover; transition: scale 0.9s var(--ease); }
+	@media (hover: hover) and (pointer: fine) { .situations a:hover strong { translate: 0.9rem 0; color: #974a27; } .situations a:hover img { scale: 1.1; } }
 
-	.narrow { max-width: 820px; }
-	.faq { border-bottom: 1px solid var(--border); }
-	.faq summary { cursor: pointer; font-family: var(--font-serif); font-size: 1.15rem; color: var(--navy-dark); padding-block: 1.1rem; }
-	.faq p { margin: 0 0 1.25rem; line-height: 1.7; }
+	.questions { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+	.questions__head { position: sticky; top: calc(var(--header-h) + 2rem); }
+	.questions h2 { margin: 0; }
+	.questions summary { cursor: pointer; }
+	.questions details p { margin: 0.9rem 0 0.4rem; max-width: 42rem; line-height: 1.7; }
 
 	@media (max-width: 960px) {
-		.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-		.situations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
+	}
+	@media (max-width: 860px) {
+		.split, .costs, .questions, .when { grid-template-columns: minmax(0, 1fr); }
+		.questions__head { position: static; }
+		.situations a { grid-template-columns: minmax(0, 1fr) 6.5rem; gap: 0.3rem 1.2rem; }
+		.situations__pic { grid-column: 2; grid-row: 1 / span 2; height: 5.5rem; }
 	}
 	@media (max-width: 760px) {
-		.hero__grid, .split, .costs, .deals { grid-template-columns: minmax(0, 1fr); }
-		.hero__photo { max-width: 300px; }
-		.costs { gap: 1.5rem; }
+		.hero { min-height: 0; }
+		.hero__grid, .worry__in { grid-template-columns: minmax(0, 1fr); }
+		.hero__grid > div { padding-bottom: 0; }
+		.hero__photo { max-width: 19rem; margin-inline: auto; }
+		.hero__photo figcaption { bottom: 0.4rem; }
+		.proof { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+		.worry__in { gap: 1.2rem; }
 	}
 	@media (max-width: 560px) {
-		.proof__row, .steps, .situations { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+		.steps { grid-template-columns: minmax(0, 1fr); row-gap: 2rem; }
+		.steps li { padding-right: 0; }
+		.when dl { grid-template-columns: 1fr; gap: 0.8rem; }
+		.when dl > div:first-child { padding-left: 0; }
 	}
+	@media (prefers-reduced-motion: reduce) { .worry__in { animation: none !important; } .situations *, .worry * { transition: none !important; } }
 </style>
+
+<script>
+	// "If you listed on": 1 to 4 weeks to a contract, then 60 to 75 days of escrow. The same ranges as the steps above it.
+	const when = document.querySelector<HTMLElement>('.when');
+	const day = document.querySelector<HTMLInputElement>('#list-date');
+	if (when && day) {
+		const es = when.dataset.lang === 'es';
+		const iso = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+		const start = new Date();
+		day.min = iso(start);
+		start.setDate(start.getDate() + 30);
+		day.value = iso(start);
+		const show = (d: Date) => d.toLocaleDateString(es ? 'es-US' : 'en-US', { month: es ? 'long' : 'short', day: 'numeric' });
+		const range = (from: number, to: number) => {
+			const [y, m, d] = day.value.split('-').map(Number);
+			return `${show(new Date(y, m - 1, d + from))} ${es ? 'al' : 'to'} ${show(new Date(y, m - 1, d + to))}`;
+		};
+		const draw = () => {
+			if (!day.value) return;
+			when.querySelector('[data-out="contract"]')!.textContent = range(7, 28);
+			when.querySelector('[data-out="close"]')!.textContent = range(67, 103);
+		};
+		day.addEventListener('input', draw);
+		draw();
+		when.hidden = false;
+	}
+
+	// Transfer taxes in the City of Los Angeles. Rates and lines match /measure-ula-calculator/.
+	const tax = document.querySelector<HTMLElement>('.tax');
+	const price = document.querySelector<HTMLInputElement>('#tax-price');
+	if (tax && price) {
+		const out = (k: string) => tax.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
+		const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+		const draw = () => {
+			const p = Number(price.value);
+			const rate = p >= 10900000 ? 0.055 : p > 5400000 ? 0.04 : 0;
+			const city = Math.ceil(p / 500) * 2.25;
+			const county = (p / 1000) * 1.1;
+			out('price').textContent = usd(p);
+			price.setAttribute('aria-valuetext', usd(p));
+			out('city').textContent = usd(city);
+			out('county').textContent = usd(county);
+			out('ula').textContent = usd(p * rate);
+			out('rate').textContent = rate ? `, ${rate * 100}%` : '';
+			out('total').textContent = usd(city + county + p * rate);
+			const say = rate === 0.055 ? tax.dataset.top! : rate ? tax.dataset.over! : tax.dataset.under!;
+			if (out('say').textContent !== say) out('say').textContent = say;
+			tax.querySelector('.tax__ula')!.classList.toggle('is-due', rate > 0);
+		};
+		price.addEventListener('input', draw);
+		draw();
+	}
+
+	const copy = document.querySelector<HTMLButtonElement>('.ask__copy');
+	if (copy && navigator.clipboard) {
+		const label = copy.textContent!;
+		copy.hidden = false;
+		copy.addEventListener('click', async () => {
+			try {
+				await navigator.clipboard.writeText([...document.querySelectorAll('.ask li')].map((li, i) => `${i + 1}. ${li.textContent!.trim()}`).join('\n'));
+				copy.textContent = copy.dataset.copied!;
+				copy.classList.add('is-done');
+				setTimeout(() => { copy.textContent = label; copy.classList.remove('is-done'); }, 2200);
+			} catch {}
+		});
+	}
+</script>
