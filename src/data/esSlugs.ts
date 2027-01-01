@@ -41,7 +41,10 @@ export const PAGES_ES = {
 	ventas: '/es/ventas-cerradas/',
 	propiedades: '/es/propiedades-en-venta/',
 	testimonios: '/es/testimonios/',
-	vender: '/es/vender-edificio-de-apartamentos-los-angeles/',
+	// How we sell (twin of the English sell page).
+	vender: '/es/como-vendemos-edificios-de-apartamentos/',
+	// Troy, the broker who speaks Spanish (twin of the English Spanish-speaking broker page).
+	corredor: '/es/vender-edificio-de-apartamentos-los-angeles/',
 };
 
 // Link target for the Spanish valuation form.
@@ -58,7 +61,8 @@ export const PAIRS: Record<string, string> = {
 	[PAGES_ES.ventas]: '/closed-sales/',
 	[PAGES_ES.propiedades]: '/listings/',
 	[PAGES_ES.testimonios]: '/testimonials/',
-	[PAGES_ES.vender]: '/spanish-speaking-apartment-broker-los-angeles/',
+	[PAGES_ES.vender]: '/sell-apartment-building-los-angeles/',
+	[PAGES_ES.corredor]: '/spanish-speaking-apartment-broker-los-angeles/',
 	'/es/preguntas-frecuentes/': '/faqs/',
 	'/es/insights/': '/insights/',
 	'/es/recursos/': '/resources/',

@@ -16,7 +16,7 @@ const byPath: [RegExp, keyof typeof data.scenes][] = [
 	[/^\/(es\/intercambios-1031|1031-exchanges)\//, 'avenue'],
 	[/^\/(es\/ventas-de-fideicomisos-y-herencias|trust-and-estate-sales)\//, 'courtyard'],
 	[/^\/(es\/)?triple-net-dst\//, 'ocean'],
-	[/^\/(es\/vender-edificio.*|sell-apartment-building.*)\//, 'towers'],
+	[/^\/(es\/vender-edificio.*|es\/como-vendemos.*|sell-apartment-building.*)\//, 'towers'],
 	[/^\/submarkets\//, 'towers'],
 	[/^\/submarket-reports\//, 'valley'],
 	[/^\/market-report\//, 'downtown'],

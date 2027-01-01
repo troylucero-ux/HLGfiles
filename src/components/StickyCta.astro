@@ -10,7 +10,7 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 const tel = `tel:+1${site.phone.replace(/\D/g, '')}`;
-const valuationHref = es ? '/es/vender-edificio-de-apartamentos-los-angeles/' : '/property-value/';
+const valuationHref = es ? '/es/vender-edificio-de-apartamentos-los-angeles/#formulario' : '/property-value/';
 ---
 
 <div class="scta" id="scta" role="region" aria-label={es ? 'Llamar o pedir una valoración gratis' : 'Call us or get a free valuation'} data-cta-zone="sticky-bar">

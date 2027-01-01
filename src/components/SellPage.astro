@@ -1,0 +1,517 @@
+---
+// The Sell page in both languages: src/pages/sell-apartment-building-los-angeles/ and src/pages/es/como-vendemos-edificios-de-apartamentos/
+// only pass the language. The other Spanish selling page (/es/vender-edificio...) is the twin of the Spanish-speaking broker page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BOVForm from './BOVForm.astro';
+import Breadcrumbs from './Breadcrumbs.astro';
+import { photoSizes } from '../lib/photoSizes';
+import { site } from '../data/site';
+import { pick } from '../lib/reviews';
+import { PAGES_ES, esUrl } from '../data/esSlugs';
+import { closings } from '../data/closings';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const es = lang === 'es';
+const enUrl = `${site.url}/sell-apartment-building-los-angeles/`;
+const esPage = `${site.url}${PAGES_ES.vender}`;
+const url = es ? esPage : enUrl;
+const tel = `tel:+1${site.phone.replace(/\D/g, '')}`;
+
+type Faq = { q: string; a: string; link?: { href: string; label: string } };
+
+// Four sales, each picked for a worry owners commonly raise. Every fact here comes from the matching case study page.
+const deals = [
+	{
+		closing: '6938-coldwater-canyon-north-hollywood-ca-91605',
+		es: { worry: '¿Le preocupa que sus rentas estén muy bajas?', result: 'Más de 15 ofertas en la primera semana', body: 'Edificio de 10 unidades con control de rentas, rentas cerca de 50% por debajo del mercado y un refuerzo sísmico (soft-story) pendiente. Se vendió $5,000 por encima del precio pedido.' },
+		worry: 'Worried your rents are too low?',
+		result: '15+ offers in the first week',
+		body: 'Rent-controlled, 10 units, rents roughly 50% under market, with a soft-story retrofit still to do. It closed $5,000 above asking.',
+	},
+	{
+		closing: '1513-arlington-ave-los-angeles-ca-90019',
+		es: { worry: '¿Le preocupa que necesite reparaciones?', result: 'El comprador se hizo cargo de las reparaciones', body: 'Nueve unidades y 12 ofertas. El comprador aceptó encargarse de los subpaneles eléctricos y de la inspección de balcones, y nuestro vendedor completó un intercambio 1031.' },
+		worry: 'Worried it needs work first?',
+		result: 'The buyer took on the repairs',
+		body: 'Nine units, 12 offers. The buyer agreed to handle the electrical sub-panels and balcony inspection, and our seller completed a 1031 exchange.',
+	},
+	{
+		closing: '2429-cheremoya-ave-los-angeles-ca-90068',
+		es: { worry: '¿Ya intentó venderlo una vez?', result: 'Se vendió por encima del precio de lista anterior', body: 'Un edificio de siete unidades con control de rentas que no se había vendido con otra agencia. Volvimos a los compradores recientes de la zona y conseguimos ofertas que compitieron entre sí.' },
+		worry: 'Already tried to sell it once?',
+		result: 'Sold above its old list price',
+		body: 'A seven-unit, rent-controlled building that had stalled with a previous brokerage. We went back to recent buyers in the area and brought in competing offers.',
+	},
+	{
+		closing: '4412-4414-lockwood-ave-los-angeles-ca-90029',
+		es: { worry: '¿Ha sido de su familia por décadas?', result: 'Se vendió por $1,050,000', body: 'Una familia era dueña de esta propiedad de siete unidades desde la década de 1960. Cerca de la mitad de las ofertas llegaron de nuestra propia base de datos de inversionistas.' },
+		worry: 'In your family for decades?',
+		result: 'Sold for $1,050,000',
+		body: 'One family had owned this seven-unit property since the 1960s. About half of the offers came from our own investor database.',
+	},
+].map((d) => {
+	const sale = closings.find((c) => c.slug === d.closing);
+	if (!sale || !sale.images?.[0] || !sale.caseStudySlug) throw new Error(`Seller page: missing closing data for ${d.closing}`);
+	return { ...d, ...(es ? d.es : {}), sale, image: sale.images[0], href: `/case-studies/${sale.caseStudySlug}/` };
+});
+
+const t = {
+	en: {
+		title: 'Sell Your Apartment Building in Los Angeles',
+		description: 'Thinking of selling your LA apartment building? See how we price and sell occupied and rent-controlled buildings, and get a free opinion of value.',
+		home: 'Home',
+		homeHref: '/',
+		crumb: 'Sell Your Building',
+		h1: 'Sell Your Apartment Building in Los Angeles',
+		lede: 'Low rents, long-time tenants and needed repairs do not have to stop a sale. There are buyers who look for exactly that. We will show you what your building could sell for and how we would get there.',
+		cta: 'Get My Free Price Opinion',
+		call: 'Call',
+		small: 'Free and confidential. No obligation to list.',
+		photoAlt: 'Josh Kaplan and Troy Lucero of Highlight Multifamily Group',
+		and: 'and',
+		proofLabel: 'Our track record',
+		proof: ['in closed transactions', 'apartment units closed', 'for most of our listings to go under contract'],
+		weeks: '1 to 4 weeks',
+		proofNote: `Buyer and seller transactions since ${site.stats.trackRecordSince}, including at previous firms.`,
+		count: 'How we count',
+		dealsHeading: 'What Owners Worry About, and What Happened',
+		dealAlt: 'apartment building',
+		story: 'read the story',
+		past: 'Past results do not guarantee a future outcome. Every building and market is different.',
+		rentHeading: 'Selling a Rent-Controlled Apartment Building',
+		rent: [
+			'Your tenants can stay. Leases and rent rules carry over to the new owner, so you do not need an empty building to sell.',
+			'Be careful with the highest suggested price. Buyers pay mainly for the rents you collect today, plus some credit for what the units could rent for later. A broker who prices your building as if every unit were at market rent may win the listing and then ask you to cut the price.',
+		],
+		rentGuide: { href: '/insights/selling-la-apartment-building-with-tenants-rent-control/', label: 'Read the full guide to selling with rent-controlled tenants' },
+		askHeading: 'Ask any broker you interview',
+		ask: [
+			'Which rent-controlled buildings have you sold? What are the addresses?',
+			'How did you value my rents today, and the room to grow?',
+			'Who would you call first about my building?',
+			'How will you handle showings with my tenants?',
+		],
+		askUs: 'Ask us too. You can start with our',
+		closedHref: '/closed-sales/',
+		closed: 'closed sales',
+		stepsHeading: 'From First Call to Closing',
+		steps: [
+			{ when: 'Before you list', title: 'Get a real number', body: 'We study your rents, expenses and recent sales, then show you a price range and how we got there.' },
+			{ when: 'Before you list', title: 'Gather the paperwork', body: 'Rent roll, leases, income and expenses, and your rent registration records. Clean files help protect your price.' },
+			{ when: 'Usually 1 to 4 weeks', title: 'Market and compare offers', body: 'We contact investors and brokers directly. We weigh price, financing, terms and how likely each buyer is to close.' },
+			{ when: 'About 60 to 75 days', title: 'Escrow and closing', body: 'The buyer inspects and finalizes the loan. We keep things moving until escrow sends your proceeds.' },
+		],
+		timing: 'Timing depends on the building, the buyer and the loan. See',
+		allSteps: { href: '/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/', label: 'all eight steps to sell an apartment building in Los Angeles' },
+		costsHeading: 'What Comes Out of the Sale Price',
+		costs: [
+			{ title: 'Broker commission', body: 'Negotiated for each listing and only earned when the sale closes.' },
+			{ title: 'Transfer taxes', body: 'City and county transfer taxes apply. In the City of Los Angeles, Measure ULA adds a tax on the whole price once it goes above $5.4 million.' },
+			{ title: 'Income taxes on the gain', body: 'Capital gains and depreciation recapture are settled on your tax returns. A 1031 exchange may defer them. Ask your CPA.' },
+		],
+		ula: 'Estimate My Transfer Taxes',
+		situationsHeading: 'Which One Sounds Like You?',
+		situations: [
+			{ href: '/insights/selling-la-apartment-building-with-tenants-rent-control/', title: 'My building is rent controlled', body: 'Pricing low rents, tenant rules, and choosing a broker' },
+			{ href: '/insights/inherited-apartment-building-los-angeles-what-to-do/', title: 'I inherited the building', body: 'What to do first, from the first 30 days to taxes' },
+			{ href: '/insights/selling-a-fourplex-or-small-apartment-building-in-los-angeles/', title: 'I own a fourplex or small building', body: 'Who buys them, and how financing differs' },
+			{ href: '/insights/selling-an-apartment-building-off-market-vs-listing-it-in-los-angeles/', title: 'I want a quiet sale', body: 'Off-market or listed, and what you trade for privacy' },
+			{ href: '/1031-exchanges/', title: 'I want to do a 1031 exchange', body: 'The deadlines, and planning before you list' },
+			{ href: '/insights/should-i-sell-my-la-apartment-building/', title: 'I am not sure I should sell', body: 'Seven questions to ask yourself first' },
+		],
+		form: ['What Could Your Building Sell For?', 'Send us the address. We will take it from there.'],
+		range: 'Want a quick range first?',
+		calculator: 'Try the free value calculator',
+		faqHeading: 'Selling an Apartment Building: Common Questions',
+		faqs: [
+			{
+				q: 'How do I sell my apartment building in Los Angeles?',
+				a: 'Start with a realistic price, gather your rent roll, leases and expense records, then choose a broker who sells apartment buildings. The broker markets the building, you compare offers, and the sale closes through escrow. Our step-by-step guide covers each stage.',
+				link: { href: '/insights/how-to-sell-an-apartment-building-in-los-angeles-step-by-step/', label: 'Read the step-by-step guide' },
+			},
+			{
+				q: 'Can I sell my building with tenants living in it?',
+				a: 'Yes. Most Los Angeles apartment buildings sell with tenants in place. Leases and rent rules stay with the building, and the buyer steps into your position as the owner.',
+				link: { href: '/insights/selling-la-apartment-building-with-tenants-rent-control/', label: 'Selling with rent-controlled tenants' },
+			},
+			{
+				q: 'Do you sell rent-controlled apartment buildings?',
+				a: 'Yes. We represent owners of occupied, rent-controlled buildings across Los Angeles. To avoid disturbing tenants, we generally have buyers tour after an offer is accepted, or show a vacant unit when there is one.',
+				link: { href: '/case-studies/', label: 'See our case studies' },
+			},
+			{
+				q: 'How long does it take to sell an apartment building?',
+				a: 'Plan on roughly 2 to 3½ months from listing to closing. Most of our listings go under contract within 1 to 4 weeks of marketing, and escrow then usually takes about 60 to 75 days. Financing and what the buyer finds can change that.',
+			},
+			{
+				q: 'Should I fix up the building before I sell?',
+				a: 'Usually not. We generally advise sellers against spending money on the property before a sale, because they historically see little return on it from buyers. Investors who buy older buildings typically bring their own renovation plan.',
+			},
+			{
+				q: 'What does it cost to find out what my building is worth?',
+				a: 'Nothing. Our Broker Opinion of Value is free and confidential, and you do not have to list with us afterward.',
+				link: { href: '/broker-opinion-of-value/', label: 'How it works' },
+			},
+		] as Faq[],
+		fine: 'This page is general information, not legal or tax advice. Please talk with your attorney and CPA about your situation.',
+	},
+	es: {
+		title: 'Cómo Vendemos Edificios de Apartamentos en Los Ángeles',
+		description: 'Vea cómo ponemos precio y vendemos edificios con inquilinos y control de rentas en Los Ángeles, con casos reales. Opinión de valor gratis, en español.',
+		home: 'Inicio',
+		homeHref: '/es/',
+		crumb: 'Vender su edificio',
+		h1: 'Cómo vendemos su edificio de apartamentos en Los Ángeles',
+		lede: 'Las rentas bajas, los inquilinos de muchos años y las reparaciones pendientes no tienen que impedir una venta. Hay compradores que buscan justamente eso. Le mostraremos en cuánto podría venderse su edificio y cómo lo lograríamos.',
+		cta: 'Pida mi opinión de valor gratis',
+		call: 'Llame al',
+		small: 'Gratis y confidencial, sin obligación de vender. Troy Lucero le atiende en español.',
+		photoAlt: 'Josh Kaplan y Troy Lucero, de Highlight Multifamily Group',
+		and: 'y',
+		proofLabel: 'Nuestra trayectoria',
+		proof: ['en ventas cerradas', 'unidades de apartamentos en ventas cerradas', 'para que la mayoría de nuestras propiedades entren en contrato'],
+		weeks: '1 a 4 semanas',
+		proofNote: `Operaciones de compradores y vendedores desde ${site.stats.trackRecordSince}, incluidas las de empresas anteriores.`,
+		count: 'Cómo contamos (en inglés)',
+		dealsHeading: 'Lo que preocupa a los dueños y lo que pasó',
+		dealAlt: 'edificio de apartamentos',
+		story: 'lea el caso (en inglés)',
+		past: 'Los resultados anteriores no garantizan un resultado futuro. Cada edificio y cada mercado son diferentes.',
+		rentHeading: 'Vender un edificio con control de rentas',
+		rent: [
+			'Sus inquilinos pueden quedarse. Los contratos de renta y las reglas de renta pasan al nuevo dueño, así que no necesita un edificio vacío para vender.',
+			'Tenga cuidado con el precio sugerido más alto. Los compradores pagan sobre todo por las rentas que usted cobra hoy, más algo de crédito por lo que las unidades podrían rentarse después. Un corredor que pone precio a su edificio como si cada unidad estuviera a renta de mercado puede ganarse el contrato y luego pedirle que baje el precio.',
+		],
+		rentGuide: { href: esUrl('inquilinos'), label: 'Lea la guía completa para vender con inquilinos bajo control de rentas' },
+		askHeading: 'Pregunte a cualquier corredor que entreviste',
+		ask: [
+			'¿Qué edificios con control de rentas ha vendido? ¿Cuáles son las direcciones?',
+			'¿Cómo calculó el valor de mis rentas de hoy y de lo que pueden subir?',
+			'¿A quién llamaría primero sobre mi edificio?',
+			'¿Cómo manejará las visitas con mis inquilinos?',
+		],
+		askUs: 'Pregúntenos a nosotros también. Puede empezar con nuestras',
+		closedHref: PAGES_ES.ventas,
+		closed: 'ventas cerradas',
+		stepsHeading: 'De la primera llamada al cierre',
+		steps: [
+			{ when: 'Antes de anunciar', title: 'Conozca un número real', body: 'Estudiamos sus rentas, sus gastos y las ventas recientes. Luego le mostramos un rango de precio y cómo llegamos a él.' },
+			{ when: 'Antes de anunciar', title: 'Reúna los documentos', body: 'Lista de rentas, contratos de renta, ingresos y gastos, y su registro de control de rentas. Los expedientes en orden ayudan a proteger su precio.' },
+			{ when: 'Por lo general, 1 a 4 semanas', title: 'Promover y comparar ofertas', body: 'Contactamos directamente a inversionistas y corredores. Comparamos el precio, el financiamiento, los términos y qué tan probable es que cada comprador cierre.' },
+			{ when: 'Unos 60 a 75 días', title: 'Escrow y cierre', body: 'Durante el escrow (el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar la venta), el comprador inspecciona y completa su préstamo. Nosotros mantenemos todo en marcha hasta que usted recibe su dinero.' },
+		],
+		timing: 'Los plazos dependen del edificio, del comprador y del préstamo. Vea',
+		allSteps: { href: esUrl('paso'), label: 'todos los pasos para vender un edificio de apartamentos en Los Ángeles' },
+		costsHeading: 'Qué se descuenta del precio de venta',
+		costs: [
+			{ title: 'Comisión del corredor', body: 'Se negocia en cada contrato de venta y solo se gana cuando la venta se cierra.' },
+			{ title: 'Impuestos de transferencia', body: 'Se aplican impuestos de transferencia de la ciudad y del condado. En la Ciudad de Los Ángeles, la Medida ULA agrega un impuesto sobre el precio completo cuando pasa de $5.4 millones.' },
+			{ title: 'Impuestos sobre la ganancia', body: 'Las ganancias de capital y la recuperación de la depreciación se pagan en su declaración de impuestos. Un intercambio 1031 puede diferirlas. Consulte con su contador.' },
+		],
+		ula: 'Calcule sus impuestos de transferencia (en inglés)',
+		situationsHeading: '¿Cuál se parece a su caso?',
+		situations: [
+			{ href: esUrl('inquilinos'), title: 'Mi edificio tiene control de rentas', body: 'El precio con rentas bajas, las reglas para inquilinos y cómo escoger corredor' },
+			{ href: esUrl('heredado'), title: 'Heredé el edificio', body: 'Qué hacer primero, desde los primeros 30 días hasta los impuestos' },
+			{ href: esUrl('fourplex'), title: 'Tengo un fourplex o un edificio pequeño', body: 'Quién los compra y en qué cambia el financiamiento' },
+			{ href: esUrl('fueraDelMercado'), title: 'Quiero una venta discreta', body: 'Fuera del mercado o anunciado, y lo que cuesta la privacidad' },
+			{ href: PAGES_ES.intercambios, title: 'Quiero hacer un intercambio 1031', body: 'Los plazos, y cómo planear antes de anunciar' },
+			{ href: esUrl('vender'), title: 'No sé si debo vender', body: 'Siete preguntas para hacerse primero' },
+		],
+		form: ['¿En cuánto podría venderse su edificio?', 'Envíenos la dirección. Nosotros seguimos desde ahí.'],
+		range: '¿Quiere primero un rango rápido?',
+		calculator: 'Use la calculadora de valor gratuita (en inglés)',
+		faqHeading: 'Preguntas comunes sobre vender un edificio de apartamentos',
+		faqs: [
+			{
+				q: '¿Cómo vendo mi edificio de apartamentos en Los Ángeles?',
+				a: 'Empiece con un precio realista, reúna su lista de rentas, sus contratos de renta y sus registros de gastos, y luego escoja un corredor que venda edificios de apartamentos. El corredor promueve el edificio, usted compara las ofertas y la venta se cierra por medio del escrow. Nuestra guía paso a paso explica cada etapa.',
+				link: { href: esUrl('paso'), label: 'Lea la guía paso a paso' },
+			},
+			{
+				q: '¿Puedo vender mi edificio con los inquilinos viviendo en él?',
+				a: 'Sí. La mayoría de los edificios de apartamentos en Los Ángeles se venden con los inquilinos adentro. Los contratos de renta y las reglas de renta siguen con el edificio, y el comprador ocupa su lugar como dueño.',
+				link: { href: esUrl('inquilinosVenta'), label: 'Qué pasa con sus inquilinos si vende' },
+			},
+			{
+				q: '¿Venden edificios con control de rentas?',
+				a: 'Sí. Representamos a dueños de edificios ocupados y con control de rentas en todo Los Ángeles. Para no molestar a los inquilinos, por lo general los compradores visitan el edificio después de que se acepta una oferta, o mostramos una unidad vacía cuando la hay.',
+				link: { href: '/case-studies/', label: 'Vea nuestros casos de éxito (en inglés)' },
+			},
+			{
+				q: '¿Cuánto tarda vender un edificio de apartamentos?',
+				a: 'Calcule unos 2 a 3 meses y medio desde que se anuncia hasta el cierre. La mayoría de nuestras propiedades entran en contrato entre 1 y 4 semanas después de empezar a promoverlas, y luego el escrow suele tomar unos 60 a 75 días. El financiamiento y lo que encuentre el comprador pueden cambiar eso.',
+			},
+			{
+				q: '¿Debo arreglar el edificio antes de vender?',
+				a: 'Por lo general, no. Solemos aconsejar a los vendedores que no gasten dinero en la propiedad antes de una venta, porque históricamente recuperan poco de ese gasto en el precio. Los inversionistas que compran edificios antiguos suelen traer su propio plan de renovación.',
+			},
+			{
+				q: '¿Cuánto cuesta saber cuánto vale mi edificio?',
+				a: 'Nada. Nuestra opinión de valor es gratis y confidencial, y después no tiene que vender con nosotros.',
+				link: { href: esUrl('bov'), label: 'Opinión de valor o avalúo: cuál necesita' },
+			},
+		] as Faq[],
+		fine: 'Esta página es información general, no asesoría legal ni de impuestos. Consulte su situación con su abogado y su contador.',
+	},
+}[lang];
+
+const faqSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'FAQPage',
+	...(es ? { inLanguage: 'es' } : {}),
+	mainEntity: t.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+
+const serviceSchema = {
+	'@context': 'https://schema.org',
+	'@type': 'Service',
+	name: es ? 'Venta de edificios de apartamentos' : 'Apartment building sales representation',
+	serviceType: 'Multifamily real estate brokerage',
+	description: es
+		? 'Representación para dueños que venden edificios de apartamentos en Los Ángeles, incluidos edificios ocupados y con control de rentas.'
+		: 'Representation for owners selling apartment buildings in Los Angeles, including occupied and rent-controlled buildings.',
+	url,
+	areaServed: { '@type': 'City', name: 'Los Angeles' },
+	provider: { '@type': 'RealEstateAgent', name: site.name, url: site.url, telephone: site.phone },
+};
+
+const [review] = pick(['Martine M.'], lang);
+---
+
+<BaseLayout lang={lang} title={t.title} description={t.description}>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+		<script type="application/ld+json" set:html={JSON.stringify(serviceSchema)} />
+		<link rel="alternate" hreflang="en" href={enUrl} />
+		<link rel="alternate" hreflang="es" href={esPage} />
+		<link rel="alternate" hreflang="x-default" href={enUrl} />
+	</Fragment>
+
+	<section class="hero">
+		<div class="container">
+			<Breadcrumbs light items={[{ label: t.home, href: t.homeHref }, { label: t.crumb }]} />
+			<div class="hero__grid">
+				<div>
+					<h1>{t.h1}</h1>
+					<p class="hero__lede">{t.lede}</p>
+					<div class="hero__cta">
+						<a href={es ? '#formulario' : '#value'} class="btn btn-light" data-cta="sell-page-hero-bov">{t.cta}</a>
+						<a href={tel} class="btn btn-ghost" data-cta="sell-page-hero-call">{t.call} {site.phone}</a>
+					</div>
+					<p class="hero__small">{t.small}</p>
+				</div>
+				<figure class="hero__photo">
+					<img src="/images/bio/josh-kaplan-troy-lucero-together.webp" srcset="/images/bio/josh-kaplan-troy-lucero-together-480.webp 480w, /images/bio/josh-kaplan-troy-lucero-together.webp 860w" sizes="(max-width: 860px) 90vw, 400px" alt={t.photoAlt} width="860" height="860" fetchpriority="high" />
+					<figcaption><a href="/josh-kaplan/">Josh Kaplan</a> {t.and} <a href="/troy-lucero/">Troy Lucero</a></figcaption>
+				</figure>
+			</div>
+		</div>
+	</section>
+
+	<section class="proof" aria-label={t.proofLabel}>
+		<div class="container proof__row">
+			<div><strong>{site.stats.closedSalesVolume}</strong><span>{t.proof[0]}</span></div>
+			<div><strong>{site.stats.unitsSold}</strong><span>{t.proof[1]}</span></div>
+			<div><strong>{t.weeks}</strong><span>{t.proof[2]}</span></div>
+		</div>
+		<p class="container proof__note">{t.proofNote} <a href="/about/#how-we-measure">{t.count}</a></p>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<h2>{t.dealsHeading}</h2>
+			<div class="deals">
+				{
+					deals.map((d) => (
+						<a class="deal" href={d.href} data-cta={`sell-page-deal-${d.sale.slug}`}>
+							<img src={d.image} {...photoSizes(d.image, '(max-width: 640px) 100vw, 560px')} alt={`${d.sale.name}, ${d.sale.city}${es ? ',' : ''} ${t.dealAlt}`} width="560" height="315" loading="lazy" />
+							<div class="deal__body">
+								<p class="deal__worry">{d.worry}</p>
+								<h3>{d.result}</h3>
+								<p>{d.body}</p>
+								<span class="deal__link">{d.sale.name}: {t.story} &rarr;</span>
+							</div>
+						</a>
+					))
+				}
+			</div>
+			<p class="fine">{t.past}</p>
+		</div>
+	</section>
+
+	<section class="section section-alt">
+		<div class="container split">
+			<div>
+				<h2>{t.rentHeading}</h2>
+				{t.rent.map((p) => <p>{p}</p>)}
+				<p><a href={t.rentGuide.href}>{t.rentGuide.label}</a></p>
+			</div>
+			<div class="ask">
+				<h3>{t.askHeading}</h3>
+				<ul>
+					{t.ask.map((q) => <li>{q}</li>)}
+				</ul>
+				<p>{t.askUs} <a href={t.closedHref}>{t.closed}</a>.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<h2>{t.stepsHeading}</h2>
+			<ol class="steps">
+				{
+					t.steps.map((s, i) => (
+						<li>
+							<span class="steps__num">{i + 1}</span>
+							<span class="steps__when">{s.when}</span>
+							<h3>{s.title}</h3>
+							<p>{s.body}</p>
+						</li>
+					))
+				}
+			</ol>
+			<p class="after">{t.timing} <a href={t.allSteps.href}>{t.allSteps.label}</a>.</p>
+		</div>
+	</section>
+
+	{
+		review && (
+			<section class="quote">
+				<div class="container">
+					<blockquote>
+						<p>“{review.quote}”</p>
+						<footer>{es ? `${review.name} (traducido del inglés)` : review.attribution}</footer>
+					</blockquote>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section section-alt">
+		<div class="container">
+			<h2>{t.costsHeading}</h2>
+			<div class="costs">
+				{t.costs.map((c) => (<div><h3>{c.title}</h3><p>{c.body}</p></div>))}
+			</div>
+			<p class="after"><a href="/measure-ula-calculator/" class="btn btn-outline" data-cta="sell-page-ula-calculator">{t.ula}</a></p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<h2>{t.situationsHeading}</h2>
+			<div class="situations">
+				{t.situations.map((s) => (<a href={s.href}><strong>{s.title}</strong><span>{s.body}</span></a>))}
+			</div>
+		</div>
+	</section>
+
+	<section class="section section-alt" id={es ? 'formulario' : 'value'}>
+		<div class="container">
+			<BOVForm heading={t.form[0]} subheading={t.form[1]} lang={lang} />
+			<p class="after center">{t.range} <a href="/property-value/">{t.calculator}</a>.{!es && (<>{' '}<a href={PAGES_ES.corredor} lang="es">Se habla español</a>.</>)}</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container narrow">
+			<h2>{t.faqHeading}</h2>
+			{
+				t.faqs.map((f) => (
+					<details class="faq">
+						<summary>{f.q}</summary>
+						<p>{f.a}{f.link && (<>{' '}<a href={f.link.href}>{f.link.label}</a></>)}</p>
+					</details>
+				))
+			}
+			<p class="fine">{t.fine}</p>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	.hero { background: linear-gradient(90deg, rgb(7 26 48 / 0.72), rgb(7 26 48 / 0.12) 70%), linear-gradient(180deg, rgb(7 26 48 / 0.45), rgb(7 26 48 / 0.15) 40%, rgb(7 26 48 / 0.8)), var(--scene, none) center 30% / cover, var(--navy-dark); color: #fff; padding-block: calc(var(--header-h) + clamp(1.75rem, 4vw, 3rem)) clamp(2.75rem, 6vw, 4.5rem); }
+	.hero__grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 380px); gap: clamp(2rem, 5vw, 4.5rem); align-items: center; margin-top: 1.5rem; }
+	.hero h1 { color: #fff; font-size: clamp(2.3rem, 4.6vw, 3.8rem); }
+	.hero__lede { color: #d7e0ea; font-size: 1.15rem; line-height: 1.7; max-width: 38rem; }
+	.hero__cta { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.75rem; }
+	.hero__small { color: #d7e0ea; font-size: 0.9rem; margin: 1rem 0 0; }
+	.hero__photo { margin: 0; }
+	.hero__photo img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 0; }
+	.hero__photo figcaption { margin-top: 0.7rem; font-size: 0.9rem; color: #d7e0ea; }
+	.hero__photo a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+	.btn-light { background: #fff; color: var(--navy-dark); border-color: #fff; }
+	.btn-light:hover { background: var(--gold-light); border-color: var(--gold-light); }
+	.btn-ghost { color: #fff; border-color: rgb(255 255 255 / 0.85); }
+	.btn-ghost:hover { background: rgb(255 255 255 / 0.14); }
+
+	.proof { background: var(--paper-alt); border-bottom: 1px solid var(--border); padding-block: 2rem 1.25rem; }
+	.proof__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+	.proof strong { display: block; font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.7rem, 3vw, 2.4rem); color: var(--navy-dark); line-height: 1.15; }
+	.proof span { color: var(--ink-soft); }
+	.proof__note { font-size: 0.85rem; color: var(--ink-light); margin-top: 1.25rem; margin-bottom: 0; }
+
+	.deals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem; margin-top: 2rem; }
+	.deal { display: flex; flex-direction: column; border: 1px solid var(--border); border-radius: 0; background: var(--paper); color: var(--ink); overflow: hidden; }
+	.deal:hover { text-decoration: none; border-color: var(--navy); }
+	.deal img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+	.deal__body { padding: 1.4rem 1.5rem 1.5rem; display: flex; flex-direction: column; flex: 1; }
+	.deal__worry { font-size: 1rem; color: var(--ink-soft); margin: 0 0 0.35rem; }
+	.deal h3 { color: var(--navy-dark); margin: 0 0 0.6rem; }
+	.deal__body p:not(.deal__worry) { line-height: 1.65; margin: 0 0 1rem; }
+	.deal__link { margin-top: auto; color: var(--navy); font-weight: 600; font-size: 0.95rem; }
+	.deal:hover .deal__link { text-decoration: underline; text-underline-offset: 3px; }
+	.fine { font-size: 0.88rem; color: var(--ink-light); margin: 1.5rem 0 0; }
+
+	.split { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+	.split p { line-height: 1.75; }
+	.ask { background: var(--paper); border: 1px solid var(--border); border-radius: 0; padding: 1.75rem; }
+	.ask h3 { color: var(--navy-dark); }
+	.ask ul { list-style: none; padding: 0; margin: 0 0 1.1rem; }
+	.ask li { padding: 0.75rem 0; border-bottom: 1px solid var(--border); line-height: 1.55; }
+	.ask p { margin: 0; }
+
+	.steps { list-style: none; padding: 0; margin: 2.25rem 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.75rem; }
+	.steps li { border-top: 2px solid var(--navy-dark); padding-top: 1.1rem; }
+	.steps__num { font-family: var(--font-serif); font-size: 1.9rem; color: var(--navy); display: block; line-height: 1; margin-bottom: 0.7rem; }
+	.steps__when { display: block; font-size: 0.88rem; font-weight: 600; color: var(--gold-dark); margin-bottom: 0.3rem; }
+	.steps h3 { color: var(--navy-dark); font-size: 1.25rem; margin-bottom: 0.4rem; }
+	.steps p { line-height: 1.6; margin: 0; }
+	.after { margin: 2rem 0 0; line-height: 1.7; }
+	.center { text-align: center; }
+
+	.quote { background: var(--navy-dark); color: #fff; padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+	.quote blockquote { margin: 0 auto; max-width: 820px; text-align: center; }
+	.quote blockquote p { font-family: var(--font-serif); font-size: clamp(1.3rem, 2.4vw, 1.75rem); line-height: 1.45; }
+	.quote footer { color: var(--gold-light); }
+
+	.costs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; margin-top: 2rem; }
+	.costs h3 { color: var(--navy-dark); font-size: 1.25rem; }
+	.costs p { line-height: 1.65; margin: 0; }
+
+	.situations { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+	.situations a { display: block; border: 1px solid var(--border); border-radius: 0; padding: 1.25rem 1.35rem; background: var(--paper); }
+	.situations a:hover { text-decoration: none; border-color: var(--navy); background: var(--navy-tint); }
+	.situations strong { display: block; font-size: 1.05rem; color: var(--navy-dark); margin-bottom: 0.3rem; }
+	.situations span { color: var(--ink-soft); line-height: 1.5; }
+
+	.narrow { max-width: 820px; }
+	.faq { border-bottom: 1px solid var(--border); }
+	.faq summary { cursor: pointer; font-family: var(--font-serif); font-size: 1.15rem; color: var(--navy-dark); padding-block: 1.1rem; }
+	.faq p { margin: 0 0 1.25rem; line-height: 1.7; }
+
+	@media (max-width: 960px) {
+		.steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+		.situations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	}
+	@media (max-width: 760px) {
+		.hero__grid, .split, .costs, .deals { grid-template-columns: minmax(0, 1fr); }
+		.hero__photo { max-width: 300px; }
+		.costs { gap: 1.5rem; }
+	}
+	@media (max-width: 560px) {
+		.proof__row, .steps, .situations { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+	}
+</style>
