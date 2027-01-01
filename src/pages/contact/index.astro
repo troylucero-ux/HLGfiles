@@ -21,7 +21,7 @@ import { team, site } from '../../data/site';
 	</section>
 
 	<section class="section">
-		<div class="container contact-grid">
+		<div class="container contact-grid" id="contact-grid">
 			<div class="contact-cards">
 				{
 					team.map((member) => (
@@ -34,7 +34,7 @@ import { team, site } from '../../data/site';
 							</p>
 							<p class="contact-card__department">{member.department}</p>
 							<a href={`tel:${member.phone.replace(/\D/g, '')}`}>{member.phone}</a>
-							<a href={`mailto:${member.email}`}>{member.email}</a>
+							<a class="contact-card__email" href={`mailto:${member.email}`}>{member.email}</a>
 							{member.languages.includes('Spanish') && <p class="contact-card__lang">Habla español · Speaks Spanish</p>}
 							<p class="contact-card__dre">DRE #{member.dre}</p>
 							</div>
@@ -93,6 +93,11 @@ import { team, site } from '../../data/site';
 		grid-template-columns: 1fr 1.4fr;
 		gap: 3rem;
 		align-items: start;
+	}
+
+	#bov-form-wrap,
+	#om-form-wrap {
+		scroll-margin-top: calc(var(--header-h) + 1.25rem);
 	}
 
 	.contact-cards {
@@ -205,6 +210,11 @@ import { team, site } from '../../data/site';
 			overflow-wrap: anywhere;
 		}
 
+		/* Keeps the whole address on one line on a phone. */
+		.contact-card--person .contact-card__email {
+			font-size: clamp(0.76rem, 3.6vw, 1rem);
+		}
+
 		.visit-office__map {
 			height: 380px;
 		}
@@ -229,5 +239,12 @@ import { team, site } from '../../data/site';
 			const h2 = document.querySelector('.bov-form h2');
 			if (h2) h2.textContent = heading;
 		}
+	}
+
+	// Links that ask for something specific (?intent=) open at the form, not at the top of the page.
+	// Going back to this page keeps the visitor's own scroll position.
+	const arrived = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+	if (intent && arrived !== 'back_forward' && arrived !== 'reload') {
+		document.getElementById(intent === 'om' ? 'om-form-wrap' : 'bov-form-wrap')?.scrollIntoView({ behavior: 'instant', block: 'start' });
 	}
 </script>

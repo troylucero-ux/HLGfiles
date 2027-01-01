@@ -11,7 +11,7 @@ export const postsEsMore5: PostEs[] = [
 		slug: ES.sb1365,
 		author: 'troy-lucero',
 		enSlug: 'sb-1365-emergency-rent-cap-la-apartment-owners',
-		title: 'SB 1365: el límite de rentas de emergencia de California cubrirá contratos de cualquier duración',
+		title: 'SB 1365: el límite de rentas de emergencia de California ya cubre contratos de cualquier duración',
 		seoTitle: 'SB 1365: Límite de Rentas de Emergencia en California',
 		description: 'La SB 1365 extiende el límite de 10% de California para aumentos de renta en emergencias a todo contrato. Qué deben hacer los dueños en Los Ángeles.',
 		date: '2026-11-03',
@@ -24,9 +24,9 @@ export const postsEsMore5: PostEs[] = [
 		related: [ES.ab1482, ES.rso, ES.inquilinos],
 		highlights: [
 			'El gobernador Newsom firmó la SB 1365 el 30 de septiembre de 2026. Cambia la parte de la ley de California contra el abuso de precios (price gouging) que limita los aumentos de renta después de una emergencia declarada.',
-			'El límite de 10% ahora aplicará a las viviendas de renta con un contrato de cualquier duración. Antes, cubría solo las viviendas con un contrato inicial de un año o menos.',
+			'El límite de 10% ahora aplica a las viviendas de renta con un contrato de cualquier duración. Antes, cubría solo las viviendas con un contrato inicial de un año o menos.',
 			'Las excepciones anteriores ahora son defensas afirmativas. Si usted cobra más de 10% durante una emergencia, tendría que probar que la excepción aplica.',
-			'Como es una ley ordinaria y no urgente, entra en vigor el 1 de enero de 2027. No cambia el control de rentas. La Ordenanza de Estabilización de Rentas de la Ciudad y la AB 1482 siguen fijando sus propios límites, más bajos.',
+			'Como es una ley ordinaria y no urgente, entró en vigor el 1 de enero de 2027. No cambia el control de rentas. La Ordenanza de Estabilización de Rentas de la Ciudad y la AB 1482 siguen fijando sus propios límites, más bajos.',
 		],
 		sections: [
 			{
@@ -72,7 +72,7 @@ export const postsEsMore5: PostEs[] = [
 			{
 				heading: '¿Y la emergencia de El Niño?',
 				paragraphs: [
-					'El 21 de septiembre de 2026, el gobernador proclamó un estado de emergencia en todo el estado ante un El Niño fuerte que se pronostica, lo que describimos en nuestra [lista de verificación de El Niño para dueños de apartamentos](/insights/el-nino-2026-la-apartment-owners-checklist/) (en inglés). Como señalamos ahí, la Asociación de Apartamentos de California (California Apartment Association) informó que la proclamación suspende expresamente las restricciones contra el abuso de precios “en este momento”. La SB 1365 entra en vigor el 1 de enero de 2027, así que no rige lo que usted haga hoy. Pregunte a su abogado cómo aplica si todavía hay una emergencia vigente cuando entre en vigor.',
+					'El 21 de septiembre de 2026, el gobernador proclamó un estado de emergencia en todo el estado ante un El Niño fuerte que se pronostica, lo que describimos en nuestra [lista de verificación de El Niño para dueños de apartamentos](/insights/el-nino-2026-la-apartment-owners-checklist/) (en inglés). Como señalamos ahí, la Asociación de Apartamentos de California (California Apartment Association) informó que la proclamación suspende expresamente las restricciones contra el abuso de precios “en este momento”. La SB 1365 entró en vigor el 1 de enero de 2027. Pregunte a su abogado cómo aplica si todavía está vigente un límite de emergencia que empezó antes.',
 					RENT_EMERGENCY_SHORT_ES,
 				],
 			},
@@ -93,11 +93,11 @@ export const postsEsMore5: PostEs[] = [
 		faqs: [
 			{
 				q: '¿Qué cambia la SB 1365 sobre el límite de rentas después de una emergencia?',
-				a: 'El límite de 10% para los aumentos de renta después de una emergencia declarada ahora aplicará a las viviendas de renta con un contrato de cualquier duración, no solo a las de un año o menos. Además, las excepciones anteriores se vuelven defensas afirmativas que el propietario tiene que probar.',
+				a: 'El límite de 10% para los aumentos de renta después de una emergencia declarada ahora aplica a las viviendas de renta con un contrato de cualquier duración, no solo a las de un año o menos. Además, las excepciones anteriores se vuelven defensas afirmativas que el propietario tiene que probar.',
 			},
 			{
 				q: '¿Cuándo entra en vigor la SB 1365?',
-				a: 'El 1 de enero de 2027. El gobernador la firmó el 30 de septiembre de 2026, y como es una ley ordinaria y no urgente, no rige lo que usted haga hoy.',
+				a: 'El 1 de enero de 2027. El gobernador la firmó el 30 de septiembre de 2026, y como es una ley ordinaria y no urgente, empezó a regir el 1 de enero siguiente.',
 			},
 			{
 				q: '¿Cuánto puedo subir la renta después de una emergencia declarada?',

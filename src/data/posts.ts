@@ -1121,7 +1121,7 @@ const allPosts: Post[] = [
 				paragraphs: [
 					'When a governor declares an emergency, California’s price gouging law (Penal Code section 396) ordinarily kicks in automatically. Among other things, it generally prohibits landlords from raising rents more than 10% above pre-emergency levels. According to the California Apartment Association, the governor’s El Niño proclamation expressly suspends those restrictions “at this time,” so the statewide declaration does not currently impose the 10% cap. The governor could change that later.',
 					'Local emergency declarations are a separate question. The California Apartment Association notes that a local declaration can trigger its own price gouging protections independent of the state proclamation. The news coverage we reviewed of the LA County and Long Beach proclamations did not address rent limits either way, so an owner planning an increase above 10% should confirm the rules for their city with an attorney or apartment association before sending the notice.',
-					'Update, November 30, 2026: the Mayor of Los Angeles [declared a local emergency](https://mayor.lacity.gov/news/mayor-bass-signs-local-emergency-declaration-urges-angelenos-work-home-tuesday-due-dangerous) ahead of a winter storm. The announcement does not mention rent. However, the [California Attorney General](https://oag.ca.gov/consumers/pricegougingduringdisasters) says state price gouging protections apply immediately after a city’s executive officer declares an emergency, generally for 30 days, and officials can extend them. They cover rental housing and generally bar raising the rent by more than 10% above what was previously charged or advertised, for current and prospective tenants. Before raising any City of Los Angeles rent by more than 10%, including on a vacant unit, talk to an attorney.',
+					'Update, January 1, 2027: the Mayor of Los Angeles declared a local emergency on November 30 ahead of a winter storm, and the Governor proclaimed one for Los Angeles and Ventura counties in early December. The state’s [list of active price gouging limits](https://www.caloes.ca.gov/office-of-the-director/policy-administration/legal-affairs/price-gouging/) shows the 10% rent limit for both counties ending January 1, 2027, unless it is extended. The [California Attorney General](https://oag.ca.gov/consumers/pricegougingduringdisasters) says these protections cover rental housing and generally bar raising the rent by more than 10% above what was previously charged or advertised, for current and prospective tenants, and officials can extend them. Before raising any Los Angeles rent by more than 10%, including on a vacant unit, check the list and talk to an attorney.',
 					'Your normal limits still apply regardless. If your building is covered by the LA Rent Stabilization Ordinance or by AB 1482, those caps are unaffected. For the current AB 1482 numbers, see our article on the [2026 AB 1482 rent cap](/insights/ab-1482-rent-cap-2026/).',
 				],
 			},
@@ -2669,7 +2669,7 @@ const allPosts: Post[] = [
 	{
 		slug: 'sb-1365-emergency-rent-cap-la-apartment-owners',
 		author: 'troy-lucero',
-		title: 'SB 1365: California’s Emergency Rent Cap Will Cover Leases of Any Length',
+		title: 'SB 1365: California’s Emergency Rent Cap Now Covers Leases of Any Length',
 		seoTitle: 'SB 1365 Emergency Rent Cap: What LA Owners Must Know',
 		description:
 			'SB 1365 extends California’s 10% emergency rent cap to every lease and makes the repair-cost exception a defense you must prove. What LA owners should do.',
@@ -2685,9 +2685,9 @@ const allPosts: Post[] = [
 				heading: 'Key Takeaways',
 				paragraphs: [
 					'Governor Newsom signed SB 1365 on September 30, 2026. It changes the part of California’s price gouging law that limits rent increases after a declared emergency.',
-					'The 10% cap will now apply to rental housing with a lease of any length. Before, it covered only housing with an initial lease term of one year or less.',
+					'The 10% cap now applies to rental housing with a lease of any length. Before, it covered only housing with an initial lease term of one year or less.',
 					'The old exceptions are now affirmative defenses. If you charge more than 10% during an emergency, you would have to prove the exception applies.',
-					'As a regular, non-urgency law, it takes effect January 1, 2027. It does not change rent control. The City’s Rent Stabilization Ordinance and AB 1482 still set their own, lower limits.',
+					'As a regular, non-urgency law, it took effect January 1, 2027. It does not change rent control. The City’s Rent Stabilization Ordinance and AB 1482 still set their own, lower limits.',
 				],
 			},
 			{
@@ -2732,7 +2732,7 @@ const allPosts: Post[] = [
 			{
 				heading: 'What About the El Niño Emergency?',
 				paragraphs: [
-					'On September 21, 2026, the Governor proclaimed a statewide state of emergency ahead of a forecast strong El Niño, which we describe in our [El Niño checklist for apartment owners](/insights/el-nino-2026-la-apartment-owners-checklist/). As we note there, the California Apartment Association reported that the proclamation expressly suspends the price gouging restrictions “at this time.” SB 1365 takes effect January 1, 2027, so it does not govern what you do today. Ask your attorney how it applies if an emergency is still in effect when it begins.',
+					'On September 21, 2026, the Governor proclaimed a statewide state of emergency ahead of a forecast strong El Niño, which we describe in our [El Niño checklist for apartment owners](/insights/el-nino-2026-la-apartment-owners-checklist/). As we note there, the California Apartment Association reported that the proclamation expressly suspends the price gouging restrictions “at this time.” SB 1365 took effect January 1, 2027. Ask your attorney how it applies if an emergency limit that began earlier is still in effect.',
 					RENT_EMERGENCY_SHORT,
 				],
 			},
@@ -3881,7 +3881,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'Can I raise rent during a state of emergency in California?',
-			a: 'It depends on which declarations are in effect. California’s price gouging law (Penal Code section 396) generally bars raising rent more than 10% after an emergency is declared. According to the California Apartment Association, the governor’s September 21 El Niño proclamation suspends those limits “at this time,” but that does not cover local declarations. On November 30, 2026, the Mayor of Los Angeles declared a local emergency ahead of a storm. The California Attorney General says the protections apply as soon as a city declares an emergency, generally for 30 days, and officials can extend them. Talk to an attorney before raising a City of Los Angeles rent by more than 10%, including for a new tenant. Your usual rent limits still apply.',
+			a: 'It depends on which declarations are in effect. California’s price gouging law (Penal Code section 396) generally bars raising rent more than 10% after an emergency is declared. According to the California Apartment Association, the governor’s September 21 El Niño proclamation suspends those limits “at this time,” but that does not cover local declarations. After the early December storms, the state’s list showed a 10% rent limit for Los Angeles and Ventura counties until January 1, 2027. Officials can extend it, and a city or county can have its own. Talk to an attorney before raising a Los Angeles rent by more than 10%, including for a new tenant. Your usual rent limits still apply.',
 		},
 		{
 			q: 'Does rent control still apply during a state of emergency?',
@@ -4399,7 +4399,7 @@ export const postFaqs: Record<string, PostFaq[]> = {
 		},
 		{
 			q: 'When does SB 1365 take effect?',
-			a: 'January 1, 2027. It is a regular, non-urgency statute. Ask your attorney how it applies if an emergency is already in effect when it begins.',
+			a: 'January 1, 2027. It is a regular, non-urgency statute. Ask your attorney how it applies to an emergency declared before that date.',
 		},
 		{
 			q: 'How long does the emergency rent cap last?',

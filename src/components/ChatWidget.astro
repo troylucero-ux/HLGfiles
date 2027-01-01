@@ -65,7 +65,8 @@ const live = {
 
 	/* Phones: the bottom bar holds the Call and Free Valuation buttons, so the chat button sits above it and appears with it. */
 	@media (max-width: 760px) {
-		:global(body:has(.scta)) .chat-widget {
+		:global(body:has(.scta)) .chat-widget,
+		:global(body:has(.lbar)) .chat-widget {
 			bottom: calc(5rem + env(safe-area-inset-bottom));
 			right: 1rem;
 			transition: opacity 0.3s ease, visibility 0.3s;
@@ -160,7 +161,8 @@ const live = {
 		gap: 0.75rem;
 	}
 
-	.chat-message {
+	/* New messages are added by the script below, so these rules reach them through :global. */
+	.chat-messages :global(.chat-message) {
 		font-size: 0.9rem;
 		line-height: 1.5;
 		padding: 0.65rem 0.9rem;
@@ -168,19 +170,19 @@ const live = {
 		max-width: 88%;
 	}
 
-	.chat-message--assistant {
+	.chat-messages :global(.chat-message--assistant) {
 		background: var(--paper-alt);
 		color: var(--ink);
 		align-self: flex-start;
 	}
 
-	.chat-message--user {
+	.chat-messages :global(.chat-message--user) {
 		background: var(--navy);
 		color: #fff;
 		align-self: flex-end;
 	}
 
-	.chat-message--error {
+	.chat-messages :global(.chat-message--error) {
 		background: #fbe9e7;
 		color: #8a3324;
 		align-self: flex-start;
@@ -269,7 +271,7 @@ const live = {
 	// Shows an assistant reply as plain text (never HTML) but makes page paths, phone numbers and emails tappable,
 	// and keeps the paragraph breaks.
 	const LINKABLE =
-		/(?<![\w/])(\/(?:closed-sales|case-studies|listings|submarkets|contact|property-value|measure-ula-calculator|market-report|faqs|1031-exchanges|broker-opinion-of-value|trust-and-estate-sales|land-for-development|about|insights|testimonials)[a-z0-9\-\/]*(?:\?[a-z0-9=&_-]+)?)|(\b\d{3}[.-]\d{3}[.-]\d{4}\b)|([\w.+-]+@[\w-]+\.[a-z]{2,})/gi;
+		/(?<![\w/])(\/(?:es(?=\/)|sell-apartment-building-los-angeles|spanish-speaking-apartment-broker-los-angeles|rent-increase-calculator|triple-net-dst|submarket-reports|resources|owner-guides|closed-sales|case-studies|listings|submarkets|contact|property-value|measure-ula-calculator|market-report|faqs|1031-exchanges|broker-opinion-of-value|trust-and-estate-sales|land-for-development|about|insights|testimonials)[a-z0-9\-\/]*(?:\?[a-z0-9=&_-]+)?)|(\b\d{3}[.-]\d{3}[.-]\d{4}\b)|([\w.+-]+@[\w-]+\.[a-z]{2,})/gi;
 
 	function renderReply(el: HTMLElement, text: string) {
 		el.textContent = '';

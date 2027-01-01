@@ -66,7 +66,7 @@ const phoneHome = forSale ? [688, 234, 580, 735] : [740, 430, 460, 566];
 const all = forSale ? [30, -110, 1700, 1110] : [-60, -165, 1700, 1165];
 const TW = 136;
 const TH = 52;
-const names = forSale ? labels.filter(([t]) => !['Koreatown', 'Silver Lake', 'Van Nuys', 'North Hollywood', 'South LA', 'Inglewood', 'Culver City'].includes(t)) : labels;
+const names = forSale ? labels.filter(([t]) => !['Koreatown', 'Silver Lake', 'Van Nuys', 'North Hollywood', 'South LA', 'Inglewood', 'Culver City'].includes(t)) : labels.filter(([t]) => t !== 'Glendale');
 
 const hood = Object.fromEntries(submarkets.map((s) => [s.slug, s.name]));
 const lights = closings

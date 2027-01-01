@@ -28,7 +28,17 @@ const valuationHref = es ? '/es/vender-edificio-de-apartamentos-los-angeles/#for
 <script>
 	const bar = document.getElementById('scta');
 	if (bar) {
-		const toggle = () => bar.classList.toggle('scta--show', window.scrollY > 400);
+		// The bar steps aside while one of our request forms is on screen, so it never covers the fields or the send button.
+		const formsInView = new Set<Element>();
+		const toggle = () => bar.classList.toggle('scta--show', window.scrollY > 400 && formsInView.size === 0);
+		const watch = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((e) => (e.isIntersecting ? formsInView.add(e.target) : formsInView.delete(e.target)));
+				toggle();
+			},
+			{ rootMargin: '0px 0px -60px 0px' },
+		);
+		document.querySelectorAll('.js-bov-form, .js-om-form, .js-xc-form, .js-buyer-list').forEach((f) => watch.observe(f));
 		window.addEventListener('scroll', toggle, { passive: true });
 		toggle();
 	}
@@ -47,12 +57,14 @@ const valuationHref = es ? '/es/vender-edificio-de-apartamentos-los-angeles/#for
 		pointer-events: none;
 		transform: translateY(130%);
 		opacity: 0;
-		transition: transform 0.3s ease, opacity 0.3s ease;
+		visibility: hidden;
+		transition: transform 0.3s ease, opacity 0.3s ease, visibility 0.3s;
 	}
 
 	.scta--show {
 		transform: none;
 		opacity: 1;
+		visibility: visible;
 	}
 
 	.scta__inner {

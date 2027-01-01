@@ -330,7 +330,8 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 		align-items: flex-end;
 		overflow: hidden;
 		background: var(--navy-dark);
-		padding-block: clamp(2rem, 6vw, 4.5rem) clamp(4.5rem, 8vw, 6.5rem);
+		/* The site header floats over this section, so the text always starts below it. */
+		padding-block: max(calc(var(--header-h) + 1.1rem), clamp(2rem, 6vw, 4.5rem)) clamp(4.5rem, 8vw, 6.5rem);
 	}
 
 	.sold-hero__img {
@@ -403,7 +404,7 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 	.sold-hero--compact {
 		min-height: 0;
 		background: var(--navy-dark);
-		padding-block: clamp(2rem, 5vw, 3.5rem) clamp(4.5rem, 8vw, 6rem);
+		padding-block: calc(var(--header-h) + clamp(1.1rem, 3vw, 2.5rem)) clamp(4.5rem, 8vw, 6rem);
 		align-items: center;
 	}
 

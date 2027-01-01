@@ -14,6 +14,8 @@ const dealTypeLabels: Record<string, string> = {
 	'family-legacy': 'Family Legacy',
 	'buyer-rep': 'Buyer Representation',
 };
+// Only offer a filter that has at least one case study behind it.
+const filters = Object.entries(dealTypeLabels).filter(([key]) => caseStudies.some((cs) => (cs.dealType as string[]).includes(key)));
 ---
 
 <BaseLayout
@@ -31,10 +33,10 @@ const dealTypeLabels: Record<string, string> = {
 	<section class="section">
 		<div class="container">
 			<div class="filters" role="group" aria-label="Filter case studies by deal type">
-				<button class="filter-chip is-active" data-filter="">All</button>
+				<button class="filter-chip is-active" data-filter="" aria-pressed="true">All</button>
 				{
-					Object.entries(dealTypeLabels).map(([key, label]) => (
-						<button class="filter-chip" data-filter={key}>
+					filters.map(([key, label]) => (
+						<button class="filter-chip" data-filter={key} aria-pressed="false">
 							{label}
 						</button>
 					))
@@ -166,8 +168,10 @@ const dealTypeLabels: Record<string, string> = {
 
 	chips.forEach((chip) => {
 		chip.addEventListener('click', () => {
-			chips.forEach((c) => c.classList.remove('is-active'));
-			chip.classList.add('is-active');
+			chips.forEach((c) => {
+				c.classList.toggle('is-active', c === chip);
+				c.setAttribute('aria-pressed', String(c === chip));
+			});
 			const filter = chip.dataset.filter;
 			cards.forEach((card) => {
 				const types = card.dataset.dealTypes?.split(',') ?? [];

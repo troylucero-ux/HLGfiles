@@ -195,6 +195,10 @@ const articles = [...posts.filter((p) => !p.reportArea).map((p) => ({ href: `/in
 	.links__featured:focus-visible {
 		transform: translateY(-1px);
 	}
+	.links__featured strong,
+	.links__featured span {
+		color: var(--navy-dark);
+	}
 	.links__featured strong {
 		display: block;
 		font-size: 1.1rem;
