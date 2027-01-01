@@ -23,8 +23,11 @@ const text =
 ---
 
 <div class="newsletter">
-	<img class="newsletter__sky" src="/images/hero/dtla-skyline-sky.webp" alt="" width="2000" height="1335" loading="lazy" />
-	<img class="newsletter__city" src="/images/hero/dtla-skyline-front-mobile.webp" srcset="/images/hero/dtla-skyline-front-mobile.webp 1400w, /images/hero/dtla-skyline-front.webp 2000w" sizes="100vw" alt="" width="2000" height="1335" loading="lazy" />
+	<img class="newsletter__sky" src="/images/hero/dtla-sunset-sky.webp" alt="" width="2000" height="1124" loading="lazy" />
+	<picture>
+		<source media="(max-width: 700px)" srcset="/images/hero/dtla-sunset-front-phone.webp" width="900" height="973" />
+		<img class="newsletter__city" src="/images/hero/dtla-sunset-front-2000.webp" srcset="/images/hero/dtla-sunset-front-1400.webp 1400w, /images/hero/dtla-sunset-front-2000.webp 2000w, /images/hero/dtla-sunset-front-2800.webp 2800w" sizes="100vw" alt="" width="2000" height="1124" loading="lazy" />
+	</picture>
 	<div class="container newsletter__inner">
 		<p class="newsletter__title">{text.title}</p>
 		<form class="newsletter__form" id="newsletter-form">
@@ -45,7 +48,7 @@ const text =
 		background: var(--navy-dark);
 	}
 
-	.newsletter > img {
+	.newsletter img {
 		position: absolute;
 		z-index: -2;
 		left: 0;
@@ -61,7 +64,7 @@ const text =
 		position: absolute;
 		z-index: -1;
 		inset: 0;
-		background: linear-gradient(180deg, rgb(12 46 80 / 0.3) 0, rgb(12 46 80 / 0) 30%, rgb(12 46 80 / 0.55) 62%, var(--navy-dark) 96%);
+		background: linear-gradient(180deg, rgb(12 46 80 / 0.35) 0, rgb(12 46 80 / 0.2) 30%, rgb(12 46 80 / 0.68) 62%, var(--navy-dark) 96%);
 	}
 
 	.newsletter__inner {
@@ -83,7 +86,7 @@ const text =
 		max-width: 17ch;
 		text-wrap: balance;
 		color: #fff;
-		text-shadow: 0 2px 30px rgb(7 26 48 / 0.6);
+		text-shadow: 0 2px 6px rgb(7 26 48 / 0.45), 0 2px 30px rgb(7 26 48 / 0.75);
 	}
 
 	.newsletter__form {
@@ -137,15 +140,21 @@ const text =
 	}
 
 	@media (max-width: 700px) {
-		.newsletter > img {
+		.newsletter img {
 			width: 230%;
 			left: -65%;
-			top: 0;
+			top: -4.5rem;
 			translate: none;
 		}
 
+		/* The phone file is the middle 52% of the photo. */
+		.newsletter img.newsletter__city {
+			width: 119.6%;
+			left: -9.8%;
+		}
+
 		.newsletter__inner {
-			padding-block: 13rem 2.5rem;
+			padding-block: 9.5rem 2.5rem;
 		}
 	}
 </style>
