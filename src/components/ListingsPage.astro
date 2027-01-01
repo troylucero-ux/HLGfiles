@@ -93,6 +93,7 @@ const itemList = {
 
 	<section class="section buyer-section">
 		<div class="container">
+			{lang === 'es' && escrowCount > 0 && <p class="escrow-note">En escrow: la venta está en el proceso en que un tercero neutral guarda el dinero y los documentos hasta cerrar.</p>}
 			<BuyerListForm lang={lang} />
 			{
 				recent && (
@@ -129,6 +130,12 @@ const itemList = {
 
 	.buyer-section {
 		padding-top: 0;
+	}
+
+	.escrow-note {
+		margin: 0 0 2rem;
+		font-size: 0.92rem;
+		color: var(--ink-light);
 	}
 
 	.recent {
