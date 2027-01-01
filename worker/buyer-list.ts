@@ -1,4 +1,4 @@
-// Accepts buyer-list sign-ins from the Listings page: { name, email, phone?, privacyConsent, source }.
+// Accepts buyer-list sign-ins from the Listings page: { name, email, phone?, privacyConsent, language?, source }.
 // Records the buyer in Pipedrive as a Person (looked up by email first, so repeat sign-ups don't duplicate) and adds a
 // Lead titled "Buyer List: <name>" with a note saying where it came from. Nothing is emailed automatically.
 // Requires PIPEDRIVE_API_TOKEN and PIPEDRIVE_DOMAIN as Cloudflare Worker secrets; logs only if they aren't set.
@@ -12,6 +12,7 @@ type BuyerBody = {
 	email?: string;
 	phone?: string;
 	privacyConsent?: boolean;
+	language?: string;
 	source?: unknown;
 };
 
@@ -32,6 +33,8 @@ export async function handleBuyerList(request: Request, env: Env): Promise<Respo
 	const email = str(body.email);
 	const phone = str(body.phone, 40);
 
+	const spanish = body.language === 'Spanish';
+
 	if (!name || !/^\S+@\S+\.\S+$/.test(email) || body.privacyConsent !== true) {
 		return new Response(JSON.stringify({ error: 'Please enter your name and email and accept the privacy policy.' }), {
 			status: 400,
@@ -44,12 +47,13 @@ export async function handleBuyerList(request: Request, env: Env): Promise<Respo
 			const person = await createPerson(env, { name, email, phone: phone || undefined });
 			if (person) {
 				await createLead(env, {
-					title: `Buyer List: ${name}`,
+					title: `${spanish ? '[ESPAÑOL] ' : ''}Buyer List: ${name}`,
 					personId: person.id,
 					note: [
 						'Joined the buyer list on the highlightreg.com Listings page (wants to hear about new listings first).',
 						`Email: ${email}`,
 						phone ? `Phone: ${phone}` : 'Phone: not provided',
+						...(spanish ? ['Preferred language: Spanish (respond in Spanish).'] : []),
 						'Consent given to be contacted about new listings.',
 						...sourceNote(body.source),
 					].join('\n'),

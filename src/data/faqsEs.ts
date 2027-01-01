@@ -254,7 +254,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Puedo ver los edificios que realmente han vendido?',
-				a: 'Sí. Nuestra página de [ventas cerradas](/closed-sales/) (en inglés) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,370 unidades y $350 millones en ventas cerradas. Nuestros [casos de estudio](/case-studies/) (en inglés) explican cómo manejamos algunas de las más complejas.',
+				a: 'Sí. Nuestra página de [ventas cerradas](/es/ventas-cerradas/) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,370 unidades y $350 millones en ventas cerradas. Nuestros [casos de estudio](/case-studies/) (en inglés) explican cómo manejamos algunas de las más complejas.',
 			},
 		],
 	},
@@ -275,7 +275,7 @@ export const faqCategoriesEs: FaqCategoryEs[] = [
 			},
 			{
 				q: '¿Representan a compradores además de vendedores?',
-				a: 'Sí. Hemos representado a compradores y a vendedores, y en algunas operaciones a ambas partes. Algunas páginas de [ventas cerradas](/closed-sales/) y algunos [casos de éxito](/case-studies/) (en inglés) indican qué parte representamos.',
+				a: 'Sí. Hemos representado a compradores y a vendedores, y en algunas operaciones a ambas partes. Algunas páginas de [ventas cerradas](/es/ventas-cerradas/) y algunos [casos de éxito](/case-studies/) (en inglés) indican qué parte representamos.',
 			},
 			{
 				q: '¿Cuál es la mejor forma de empezar?',

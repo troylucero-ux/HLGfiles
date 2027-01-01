@@ -33,14 +33,33 @@ export const ES = {
 	prop19: 'proposicion-19-propiedades-de-renta-edificio-heredado',
 };
 
-// Spanish versions of the service pages (English: /1031-exchanges/, /trust-and-estate-sales/ and /triple-net-dst/).
+// Spanish versions of the main pages.
 export const PAGES_ES = {
 	intercambios: '/es/intercambios-1031/',
 	fideicomisos: '/es/ventas-de-fideicomisos-y-herencias/',
 	tripleNet: '/es/triple-net-dst/',
+	ventas: '/es/ventas-cerradas/',
+	propiedades: '/es/propiedades-en-venta/',
+	testimonios: '/es/testimonios/',
+	vender: '/es/vender-edificio-de-apartamentos-los-angeles/',
 };
 
 // Link target for the Spanish valuation form.
 export const BOV = '/es/vender-edificio-de-apartamentos-los-angeles/#formulario';
 
 export const esUrl = (key: keyof typeof ES) => `/es/insights/${ES[key]}/`;
+
+// Every Spanish page with its English twin, for the language switch in the menu. Articles are paired in their own data files.
+export const PAIRS: Record<string, string> = {
+	'/es/': '/',
+	[PAGES_ES.intercambios]: '/1031-exchanges/',
+	[PAGES_ES.fideicomisos]: '/trust-and-estate-sales/',
+	[PAGES_ES.tripleNet]: '/triple-net-dst/',
+	[PAGES_ES.ventas]: '/closed-sales/',
+	[PAGES_ES.propiedades]: '/listings/',
+	[PAGES_ES.testimonios]: '/testimonials/',
+	[PAGES_ES.vender]: '/spanish-speaking-apartment-broker-los-angeles/',
+	'/es/preguntas-frecuentes/': '/faqs/',
+	'/es/insights/': '/insights/',
+	'/es/recursos/': '/resources/',
+};

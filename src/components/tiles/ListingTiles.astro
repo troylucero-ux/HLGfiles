@@ -2,18 +2,29 @@
 // The Listings page: large photo tiles. Moving the mouse across a photo flips through the building's photos; on a phone, swipe.
 import { cards } from '../../lib/listingCards';
 import { photoSizes } from '../../lib/photoSizes';
+import { photoCaptionsEs } from '../../data/photoCaptionsEs';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const es = lang === 'es';
+const t = {
+	en: { filter: 'Filter listings by status', all: 'All', open: 'Available', escrow: 'In escrow', hint: 'Move across a photo to look around', alt: 'apartment building for sale', view: 'View', details: 'View the details', om: 'View details and offering memorandum' },
+	es: { filter: 'Filtrar propiedades por estado', all: 'Todas', open: 'Disponibles', escrow: 'En escrow', hint: 'Mueva el cursor sobre la foto para ver más', alt: 'edificio de apartamentos en venta', view: 'Ver', details: 'Ver los detalles (en inglés)', om: 'Ver detalles y memorando de oferta (en inglés)' },
+}[lang];
+// Words that come with the listing data, in Spanish.
+const wordsEs: Record<string, string> = { units: 'unidades', 'cap rate': 'cap rate', 'per unit': 'por unidad', GRM: 'GRM', 'per square foot': 'por pie²', built: 'construido', 'In escrow': 'En escrow', Pending: 'Pendiente', New: 'Nueva', 'Contact for pricing': 'Consulte el precio' };
+const say = (word: string) => (es ? (wordsEs[word] ?? word) : word);
 const open = cards.filter((c) => !c.escrow).length;
 ---
 
 <section class="lots-wrap">
 	<div class="container">
-		<div class="lots__bar" role="group" aria-label="Filter listings by status">
-			<button type="button" data-show="all" aria-pressed="true">All ({cards.length})</button>
+		<div class="lots__bar" role="group" aria-label={t.filter}>
+			<button type="button" data-show="all" aria-pressed="true">{t.all} ({cards.length})</button>
 			{open < cards.length && <>
-			<button type="button" data-show="open" aria-pressed="false">Available ({open})</button>
-			<button type="button" data-show="escrow" aria-pressed="false">In escrow ({cards.length - open})</button>
+			<button type="button" data-show="open" aria-pressed="false">{t.open} ({open})</button>
+			<button type="button" data-show="escrow" aria-pressed="false">{t.escrow} ({cards.length - open})</button>
 			</>}
-			<span class="lots__hint" aria-hidden="true">Move across a photo to look around</span>
+			<span class="lots__hint" aria-hidden="true">{t.hint}</span>
 		</div>
 		<div class="lots">
 			{
@@ -22,13 +33,13 @@ const open = cards.filter((c) => !c.escrow).length;
 						<div class="lot__media">
 							<a class="lot__track" href={c.href} tabindex="-1" aria-hidden="true">
 								{c.photos.map((p, n) => (
-									<img src={p.src} {...photoSizes(p.src, i === 0 ? '(max-width: 900px) 100vw, 1320px' : '(max-width: 900px) 100vw, 660px')} alt={n === 0 ? `${c.name}, ${c.city}, ${c.state}, apartment building for sale` : ''} data-caption={p.caption} width="1200" height="800" loading="lazy" />
+									<img src={p.src} {...photoSizes(p.src, i === 0 ? '(max-width: 900px) 100vw, 1320px' : '(max-width: 900px) 100vw, 660px')} alt={n === 0 ? `${c.name}, ${c.city}, ${c.state}, ${t.alt}` : ''} data-caption={es ? photoCaptionsEs[p.caption] : p.caption} width="1200" height="800" loading="lazy" />
 								))}
 							</a>
 							<span class="lot__dots" aria-hidden="true">{c.photos.map((_, n) => <i class={n === 0 ? 'is-on' : ''} />)}</span>
 							<span class="lot__caption" aria-hidden="true"></span>
-							{c.flag && <span class="lot__flag">{c.flag}</span>}
-							<p class="lot__price">{c.price}</p>
+							{c.flag && <span class="lot__flag">{say(c.flag)}</span>}
+							<p class="lot__price">{say(c.price)}</p>
 						</div>
 						<div class="lot__body">
 							<div>
@@ -36,11 +47,11 @@ const open = cards.filter((c) => !c.escrow).length;
 								<p>{c.place}, {c.city}, {c.state} {c.zip}</p>
 							</div>
 							<dl>
-								{c.figures.map(([n, t]) => (
-									<div><dt>{t}</dt><dd>{n}</dd></div>
+								{c.figures.map(([n, word]) => (
+									<div><dt>{say(word)}</dt><dd>{n}</dd></div>
 								))}
 							</dl>
-							<a class="lot__go" href={c.href} aria-label={`View ${c.name}`}>{c.escrow ? 'View the details' : 'View details and offering memorandum'} &rarr;</a>
+							<a class="lot__go" href={c.href} aria-label={`${t.view} ${c.name}`}>{c.escrow ? t.details : t.om} &rarr;</a>
 						</div>
 					</article>
 				))

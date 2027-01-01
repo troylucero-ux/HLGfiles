@@ -11,7 +11,7 @@ interface Service {
 	srcset?: string;
 	place: string;
 }
-const { services } = Astro.props as { services: Service[] };
+const { services, lang = 'en' } = Astro.props as { services: Service[]; lang?: 'en' | 'es' };
 const sizes = '(max-width: 900px) 100vw, 1600px';
 ---
 
@@ -29,7 +29,7 @@ const sizes = '(max-width: 900px) 100vw, 1600px';
 		</div>
 	</div>
 	<div class="help__inner">
-		<h2>How We Help LA Apartment Owners</h2>
+		<h2>{lang === 'es' ? 'Cómo ayudamos a los dueños de apartamentos en Los Ángeles' : 'How We Help LA Apartment Owners'}</h2>
 		<ol class="help__list">
 			{
 				services.map((s, i) => (

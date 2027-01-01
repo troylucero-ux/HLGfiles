@@ -1,11 +1,103 @@
 ---
 import { site, team } from '../data/site';
 import NewsletterForm from './NewsletterForm.astro';
+import { BOV, PAGES_ES } from '../data/esSlugs';
 
 interface Props {
 	lang?: 'en' | 'es';
 }
 const { lang = 'en' } = Astro.props;
+
+const es = lang === 'es';
+const t = es
+	? { office: 'DRE de la oficina', follow: 'Siga a Highlight Multifamily Group', contact: 'Contacto', rights: 'Todos los derechos reservados.', privacy: 'Política de privacidad (en inglés)', terms: 'Términos y condiciones (en inglés)' }
+	: { office: 'Office DRE', follow: 'Follow Highlight Multifamily Group', contact: 'Contact', rights: 'All rights reserved.', privacy: 'Privacy Policy', terms: 'Terms & Conditions' };
+
+type Link = { href: string; label: string; lang?: 'es' };
+const columns: { heading: string; links: Link[] }[] = es
+	? [
+			{
+				heading: 'Empresa',
+				links: [
+					{ href: '/about/', label: 'Nuestro equipo (en inglés)' },
+					{ href: '/case-studies/', label: 'Casos de éxito (en inglés)' },
+					{ href: PAGES_ES.testimonios, label: 'Testimonios' },
+					{ href: '/es/insights/', label: 'Artículos' },
+					{ href: '/es/recursos/', label: 'Recursos para dueños' },
+					{ href: '/es/#formulario', label: 'Contacto' },
+				],
+			},
+			{
+				heading: 'Propiedades',
+				links: [
+					{ href: PAGES_ES.propiedades, label: 'Propiedades en venta' },
+					{ href: PAGES_ES.ventas, label: 'Ventas cerradas' },
+					{ href: '/property-value/', label: 'Calculadora de valor (en inglés)' },
+					{ href: '/measure-ula-calculator/', label: 'Calculadora Medida ULA (en inglés)' },
+					{ href: '/rent-increase-calculator/', label: 'Aumento de renta (en inglés)' },
+					{ href: '/land-for-development/', label: 'Terrenos para desarrollo (en inglés)' },
+					{ href: '/submarkets/', label: 'Submercados (en inglés)' },
+					{ href: '/market-report/', label: 'Reporte del mercado (en inglés)' },
+				],
+			},
+			{
+				heading: 'Servicios',
+				links: [
+					{ href: PAGES_ES.vender, label: 'Vender su edificio' },
+					{ href: BOV, label: 'Opinión de valor gratis' },
+					{ href: PAGES_ES.intercambios, label: 'Intercambios 1031' },
+					{ href: PAGES_ES.fideicomisos, label: 'Fideicomisos y herencias' },
+					{ href: PAGES_ES.tripleNet, label: 'Triple net (NNN) y DST' },
+					{ href: '/es/preguntas-frecuentes/', label: 'Preguntas frecuentes' },
+					{ href: '/', label: 'Homepage in English' },
+				],
+			},
+		]
+	: [
+			{
+				heading: 'Company',
+				links: [
+					{ href: '/about/', label: 'Our Team' },
+					{ href: '/case-studies/', label: 'Case Studies' },
+					{ href: '/testimonials/', label: 'Testimonials' },
+					{ href: '/insights/', label: 'Insights' },
+					{ href: '/resources/', label: 'Owner Resources' },
+					{ href: '/owner-guides/', label: 'Owner Guides' },
+					{ href: '/contact/', label: 'Contact' },
+				],
+			},
+			{
+				heading: 'Properties',
+				links: [
+					{ href: '/property-value/', label: 'Free Value Calculator' },
+					{ href: '/measure-ula-calculator/', label: 'Measure ULA Calculator' },
+					{ href: '/rent-increase-calculator/', label: 'Rent Increase Calculator' },
+					{ href: '/listings/', label: 'Listings' },
+					{ href: '/closed-sales/', label: 'Closed Sales' },
+					{ href: '/closed-sales/map/', label: 'Closed Sales Map' },
+					{ href: '/land-for-development/', label: 'Land for Development' },
+					{ href: '/submarkets/', label: 'Submarkets' },
+					{ href: '/submarket-reports/', label: 'Submarket Reports' },
+					{ href: '/market-report/', label: 'LA Market Report' },
+				],
+			},
+			{
+				heading: 'Services',
+				links: [
+					{ href: '/sell-apartment-building-los-angeles/', label: 'Sell Your Apartment Building' },
+					{ href: '/broker-opinion-of-value/', label: 'Free Broker Opinion of Value' },
+					{ href: '/1031-exchanges/', label: '1031 Exchanges' },
+					{ href: '/trust-and-estate-sales/', label: 'Trust & Estate Sales' },
+					{ href: '/spanish-speaking-apartment-broker-los-angeles/', label: 'Se Habla Español' },
+					{ href: '/es/', label: 'Inicio en Español', lang: 'es' },
+					{ href: '/es/insights/', label: 'Artículos en Español', lang: 'es' },
+					{ href: '/es/recursos/', label: 'Recursos en Español', lang: 'es' },
+					{ href: '/es/preguntas-frecuentes/', label: 'Preguntas Frecuentes en Español', lang: 'es' },
+					{ href: '/triple-net-dst/', label: 'Triple Net (NNN) & DSTs' },
+					{ href: '/faqs/', label: 'FAQs' },
+				],
+			},
+		];
 
 const year = new Date().getFullYear();
 ---
@@ -22,8 +114,8 @@ const year = new Date().getFullYear();
 				height="61"
 			/>
 			<p>{site.officeAddress}</p>
-			<p>Office DRE #{site.officeDRE}</p>
-			<ul class="site-footer__social" aria-label="Follow Highlight Multifamily Group">
+			<p>{t.office} #{site.officeDRE}</p>
+			<ul class="site-footer__social" aria-label={t.follow}>
 				<li>
 					<a href={site.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
 						<svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.03-1.85-3.03-1.85 0-2.14 1.45-2.14 2.94v5.66H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45c.98 0 1.78-.78 1.78-1.75V1.75C24 .78 23.2 0 22.22 0z"/></svg>
@@ -52,54 +144,21 @@ const year = new Date().getFullYear();
 			</ul>
 		</div>
 
-		<div class="site-footer__col">
-			<h2>Company</h2>
-			<ul>
-				<li><a href="/about/">Our Team</a></li>
-				<li><a href="/case-studies/">Case Studies</a></li>
-				<li><a href="/testimonials/">Testimonials</a></li>
-				<li><a href="/insights/">Insights</a></li>
-				<li><a href="/resources/">Owner Resources</a></li>
-				<li><a href="/owner-guides/">Owner Guides</a></li>
-				<li><a href="/contact/">Contact</a></li>
-			</ul>
-		</div>
+		{
+			columns.map((c) => (
+				<div class="site-footer__col">
+					<h2>{c.heading}</h2>
+					<ul>
+						{c.links.map((l) => (
+							<li><a href={l.href} lang={l.lang}>{l.label}</a></li>
+						))}
+					</ul>
+				</div>
+			))
+		}
 
 		<div class="site-footer__col">
-			<h2>Properties</h2>
-			<ul>
-				<li><a href="/property-value/">Free Value Calculator</a></li>
-				<li><a href="/measure-ula-calculator/">Measure ULA Calculator</a></li>
-				<li><a href="/rent-increase-calculator/">Rent Increase Calculator</a></li>
-				<li><a href="/listings/">Listings</a></li>
-				<li><a href="/closed-sales/">Closed Sales</a></li>
-				<li><a href="/closed-sales/map/">Closed Sales Map</a></li>
-				<li><a href="/land-for-development/">Land for Development</a></li>
-				<li><a href="/submarkets/">Submarkets</a></li>
-					<li><a href="/submarket-reports/">Submarket Reports</a></li>
-					<li><a href="/market-report/">LA Market Report</a></li>
-			</ul>
-		</div>
-
-		<div class="site-footer__col">
-			<h2>Services</h2>
-			<ul>
-				<li><a href="/sell-apartment-building-los-angeles/">Sell Your Apartment Building</a></li>
-				<li><a href="/broker-opinion-of-value/">Free Broker Opinion of Value</a></li>
-					<li><a href="/1031-exchanges/">1031 Exchanges</a></li>
-				<li><a href="/trust-and-estate-sales/">Trust &amp; Estate Sales</a></li>
-				<li><a href="/spanish-speaking-apartment-broker-los-angeles/">Se Habla Español</a></li>
-				<li><a href="/es/" lang="es">Inicio en Español</a></li>
-				<li><a href="/es/insights/" lang="es">Artículos en Español</a></li>
-				<li><a href="/es/recursos/" lang="es">Recursos en Español</a></li>
-				<li><a href="/es/preguntas-frecuentes/" lang="es">Preguntas Frecuentes en Español</a></li>
-				<li><a href="/triple-net-dst/">Triple Net (NNN) &amp; DSTs</a></li>
-				<li><a href="/faqs/">FAQs</a></li>
-			</ul>
-		</div>
-
-		<div class="site-footer__col">
-			<h2>Contact</h2>
+			<h2>{t.contact}</h2>
 			<ul class="site-footer__contacts">
 				{
 					team.map((member) => (
@@ -119,10 +178,10 @@ const year = new Date().getFullYear();
 	</div>
 
 	<div class="container site-footer__bottom">
-		<p>&copy; {year} {site.name}. All rights reserved.</p>
+		<p>&copy; {year} {site.name}. {t.rights}</p>
 		<ul>
-			<li><a href="/privacy-policy/">Privacy Policy</a></li>
-			<li><a href="/terms/">Terms &amp; Conditions</a></li>
+			<li><a href="/privacy-policy/">{t.privacy}</a></li>
+			<li><a href="/terms/">{t.terms}</a></li>
 		</ul>
 	</div>
 </footer>

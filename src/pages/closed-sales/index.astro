@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import MapHero from '../../components/MapHero.astro';
 import ClosedWall from '../../components/tiles/ClosedWall.astro';
 import { site } from '../../data/site';
+import { PAGES_ES } from '../../data/esSlugs';
 ---
 
 <BaseLayout
@@ -10,6 +11,10 @@ import { site } from '../../data/site';
 	description="Browse the apartment building and development site sales closed by Highlight Multifamily Group across the Los Angeles Metro Area, sorted by sale price."
 	darkTop
 >
+	<link slot="head" rel="alternate" hreflang="en" href={`${site.url}/closed-sales/`} />
+	<link slot="head" rel="alternate" hreflang="es" href={`${site.url}${PAGES_ES.ventas}`} />
+	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/closed-sales/`} />
+
 	<MapHero eyebrow="Track Record" title="LA Apartment Building Closed Sales">
 		{site.stats.unitsSold} units and {site.stats.closedSalesVolume} in closed sale value across Los Angeles
 		multifamily and development land. Each light is a building or site we have sold. Pick one.

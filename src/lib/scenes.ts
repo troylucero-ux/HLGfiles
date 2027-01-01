@@ -3,11 +3,11 @@
 import data from '../data/scenes.json';
 
 const byPath: [RegExp, keyof typeof data.scenes][] = [
-	[/^\/(es\/)?$/, 'clouds'],
+	[/^\/$/, 'clouds'],
 	[/^\/about\//, 'downtown'],
 	[/^\/(josh-kaplan|troy-lucero)\//, 'wilshire'],
 	[/^\/contact\//, 'clouds'],
-	[/^\/testimonials\//, 'burlington'],
+	[/^\/(es\/testimonios|testimonials)\//, 'burlington'],
 	[/^\/case-studies\/$/, 'gramercy'],
 	[/^\/listings\/$/, 'valley'],
 	[/^\/closed-sales\/map\//, 'city'],

@@ -1,0 +1,480 @@
+---
+// The Testimonials page in both languages: src/pages/testimonials/ and src/pages/es/testimonios/ only pass the language. The Spanish
+// words of each review are in src/data/testimonialsEs.ts.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { googleReviews, site } from '../data/site';
+import { photoSizes } from '../lib/photoSizes';
+import { pick, reviews as reviewsEn, reviewsEs, STAR } from '../lib/reviews';
+import { BOV, PAGES_ES } from '../data/esSlugs';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const reviews = lang === 'es' ? reviewsEs : reviewsEn;
+
+// The Burlington Portfolio review leads the page. The others follow in this order, so photo, color and plain cards alternate; a new review not listed here goes last.
+const [lead] = pick(['Lisa E.'], lang);
+const ordered = pick(['Martine M.', 'Wanda', 'Diana N.', 'Gustavo M.', 'Hwk L.', 'Martha R.', 'Jorge M.', 'Arsine P.', 'Steve C.', 'Jennifer P.', 'Eman D.'], lang);
+const others = [...ordered, ...reviews.filter((r) => r !== lead && !ordered.includes(r))];
+const tone = (i: number) => ['navy', 'white', 'dusk', 'white', 'navy', 'line', 'dusk', 'white', 'navy', 'white'][i % 10];
+
+const t = {
+	en: {
+		title: 'Client Testimonials | Highlight Multifamily Group',
+		description: 'Rated 5 stars on Google. Read what LA apartment building owners say about selling and buying with Josh Kaplan and Troy Lucero of Highlight Multifamily Group.',
+		eyebrow: 'Testimonials',
+		h1: 'What LA Apartment Owners Say About Working With Us',
+		intro: 'Real feedback from owners who trusted us with their multifamily property, in their own words.',
+		rated: `Rated ${googleReviews.rating} out of 5 stars on Google`,
+		stars: 'Stars on Google',
+		jump: 'See what owners say',
+		story: 'Read the case study',
+		google: 'Google Review',
+		note: 'Quotes marked Google Review were posted by our clients on Google.',
+		ctaHeading: 'Thinking About Selling?',
+		cta: 'Start with a free, confidential Broker Opinion of Value from Josh and Troy. No pressure, just data.',
+		button: 'Get My Free Valuation',
+		buttonHref: '/contact/?intent=bov',
+		call: 'Or call',
+	},
+	es: {
+		title: 'Testimonios de Clientes | Highlight Multifamily Group',
+		description: 'Calificados con 5 estrellas en Google. Lea lo que dicen los dueños de apartamentos en Los Ángeles sobre trabajar con Troy Lucero y Josh Kaplan.',
+		eyebrow: 'Testimonios',
+		h1: 'Lo que dicen los dueños de apartamentos en Los Ángeles sobre trabajar con nosotros',
+		intro: 'Comentarios reales de dueños que nos confiaron su propiedad multifamiliar, traducidos del inglés.',
+		rated: `Calificación de ${googleReviews.rating} de 5 estrellas en Google`,
+		stars: 'estrellas en Google',
+		jump: 'Vea lo que dicen los dueños',
+		story: 'Lea el caso (en inglés)',
+		google: 'Reseña de Google',
+		note: 'Los comentarios marcados como Reseña de Google los publicaron nuestros clientes en Google, en inglés. La traducción es nuestra.',
+		ctaHeading: '¿Piensa vender?',
+		cta: 'Empiece con una opinión de valor gratis y confidencial. Troy Lucero le atiende en español. Sin presión, solo datos.',
+		button: 'Pida mi opinión de valor gratis',
+		buttonHref: BOV,
+		call: 'O llame al',
+	},
+}[lang];
+
+const phoneHref = `tel:+1${site.phone.replace(/\D/g, '')}`;
+---
+
+<BaseLayout lang={lang} title={t.title} description={t.description}>
+	<link slot="head" rel="alternate" hreflang="en" href={`${site.url}/testimonials/`} />
+	<link slot="head" rel="alternate" hreflang="es" href={`${site.url}${PAGES_ES.testimonios}`} />
+	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/testimonials/`} />
+	<section class="t-hero">
+		<div class="container t-hero__inner">
+			<div class="t-hero__text">
+				<span class="eyebrow">{t.eyebrow}</span>
+				<h1>{t.h1}</h1>
+				<p>{t.intro}</p>
+			</div>
+
+			<div class="t-rating" aria-label={t.rated}>
+				<span class="t-stars t-stars--hero" aria-hidden="true">
+					{[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 24 24"><path d={STAR} /></svg>)}
+				</span>
+				<span class="t-rating__count">{googleReviews.rating} {t.stars}</span>
+				<a href="#reviews" class="t-rating__link">{t.jump} &darr;</a>
+			</div>
+		</div>
+		<svg class="t-hero__skyline" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 90V62l60-6 60 6 80-14 40 8 60-12 80 10 70-8 60 6 90-12 50 6 70-10 60 8 80-6 60 4 90-10 60 8 70-6 60 6 80-8 70 6 60-4 80 8 70-6 60 4 80-8 60 6 70-4v40z" /></svg>
+	</section>
+
+	<section class="section t-body" id="reviews">
+		<div class="container">
+			<figure class="r-lead">
+				<div class="r-lead__photo"><img src={lead.photo} {...photoSizes(lead.photo, '(max-width: 900px) 100vw, 640px')} alt={lead.photoName} width="900" height="900" /></div>
+				<div class="r-lead__text">
+					<p class="r-pull" aria-hidden="true"><mark class="r-mark">{lead.shown}</mark></p>
+					<blockquote>&ldquo;{lead.quote}&rdquo;</blockquote>
+					<figcaption>
+						<strong>{lead.name}</strong>
+						<span>{lead.fact}</span>
+						{lead.caseStudySlug && <a href={`/case-studies/${lead.caseStudySlug}/`}>{t.story} &rarr;</a>}
+					</figcaption>
+				</div>
+			</figure>
+
+			<div class="r-wall">
+				{
+					others.map((p, i) => (
+						<figure class={`r-card r-card--${p.photo ? 'white' : tone(i)}`}>
+							{p.photo && <img class="r-card__photo" src={p.photo} {...photoSizes(p.photo, '(max-width: 900px) 100vw, 640px')} alt={p.photoName} width="900" height="600" loading="lazy" />}
+							<div class="r-card__in">
+								<p class="r-pull" aria-hidden="true"><mark class="r-mark">{p.shown}</mark></p>
+								<blockquote>&ldquo;{p.quote}&rdquo;</blockquote>
+								<figcaption>
+									<strong>{p.name}</strong>
+									{p.fact && <span>{p.fact}</span>}
+									{p.isGoogle && <span class="r-google">{t.google}</span>}
+									{p.caseStudySlug && <a href={`/case-studies/${p.caseStudySlug}/`}>{t.story} &rarr;</a>}
+								</figcaption>
+							</div>
+						</figure>
+					))
+				}
+			</div>
+
+			<p class="t-note">{t.note}</p>
+		</div>
+	</section>
+
+	<section class="t-cta">
+		<div class="container t-cta__inner">
+			<div>
+				<h2>{t.ctaHeading}</h2>
+				<p>{t.cta}</p>
+			</div>
+			<div class="t-cta__actions">
+				<a href={t.buttonHref} class="btn btn-gold" data-cta="testimonials-bov">{t.button}</a>
+				<a href={phoneHref} class="t-cta__call" data-cta="testimonials-call">{t.call} {site.phone}</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>
+
+<style>
+	/* ---- Hero ---- */
+	.t-hero {
+		position: relative;
+		overflow: hidden;
+		color: #fff;
+		background: var(--navy-dark);
+		padding-block: clamp(3rem, 7vw, 4.75rem) clamp(5.5rem, 10vw, 7.5rem);
+	}
+
+	.t-hero__inner {
+		position: relative;
+		z-index: 1;
+		display: grid;
+		grid-template-columns: minmax(0, 1.5fr) minmax(0, 0.8fr);
+		gap: clamp(1.5rem, 5vw, 4rem);
+		align-items: center;
+	}
+
+	.t-hero h1 {
+		color: #fff;
+		margin: 0.4rem 0 0.9rem;
+		font-size: clamp(2rem, 4.6vw, 3.1rem);
+		line-height: 1.12;
+	}
+
+	.t-hero p {
+		color: #d7e0ea;
+		font-size: 1.1rem;
+		max-width: 36rem;
+		margin: 0;
+	}
+
+	.t-hero .eyebrow {
+		color: var(--gold-light);
+	}
+
+	.t-hero__skyline {
+		position: absolute;
+		left: 0;
+		right: 0;
+		bottom: -1px;
+		width: 100%;
+		height: clamp(40px, 6vw, 80px);
+		fill: var(--paper);
+	}
+
+	/* ---- Rating card ---- */
+	.t-rating {
+		display: grid;
+		justify-items: center;
+		gap: 0.3rem;
+		text-align: center;
+		padding: 1.6rem 1.5rem 1.4rem;
+		background: rgb(255 255 255 / 0.08);
+		border: 1px solid rgb(255 255 255 / 0.22);
+		border-radius: 0;
+		backdrop-filter: blur(4px);
+	}
+
+	.t-rating__count {
+		font-family: var(--font-serif);
+		font-size: clamp(1.7rem, 3.2vw, 2.1rem);
+		line-height: 1.15;
+		color: #fff;
+		margin-top: 0.15rem;
+	}
+
+	.t-stars--hero svg {
+		width: clamp(1.9rem, 3.4vw, 2.4rem);
+		height: clamp(1.9rem, 3.4vw, 2.4rem);
+	}
+
+	.t-rating__link {
+		margin-top: 0.7rem;
+		color: var(--gold-light);
+		font-weight: 700;
+		font-size: 0.9rem;
+		text-decoration: none;
+		border-bottom: 1px solid var(--gold-light);
+		padding-bottom: 0.1rem;
+	}
+
+	.t-rating__link:hover {
+		color: #fff;
+		border-color: #fff;
+	}
+
+	.t-stars {
+		display: inline-flex;
+		gap: 0.2rem;
+	}
+
+	.t-stars svg {
+		width: 1.45rem;
+		height: 1.45rem;
+		fill: var(--gold-light);
+	}
+
+	.t-stars--sm svg {
+		width: 1rem;
+		height: 1rem;
+		fill: var(--gold);
+	}
+
+	/* ---- Body ---- */
+	.t-body {
+		scroll-margin-top: 5rem;
+		background: var(--paper);
+		padding-top: clamp(1.5rem, 3vw, 2.5rem);
+	}
+
+	/* The gold stroke behind a key phrase is drawn when it scrolls into view. */
+	.r-mark {
+		color: inherit;
+		background: linear-gradient(var(--stroke, rgb(240 180 140 / 0.75)), var(--stroke, rgb(240 180 140 / 0.75))) 0 82% / 100% 0.36em no-repeat;
+		-webkit-box-decoration-break: clone;
+		box-decoration-break: clone;
+	}
+
+	:global(.r-draw) .r-mark {
+		background-size: 0 0.36em;
+	}
+
+	:global(.r-draw) .is-seen .r-mark {
+		background-size: 100% 0.36em;
+		transition: background-size 1.2s cubic-bezier(0.65, 0, 0.2, 1) 0.2s;
+	}
+
+	.r-lead {
+		display: grid;
+		grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+		gap: clamp(2rem, 5vw, 5rem);
+		align-items: center;
+		margin: 0 0 clamp(3rem, 6vw, 5rem);
+	}
+
+	.r-lead__photo img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 1;
+		object-fit: cover;
+	}
+
+	.r-lead blockquote {
+		margin: 0 0 1.8rem;
+		max-width: 38rem;
+		font-size: 1.15rem;
+		line-height: 1.65;
+	}
+
+	.r-lead figcaption,
+	.r-card figcaption {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		gap: 0.15rem 1.1rem;
+	}
+
+	.r-lead strong,
+	.r-card strong {
+		font-size: 1.1rem;
+		color: var(--navy-dark);
+	}
+
+	.r-wall {
+		columns: 2;
+		column-gap: 1.5rem;
+	}
+
+	.r-card {
+		break-inside: avoid;
+		margin: 0 0 1.5rem;
+		background: var(--paper-alt);
+		color: var(--ink);
+	}
+
+	.r-card__photo {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 3 / 2;
+		object-fit: cover;
+	}
+
+	.r-card__in {
+		padding: clamp(1.6rem, 3.2vw, 2.9rem);
+	}
+
+	.r-pull {
+		margin: 0 0 1.4rem;
+		font-family: var(--font-serif);
+		font-size: clamp(1.9rem, 3.1vw, 2.9rem);
+		font-weight: 380;
+		line-height: 1.12;
+		letter-spacing: -0.026em;
+		color: var(--navy-dark);
+		text-wrap: balance;
+	}
+
+	.r-lead .r-pull {
+		font-size: clamp(2.3rem, 4.6vw, 4.4rem);
+		line-height: 1.04;
+	}
+
+	.r-pull::first-letter {
+		text-transform: uppercase;
+	}
+
+	.r-card blockquote {
+		margin: 0 0 1.5rem;
+		font-size: 1.05rem;
+		line-height: 1.64;
+	}
+
+	.r-card figcaption {
+		padding-top: 1rem;
+		border-top: 1px solid rgb(12 46 80 / 0.18);
+	}
+
+	.r-card--line {
+		background: #fff;
+		box-shadow: inset 0 0 0 1px var(--border);
+	}
+
+	.r-card--dusk {
+		--stroke: rgb(255 255 255 / 0.6);
+		background: var(--dusk);
+		color: #1c2b3d;
+	}
+
+	.r-card--navy {
+		--stroke: rgb(240 180 140 / 0.42);
+		background: var(--navy-dark);
+		color: #dfe6ee;
+	}
+
+	.r-card--navy :is(.r-pull, strong) {
+		color: #fff;
+	}
+
+	.r-card--navy a {
+		color: var(--dusk) !important;
+	}
+
+	.r-card--navy figcaption {
+		border-color: rgb(255 255 255 / 0.25);
+	}
+
+	@media (max-width: 900px) {
+		.r-lead {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.r-lead__photo img {
+			aspect-ratio: 4 / 3;
+		}
+
+		.r-wall {
+			columns: 1;
+		}
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.r-mark {
+			background-size: 100% 0.36em !important;
+			transition: none !important;
+		}
+	}
+
+	.t-note {
+		max-width: 52rem;
+		margin: 2rem auto 0;
+		font-size: 0.82rem;
+		color: var(--ink-light);
+		text-align: center;
+		line-height: 1.55;
+	}
+
+	/* ---- Call to action ---- */
+	.t-cta {
+		background: var(--navy-dark);
+		color: #fff;
+		padding-block: clamp(2.25rem, 5vw, 3.25rem);
+	}
+
+	.t-cta__inner {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1.5rem;
+	}
+
+	.t-cta h2 {
+		color: #fff;
+		margin: 0 0 0.4rem;
+	}
+
+	.t-cta p {
+		margin: 0;
+		color: #d7e0ea;
+		max-width: 34rem;
+	}
+
+	.t-cta__actions {
+		display: flex;
+		align-items: center;
+		flex-wrap: wrap;
+		gap: 1.25rem;
+	}
+
+	.t-cta__call {
+		color: #fff;
+		font-weight: 700;
+		text-decoration: underline;
+		text-underline-offset: 3px;
+	}
+
+	@media (max-width: 860px) {
+		.t-hero__inner {
+			grid-template-columns: 1fr;
+		}
+
+		.t-rating {
+			justify-self: start;
+			width: min(100%, 20rem);
+		}
+	}
+
+</style>
+
+<script>
+	// Scripts off: every stroke is already drawn.
+	if ('IntersectionObserver' in window) {
+		document.documentElement.classList.add('r-draw');
+		const seen = new IntersectionObserver(
+			(entries) => entries.forEach((e) => e.isIntersecting && (e.target.classList.add('is-seen'), seen.unobserve(e.target))),
+			{ rootMargin: '0px 0px -18% 0px' },
+		);
+		document.querySelectorAll('.r-lead, .r-card').forEach((el) => seen.observe(el));
+	}
+</script>

@@ -1,0 +1,139 @@
+---
+// The Listings page in both languages: src/pages/listings/ and src/pages/es/propiedades-en-venta/ only pass the language.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BOVForm from './BOVForm.astro';
+import BuyerListForm from './BuyerListForm.astro';
+import MapHero from './MapHero.astro';
+import ListingTiles from './tiles/ListingTiles.astro';
+import { cards } from '../lib/listingCards';
+import { closings } from '../data/closings';
+import { site } from '../data/site';
+import { PAGES_ES } from '../data/esSlugs';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+
+const availableCount = cards.filter((l) => !l.escrow).length;
+const escrowCount = cards.length - availableCount;
+
+// Most recent closing with a full date.
+const recent = [...closings].filter((c) => (c.soldDate ?? '').length === 10).sort((a, b) => (b.soldDate as string).localeCompare(a.soldDate as string))[0];
+
+const t = {
+	en: {
+		title: 'LA Apartment Buildings for Sale | Highlight Multifamily Group',
+		description: 'Apartment buildings for sale in the Los Angeles area from Highlight Multifamily Group: units, cap rate, price per unit, photos and instant offering memorandum downloads.',
+		eyebrow: 'Listings',
+		h1: 'LA Apartment Buildings for Sale',
+		intro: `${availableCount} available now${escrowCount ? `, ${escrowCount} in escrow` : ''}. Pick a price on the map, or scroll down to see each building.`,
+		none: 'Multifamily opportunities from Highlight Multifamily Group across the Los Angeles area.',
+		emptyHeading: 'No Active Listings Right Now',
+		empty: "We don't have any properties actively on the market at this moment. Many of our best deals move off-market, so join the buyer list below or contact us directly to hear about opportunities before they're publicly listed, or browse our <a href=\"/closed-sales/\">closed sales</a> to see the kind of properties we work with.",
+		emptyButton: 'Get in Touch',
+		emptyHref: '/contact/',
+		recent: 'Recently closed:',
+		all: 'See all closed sales',
+		allHref: '/closed-sales/',
+		bov: ['Thinking About Selling?', 'Get a free, confidential Broker Opinion of Value.'],
+	},
+	es: {
+		title: 'Edificios de Apartamentos en Venta en Los Ángeles',
+		description: 'Edificios de apartamentos en venta en el área de Los Ángeles: unidades, cap rate, precio por unidad y fotos. Troy Lucero le atiende en español.',
+		eyebrow: 'Propiedades en venta',
+		h1: 'Edificios de apartamentos en venta en Los Ángeles',
+		intro: `${availableCount} ${availableCount === 1 ? 'disponible' : 'disponibles'} ahora${escrowCount ? `, ${escrowCount} en escrow` : ''}. Escoja un precio en el mapa o baje para ver cada edificio.`,
+		none: 'Oportunidades multifamiliares de Highlight Multifamily Group en el área de Los Ángeles.',
+		emptyHeading: 'No hay propiedades en venta en este momento',
+		empty: `Ahora mismo no tenemos propiedades en el mercado. Muchas de nuestras ventas se hacen fuera del mercado, así que únase a la lista de compradores o llámenos para enterarse antes de que se anuncien. También puede ver nuestras <a href="${PAGES_ES.ventas}">ventas cerradas</a>.`,
+		emptyButton: 'Contáctenos',
+		emptyHref: '#formulario',
+		recent: 'Recién cerrada:',
+		all: 'Ver todas las ventas cerradas',
+		allHref: PAGES_ES.ventas,
+		bov: ['¿Piensa vender?', 'Pida una opinión de valor gratis y confidencial.'],
+	},
+}[lang];
+
+const itemList = {
+	'@context': 'https://schema.org',
+	'@type': 'ItemList',
+	itemListElement: cards.map((l, i) => ({
+		'@type': 'ListItem',
+		position: i + 1,
+		url: `https://highlightreg.com/listings/${l.slug}/`,
+		name: `${l.name}, ${l.city}, ${l.state}`,
+	})),
+};
+---
+
+<BaseLayout lang={lang} title={t.title} description={t.description} darkTop>
+	<link slot="head" rel="alternate" hreflang="en" href={`${site.url}/listings/`} />
+	<link slot="head" rel="alternate" hreflang="es" href={`${site.url}${PAGES_ES.propiedades}`} />
+	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/listings/`} />
+
+	<MapHero eyebrow={t.eyebrow} title={t.h1} forSale={cards} lang={lang}>
+		{cards.length === 0 ? t.none : t.intro}
+		{lang === 'es' && <span class="es-note">Troy Lucero le atiende en español.</span>}
+	</MapHero>
+
+	{
+		cards.length > 0 ? (
+			<ListingTiles lang={lang} />
+		) : (
+			<section class="section">
+				<div class="container">
+					<div class="empty-state">
+						<h2>{t.emptyHeading}</h2>
+						<p set:html={t.empty} />
+						<a href={t.emptyHref} class="btn btn-navy">{t.emptyButton}</a>
+					</div>
+				</div>
+			</section>
+		)
+	}
+
+	<section class="section buyer-section">
+		<div class="container">
+			<BuyerListForm lang={lang} />
+			{
+				recent && (
+					<p class="recent">
+						{t.recent} <a href={`/closed-sales/${recent.slug}/`}>{recent.name}, {recent.city}</a>. <a href={t.allHref}>{t.all}</a>
+					</p>
+				)
+			}
+		</div>
+	</section>
+
+	<section class="section section-alt" id={lang === 'es' ? 'formulario' : undefined}>
+		<div class="container">
+			<BOVForm heading={t.bov[0]} subheading={t.bov[1]} lang={lang} />
+		</div>
+	</section>
+
+	<script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+</BaseLayout>
+
+<style>
+	.es-note {
+		display: block;
+		margin-top: 0.6rem;
+	}
+
+	.empty-state {
+		max-width: 640px;
+		background: var(--paper-alt);
+		border-top: 1px solid var(--navy-dark);
+		border-radius: 0;
+		padding: 2.75rem;
+	}
+
+	.buyer-section {
+		padding-top: 0;
+	}
+
+	.recent {
+		margin: 1.1rem 0 0;
+		font-size: 0.92rem;
+		color: var(--ink-light);
+	}
+</style>

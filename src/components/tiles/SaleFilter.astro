@@ -2,18 +2,23 @@
 // The closed sales filter, written as a sentence. It hides every [data-sale] that does not match and dims its light on the map.
 import { closings } from '../../data/closings';
 import { submarkets } from '../../data/submarkets';
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const t = {
+	en: { label: 'Filter closed sales', say: ['Show me ', ' in ', ' at '], type: 'Type of property', types: ['every sale', 'apartment buildings', 'development sites'], hood: 'Neighborhood', anyHood: 'any neighborhood', price: 'Price range', prices: ['any price', 'under $2 million', '$2 to $5 million', '$5 to $15 million', '$15 million and up'], none: 'No closed sales match that.', reset: 'Show every sale' },
+	es: { label: 'Filtrar ventas cerradas', say: ['Ver ', ' en ', ' de '], type: 'Tipo de propiedad', types: ['todas las ventas', 'edificios de apartamentos', 'terrenos para desarrollo'], hood: 'Zona', anyHood: 'cualquier zona', price: 'Rango de precio', prices: ['cualquier precio', 'menos de $2 millones', '$2 a $5 millones', '$5 a $15 millones', '$15 millones o más'], none: 'Ninguna venta cerrada coincide.', reset: 'Mostrar todas las ventas' },
+}[lang];
 const hoods = submarkets.filter((s) => closings.some((c) => c.submarket === s.slug)).sort((a, b) => a.name.localeCompare(b.name));
 ---
 
-<form class="ask" id="sale-filter" aria-label="Filter closed sales">
-	{'Show me '}
-	<select name="type" aria-label="Type of property"><option value="">every sale</option><option value="apartment">apartment buildings</option><option value="development-site">development sites</option></select>
-	{' in '}
-	<select name="hood" aria-label="Neighborhood"><option value="">any neighborhood</option>{hoods.map((h) => <option value={h.slug}>{h.name}</option>)}</select>
-	{' at '}
-	<select name="price" aria-label="Price range"><option value="">any price</option><option value="0-2">under $2 million</option><option value="2-5">$2 to $5 million</option><option value="5-15">$5 to $15 million</option><option value="15-999">$15 million and up</option></select>
+<form class="ask" id="sale-filter" aria-label={t.label}>
+	{t.say[0]}
+	<select name="type" aria-label={t.type}>{['', 'apartment', 'development-site'].map((v, i) => <option value={v}>{t.types[i]}</option>)}</select>
+	{t.say[1]}
+	<select name="hood" aria-label={t.hood}><option value="">{t.anyHood}</option>{hoods.map((h) => <option value={h.slug}>{h.name}</option>)}</select>
+	{t.say[2]}
+	<select name="price" aria-label={t.price}>{['', '0-2', '2-5', '5-15', '15-999'].map((v, i) => <option value={v}>{t.prices[i]}</option>)}</select>
 </form>
-<p class="ask__none" id="sale-none" hidden>No closed sales match that. <button type="button" id="sale-reset">Show every sale</button></p>
+<p class="ask__none" id="sale-none" hidden>{t.none} <button type="button" id="sale-reset">{t.reset}</button></p>
 
 <style>
 	.ask {

@@ -3,7 +3,7 @@
 // and above the map on a phone; it steps aside while someone is zoomed in or has dragged the map.
 import NightMap from './NightMap.astro';
 import type { Listing } from '../data/listings';
-const { eyebrow, title, forSale } = Astro.props as { eyebrow: string; title: string; forSale?: Listing[] };
+const { eyebrow, title, forSale, lang } = Astro.props as { eyebrow: string; title: string; forSale?: Listing[]; lang?: 'en' | 'es' };
 ---
 
 <section class="map-hero">
@@ -12,7 +12,7 @@ const { eyebrow, title, forSale } = Astro.props as { eyebrow: string; title: str
 		<h1>{title}</h1>
 		<p><slot /></p>
 	</div>
-	<NightMap forSale={forSale} />
+	<NightMap forSale={forSale} lang={lang} />
 </section>
 
 <style>

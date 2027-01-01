@@ -2,14 +2,20 @@
 // Owner reviews as a stack of cards: drag the top one away, or pick a name. The key phrase gets a gold marker stroke.
 import { photoSizes } from '../lib/photoSizes';
 import { pick, STAR } from '../lib/reviews';
-const cards = pick(['Martine M.', 'Lisa E.', 'Wanda', 'Arsine P.', 'Eman D.', 'Martha R.', 'Diana N.', 'Jorge M.']);
+import { PAGES_ES } from '../data/esSlugs';
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const t = {
+	en: { heading: 'Trusted by LA Apartment Owners', all: '5 Stars on Google. Read all reviews', allHref: '/testimonials/', google: 'Google Review', story: 'Read the case study', prev: 'Previous review', next: 'Next review', drag: 'Drag a card', or: ', or pick a name' },
+	es: { heading: 'Dueños de apartamentos en Los Ángeles confían en nosotros', all: '5 estrellas en Google. Lea todas las reseñas', allHref: PAGES_ES.testimonios, google: 'Reseña de Google, traducida del inglés', story: 'Lea el caso (en inglés)', prev: 'Reseña anterior', next: 'Reseña siguiente', drag: 'Arrastre una tarjeta', or: ' o escoja un nombre' },
+}[lang];
+const cards = pick(['Martine M.', 'Lisa E.', 'Wanda', 'Arsine P.', 'Eman D.', 'Martha R.', 'Diana N.', 'Jorge M.'], lang);
 ---
 
 <section class="deck" id="reviews" aria-labelledby="deck-heading">
 	<div class="container deck__grid">
 		<div class="deck__side">
 			<span class="deck__stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 24 24"><path d={STAR} /></svg>)}</span>
-			<h2 id="deck-heading">Trusted by LA Apartment Owners</h2>
+			<h2 id="deck-heading">{t.heading}</h2>
 			<ul class="deck__names">
 				{cards.map((r, i) => (
 					<li>
@@ -20,7 +26,7 @@ const cards = pick(['Martine M.', 'Lisa E.', 'Wanda', 'Arsine P.', 'Eman D.', 'M
 					</li>
 				))}
 			</ul>
-			<a class="deck__all" href="/testimonials/">5 Stars on Google. Read all reviews &rarr;</a>
+			<a class="deck__all" href={t.allHref}>{t.all}&nbsp;&rarr;</a>
 		</div>
 		<div class="deck__stage">
 			<div class="deck__cards">
@@ -36,17 +42,17 @@ const cards = pick(['Martine M.', 'Lisa E.', 'Wanda', 'Arsine P.', 'Eman D.', 'M
 							<blockquote>&ldquo;{r.quote}&rdquo;</blockquote>
 							<figcaption>
 								<b>{r.name}</b>
-								{r.isGoogle && <span>Google Review</span>}
-								{r.caseStudySlug && <a href={`/case-studies/${r.caseStudySlug}/`} draggable="false">Read the case study &rarr;</a>}
+								{r.isGoogle && <span>{t.google}</span>}
+								{r.caseStudySlug && <a href={`/case-studies/${r.caseStudySlug}/`} draggable="false">{t.story} &rarr;</a>}
 							</figcaption>
 						</div>
 					</figure>
 				))}
 			</div>
 			<div class="deck__move">
-				<button type="button" data-step="-1" aria-label="Previous review">&larr;</button>
-				<button type="button" data-step="1" aria-label="Next review">&rarr;</button>
-				<span aria-hidden="true">Drag a card<i>, or pick a name</i></span>
+				<button type="button" data-step="-1" aria-label={t.prev}>&larr;</button>
+				<button type="button" data-step="1" aria-label={t.next}>&rarr;</button>
+				<span aria-hidden="true">{t.drag}<i>{t.or}</i></span>
 			</div>
 		</div>
 	</div>

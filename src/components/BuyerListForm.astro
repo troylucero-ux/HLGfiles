@@ -1,44 +1,67 @@
 ---
 // "Hear about new listings first": the buyer-list sign-up strip on the Listings page. Posts to /api/buyer-list, which
-// records the buyer in Pipedrive. Name and email are required, phone is optional, and consent is explicit.
+// records the buyer in Pipedrive. Name and email are required, phone is optional, and consent is explicit. `lang="es"` shows the form in Spanish and tells
+// Pipedrive that the buyer prefers Spanish.
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const t = {
+	en: {
+		badge: 'Buyer list', heading: 'Hear about new listings first', intro: 'Many of our deals sell before they are advertised. Join the list and we will tell you when a new building comes up.',
+		name: 'Name', namePh: 'Your name', email: 'Email', emailPh: 'you@example.com', phone: 'Phone', optional: '(optional)',
+		consent: 'I agree to the <a href="/privacy-policy/">Privacy Policy</a> and to be contacted about new listings. You can unsubscribe at any time.',
+		submit: 'Join the buyer list', done: '<strong>You are on the list.</strong> We will email you when a new building comes up.',
+	},
+	es: {
+		badge: 'Lista de compradores', heading: 'Entérese primero de las nuevas propiedades', intro: 'Muchas de nuestras propiedades se venden antes de anunciarse. Únase a la lista y le avisaremos cuando haya un edificio nuevo.',
+		name: 'Nombre', namePh: 'Su nombre', email: 'Correo electrónico', emailPh: 'usted@ejemplo.com', phone: 'Teléfono', optional: '(opcional)',
+		consent: 'Acepto la <a href="/privacy-policy/">Política de Privacidad</a> (en inglés) y que me contacten sobre nuevas propiedades. Puede cancelar la suscripción en cualquier momento.',
+		submit: 'Unirme a la lista de compradores', done: '<strong>Ya está en la lista.</strong> Le escribiremos cuando haya un edificio nuevo.',
+	},
+}[lang];
+// What the script shows under the button.
+const live = {
+	en: { missing: 'Please enter your name and email and accept the privacy policy.', sending: 'Sending...', error: 'Something went wrong. Please try again.', offline: 'Something went wrong. Please try again or call us directly.' },
+	es: { missing: 'Escriba su nombre y correo electrónico, y acepte la política de privacidad.', sending: 'Enviando...', error: 'Algo salió mal. Inténtelo de nuevo.', offline: 'Algo salió mal. Inténtelo de nuevo o llámenos.' },
+}[lang];
 ---
 
-<section class="buyer-list" id="buyer-list">
+<section class="buyer-list" id="buyer-list" data-live={JSON.stringify(live)}>
 	<div class="buyer-list__intro">
-		<span class="buyer-list__badge">Buyer list</span>
-		<h2>Hear about new listings first</h2>
-		<p>Many of our deals sell before they are advertised. Join the list and we will tell you when a new building comes up.</p>
+		<span class="buyer-list__badge">{t.badge}</span>
+		<h2>{t.heading}</h2>
+		<p>{t.intro}</p>
 	</div>
 	<form class="buyer-list__form js-buyer-list" novalidate>
 		<div class="buyer-list__grid">
 			<div>
-				<label for="bl-name">Name</label>
-				<input id="bl-name" name="name" type="text" placeholder="Your name" autocomplete="name" required />
+				<label for="bl-name">{t.name}</label>
+				<input id="bl-name" name="name" type="text" placeholder={t.namePh} autocomplete="name" required />
 			</div>
 			<div>
-				<label for="bl-email">Email</label>
-				<input id="bl-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required />
+				<label for="bl-email">{t.email}</label>
+				<input id="bl-email" name="email" type="email" placeholder={t.emailPh} autocomplete="email" required />
 			</div>
 			<div class="buyer-list__wide">
-				<label for="bl-phone">Phone <span class="buyer-list__opt">(optional)</span></label>
+				<label for="bl-phone">{t.phone} <span class="buyer-list__opt">{t.optional}</span></label>
 				<input id="bl-phone" name="phone" type="tel" placeholder="(310) 555-0123" autocomplete="tel" />
 			</div>
 		</div>
+		{lang === 'es' && <input type="hidden" name="language" value="Spanish" />}
 		<label class="buyer-list__consent">
 			<input type="checkbox" name="privacyConsent" required />
-			<span>I agree to the <a href="/privacy-policy/">Privacy Policy</a> and to be contacted about new listings. You can unsubscribe at any time.</span>
+			<span set:html={t.consent} />
 		</label>
-		<button type="submit" class="buyer-list__submit">Join the buyer list</button>
+		<button type="submit" class="buyer-list__submit">{t.submit}</button>
 		<p class="buyer-list__status" role="status" hidden></p>
 	</form>
 	<div class="buyer-list__done" hidden>
-		<p><strong>You are on the list.</strong> We will email you when a new building comes up.</p>
+		<p set:html={t.done} />
 	</div>
 </section>
 
 <script>
 	const box = document.querySelector<HTMLElement>('.buyer-list');
 	if (box) {
+		const live: Record<string, string> = JSON.parse(box.dataset.live!);
 		const form = box.querySelector<HTMLFormElement>('.js-buyer-list')!;
 		const status = box.querySelector<HTMLParagraphElement>('.buyer-list__status')!;
 		const done = box.querySelector<HTMLElement>('.buyer-list__done')!;
@@ -49,7 +72,7 @@
 			status.hidden = false;
 			status.style.color = '#ffb4ab';
 			if (!form.checkValidity()) {
-				status.textContent = 'Please enter your name and email and accept the privacy policy.';
+				status.textContent = live.missing;
 				form.reportValidity();
 				return;
 			}
@@ -59,7 +82,7 @@
 
 			button.disabled = true;
 			status.style.color = '';
-			status.textContent = 'Sending...';
+			status.textContent = live.sending;
 			try {
 				const res = await fetch('/api/buyer-list', {
 					method: 'POST',
@@ -77,11 +100,11 @@
 					done.hidden = false;
 				} else {
 					status.style.color = '#ffb4ab';
-					status.textContent = result.error ?? 'Something went wrong. Please try again.';
+					status.textContent = data.language ? live.error : (result.error ?? live.error);
 				}
 			} catch {
 				status.style.color = '#ffb4ab';
-				status.textContent = 'Something went wrong. Please try again or call us directly.';
+				status.textContent = live.offline;
 			} finally {
 				button.disabled = false;
 			}
@@ -179,7 +202,7 @@
 		accent-color: var(--gold);
 	}
 
-	.buyer-list__consent a {
+	.buyer-list__consent :global(a) {
 		color: #fff;
 		text-decoration: underline;
 	}

@@ -1,5 +1,6 @@
 ---
-import { BOV, PAGES_ES } from '../data/esSlugs';
+import { BOV, PAGES_ES, PAIRS } from '../data/esSlugs';
+import { postsEs } from '../data/postsEs';
 
 interface Props {
 	lang?: 'en' | 'es';
@@ -7,56 +8,58 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const es = lang === 'es';
 
-// The English page that matches the Spanish page the visitor is on, for the language switch. Anything else goes to the English homepage.
-const englishCounterpart: Record<string, string> = {
-	'/es/': '/',
-	'/es/intercambios-1031/': '/1031-exchanges/',
-	'/es/ventas-de-fideicomisos-y-herencias/': '/trust-and-estate-sales/',
-	'/es/triple-net-dst/': '/triple-net-dst/',
-	'/es/preguntas-frecuentes/': '/faqs/',
-	'/es/insights/': '/insights/',
-	'/es/recursos/': '/resources/',
-};
-const englishHref = englishCounterpart[Astro.url.pathname] ?? '/';
+// The same page in the other language, for the language switch. A page with no twin goes to the other homepage.
+const path = Astro.url.pathname;
+const articleEs = es && postsEs.find((p) => path === `/es/insights/${p.slug}/`);
+const articleEn = !es && postsEs.find((p) => p.enSlug && path === `/insights/${p.enSlug}/`);
+const englishHref = PAIRS[path] ?? (articleEs && articleEs.enSlug ? `/insights/${articleEs.enSlug}/` : '/');
+const spanishHref = articleEn ? `/es/insights/${articleEn.slug}/` : (Object.keys(PAIRS).find((k) => PAIRS[k] === path) ?? '/es/');
 
 // Spanish menu: Spanish pages where they exist; the rest link to the English page and say so.
 const navGroupsEs = [
 	{
-		label: 'Servicios',
+		label: 'Nosotros',
 		links: [
-			{ href: BOV, label: 'Opinión de valor gratis' },
-			{ href: '/es/vender-edificio-de-apartamentos-los-angeles/', label: 'Vender su edificio' },
-			{ href: PAGES_ES.intercambios, label: 'Intercambios 1031' },
-			{ href: PAGES_ES.fideicomisos, label: 'Fideicomisos y herencias' },
-			{ href: PAGES_ES.tripleNet, label: 'Triple net (NNN) y DST' },
+			{ href: '/about/', label: 'Nuestro equipo (en inglés)' },
+			{ href: PAGES_ES.testimonios, label: 'Testimonios' },
 		],
 	},
 	{
 		label: 'Propiedades',
 		links: [
-			{ href: '/closed-sales/', label: 'Ventas cerradas (en inglés)' },
-			{ href: '/listings/', label: 'Propiedades en venta (en inglés)' },
+			{ href: PAGES_ES.propiedades, label: 'Propiedades en venta' },
+			{ href: PAGES_ES.ventas, label: 'Ventas cerradas' },
 			{ href: '/land-for-development/', label: 'Terrenos para desarrollo (en inglés)' },
 		],
 	},
 	{
-		label: 'Nosotros',
+		label: 'Servicios',
 		links: [
-			{ href: '/about/', label: 'Nuestro equipo (en inglés)' },
-			{ href: '/testimonials/', label: 'Testimonios (en inglés)' },
+			{ href: PAGES_ES.vender, label: 'Vender su edificio' },
+			{ href: BOV, label: 'Opinión de valor gratis' },
+			{ href: PAGES_ES.intercambios, label: 'Intercambios 1031' },
+			{ href: PAGES_ES.fideicomisos, label: 'Fideicomisos y herencias' },
+			{ href: PAGES_ES.tripleNet, label: 'Triple net (NNN) y DST' },
 			{ href: '/case-studies/', label: 'Casos de éxito (en inglés)' },
+		],
+	},
+	{
+		label: 'Submercados',
+		links: [
+			{ href: '/submarkets/', label: 'Todos los submercados (en inglés)' },
+			{ href: '/submarket-reports/', label: 'Reportes por submercado (en inglés)' },
+			{ href: '/market-report/', label: 'Reporte del mercado (en inglés)' },
 		],
 	},
 	{
 		label: 'Recursos',
 		links: [
 			{ href: '/es/recursos/', label: 'Todos los recursos y guías' },
-			{ href: '/es/insights/', label: 'Artículos' },
-			{ href: '/es/preguntas-frecuentes/', label: 'Preguntas frecuentes' },
 			{ href: '/property-value/', label: 'Calculadora de valor (en inglés)' },
 			{ href: '/measure-ula-calculator/', label: 'Calculadora Medida ULA (en inglés)' },
 			{ href: '/rent-increase-calculator/', label: 'Aumento de renta (en inglés)' },
-			{ href: '/market-report/', label: 'Reporte del mercado (en inglés)' },
+			{ href: '/es/insights/', label: 'Artículos' },
+			{ href: '/es/preguntas-frecuentes/', label: 'Preguntas frecuentes' },
 		],
 	},
 ];
@@ -80,7 +83,7 @@ const text = es
 			navLabel: 'Primary',
 			switchLabel: 'Español',
 			switchLang: 'es',
-			switchHref: '/es/',
+			switchHref: spanishHref,
 			cta: "What's My Property Worth?",
 			ctaHref: '/property-value/',
 		};
@@ -144,6 +147,7 @@ const panels: Record<string, { line: string; scene: string }> = {
 	Servicios: { line: "De la primera pregunta al cierre", scene: 'harvard' },
 	Propiedades: { line: "En venta y ya vendidas", scene: 'westmoreland' },
 	Nosotros: { line: "Las personas con quienes trabajará", scene: 'downtown' },
+	Submercados: { line: 'En cuánto se venden los edificios, por vecindario', scene: 'valley' },
 	Recursos: { line: "Calculadoras, guías y respuestas", scene: 'stairs' },
 };
 

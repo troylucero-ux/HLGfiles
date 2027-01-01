@@ -24,8 +24,9 @@ interface Props {
 const { title, description, noindex = false, image = '/images/hero/453-s-gramercy-pl-hero.webp', lang = 'en', hideStickyCta = false, darkTop = false } = Astro.props;
 const path = Astro.url.pathname;
 // The photo behind the page header. The homepage has its own layered skyline instead.
-const scene = path === '/' ? undefined : sceneFor(path);
-const overPhoto = darkTop || path === '/' || Boolean(scene);
+const isHome = path === '/' || path === '/es/';
+const scene = isHome ? undefined : sceneFor(path);
+const overPhoto = darkTop || isHome || Boolean(scene);
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 // Append the brand name only when the full title still fits in a search result (~60 chars). Long,
 // keyword-rich titles (listings, articles) get truncated by Google if the suffix pushes them over,
@@ -246,7 +247,7 @@ const builtAt = new Date().toISOString();
 		</main>
 		<Footer lang={lang} />
 		{!hideStickyCta && <StickyCta lang={lang} />}
-		<ChatWidget />
+		<ChatWidget lang={lang} />
 		<Motion />
 	</body>
 </html>

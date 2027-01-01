@@ -10,7 +10,16 @@ import { listingCoordinates } from '../data/listingCoordinates';
 import type { Listing } from '../data/listings';
 
 // With `forSale`, the listings are the bright lights, with price tags, and the closed sales stay behind them as faint ones.
-const { forSale } = Astro.props as { forSale?: Listing[] };
+const { forSale, lang = 'en' } = Astro.props as { forSale?: Listing[]; lang?: 'en' | 'es' };
+const t = {
+	en: { ask: 'Ask for price', mapSale: 'Map of Los Angeles with a light and a price tag at each building for sale', mapSold: 'Map of Los Angeles with a light at each of our closed sales', soldFor: 'sold for', units: 'units', land: 'development site', ocean: 'Pacific Ocean', escrow: 'In escrow', inEscrow: 'in escrow', now: 'For sale now', ours: 'Closed by us', from: 'Show sales from', any: 'any price' },
+	es: { ask: 'Consulte el precio', mapSale: 'Mapa de Los Ángeles con una luz y un precio en cada edificio en venta', mapSold: 'Mapa de Los Ángeles con una luz en cada una de nuestras ventas cerradas', soldFor: 'vendido por', units: 'unidades', land: 'terreno para desarrollo', ocean: 'Océano Pacífico', escrow: 'En escrow', inEscrow: 'en escrow', now: 'En venta ahora', ours: 'Vendidos por nosotros', from: 'Mostrar ventas de', any: 'cualquier precio' },
+}[lang];
+// Words the script puts on the map.
+const live = {
+	en: { all: 'See the whole map', back: 'Back to the closer view', sold: 'Sold for', any: 'any price', up: 'million up' },
+	es: { all: 'Ver todo el mapa', back: 'Volver a la vista cercana', sold: 'Vendido por', any: 'cualquier precio', up: 'millones+' },
+}[lang];
 
 const W = 1500;
 const H = 930;
@@ -49,7 +58,7 @@ const tags = (forSale ?? [])
 	.map((l) => {
 		const g = listingCoordinates[l.slug];
 		const escrow = l.status === 'in-escrow';
-		return { slug: l.slug, name: l.name, x: x(g.lng), y: y(g.lat), left: g.side === 'left', dy: g.dy ?? 0, escrow, price: l.askingPrice ? formatPriceFull(l.askingPrice) : 'Ask for price', place: l.neighborhood ?? l.city, units: l.units, img: smallPhoto(l.image) };
+		return { slug: l.slug, name: l.name, x: x(g.lng), y: y(g.lat), left: g.side === 'left', dy: g.dy ?? 0, escrow, price: l.askingPrice ? formatPriceFull(l.askingPrice) : t.ask, place: l.neighborhood ?? l.city, units: l.units, img: smallPhoto(l.image) };
 	});
 // What the map shows first, as x, y, width and height: the middle of the city, where most of the sales are. Everything is one button away.
 const home = forSale ? [30, 40, 1370, 850] : [195, 335, 1030, 638];
@@ -70,9 +79,9 @@ const lights = closings
 	.sort((a, b) => b.r - a.r);
 ---
 
-<div class:list={['night', { 'night--sale': forSale }]} id="night-map" style={`--k:${(home[2] / W).toFixed(3)}`} data-home={home.join()} data-phone={phoneHome.join()} data-all={all.join()}>
+<div class:list={['night', { 'night--sale': forSale }]} id="night-map" style={`--k:${(home[2] / W).toFixed(3)}`} data-home={home.join()} data-phone={phoneHome.join()} data-all={all.join()} data-live={JSON.stringify(live)}>
 	<div class="night__scroll">
-		<svg viewBox={home.join(' ')} preserveAspectRatio="xMidYMid meet" role="group" aria-label={forSale ? 'Map of Los Angeles with a light and a price tag at each building for sale' : 'Map of Los Angeles with a light at each of our closed sales'}>
+		<svg viewBox={home.join(' ')} preserveAspectRatio="xMidYMid meet" role="group" aria-label={forSale ? t.mapSale : t.mapSold}>
 			<defs>
 				<radialGradient id="glow"><stop offset="0" stop-color="#ffd9a8" stop-opacity="0.95" /><stop offset="0.25" stop-color="#f4b076" stop-opacity="0.42" /><stop offset="1" stop-color="#f0a060" stop-opacity="0" /></radialGradient>
 			</defs>
@@ -83,7 +92,7 @@ const lights = closings
 			{forSale && lights.map((l) => <circle class="faint" cx={l.x} cy={l.y} r="2.6" />)}
 			{
 				!forSale && lights.map((l, i) => (
-					<a class="light" href={`/closed-sales/${l.slug}/`} aria-label={`${l.name}, ${l.place}, sold for ${l.label}`} data-price={l.price} data-name={l.name} data-meta={`${l.place}${l.units ? `, ${l.units} units` : ', development site'}`} data-label={l.label} data-img={l.img} style={`--d:${(i % 17) * 70}ms`}>
+					<a class="light" href={`/closed-sales/${l.slug}/`} aria-label={`${l.name}, ${l.place}, ${t.soldFor} ${l.label}`} data-price={l.price} data-name={l.name} data-meta={`${l.place}${l.units ? `, ${l.units} ${t.units}` : `, ${t.land}`}`} data-label={l.label} data-img={l.img} style={`--d:${(i % 17) * 70}ms`}>
 						<circle class="light__glow" cx={l.x} cy={l.y} r={l.r * 5} fill="url(#glow)" />
 						<circle class="light__hit" cx={l.x} cy={l.y} r={Math.max(13, l.r + 5)} />
 						<circle class="light__core" cx={l.x} cy={l.y} r={l.r} />
@@ -91,23 +100,23 @@ const lights = closings
 				))
 			}
 			<g class="night__labels" aria-hidden="true">
-				<text class="night__ocean" x={x(-118.533)} y={y(33.985)}>Pacific Ocean</text>
+				<text class="night__ocean" x={x(-118.533)} y={y(33.985)}>{t.ocean}</text>
 				{names.map(([t, lng, lat]) => <text x={x(lng)} y={y(lat)}>{t}</text>)}
 			</g>
 			{
-				tags.map((t, i) => {
-					const tx = t.left ? t.x - 20 - TW : t.x + 20;
-					const ty = t.y - TH / 2 + t.dy;
+				tags.map((g, i) => {
+					const tx = g.left ? g.x - 20 - TW : g.x + 20;
+					const ty = g.y - TH / 2 + g.dy;
 					return (
-						<a class:list={['light', 'tag', { 'tag--escrow': t.escrow }]} href={`/listings/${t.slug}/`} aria-label={`${t.name}, ${t.place}, ${t.price}${t.escrow ? ', in escrow' : ''}`} data-name={t.name} data-meta={`${t.place}${t.units ? `, ${t.units} units` : ''}`} data-line={t.escrow ? `${t.price}, in escrow` : t.price} data-img={t.img} style={`--d:${300 + i * 160}ms`}>
-							<circle class="light__glow" cx={t.x} cy={t.y} r="46" fill="url(#glow)" />
-							<g class="tag__sign" style={`transform-origin:${t.x}px ${t.y}px`}>
-							<path class="tag__line" d={`M${t.x} ${t.y}L${t.left ? tx + TW : tx} ${ty + TH / 2}`} />
+						<a class:list={['light', 'tag', { 'tag--escrow': g.escrow }]} href={`/listings/${g.slug}/`} aria-label={`${g.name}, ${g.place}, ${g.price}${g.escrow ? `, ${t.inEscrow}` : ''}`} data-name={g.name} data-meta={`${g.place}${g.units ? `, ${g.units} ${t.units}` : ''}`} data-line={g.escrow ? `${g.price}, ${t.inEscrow}` : g.price} data-img={g.img} style={`--d:${300 + i * 160}ms`}>
+							<circle class="light__glow" cx={g.x} cy={g.y} r="46" fill="url(#glow)" />
+							<g class="tag__sign" style={`transform-origin:${g.x}px ${g.y}px`}>
+							<path class="tag__line" d={`M${g.x} ${g.y}L${g.left ? tx + TW : tx} ${ty + TH / 2}`} />
 							<rect class="tag__box" x={tx} y={ty} width={TW} height={TH} />
-							<text class="tag__price" x={tx + 12} y={ty + 22}>{t.price}</text>
-							<text class="tag__place" x={tx + 12} y={ty + 41}>{t.escrow ? 'In escrow' : t.place}</text>
+							<text class="tag__price" x={tx + 12} y={ty + 22}>{g.price}</text>
+							<text class="tag__place" x={tx + 12} y={ty + 41}>{g.escrow ? t.escrow : g.place}</text>
 							</g>
-							<circle class="light__core" cx={t.x} cy={t.y} r="7" />
+							<circle class="light__core" cx={g.x} cy={g.y} r="7" />
 						</a>
 					);
 				})
@@ -119,12 +128,12 @@ const lights = closings
 		<strong></strong><span></span><b></b>
 	</div>
 	{forSale ? (
-		<div class="night__key"><i></i>For sale now<i class="is-faint"></i>Closed by us<button type="button" class="night__all">See the whole map</button></div>
+		<div class="night__key"><i></i>{t.now}<i class="is-faint"></i>{t.ours}<button type="button" class="night__all">{live.all}</button></div>
 	) : (
 	<div class="night__tools">
-		<label for="night-price">Show sales from <output for="night-price">any price</output></label>
-		<input id="night-price" type="range" min="0" max="12" step="1" value="0" aria-valuetext="any price" />
-		<button type="button" class="night__all">See the whole map</button>
+		<label for="night-price">{t.from} <output for="night-price">{t.any}</output></label>
+		<input id="night-price" type="range" min="0" max="12" step="1" value="0" aria-valuetext={t.any} />
+		<button type="button" class="night__all">{live.all}</button>
 	</div>
 	)}
 </div>
@@ -471,6 +480,7 @@ const lights = closings
 <script>
 	const night = document.getElementById('night-map');
 	if (night) {
+		const live: Record<string, string> = JSON.parse(night.dataset.live!);
 		const card = night.querySelector<HTMLElement>('.night__card')!;
 		const [img, name, meta, price] = ['img', 'strong', 'span', 'b'].map((s) => card.querySelector<HTMLElement>(s)!);
 		const lights = [...night.querySelectorAll<SVGAElement>('.light')];
@@ -484,7 +494,7 @@ const lights = closings
 			if (l.dataset.img) (img as HTMLImageElement).src = l.dataset.img;
 			name.textContent = l.dataset.name!;
 			meta.textContent = l.dataset.meta!;
-			price.textContent = l.dataset.line ?? `Sold for ${l.dataset.label}`;
+			price.textContent = l.dataset.line ?? `${live.sold} ${l.dataset.label}`;
 			const box = night.getBoundingClientRect();
 			const dot = l.querySelector('.light__core')!.getBoundingClientRect();
 			const w = card.offsetWidth;
@@ -541,7 +551,7 @@ const lights = closings
 		const state = () => {
 			// The page title lies over the map on a computer. It steps aside while someone is looking around.
 			night.parentElement?.classList.toggle('is-exploring', !isHome && view[2] < whole()[2] - 2);
-			zoomAll.textContent = isHome ? 'See the whole map' : 'Back to the closer view';
+			zoomAll.textContent = isHome ? live.all : live.back;
 		};
 		const fly = (to: number[], homeView = false) => {
 			hide();
@@ -608,7 +618,7 @@ const lights = closings
 		const output = night.querySelector('output')!;
 		slider?.addEventListener('input', () => {
 			const min = steps[Number(slider!.value)] * 1e6;
-			const text = min ? `$${min / 1e6} million up` : 'any price';
+			const text = min ? `$${min / 1e6} ${live.up}` : live.any;
 			output.textContent = text;
 			slider!.setAttribute('aria-valuetext', text);
 			lights.forEach((l) => {

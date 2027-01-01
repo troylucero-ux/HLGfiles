@@ -11,13 +11,43 @@ interface Props {
 	heading?: string;
 	intro?: string;
 	start?: string;
+	lang?: 'en' | 'es';
 }
-const { heading = 'What are buildings selling for in your neighborhood?', intro, start = 'koreatown' } = Astro.props;
+const { intro, start = 'koreatown', lang = 'en' } = Astro.props;
+const t = {
+	en: {
+		heading: 'What are buildings selling for in your neighborhood?', age: 'Building age', before: 'Before 1978', after: '1978 or later', ppu: 'Median price per unit', cap: 'Typical cap rate', sales: 'Sales counted, 2026',
+		none: 'Too few recorded sales here this year to quote a fair number. Ask us and we will pull the closest ones.', size: 'units at that median', calc: 'Price my own building', more: 'More on', moreEnd: '',
+		note: 'Median of LA County apartment sales of 5 to 99 units, January to November 2026, from our analysis of CoStar data. The unit slider is a simple illustration, not an appraisal: rents, condition and location move the price of a real building.',
+		to: 'to', soldBy: 'Sold by us',
+	},
+	es: {
+		heading: '¿En cuánto se venden los edificios en su vecindario?', age: 'Antigüedad del edificio', before: 'Antes de 1978', after: '1978 o después', ppu: 'Mediana del precio por unidad', cap: 'Cap rate típico', sales: 'Ventas contadas, 2026',
+		none: 'Este año hay muy pocas ventas registradas aquí para dar una cifra justa. Pregúntenos y buscaremos las más cercanas.', size: 'unidades a esa mediana', calc: 'Calcule el valor de su edificio (en inglés)', more: 'Más sobre', moreEnd: ' (en inglés)',
+		note: 'Mediana de las ventas de apartamentos de 5 a 99 unidades en el Condado de Los Ángeles, de enero a noviembre de 2026, según nuestro análisis de datos de CoStar. El control de unidades es una ilustración sencilla, no un avalúo: las rentas, el estado y la ubicación cambian el precio de un edificio real. El cap rate, o tasa de capitalización, es el ingreso neto anual dividido entre el precio.',
+		to: 'a', soldBy: 'Vendido por nosotros',
+	},
+}[lang];
+// Lines the script fills in: {name} and {tax} are replaced there.
+const live = {
+	en: { few: 'Too few reported', off: 'Too few sales this year', own: '{name} is its own city, so Measure ULA does not apply here.', over: 'Over the Measure ULA line: a sale at this price would owe about {tax} in that tax.', under: 'Under the $5.4 million Measure ULA line, so that tax would not apply.' },
+	es: { few: 'Muy pocos datos', off: 'Muy pocas ventas este año', own: '{name} es su propia ciudad, así que la Medida ULA no aplica aquí.', over: 'Por encima de la línea de la Medida ULA: una venta a este precio pagaría cerca de {tax} de ese impuesto.', under: 'Por debajo de la línea de $5.4 millones de la Medida ULA, así que ese impuesto no aplicaría.' },
+}[lang];
+const heading = Astro.props.heading ?? t.heading;
+// The area photos taken from public sources carry an English caption.
+const captionsEs: Record<string, string> = {
+	'Beverly Hills sign, Beverly Gardens Park': 'Letrero de Beverly Hills, Beverly Gardens Park',
+	'Ventura Blvd and Sepulveda Blvd, Sherman Oaks': 'Ventura Blvd y Sepulveda Blvd, Sherman Oaks',
+	'Ventura Boulevard shopping district, Studio City': 'Zona comercial de Ventura Boulevard, Studio City',
+	'Janss Steps and Royce Hall, UCLA, Westwood': 'Janss Steps y Royce Hall, UCLA, Westwood',
+	'Warner Bros. Studios water tower, Burbank': 'Torre de agua de Warner Bros. Studios, Burbank',
+	'Long Beach skyline at dusk': 'Long Beach al atardecer',
+};
 
 const pick = (slug: string, group: 'rso' | 'post1978') => {
 	const s = SALES_STATS[slug]?.[group];
 	if (!s?.pricePerUnit || s.pricePerUnit.compCount < MIN_PRICE_COMPS_PAGE) return null;
-	const cap = s.capRate && s.capRate.compCount >= MIN_CAP_RATE_COMPS ? `${(s.capRate.low * 100).toFixed(1)}% to ${(s.capRate.high * 100).toFixed(1)}%` : null;
+	const cap = s.capRate && s.capRate.compCount >= MIN_CAP_RATE_COMPS ? `${(s.capRate.low * 100).toFixed(1)}% ${t.to} ${(s.capRate.high * 100).toFixed(1)}%` : null;
 	return { ppu: s.pricePerUnit.median, sales: s.pricePerUnit.compCount, cap };
 };
 
@@ -35,7 +65,7 @@ const areas = submarkets
 			laCity: !sm.city,
 			src,
 			srcset: photoSizes(src, '').srcset ?? '',
-			place: sm.cardPhoto ? sm.cardPhoto.caption : sale ? `Sold by us: ${sale.name}` : '',
+			place: sm.cardPhoto ? ((lang === 'es' && captionsEs[sm.cardPhoto.caption]) || sm.cardPhoto.caption) : sale ? `${t.soldBy}: ${sale.name}` : '',
 			rso: pick(sm.slug, 'rso'),
 			post1978: pick(sm.slug, 'post1978'),
 		};
@@ -44,7 +74,7 @@ const areas = submarkets
 const first = areas.find((a) => a.slug === start) ?? areas[0];
 ---
 
-<section class="explorer" aria-labelledby="explorer-heading" data-start={first.slug}>
+<section class="explorer" aria-labelledby="explorer-heading" data-start={first.slug} data-live={JSON.stringify(live)}>
 	<div class="explorer__names">
 		<h2 id="explorer-heading">{heading}</h2>
 		{intro && <p class="explorer__intro">{intro}</p>}
@@ -71,35 +101,34 @@ const first = areas.find((a) => a.slug === start) ?? areas[0];
 		<div class="explorer__card">
 			<div class="explorer__head">
 				<h3 class="explorer__title" aria-live="polite">{first.name}</h3>
-				<div class="explorer__age" role="group" aria-label="Building age">
-					<button type="button" data-group="rso" aria-pressed="true">Before 1978</button>
-					<button type="button" data-group="post1978" aria-pressed="false">1978 or later</button>
+				<div class="explorer__age" role="group" aria-label={t.age}>
+					<button type="button" data-group="rso" aria-pressed="true">{t.before}</button>
+					<button type="button" data-group="post1978" aria-pressed="false">{t.after}</button>
 				</div>
 			</div>
 
 			<dl class="explorer__facts">
-				<div><dt>Median price per unit</dt><dd data-out="ppu">{first.rso ? `$${first.rso.ppu.toLocaleString('en-US')}` : ''}</dd></div>
-				<div><dt>Typical cap rate</dt><dd data-out="cap">{first.rso?.cap ?? ''}</dd></div>
-				<div><dt>Sales counted, 2026</dt><dd data-out="sales">{first.rso?.sales ?? ''}</dd></div>
+				<div><dt>{t.ppu}</dt><dd data-out="ppu">{first.rso ? `$${first.rso.ppu.toLocaleString('en-US')}` : ''}</dd></div>
+				<div><dt>{t.cap}</dt><dd data-out="cap">{first.rso?.cap ?? ''}</dd></div>
+				<div><dt>{t.sales}</dt><dd data-out="sales">{first.rso?.sales ?? ''}</dd></div>
 			</dl>
-			<p class="explorer__none" hidden>Too few recorded sales here this year to quote a fair number. Ask us and we will pull the closest ones.</p>
+			<p class="explorer__none" hidden>{t.none}</p>
 
 			<div class="explorer__size">
-				<label for="explorer-units"><span data-out="units">12</span> units at that median</label>
+				<label for="explorer-units"><span data-out="units">12</span> {t.size}</label>
 				<input id="explorer-units" type="range" min="5" max="60" value="12" />
 				<output for="explorer-units" data-out="total">{first.rso ? `$${(first.rso.ppu * 12).toLocaleString('en-US')}` : ''}</output>
 				<p class="explorer__ula" data-out="ula"></p>
 			</div>
 
 			<div class="explorer__go">
-				<a class="btn btn-navy" href="/property-value/" data-cta="explorer-calculator">Price my own building</a>
-				<a class="explorer__more" href={`/submarkets/${first.slug}/`}>More on <span data-out="name">{first.name}</span> &rarr;</a>
+				<a class="btn btn-navy" href="/property-value/" data-cta="explorer-calculator">{t.calc}</a>
+				<a class="explorer__more" href={`/submarkets/${first.slug}/`}>{t.more} <span data-out="name">{first.name}</span>{t.moreEnd} &rarr;</a>
 			</div>
 		</div>
 	</div>
 	<p class="explorer__note">
-		Median of LA County apartment sales of 5 to 99 units, January to November 2026, from our analysis of CoStar data. The unit slider is a simple illustration, not an
-		appraisal: rents, condition and location move the price of a real building.
+		{t.note}
 	</p>
 	<script type="application/json" id="explorer-data" set:html={JSON.stringify(areas).replace(/</g, '\\u003c')} />
 </section>
@@ -431,6 +460,7 @@ const first = areas.find((a) => a.slug === start) ?? areas[0];
 	const root = document.querySelector<HTMLElement>('.explorer');
 	if (root) {
 		const areas: Area[] = JSON.parse(document.getElementById('explorer-data')!.textContent!);
+		const live: Record<string, string> = JSON.parse(root.dataset.live!);
 		const out = (k: string) => root.querySelector<HTMLElement>(`[data-out="${k}"]`)!;
 		const names = [...root.querySelectorAll<HTMLAnchorElement>('.explorer__name')];
 		const ages = [...root.querySelectorAll<HTMLButtonElement>('.explorer__age button')];
@@ -467,14 +497,14 @@ const first = areas.find((a) => a.slug === start) ?? areas[0];
 				b.setAttribute('aria-pressed', String(b.dataset.group === group));
 				b.disabled = !area[b.dataset.group as 'rso' | 'post1978'];
 				b.style.opacity = b.disabled ? '0.4' : '';
-				b.title = b.disabled ? 'Too few sales this year' : '';
+				b.title = b.disabled ? live.off : '';
 			});
 			root.querySelector<HTMLElement>('.explorer__none')!.hidden = Boolean(s);
 			root.querySelector<HTMLElement>('.explorer__facts')!.hidden = !s;
 			root.querySelector<HTMLElement>('.explorer__size')!.hidden = !s;
 			if (!s) return;
 			out('ppu').textContent = money(s.ppu);
-			out('cap').textContent = s.cap ?? 'Too few reported';
+			out('cap').textContent = s.cap ?? live.few;
 			out('sales').textContent = String(s.sales);
 			size();
 		};
@@ -488,10 +518,10 @@ const first = areas.find((a) => a.slug === start) ?? areas[0];
 			roll(total);
 			const rate = total >= ULA.upper ? 0.055 : total > ULA.lower ? 0.04 : 0;
 			out('ula').textContent = !area.laCity
-				? `${area.name} is its own city, so Measure ULA does not apply here.`
+				? live.own.replace('{name}', area.name)
 				: rate
-					? `Over the Measure ULA line: a sale at this price would owe about ${money(total * rate)} in that tax.`
-					: `Under the $5.4 million Measure ULA line, so that tax would not apply.`;
+					? live.over.replace('{tax}', () => money(total * rate))
+					: live.under;
 		};
 
 		const select = (slug: string) => {

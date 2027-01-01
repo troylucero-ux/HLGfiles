@@ -528,7 +528,7 @@ export const postsEsMore2: PostEs[] = [
 			{
 				heading: 'Un ejemplo de nuestras ventas cerradas',
 				paragraphs: [
-					'Hemos vendido edificios pequeños en todo Los Ángeles. En [14654 Gault St en Van Nuys](/closed-sales/14654-gault-st-van-nuys-ca-91405/) (en inglés), un edificio de cuatro unidades, nuestro cliente vendedor usó un [intercambio 1031](/es/intercambios-1031/) para pasar a un fourplex más nuevo en North Hollywood. Puede ver el resto de nuestras ventas en la página de [ventas cerradas](/closed-sales/) (en inglés).',
+					'Hemos vendido edificios pequeños en todo Los Ángeles. En [14654 Gault St en Van Nuys](/closed-sales/14654-gault-st-van-nuys-ca-91405/) (en inglés), un edificio de cuatro unidades, nuestro cliente vendedor usó un [intercambio 1031](/es/intercambios-1031/) para pasar a un fourplex más nuevo en North Hollywood. Puede ver el resto de nuestras ventas en la página de [ventas cerradas](/es/ventas-cerradas/).',
 				],
 			},
 			{

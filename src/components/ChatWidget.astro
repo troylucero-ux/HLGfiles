@@ -1,38 +1,56 @@
 ---
+import { BOV } from '../data/esSlugs';
+
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const t = {
+	en: {
+		open: 'Chat with us', title: 'Highlight Assistant', sub: 'Ask about services, submarkets, or the selling process', close: 'Close chat',
+		hello: "Hi, I'm the Highlight Multifamily Group assistant. Ask me about selling an apartment building, 1031 exchanges, trust or probate sales, or any of our LA submarkets.",
+		links: [['/contact/?intent=bov', 'Get a Free BOV'], ['/faqs/', 'FAQs'], ['/contact/', 'Talk to a Person']],
+		label: 'Type your question', placeholder: 'Ask a question...', send: 'Send',
+	},
+	es: {
+		open: 'Chatee con nosotros', title: 'Asistente de Highlight', sub: 'Pregunte sobre servicios, vecindarios o el proceso de venta', close: 'Cerrar el chat',
+		hello: 'Hola, soy el asistente de Highlight Multifamily Group. Pregúnteme sobre la venta de un edificio de apartamentos, intercambios 1031, fideicomisos y herencias, o cualquiera de nuestros vecindarios en Los Ángeles.',
+		links: [[BOV, 'Opinión de valor gratis'], ['/es/preguntas-frecuentes/', 'Preguntas frecuentes'], ['/es/#formulario', 'Hable con nosotros']],
+		label: 'Escriba su pregunta', placeholder: 'Haga una pregunta...', send: 'Enviar',
+	},
+}[lang];
+const live = {
+	en: { thinking: 'Thinking...', error: 'Something went wrong. Please try again or contact us directly.' },
+	es: { thinking: 'Un momento...', error: 'Algo salió mal. Inténtelo de nuevo o llámenos.' },
+}[lang];
 ---
 
-<div id="chat-widget" class="chat-widget">
+<div id="chat-widget" class="chat-widget" data-live={JSON.stringify(live)}>
 	<button id="chat-toggle" class="chat-toggle" aria-expanded="false" aria-controls="chat-panel">
 		<span class="chat-toggle__icon" aria-hidden="true">💬</span>
-		<span class="visually-hidden">Chat with us</span>
+		<span class="visually-hidden">{t.open}</span>
 	</button>
 
 	<div id="chat-panel" class="chat-panel" hidden role="dialog" aria-modal="false" aria-labelledby="chat-panel-title">
 		<header class="chat-panel__header">
 			<div>
-				<p id="chat-panel-title" class="chat-panel__title">Highlight Assistant</p>
-				<p class="chat-panel__subtitle">Ask about services, submarkets, or the selling process</p>
+				<p id="chat-panel-title" class="chat-panel__title">{t.title}</p>
+				<p class="chat-panel__subtitle">{t.sub}</p>
 			</div>
-			<button id="chat-close" class="chat-panel__close" aria-label="Close chat">&times;</button>
+			<button id="chat-close" class="chat-panel__close" aria-label={t.close}>&times;</button>
 		</header>
 
 		<div id="chat-messages" class="chat-messages" aria-live="polite">
 			<div class="chat-message chat-message--assistant">
-				Hi, I'm the Highlight Multifamily Group assistant. Ask me about selling an apartment building, 1031 exchanges, trust or probate
-				sales, or any of our LA submarkets.
+				{t.hello}
 			</div>
 		</div>
 
 		<div class="chat-quick-actions">
-			<a href="/contact/?intent=bov">Get a Free BOV</a>
-			<a href="/faqs/">FAQs</a>
-			<a href="/contact/">Talk to a Person</a>
+			{t.links.map(([href, label]) => <a href={href}>{label}</a>)}
 		</div>
 
 		<form id="chat-form" class="chat-form">
-			<label for="chat-input" class="visually-hidden">Type your question</label>
-			<input id="chat-input" type="text" placeholder="Ask a question..." autocomplete="off" maxlength="2000" required />
-			<button type="submit" class="btn btn-gold">Send</button>
+			<label for="chat-input" class="visually-hidden">{t.label}</label>
+			<input id="chat-input" type="text" placeholder={t.placeholder} autocomplete="off" maxlength="2000" required />
+			<button type="submit" class="btn btn-gold">{t.send}</button>
 		</form>
 	</div>
 </div>
@@ -226,6 +244,8 @@
 	const input = document.getElementById('chat-input') as HTMLInputElement;
 	const messagesEl = document.getElementById('chat-messages') as HTMLDivElement;
 
+	const live: Record<string, string> = JSON.parse(document.getElementById('chat-widget')!.dataset.live!);
+
 	const history: ChatMessage[] = [];
 
 	function openPanel() {
@@ -289,7 +309,7 @@
 
 		const submitBtn = form.querySelector('button') as HTMLButtonElement;
 		submitBtn.disabled = true;
-		const thinkingEl = appendMessage('assistant', 'Thinking...');
+		const thinkingEl = appendMessage('assistant', live.thinking);
 
 		try {
 			const res = await fetch('/api/chat', {
@@ -301,7 +321,7 @@
 
 			if (!res.ok) {
 				thinkingEl.remove();
-				appendMessage('error', data.error ?? 'Something went wrong. Please try again or contact us directly.');
+				appendMessage('error', data.error ?? live.error);
 				return;
 			}
 
@@ -310,7 +330,7 @@
 			history.push({ role: 'assistant', content: data.reply });
 		} catch {
 			thinkingEl.remove();
-			appendMessage('error', 'Something went wrong. Please try again or contact us directly.');
+			appendMessage('error', live.error);
 		} finally {
 			submitBtn.disabled = false;
 		}

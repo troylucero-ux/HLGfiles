@@ -8,6 +8,12 @@ import { formatPrice } from '../../lib/format';
 import sizesData from '../../data/photoSizes.json';
 import SaleFilter from './SaleFilter.astro';
 
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const es = lang === 'es';
+const t = {
+	en: { map: 'Open the street map', units: 'units', land: 'development site', story: 'Read the case study' },
+	es: { map: 'Mapa de calles (en inglés)', units: 'unidades', land: 'terreno para desarrollo', story: 'Lea el caso' },
+}[lang];
 const widthOf = (src?: string) => (src ? ((sizesData as Record<string, { width: number }>)[src]?.width ?? 0) : 0);
 const hood = Object.fromEntries(submarkets.map((s) => [s.slug, s.name]));
 const beat = [1.65, 2.1, 1.35, 0.95, 1.55, 1.2, 1.75, 1.05];
@@ -32,8 +38,8 @@ tiles.forEach((t) => {
 
 <section class="wall-wrap">
 	<div class="container wall__head">
-		<SaleFilter />
-		<a class="wall__map" href="/closed-sales/map/">Open the street map &rarr;</a>
+		<SaleFilter lang={lang} />
+		<a class="wall__map" href="/closed-sales/map/">{t.map} &rarr;</a>
 	</div>
 	<div class="wall" id="wall">
 		{
@@ -41,12 +47,12 @@ tiles.forEach((t) => {
 				<div class="wall__row">
 					{row.map(({ sale, small, r, paint, place }) => (
 						<article class:list={['tile', { 'tile--small': small }, paint && `tile--${paint}`]} id={sale.slug} style={`--r:${r}`} data-r={r} data-sale={sale.slug} data-price={sale.price} data-type={sale.type} data-hood={sale.submarket ?? ''}>
-							{sale.images?.[0] && <img src={sale.images[0]} {...photoSizes(sale.images[0], '(max-width: 700px) 70vw, 45vw')} alt={`${sale.name}, ${sale.city}, ${sale.state}, ${sale.units ? `${sale.units}-unit apartment building` : 'development site'} sold by Highlight Multifamily Group`} width="900" height="600" loading="lazy" />}
+							{sale.images?.[0] && <img src={sale.images[0]} {...photoSizes(sale.images[0], '(max-width: 700px) 70vw, 45vw')} alt={es ? `${sale.name}, ${sale.city}, ${sale.state}, ${sale.units ? `edificio de apartamentos de ${sale.units} unidades` : t.land}, vendido por Highlight Multifamily Group` : `${sale.name}, ${sale.city}, ${sale.state}, ${sale.units ? `${sale.units}-unit apartment building` : t.land} sold by Highlight Multifamily Group`} width="900" height="600" loading="lazy" />}
 							<div class="tile__text">
 								<p class="tile__price">{formatPrice(sale.price)}</p>
 								<h2><a href={`/closed-sales/${sale.slug}/`}>{sale.name}</a></h2>
-								<p class="tile__meta">{place}, {sale.units ? `${sale.units} units` : 'development site'}</p>
-								{sale.caseStudySlug && <a class="tile__case" href={`/case-studies/${sale.caseStudySlug}/`}>Read the case study &rarr;</a>}
+								<p class="tile__meta">{place}, {sale.units ? `${sale.units} ${t.units}` : t.land}</p>
+								{sale.caseStudySlug && <a class="tile__case" href={`/case-studies/${sale.caseStudySlug}/`}>{t.story} &rarr;</a>}
 							</div>
 						</article>
 					))}

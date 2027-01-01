@@ -4,13 +4,18 @@ import type { closings } from '../data/closings';
 import { submarkets } from '../data/submarkets';
 import { photoSizes } from '../lib/photoSizes';
 import { formatPrice } from '../lib/format';
-const { sales } = Astro.props as { sales: (typeof closings)[number][] };
+import { PAGES_ES } from '../data/esSlugs';
+const { sales, lang = 'en' } = Astro.props as { sales: (typeof closings)[number][]; lang?: 'en' | 'es' };
+const t = {
+	en: { heading: 'Closed Transactions in Los Angeles', all: 'View all closed sales', allHref: '/closed-sales/', sold: 'sold by', units: 'units', sf: 'SF', go: 'See this sale' },
+	es: { heading: 'Ventas cerradas en Los Ángeles', all: 'Ver todas las ventas cerradas', allHref: PAGES_ES.ventas, sold: 'vendido por', units: 'unidades', sf: 'pies²', go: 'Ver esta venta' },
+}[lang];
 ---
 
 <section class="sold" id="sales">
 	<div class="container sold__head">
-		<h2>Closed Transactions in Los Angeles</h2>
-		<a href="/closed-sales/">View all closed sales &rarr;</a>
+		<h2>{t.heading}</h2>
+		<a href={t.allHref}>{t.all} &rarr;</a>
 	</div>
 	<div class="sold__row">
 		{
@@ -19,7 +24,7 @@ const { sales } = Astro.props as { sales: (typeof closings)[number][] };
 				return (
 					<a class={`sold__panel${i === 0 ? ' is-on' : ''}`} href={`/closed-sales/${sale.slug}/`}>
 						<span class="sold__pic">
-							<img src={sale.images![0]} {...photoSizes(sale.images![0], '(max-width: 900px) 100vw, 1200px')} alt={`${sale.name}, ${hood}, sold by Highlight Multifamily Group`} width="1200" height="800" loading="lazy" />
+							<img src={sale.images![0]} {...photoSizes(sale.images![0], '(max-width: 900px) 100vw, 1200px')} alt={`${sale.name}, ${hood}, ${t.sold} Highlight Multifamily Group`} width="1200" height="800" loading="lazy" />
 						</span>
 						<span class="sold__small" aria-hidden="true">
 							<b>{formatPrice(sale.price)}</b>
@@ -31,11 +36,11 @@ const { sales } = Astro.props as { sales: (typeof closings)[number][] };
 								<b>{sale.name}</b>
 								<span>
 									{hood}
-									{sale.units ? `, ${sale.units} units` : ''}
-									{sale.sqft ? `, ${sale.sqft.toLocaleString()} SF` : ''}
+									{sale.units ? `, ${sale.units} ${t.units}` : ''}
+									{sale.sqft ? `, ${sale.sqft.toLocaleString('en-US')} ${t.sf}` : ''}
 								</span>
 							</span>
-							<span class="sold__go" aria-hidden="true">See this sale &rarr;</span>
+							<span class="sold__go" aria-hidden="true">{t.go} &rarr;</span>
 						</span>
 					</a>
 				);

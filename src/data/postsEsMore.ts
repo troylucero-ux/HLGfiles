@@ -91,7 +91,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: 'Conversemos con calma',
 				paragraphs: [
-					'Si está considerando vender, con gusto conversamos con usted sin ningún compromiso. Puede ver cómo hemos ayudado a otros dueños en nuestros [casos de estudio](/case-studies/) (en inglés) y [ventas cerradas](/closed-sales/) (en inglés), o comunicarse con Troy Lucero, de Highlight Multifamily Group, que le atiende en español, para una conversación gratuita y confidencial.',
+					'Si está considerando vender, con gusto conversamos con usted sin ningún compromiso. Puede ver cómo hemos ayudado a otros dueños en nuestros [casos de estudio](/case-studies/) (en inglés) y [ventas cerradas](/es/ventas-cerradas/), o comunicarse con Troy Lucero, de Highlight Multifamily Group, que le atiende en español, para una conversación gratuita y confidencial.',
 					'Este artículo es información general, no asesoría legal, de impuestos ni financiera. Hable con su contador, su abogado y su asesor financiero sobre su situación.',
 				],
 			},
@@ -170,7 +170,7 @@ export const postsEsMore: PostEs[] = [
 				paragraphs: [
 					'Pida una lista de ventas recientes de apartamentos, con direcciones, número de unidades y precios, y concéntrese en edificios parecidos al suyo en tamaño, edad y vecindario. Luego verifíquela. Los precios de venta de las transacciones registradas son públicos, y un corredor orgulloso de su trayectoria recibirá bien la verificación.',
 					'Fíjese en cómo participó el corredor. Algunos pueden contar ventas en las que solo ayudaron, o ventas de una empresa anterior. Es justo preguntar cuáles representaron directamente y cuándo.',
-					'Como ejemplo de lo que es un historial verificable, nuestra página de [ventas cerradas](/closed-sales/) (en inglés) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,370 unidades y $350 millones en ventas cerradas.',
+					'Como ejemplo de lo que es un historial verificable, nuestra página de [ventas cerradas](/es/ventas-cerradas/) enumera cada venta con su dirección, número de unidades, tamaño y precio, y detrás hay más de 1,370 unidades y $350 millones en ventas cerradas.',
 				],
 			},
 			{
@@ -211,7 +211,7 @@ export const postsEsMore: PostEs[] = [
 			{
 				heading: '7. Referencias y reseñas',
 				paragraphs: [
-					'Pida los nombres de antiguos vendedores a quienes pueda llamar, de preferencia dueños de edificios como el suyo. Las reseñas en línea son un buen comienzo, pero una llamada le dice cómo manejó el corredor los momentos difíciles, como una oferta que se cayó o un problema con un inquilino. Puede leer lo que han dicho nuestros clientes en nuestra página de [testimonios](/testimonials/) (en inglés).',
+					'Pida los nombres de antiguos vendedores a quienes pueda llamar, de preferencia dueños de edificios como el suyo. Las reseñas en línea son un buen comienzo, pero una llamada le dice cómo manejó el corredor los momentos difíciles, como una oferta que se cayó o un problema con un inquilino. Puede leer lo que han dicho nuestros clientes en nuestra página de [testimonios](/es/testimonios/).',
 				],
 			},
 			{
@@ -343,7 +343,7 @@ export const postsEsMore: PostEs[] = [
 				heading: '6. Ventas comparables y evidencia del mercado',
 				paragraphs: [
 					'La mejor evidencia de valor es lo que edificios parecidos realmente se vendieron. Una buena comparable es reciente, está en el mismo vecindario, es de un tamaño y una edad cercanos al suyo y tiene el mismo estado de control de rentas. No se deben mezclar las ventas de edificios construidos antes de 1978 con las de edificios posteriores, porque la diferencia en el precio por unidad es grande: en todo el condado de Los Ángeles en 2026, la mediana fue de alrededor de $220,000 por unidad en los edificios anteriores a 1978 y de alrededor de $331,000 en los más nuevos.',
-					'Puede ver cómo hemos fijado el precio y vendido edificios en todo Los Ángeles en nuestra página de [ventas cerradas](/closed-sales/) (en inglés).',
+					'Puede ver cómo hemos fijado el precio y vendido edificios en todo Los Ángeles en nuestra página de [ventas cerradas](/es/ventas-cerradas/).',
 				],
 			},
 			{

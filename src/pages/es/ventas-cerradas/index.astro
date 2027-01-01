@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import MapHero from '../../../components/MapHero.astro';
+import ClosedWall from '../../../components/tiles/ClosedWall.astro';
+import { site } from '../../../data/site';
+import { PAGES_ES } from '../../../data/esSlugs';
+---
+
+<BaseLayout
+	lang="es"
+	title="Ventas Cerradas de Apartamentos en Los Ángeles"
+	description="Vea en un mapa los edificios de apartamentos y terrenos para desarrollo que Highlight Multifamily Group ha vendido en Los Ángeles, ordenados por precio."
+	darkTop
+>
+	<link slot="head" rel="alternate" hreflang="en" href={`${site.url}/closed-sales/`} />
+	<link slot="head" rel="alternate" hreflang="es" href={`${site.url}${PAGES_ES.ventas}`} />
+	<link slot="head" rel="alternate" hreflang="x-default" href={`${site.url}/closed-sales/`} />
+
+	<MapHero eyebrow="Nuestra trayectoria" title="Ventas cerradas de apartamentos en Los Ángeles" lang="es">
+		{site.stats.unitsSold} unidades y {site.stats.closedSalesVolume} en ventas cerradas. Escoja una luz para ver la venta (en inglés).
+	</MapHero>
+	<ClosedWall lang="es" />
+</BaseLayout>
