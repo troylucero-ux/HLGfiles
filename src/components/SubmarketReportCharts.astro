@@ -1,8 +1,8 @@
 ---
 // Tables, charts and rent control vs AB 1482 cards for the submarket market report articles (Koreatown, Hollywood, West LA, ...).
 // Labels and the rent-control line (1978, 1979 or 1995) come from src/data/submarketReportAreas.ts, so Santa Monica and Pasadena describe their own rules. Every number comes from
-// src/data/submarketReport<Area>.ts, so a refresh only needs that file regenerated. Two series, 2025 (gold) and 2026 (blue),
-// labeled directly and in a legend; the palette was checked for color-blind separation. A data table sits next to each chart.
+// src/data/submarketReport<Area>.ts, so a refresh only needs that file regenerated. Two series, 2025 and 2026,
+// labeled directly and in a legend (2025 slate, 2026 peach). The charts are plain HTML so their labels stay readable on a phone. A data table sits next to each chart.
 import { KOREATOWN_REPORT } from '../data/submarketReportKoreatown';
 import { HOLLYWOOD_REPORT } from '../data/submarketReportHollywood';
 import { WEST_LA_REPORT } from '../data/submarketReportWestLa';
@@ -18,14 +18,14 @@ import { SHERMAN_OAKS_REPORT } from '../data/submarketReportShermanOaks';
 import { LONG_BEACH_REPORT } from '../data/submarketReportLongBeach';
 import { MACARTHUR_PARK_PICO_UNION_REPORT } from '../data/submarketReportMacArthurParkPicoUnion';
 import { REPORT_AREAS, type ReportArea } from '../data/submarketReportAreas';
-import { n0, usd, capf, pct, arrow, capDelta, askPts } from '../lib/marketYtdFormat';
+import { n0, usd, capf, arrow, capDelta, askPts } from '../lib/marketYtdFormat';
 
 // One decimal for dollar volume, because these volumes are small enough that whole millions lose detail.
 const mm = (x: number) => '$' + (x / 1e6).toFixed(1) + 'M';
 
 interface Props {
 	area: ReportArea;
-	kind: 'scoreboard' | 'dots' | 'groups' | 'q3' | 'quarters';
+	kind: 'figures' | 'scoreboard' | 'dots' | 'groups' | 'q3' | 'quarters';
 }
 const { area, kind } = Astro.props;
 const REPORTS = {
@@ -52,7 +52,7 @@ const NAME = D.name;
 const abEnough = D.last.ab.sales >= 5 && D.now.ab.sales >= 5;
 const a = D.last.all, b = D.now.all;
 // A change that rounds to zero reads "about flat" instead of "-0%".
-const delta = (x: number, y: number) => (x === 0 ? (y === 0 ? '–' : 'up from none') : Math.round((y / x - 1) * 100) === 0 ? '≈ flat' : `${arrow(x, y)} ${pct(x, y)}`);
+const delta = (x: number, y: number) => (x === 0 ? (y === 0 ? '–' : 'up from none') : Math.round((y / x - 1) * 100) === 0 ? '≈ flat' : `${arrow(x, y)} ${Math.abs(Math.round((y / x - 1) * 100))}%`);
 const dp = (x: number | null) => (x == null ? '–' : usd(x));
 
 // Change chip plus a bar (percent, clipped for display) for the grouped scoreboard tables.
@@ -95,128 +95,145 @@ const q3Rules: TRow[] = [
 	{ label: `${R.rentShort} sales`, v25: n0(D.q3Last.rso.sales), v26: n0(D.q3Now.rso.sales), ...chg(D.q3Last.rso.sales, D.q3Now.rso.sales) },
 	{ label: `${R.abShort} sales`, v25: n0(D.q3Last.ab.sales), v26: n0(D.q3Now.ab.sales), ...chg(D.q3Last.ab.sales, D.q3Now.ab.sales) },
 ];
-// Headline tiles above the year-to-date table: the four figures people quote.
-const tileRows = [ytd.activity[0], ytd.activity[1], ytd.activity[2], ytd.ppu];
-const tileText = (r: TRow) => `was ${r.v25}`;
-
-// Paired bars for the scoreboard figure. Each row has its own scale, so the longer bar is always 2025 or 2026 at full width.
-const barRows = [
-	{ label: 'Sales', v: [a.sales, b.sales], t: [n0(a.sales), n0(b.sales)] },
-	{ label: 'Dollar volume', v: [a.volume, b.volume], t: [mm(a.volume), mm(b.volume)] },
-	{ label: 'Average building size', v: [a.avgUnits!, b.avgUnits!], t: [`${a.avgUnits!.toFixed(1)} units`, `${b.avgUnits!.toFixed(1)} units`] },
-	{ label: 'Median price per unit', v: [a.ppu!, b.ppu!], t: [usd(a.ppu!), usd(b.ppu!)] },
-].map((r) => ({ ...r, w: r.v.map((x) => Math.round((x / Math.max(...r.v)) * 100)), d: delta(r.v[0], r.v[1]) }));
+// The four figures people quote, for the top of the page.
+const figures = [ytd.ppu, ytdActivity[0], ytdActivity[2], ytd.cap];
+// Each measure with a pair of bars. The longer bar of the pair is full width, so both start at zero.
+const pair = (x: number, y: number) => [x, y].map((v) => Math.round((v / Math.max(x, y, 1e-9)) * 100));
+type Cell = TRow & { w: number[] };
+const ytdCells: Cell[] = [
+	{ ...ytd.ppu, w: pair(a.ppu!, b.ppu!) },
+	{ ...ytd.psf, w: pair(a.psf!, b.psf!) },
+	{ ...ytd.cap, w: pair(a.cap!, b.cap!) },
+	{ ...ytdPricing[3], w: pair(a.ask!, b.ask!) },
+	{ ...ytdActivity[0], w: pair(a.sales, b.sales) },
+	{ ...ytdActivity[1], w: pair(a.units, b.units) },
+	{ ...ytdActivity[2], w: pair(a.volume, b.volume) },
+	{ ...ytdActivity[3], w: pair(a.avgUnits!, b.avgUnits!) },
+];
+const q3Cells: Cell[] = [
+	{ ...q3.ppu, w: pair(q3a.ppu!, q3b.ppu!) },
+	{ ...q3.cap, w: pair(q3a.cap!, q3b.cap!) },
+	{ ...q3.activity[0], w: pair(q3a.sales, q3b.sales) },
+	{ ...q3.activity[2], w: pair(q3a.volume, q3b.volume) },
+];
 
 // Dot plot: one dot per sale, stacked inside $25,000 price bands.
-const DW = 760, DH = 470, DL = 90, DR = 18, bw = (DW - DL - DR) / D.bands.length;
+const N = D.bands.length;
+const from0 = D.bands[0].from;
+const lastBandFrom = D.bands[N - 1].from;
 const maxStack = Math.max(1, ...D.bands.flatMap((bd) => [bd.rso25 + bd.ab25, bd.rso26 + bd.ab26]));
-const dotR = Math.max(4, Math.min(8.5, (165 / maxStack - 2) / 2));
-const xEdge = (v: number) => DL + ((v - D.bands[0].from) / 25000) * bw;
-const lastBandFrom = D.bands[D.bands.length - 1].from;
-const rowBase = [196, 400];
-const dotCircles = (yr: '25' | '26', row: number) => {
-	const out: { x: number; y: number; ab: boolean }[] = [];
-	D.bands.forEach((bd, i) => {
-		const cx = DL + i * bw + bw / 2;
-		const list: boolean[] = [...Array(bd[`rso${yr}` as 'rso25'] as number).fill(false), ...Array(bd[`ab${yr}` as 'ab25'] as number).fill(true)];
-		list.forEach((ab, j) => out.push({ x: cx, y: rowBase[row] - 14 - j * (dotR * 2 + 2), ab }));
-	});
-	return out;
-};
-const dots25 = dotCircles('25', 0), dots26 = dotCircles('26', 1);
-const tickBands = D.bands.map((bd) => bd.from).filter((v) => v % 50000 === 0 && v < lastBandFrom);
+const spot = (v: number) => +(Math.min(1, (v - from0) / (N * 25000)) * 100).toFixed(2);
+const k = (v: number) => '$' + v / 1000 + 'K';
+const tickEvery = N > 15 ? 100000 : 50000;
+const years = [
+	{ y: '2025', rso: 'rso25', ab: 'ab25', med: D.last.rso.ppu! },
+	{ y: '2026', rso: 'rso26', ab: 'ab26', med: D.now.rso.ppu! },
+] as const;
+const startAt = Math.min(lastBandFrom, Math.round(D.now.rso.ppu! / 25000) * 25000 + 35000);
 
-// Quarterly columns.
+// Quarterly columns, by number of sales or by dollar volume.
 const qPeak = Math.max(...D.quarters.flatMap((q) => [q.sales25, q.sales26]));
-const qStep = qPeak > 24 ? 10 : 5;
-const QMAX = Math.max(20, Math.ceil(qPeak / qStep) * qStep);
-const qTicks = Array.from({ length: QMAX / qStep + 1 }, (_, i) => i * qStep);
-const QW = 760, QH = 380, QL = 54, QT = 20, QB = 52;
-const qy = (v: number) => QT + (QH - QT - QB) * (1 - v / QMAX);
-const qGroup = (QW - QL - 10) / D.quarters.length;
+const qPeakVol = Math.max(...D.quarters.flatMap((q) => [q.volume25, q.volume26]));
+const tall = (v: number, p: number) => +((v / p) * 100).toFixed(1);
 ---
 
 {
-	kind === 'scoreboard' && (
-		<>
-			<div class="kt-report">
-				<p class="kt-report__eyebrow">{NAME} apartment sales, 5 to 99 units</p>
-				<p class="kt-report__title">January 1 to November 30: 2026 compared with 2025</p>
-				<div class="kt-tiles">
-					{tileRows.map((r) => (
-						<div class="kt-tile">
-							<span class="kt-tile__label">{r.label.replace('Median price per unit', 'Median per unit')}</span>
-							<span class="kt-tile__value">{r.v26}</span>
-							<span class="kt-tile__was">{tileText(r)} <b>{r.chip}</b></span>
-						</div>
-					))}
+	kind === 'figures' && (
+		<dl class="kt-figs">
+			{figures.map((r) => (
+				<div>
+					<dt>{r.label}</dt>
+					<dd><b>{r.v26}</b><span>{r.v25} in 2025{r.chip !== '–' && <em>{r.chip}</em>}</span></dd>
 				</div>
-				<div class="kt-wrap kt-wrap--flush">
-					<table class="kt-table kt-table--grouped" aria-label={`${NAME} apartment sales of 5 to 99 units, January 1 to November 30, 2026 compared with 2025`}>
-						<colgroup><col class="kt-c-label" /><col class="kt-c-num" /><col class="kt-c-num" /><col class="kt-c-chg" /></colgroup>
-						<thead>
-							<tr><th scope="col">Measure</th><th scope="col" class="kt-y25">2025</th><th scope="col">2026</th><th scope="col">Change</th></tr>
-						</thead>
-						<tbody>
-							<tr class="kt-grp"><th scope="rowgroup" colspan="4">Activity</th></tr>
-							{ytdActivity.map((r) => <tr><th scope="row">{r.label}{r.sub && <span class="kt-sub">{r.sub}</span>}</th><td class="kt-n25">{r.v25}</td><td class="kt-n26">{r.v26}</td><td class="kt-chg"><span class="kt-chgw"><span class="kt-chip">{r.chip}</span><span class="kt-cbar" aria-hidden="true">{r.bar != null && r.bar !== 0 && <i style={`${r.bar < 0 ? 'right' : 'left'}:50%;width:${(Math.min(Math.abs(r.bar), 80) / 80) * 50}%`} />}</span></span></td></tr>)}
-							<tr class="kt-grp"><th scope="rowgroup" colspan="4">Pricing</th></tr>
-							{ytdPricing.map((r) => <tr><th scope="row">{r.label}{r.sub && <span class="kt-sub">{r.sub}</span>}</th><td class="kt-n25">{r.v25}</td><td class="kt-n26">{r.v26}</td><td class="kt-chg"><span class="kt-chgw"><span class="kt-chip">{r.chip}</span><span class="kt-cbar" aria-hidden="true">{r.bar != null && r.bar !== 0 && <i style={`${r.bar < 0 ? 'right' : 'left'}:50%;width:${(Math.min(Math.abs(r.bar), 80) / 80) * 50}%`} />}</span></span></td></tr>)}
-						</tbody>
-					</table>
-				</div>
-				<p class="kt-source">Source: CoStar sales data, {R.source}; analysis by Highlight Multifamily Group. Provisional through November 30, 2026.</p>
-			</div>
-			<figure class="kt-fig">
-				<figcaption>The same numbers as bars, 2026 vs 2025</figcaption>
-				<ul class="kt-legend" role="list">
-					<li><span class="kt-key kt-key--25" aria-hidden="true" />2025</li>
-					<li><span class="kt-key kt-key--26" aria-hidden="true" />2026</li>
-				</ul>
-				<div class="kt-bars">
-					{barRows.map((r) => (
-						<div class="kt-bar">
-							<div class="kt-bar__label">{r.label}<span class="kt-bar__delta">{r.d}</span></div>
-							<div class="kt-bar__row"><span class="kt-bar__fill kt-bar__fill--25" style={`width:${r.w[0]}%`} /><span class="kt-bar__txt"><b>2025</b> {r.t[0]}</span></div>
-							<div class="kt-bar__row"><span class="kt-bar__fill kt-bar__fill--26" style={`width:${r.w[1]}%`} /><span class="kt-bar__txt"><b class="b26">2026</b> {r.t[1]}</span></div>
-						</div>
-					))}
-				</div>
-			</figure>
-		</>
+			))}
+		</dl>
 	)
 }
 
 {
+	(kind === 'scoreboard' || kind === 'q3') && (() => {
+		const isQ3 = kind === 'q3';
+		const cells = isQ3 ? q3Cells : ytdCells;
+		const [n25, n26] = isQ3 ? ['Q3 2025', 'Q3 2026'] : ['2025', '2026'];
+		const groups = isQ3
+			? [{ name: 'Activity', rows: q3.activity }, { name: 'Pricing', rows: q3Pricing }, { name: 'By rent rules', rows: q3Rules }]
+			: [{ name: 'Activity', rows: ytdActivity }, { name: 'Pricing', rows: ytdPricing }];
+		return (
+			<div class="kt-panel kt-grow">
+				<div class="kt-head">
+					<p class="kt-title">{NAME} apartment sales, 5 to 99 units<span>{isQ3 ? 'Third quarter, July 1 to September 30. Small sample.' : 'January 1 to November 30: 2026 compared with 2025'}</span></p>
+					<ul class="kt-legend" role="list">
+						<li><i class="kt-key kt-key--25" aria-hidden="true" />{n25}</li>
+						<li><i class="kt-key kt-key--26" aria-hidden="true" />{n26}</li>
+					</ul>
+				</div>
+				<div class="kt-cells" aria-hidden="true">
+					{cells.map((r, i) => (
+						<div class="kt-cell" style={`--i:${i}`}>
+							<span class="kt-cell__label">{r.label}</span>
+							<span class="kt-cell__now">{r.v26}<small>{r.chip}</small></span>
+							<span class="kt-cell__bars"><i class="kt-key--26" style={`--w:${r.w[1]}%`} /><i class="kt-key--25" style={`--w:${r.w[0]}%`} /></span>
+							<span class="kt-cell__was">{r.v25} in {n25}</span>
+						</div>
+					))}
+				</div>
+				<details class="kt-details">
+					<summary>See every number in a table</summary>
+					<div class="kt-wrap">
+						<table class="kt-table" aria-label={`${NAME} apartment sales of 5 to 99 units, ${isQ3 ? 'July 1 to September 30' : 'January 1 to November 30'}, 2026 compared with 2025`}>
+							<thead>
+								<tr><th scope="col">Measure</th><th scope="col">{n25}</th><th scope="col">{n26}</th><th scope="col">Change</th></tr>
+							</thead>
+							{groups.map((g) => (
+								<tbody>
+									<tr class="kt-grp"><th scope="rowgroup" colspan="4">{g.name}</th></tr>
+									{g.rows.map((r) => <tr><th scope="row">{r.label}{r.sub && <span class="kt-sub">{r.sub}</span>}</th><td>{r.v25}</td><td class="kt-now">{r.v26}</td><td>{r.chip}</td></tr>)}
+								</tbody>
+							))}
+						</table>
+					</div>
+				</details>
+				<p class="kt-source">Source: CoStar sales data, {R.source}; analysis by Highlight Multifamily Group. {isQ3 ? `Small samples: ${q3a.sales} sales in Q3 2025 and ${q3b.sales} in Q3 2026, so read single quarters with care.` : 'Provisional through November 30, 2026.'}</p>
+			</div>
+		);
+	})()
+}
+
+{
 	kind === 'dots' && (
-		<figure class="kt-fig">
-			<figcaption>Where {NAME} buildings sold: price per unit, one dot per sale</figcaption>
-			<ul class="kt-legend" role="list">
-				<li><span class="kt-dot kt-dot--rso" aria-hidden="true" />{R.legendRent}</li>
-				<li><span class="kt-dot kt-dot--ab" aria-hidden="true" />{R.legendAb}</li>
-				<li class="kt-legend__note"><span class="kt-line" aria-hidden="true" />{R.medianLabel}</li>
-			</ul>
-			<svg viewBox={`0 0 ${DW} ${DH}`} role="img" aria-label={`Dot plot of ${NAME} sale prices per unit in 2025 and 2026, grouped in $25,000 bands. The ${R.medianLabel.toLowerCase()} was ${usd(D.last.rso.ppu!)} in 2025 and ${usd(D.now.rso.ppu!)} in 2026. The table below lists the count in each band.`}>
-				{[0, 1].map((row) => (
-					<>
-						<text x="0" y={rowBase[row] - 150} class={`kt-row kt-row--${row ? '26' : '25'}`}>{row ? '2026' : '2025'}</text>
-						<line x1={DL} x2={DW - DR} y1={rowBase[row]} y2={rowBase[row]} class="kt-axis" />
-					</>
+		<figure class="kt-panel kt-dots" data-name={NAME} data-bands={JSON.stringify(D.bands.map((bd) => [bd.from, bd.rso25 + bd.ab25, bd.rso26 + bd.ab26]))}>
+			<div class="kt-head">
+				<figcaption class="kt-title">Where {NAME} buildings sold<span>Price per unit, one dot per sale. The line in each year is the {R.medianLabel.charAt(0).toLowerCase() + R.medianLabel.slice(1)}.</span></figcaption>
+				<ul class="kt-legend" role="list">
+					<li><i class="kt-dot" aria-hidden="true" />{R.legendRent}</li>
+					<li><i class="kt-dot kt-dot--ab" aria-hidden="true" />{R.legendAb}</li>
+				</ul>
+			</div>
+			<div class="kt-plot" style={`--n:${N};--max:${maxStack};--you:${spot(startAt)}%`} role="img" aria-label={`Dot plot of ${NAME} sale prices per unit in 2025 and 2026, grouped in $25,000 bands. The ${R.medianLabel.toLowerCase()} was ${usd(D.last.rso.ppu!)} in 2025 and ${usd(D.now.rso.ppu!)} in 2026. The table below lists the count in each band.`}>
+				{years.map((yr) => (
+					<div class={`kt-year kt-year--${yr.y}`}>
+						<p class="kt-year__name">{yr.y}</p>
+						<p class:list={['kt-median', { 'is-right': spot(yr.med) > 55 }]} style={`left:${spot(yr.med)}%`}><span>{usd(yr.med)} median</span></p>
+						<div class="kt-stacks">
+							{D.bands.map((bd) => (
+								<span data-tip-count={bd[yr.rso] + bd[yr.ab]}>
+									{Array.from({ length: bd[yr.rso] as number }, () => <i class="kt-dot" />)}
+									{Array.from({ length: bd[yr.ab] as number }, () => <i class="kt-dot kt-dot--ab" />)}
+								</span>
+							))}
+						</div>
+					</div>
 				))}
-				{tickBands.map((v) => <line x1={xEdge(v)} x2={xEdge(v)} y1="26" y2={rowBase[1] + 6} class="kt-grid" />)}
-				{tickBands.map((v) => <text x={xEdge(v)} y={rowBase[1] + 28} text-anchor="middle" class="kt-tick">{'$' + v / 1000 + 'K'}</text>)}
-				<text x={DL + (D.bands.length - 0.5) * bw} y={rowBase[1] + 28} text-anchor="middle" class="kt-tick">{'$' + lastBandFrom / 1000 + 'K+'}</text>
-				<line x1={xEdge(D.last.rso.ppu!)} x2={xEdge(D.last.rso.ppu!)} y1="24" y2={rowBase[0]} class="kt-median" />
-				<line x1={xEdge(D.now.rso.ppu!)} x2={xEdge(D.now.rso.ppu!)} y1={rowBase[0] + 36} y2={rowBase[1]} class="kt-median" />
-				<text x={xEdge(D.last.rso.ppu!) + 14} y="42" class="kt-medlabel">Median {usd(D.last.rso.ppu!)}</text>
-				<text x={xEdge(D.now.rso.ppu!) + 14} y={rowBase[0] + 54} class="kt-medlabel">Median {usd(D.now.rso.ppu!)}</text>
-				{[...dots25, ...dots26].map((d) => (
-					d.ab
-						? <path d={`M${d.x} ${d.y - dotR - 2} L${d.x + dotR + 2} ${d.y} L${d.x} ${d.y + dotR + 2} L${d.x - dotR - 2} ${d.y} Z`} class="kt-mark kt-mark--ab" />
-						: <circle cx={d.x} cy={d.y} r={dotR} class="kt-mark kt-mark--rso" />
-				))}
-				<text x={DW / 2} y={DH - 4} text-anchor="middle" class="kt-axislabel">Sale price per unit</text>
-			</svg>
+				<div class="kt-ticks">
+					{D.bands.map((bd, i) => bd.from % tickEvery === 0 && i < N - 1 && <span style={`left:${spot(bd.from)}%`}>{k(bd.from)}</span>)}
+				</div>
+				<i class="kt-you" hidden />
+			</div>
+			<div class="kt-yours" hidden>
+				<label for={`kt-you-${area}`}>Slide to your building’s price per unit <output>{usd(startAt)}</output></label>
+				<input id={`kt-you-${area}`} type="range" min={from0} max={from0 + N * 25000} step="5000" value={startAt} />
+				<p aria-live="polite"></p>
+			</div>
 			<details class="kt-details">
 				<summary>View the sale counts by price band</summary>
 				<div class="kt-wrap">
@@ -230,15 +247,19 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 					</table>
 				</div>
 			</details>
-			<p class="kt-source">{NAME} apartment buildings of 5 to 99 units, January 1 to November 30. Each band is $25,000 wide. Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
+			<p class="kt-source">{NAME} apartment buildings of 5 to 99 units, January 1 to November 30. Each band is $25,000 wide, and the last one includes every higher price. Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
 		</figure>
 	)
 }
 
 {
 	kind === 'groups' && (
-		<figure class="kt-fig">
+		<figure class="kt-groups">
 			<figcaption>{R.groupsHeading}, January 1 to November 30</figcaption>
+			<div class="kt-share" aria-hidden="true">
+				<span style={`flex:${D.now.rso.sales}`}>{D.now.rso.sales} sales</span>
+				{D.now.ab.sales > 0 && <span class="kt-share__ab" style={`flex:${D.now.ab.sales}`}>{D.now.ab.sales}</span>}
+			</div>
 			<div class="kt-cards">
 				<section class="kt-card kt-card--rso">
 					<h4>{R.rentCard.title}</h4>
@@ -247,12 +268,12 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 						{ label: 'Sales', n: n0(D.now.rso.sales), w: n0(D.last.rso.sales), d: delta(D.last.rso.sales, D.now.rso.sales) },
 						{ label: 'Dollar volume', n: mm(D.now.rso.volume), w: mm(D.last.rso.volume), d: delta(D.last.rso.volume, D.now.rso.volume) },
 						{ label: 'Median price per unit', n: usd(D.now.rso.ppu!), w: usd(D.last.rso.ppu!), d: delta(D.last.rso.ppu!, D.now.rso.ppu!) },
-						{ label: 'Median cap rate', n: capf(D.now.rso.cap!), w: capf(D.last.rso.cap!), d: `${arrow(D.last.rso.cap!, D.now.rso.cap!)} ${capDelta(D.last.rso.cap!, D.now.rso.cap!)}` },
+						{ label: 'Median cap rate', n: capf(D.now.rso.cap!), w: capf(D.last.rso.cap!), d: ptsChip(D.now.rso.cap! >= D.last.rso.cap!, capDelta(D.last.rso.cap!, D.now.rso.cap!)) },
 					].map((m) => (
 						<div class="kt-metric">
 							<span class="kt-metric__label">{m.label}</span>
-							<span class="kt-metric__value">{m.n}<span class="kt-metric__delta">{m.d}</span></span>
-							<span class="kt-metric__was"><b>2025</b> {m.w}</span>
+							<span class="kt-metric__value">{m.n}</span>
+							<span class="kt-metric__was">{m.w} in 2025 <b>{m.d}</b></span>
 						</div>
 					))}
 				</section>
@@ -266,8 +287,8 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 					].filter((m) => m.show).map((m) => (
 						<div class="kt-metric">
 							<span class="kt-metric__label">{m.label}</span>
-							<span class="kt-metric__value">{m.n}{abEnough && <span class="kt-metric__delta">{m.d}</span>}</span>
-							<span class="kt-metric__was"><b>2025</b> {m.w}</span>
+							<span class="kt-metric__value">{m.n}</span>
+							<span class="kt-metric__was">{m.w} in 2025{abEnough && <b> {m.d}</b>}</span>
 						</div>
 					))}
 					<p class="kt-card__thin">
@@ -277,68 +298,37 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 					</p>
 				</section>
 			</div>
-			<p class="kt-source">Each box shows 2026, with 2025 underneath. {R.cutNote} Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
+			<p class="kt-source">The large numbers are 2026. {R.cutNote} Source: CoStar; analysis by Highlight Multifamily Group. Provisional.</p>
 		</figure>
 	)
 }
 
 {
-	kind === 'q3' && (
-		<div class="kt-report">
-			<p class="kt-report__eyebrow">{NAME} apartment sales, 5 to 99 units</p>
-			<p class="kt-report__title">Third quarter, July 1 to September 30<span class="kt-flag">Small sample</span></p>
-			<div class="kt-wrap kt-wrap--flush">
-				<table class="kt-table kt-table--grouped" aria-label={`${NAME} apartment sales of 5 to 99 units, July 1 to September 30, 2026 compared with 2025`}>
-					<colgroup><col class="kt-c-label" /><col class="kt-c-num" /><col class="kt-c-num" /><col class="kt-c-chg" /></colgroup>
-					<thead>
-						<tr><th scope="col">Measure</th><th scope="col" class="kt-y25">Q3 2025</th><th scope="col">Q3 2026</th><th scope="col">Change</th></tr>
-					</thead>
-					<tbody>
-						<tr class="kt-grp"><th scope="rowgroup" colspan="4">Activity</th></tr>
-						{q3.activity.map((r) => <tr><th scope="row">{r.label}</th><td class="kt-n25">{r.v25}</td><td class="kt-n26">{r.v26}</td><td class="kt-chg"><span class="kt-chgw"><span class="kt-chip">{r.chip}</span><span class="kt-cbar" aria-hidden="true">{r.bar != null && r.bar !== 0 && <i style={`${r.bar < 0 ? 'right' : 'left'}:50%;width:${(Math.min(Math.abs(r.bar), 80) / 80) * 50}%`} />}</span></span></td></tr>)}
-						<tr class="kt-grp"><th scope="rowgroup" colspan="4">Pricing</th></tr>
-						{q3Pricing.map((r) => <tr><th scope="row">{r.label}{r.sub && <span class="kt-sub">{r.sub}</span>}</th><td class="kt-n25">{r.v25}</td><td class="kt-n26">{r.v26}</td><td class="kt-chg"><span class="kt-chgw"><span class="kt-chip">{r.chip}</span><span class="kt-cbar" aria-hidden="true">{r.bar != null && r.bar !== 0 && <i style={`${r.bar < 0 ? 'right' : 'left'}:50%;width:${(Math.min(Math.abs(r.bar), 80) / 80) * 50}%`} />}</span></span></td></tr>)}
-						<tr class="kt-grp"><th scope="rowgroup" colspan="4">By rent rules</th></tr>
-						{q3Rules.map((r) => <tr><th scope="row">{r.label}</th><td class="kt-n25">{r.v25}</td><td class="kt-n26">{r.v26}</td><td class="kt-chg"><span class="kt-chgw"><span class="kt-chip">{r.chip}</span><span class="kt-cbar" aria-hidden="true">{r.bar != null && r.bar !== 0 && <i style={`${r.bar < 0 ? 'right' : 'left'}:50%;width:${(Math.min(Math.abs(r.bar), 80) / 80) * 50}%`} />}</span></span></td></tr>)}
-					</tbody>
-				</table>
-			</div>
-			<p class="kt-source">Source: CoStar sales data, {R.source}; analysis by Highlight Multifamily Group. Small samples: {q3a.sales} sales in Q3 2025 and {q3b.sales} in Q3 2026, so read single quarters with care.</p>
-		</div>
-	)
-}
-
-{
 	kind === 'quarters' && (
-		<figure class="kt-fig">
-			<figcaption>{NAME} sales by quarter, 2026 vs 2025</figcaption>
-			<ul class="kt-legend" role="list">
-				<li><span class="kt-key kt-key--25" aria-hidden="true" />2025</li>
-				<li><span class="kt-key kt-key--26" aria-hidden="true" />2026</li>
-				<li class="kt-legend__note">Q4 is October and November only, and still filling in</li>
-			</ul>
-			<svg viewBox={`0 0 ${QW} ${QH}`} role="img" aria-label={`Column chart of ${NAME} sales per quarter. 2025: ${D.quarters.map((q) => q.sales25).join(', ')}. 2026: ${D.quarters.map((q) => q.sales26).join(', ')}.`}>
-				{qTicks.map((v) => (
-					<>
-						<line x1={QL} x2={QW - 10} y1={qy(v)} y2={qy(v)} class="kt-grid" />
-						<text x={QL - 10} y={qy(v) + 6} text-anchor="end" class="kt-tick">{v}</text>
-					</>
+		<figure class="kt-panel kt-grow kt-quarters">
+			<div class="kt-head">
+				<figcaption class="kt-title">{NAME} sales by quarter<span>2026 next to 2025</span></figcaption>
+				<div class="kt-tabs" role="group" aria-label="Show" hidden>
+					<button type="button" data-measure="sales" aria-pressed="true">Number of sales</button>
+					<button type="button" data-measure="volume" aria-pressed="false">Dollar volume</button>
+				</div>
+			</div>
+			<div class="kt-cols" role="img" aria-label={`Column chart of ${NAME} sales per quarter. 2025: ${D.quarters.map((q) => q.sales25).join(', ')}. 2026: ${D.quarters.map((q) => q.sales26).join(', ')}.`}>
+				{D.quarters.map((q, i) => (
+					<div class:list={['kt-q', { 'is-part': i === D.quarters.length - 1 }]} style={`--i:${i}`}>
+						<div class="kt-q__bars">
+							<span class="kt-key--25" style={`--h:${tall(q.sales25, qPeak)}%`} data-sales={`${tall(q.sales25, qPeak)}|${q.sales25}`} data-volume={`${tall(q.volume25, qPeakVol)}|${mm(q.volume25)}`}><b>{q.sales25}</b></span>
+							<span class="kt-key--26" style={`--h:${tall(q.sales26, qPeak)}%`} data-sales={`${tall(q.sales26, qPeak)}|${q.sales26}`} data-volume={`${tall(q.volume26, qPeakVol)}|${mm(q.volume26)}`}><b>{q.sales26}</b></span>
+						</div>
+						<p>{q.name.split(' ')[0]}</p>
+					</div>
 				))}
-				{D.quarters.map((q, i) => {
-					const gx = QL + i * qGroup + qGroup / 2;
-					const partial = i === D.quarters.length - 1;
-					return (
-						<>
-							<rect x={gx - 54} y={qy(q.sales25)} width="50" height={qy(0) - qy(q.sales25)} rx="4" class={`kt-col kt-col--25${partial ? ' kt-col--part' : ''}`} />
-							<rect x={gx + 4} y={qy(q.sales26)} width="50" height={qy(0) - qy(q.sales26)} rx="4" class={`kt-col kt-col--26${partial ? ' kt-col--part' : ''}`} />
-							<text x={gx - 29} y={qy(q.sales25) - 8} text-anchor="middle" class="kt-colval">{q.sales25}</text>
-							<text x={gx + 29} y={qy(q.sales26) - 8} text-anchor="middle" class="kt-colval">{q.sales26}</text>
-							<text x={gx} y={QH - 22} text-anchor="middle" class="kt-qname">{q.name.split(' ')[0]}</text>
-							{partial && <text x={gx} y={QH - 4} text-anchor="middle" class="kt-tick">Oct–Nov only</text>}
-						</>
-					);
-				})}
-			</svg>
+			</div>
+			<ul class="kt-legend" role="list">
+				<li><i class="kt-key kt-key--25" aria-hidden="true" />2025</li>
+				<li><i class="kt-key kt-key--26" aria-hidden="true" />2026</li>
+				<li>Q4 is October and November only, and still filling in</li>
+			</ul>
 			<details class="kt-details">
 				<summary>View the quarterly numbers</summary>
 				<div class="kt-wrap">
@@ -358,108 +348,186 @@ const qGroup = (QW - QL - 10) / D.quarters.length;
 }
 
 <style>
-	.kt-wrap { margin: 1.6rem 0; overflow-x: auto; }
-	.kt-table { width: 100%; min-width: 520px; border-collapse: collapse; font-size: 0.92rem; }
-	.kt-table caption { text-align: left; font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy-dark); margin-bottom: 0.85rem; }
-	.kt-table thead th { text-align: right; background: var(--navy-dark); color: #fff; font-size: 0.875rem; font-weight: 600; padding: 0.75rem 1rem; }
-	.kt-table thead th:first-child, .kt-table tbody th { text-align: left; }
-	.kt-table tbody th, .kt-table tbody td { padding: 0.7rem 1rem; border-bottom: 1px solid var(--border); font-weight: 400; font-variant-numeric: tabular-nums; }
-	.kt-table tbody td { text-align: right; white-space: nowrap; }
-	.kt-table tbody th { font-weight: 500; }
-	.kt-table tbody tr:last-child th, .kt-table tbody tr:last-child td { border-bottom: none; }
-	/* Grouped scoreboard: headline tiles, grouped rows, change chips with a centered bar */
-	.kt-report { margin: 1.8rem 0; padding: 1.3rem 1.4rem 1rem; border: 1px solid var(--border); border-radius: 0; background: #fff; }
-	.kt-report__eyebrow { margin: 0 0 0.2rem; font-size: 0.875rem; font-weight: 600; color: #8a6516; }
-	.kt-report__title { margin: 0 0 1rem; font-family: var(--font-serif); font-size: 1.3rem; line-height: 1.25; color: var(--navy-dark); }
-	.kt-flag { display: inline-block; margin-left: 0.6rem; padding: 0.12rem 0.5rem; border-radius: 0; background: #fbf1d9; color: #6b4d0f; font-family: var(--font-sans); font-size: 0.875rem; font-weight: 600; vertical-align: middle; }
-	.kt-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 0.65rem; margin: 0 0 1.1rem; }
-	.kt-tile { display: grid; gap: 0.1rem; padding: 0.7rem 0.8rem 0.6rem; border-radius: 0; background: #f3f6fa; }
-	.kt-tile__label { font-size: 0.875rem; font-weight: 600; color: #5b6b7d; }
-	.kt-tile__value { font-family: var(--font-serif); font-size: 1.6rem; line-height: 1.15; color: var(--navy-dark); font-variant-numeric: tabular-nums; }
-	.kt-tile__was { font-size: 0.76rem; color: #5b6b7d; font-variant-numeric: tabular-nums; }
-	.kt-tile__was b { margin-left: 0.25rem; font-weight: 600; color: var(--navy-dark); white-space: nowrap; }
-	.kt-wrap--flush { margin: 0; }
-	.kt-table--grouped { table-layout: fixed; min-width: 560px; }
-	.kt-table--grouped .kt-c-label { width: 31%; }
-	.kt-table--grouped .kt-c-num { width: 13%; }
-	.kt-table--grouped .kt-c-chg { width: 43%; }
-	.kt-table--grouped thead th { padding: 0.55rem 0.5rem; }
-	.kt-table--grouped thead th:first-child { padding-left: 0.8rem; border-radius: 0; }
-	.kt-table--grouped thead th:last-child { text-align: left; padding-left: 0.9rem; border-radius: 0; }
-	.kt-table--grouped thead th.kt-y25 { color: #e8c77a; }
-	.kt-table--grouped .kt-grp th { padding: 0.9rem 0.8rem 0.3rem; font-size: 0.875rem; font-weight: 600; color: #5b6b7d; border-bottom: 1px solid #d5dbe4; text-align: left; }
-	.kt-table--grouped tbody th, .kt-table--grouped tbody td { padding: 0.6rem 0.5rem; }
-	.kt-table--grouped tbody th[scope='row'] { padding-left: 0.8rem; }
-	.kt-table--grouped .kt-n25 { color: #7a5a12; }
-	.kt-table--grouped .kt-n26 { color: #1f5a99; font-weight: 500; }
-	.kt-sub { display: block; margin-top: 0.1rem; font-size: 0.74rem; font-weight: 400; color: #7b8794; }
-	.kt-table--grouped td.kt-chg { text-align: left; padding-left: 0.9rem; }
-	.kt-chgw { display: flex; align-items: center; gap: 0.55rem; }
-	.kt-chip { flex: 0 0 auto; min-width: 4.2rem; padding: 0.1rem 0.5rem; border-radius: 999px; background: #e9eef5; color: var(--navy-dark); font-size: 0.8rem; font-weight: 600; text-align: center; }
-	.kt-cbar { position: relative; flex: 1; height: 0.65rem; }
-	.kt-cbar::before { content: ''; position: absolute; left: 50%; top: -0.12rem; bottom: -0.12rem; width: 1px; background: #c2cbd6; }
-	.kt-cbar i { position: absolute; top: 0.08rem; height: 0.5rem; background: #2f6db0; border-radius: 0; opacity: 0.9; }
-	.kt-source { font-size: 0.78rem; line-height: 1.5; color: var(--ink-light); margin: 0.75rem 0 0; }
-	.kt-fig { margin: 2rem 0; }
-	.kt-fig figcaption { font-family: var(--font-serif); font-size: 1.1rem; color: var(--navy-dark); margin-bottom: 0.7rem; }
-	.kt-fig svg { width: 100%; height: auto; display: block; max-width: 760px; }
+	/* 2025 is slate and 2026 is peach everywhere; circles are rent-controlled buildings and hollow diamonds are newer ones. */
+	.kt-panel { --c25: #8fa3ba; --c26: #f0b48c; margin: 2.2rem 0 2.6rem; padding: clamp(1.35rem, 3.2vw, 2.75rem); background: var(--night); color: #cfd9e4; }
+	.kt-key--25 { background: #8fa3ba; }
+	.kt-key--26 { background: #f0b48c; }
+	.kt-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.9rem 2rem; margin-bottom: clamp(1.4rem, 2.6vw, 2.2rem); }
+	.kt-title { margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 2.5vw, 2.15rem); font-weight: 380; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+	.kt-title span { display: block; margin-top: 0.45rem; font-family: var(--font-sans); font-size: 0.95rem; line-height: 1.4; letter-spacing: 0; color: #a9b8c8; }
+	.kt-legend { display: flex; flex-wrap: wrap; gap: 0.3rem 1.4rem; margin: 0; padding: 0; list-style: none; font-size: 0.92rem; line-height: 1.5; color: #cfd9e4; }
+	.kt-legend li { display: flex; align-items: center; gap: 0.5rem; margin: 0; }
+	.kt-key { flex: none; width: 1.3rem; height: 0.6rem; }
 
-	.kt-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; list-style: none; padding: 0; margin: 0 0 0.9rem; font-size: 0.9rem; font-weight: 600; color: var(--navy-dark); }
-	.kt-legend__note { font-weight: 400; color: var(--ink-soft); }
-	.kt-key { display: inline-block; width: 1.5rem; height: 0.7rem; border-radius: 0; vertical-align: middle; margin-right: 0.45rem; }
-	.kt-key--25 { background: #b8892b; }
-	.kt-key--26 { background: #2f6db0; }
-	.kt-dot { display: inline-block; width: 0.8rem; height: 0.8rem; vertical-align: middle; margin-right: 0.45rem; }
-	.kt-dot--rso { border-radius: 50%; background: #2f6db0; }
-	.kt-dot--ab { background: #b8892b; transform: rotate(45deg) scale(0.9); }
-	.kt-line { display: inline-block; width: 0.18rem; height: 1rem; background: var(--navy-dark); vertical-align: middle; margin-right: 0.55rem; }
+	/* The four figures at the top of the page */
+	.kt-figs { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 1.2rem clamp(1.25rem, 3vw, 3rem); margin: clamp(1.6rem, 4.5vh, 3.2rem) 0 0; padding-top: 1.3rem; border-top: 1px solid rgb(255 255 255 / 0.38); }
+	.kt-figs dt { font-size: 0.95rem; color: #ffdcc2; }
+	.kt-figs dd { margin: 0; }
+	.kt-figs b { display: block; font-family: var(--font-serif); font-size: clamp(2rem, 4.3vw, 4.1rem); font-weight: 350; line-height: 1.08; letter-spacing: -0.035em; color: #fff; font-variant-numeric: lining-nums; }
+	.kt-figs span { font-size: 0.95rem; color: #d3dce6; }
+	.kt-figs em { margin-left: 0.6rem; font-style: normal; font-weight: 600; color: #fff; white-space: nowrap; }
 
-	/* Paired bars */
-	.kt-bars { display: grid; gap: 1.3rem; max-width: 760px; }
-	.kt-bar__label { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.875rem; font-weight: 700; color: var(--ink-light); margin-bottom: 0.35rem; }
-	.kt-bar__delta { font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--navy-dark); }
-	.kt-bar__row { display: flex; align-items: center; gap: 0.7rem; min-height: 1.75rem; margin-bottom: 0.25rem; }
-	.kt-bar__fill { height: 1.5rem; border-radius: 0; flex: 0 0 auto; max-width: 62%; }
-	.kt-bar__fill--25 { background: #b8892b; }
-	.kt-bar__fill--26 { background: #2f6db0; }
-	.kt-bar__txt { font-size: 0.95rem; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; }
-	.kt-bar__txt b { color: #8a6516; margin-right: 0.3rem; }
-	.kt-bar__txt b.b26 { color: #2f6db0; }
+	/* Scoreboard */
+	.kt-cells { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.5rem), 1fr)); gap: clamp(1.6rem, 2.6vw, 2.4rem) clamp(1.25rem, 2.4vw, 2.2rem); }
+	.kt-cell { display: flex; flex-direction: column; }
+	.kt-cell__label { flex: 1; font-size: 0.92rem; line-height: 1.35; color: #cfd9e4; }
+	.kt-cell__now { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem; margin-top: 0.2rem; font-family: var(--font-serif); font-size: clamp(1.75rem, 2.5vw, 2.35rem); font-weight: 380; line-height: 1.2; letter-spacing: -0.025em; color: #fff; }
+	.kt-cell__now small { font-family: var(--font-sans); font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: #ffdcc2; }
+	.kt-cell__bars { display: grid; gap: 3px; margin: 0.6rem 0 0.5rem; }
+	.kt-cell__bars i { width: var(--w); height: 7px; }
+	.kt-cell__was { font-size: 0.88rem; color: #a9b8c8; }
 
-	/* Dot plot and columns */
-	.kt-axis { stroke: #c9d2de; stroke-width: 2; }
-	.kt-grid { stroke: #e3e8f0; stroke-width: 1.5; }
-	.kt-tick { font-size: 15px; fill: #5b6b7d; font-family: var(--font-sans); }
-	.kt-axislabel { font-size: 15px; fill: #5b6b7d; font-family: var(--font-sans); }
-	.kt-row { font-size: 24px; font-weight: 800; font-family: var(--font-sans); }
-	.kt-row--25 { fill: #8a6516; }
-	.kt-row--26 { fill: #2f6db0; }
-	.kt-median { stroke: var(--navy-dark); stroke-width: 3; }
-	.kt-medlabel { font-size: 16px; font-weight: 800; fill: var(--navy-dark); font-family: var(--font-sans); }
-	.kt-mark { stroke: #fff; stroke-width: 2; }
-	.kt-mark--rso { fill: #2f6db0; }
-	.kt-mark--ab { fill: #b8892b; }
-	.kt-col--25 { fill: #b8892b; }
-	.kt-col--26 { fill: #2f6db0; }
-	.kt-col--part { fill-opacity: 0.55; }
-	.kt-colval { font-size: 18px; font-weight: 800; fill: var(--ink); font-family: var(--font-sans); }
-	.kt-qname { font-size: 18px; font-weight: 800; fill: var(--navy-dark); font-family: var(--font-sans); }
+	/* One dot per sale */
+	.kt-plot { position: relative; container-type: inline-size; padding-bottom: 1.9rem; }
+	.kt-year { position: relative; padding-top: 4.6rem; }
+	.kt-year + .kt-year { margin-top: 1.4rem; }
+	.kt-year__name { position: absolute; left: 0; top: 0; margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 2.3vw, 2rem); line-height: 1; color: #fff; }
+	.kt-year--2025 { --c: var(--c25); }
+	.kt-year--2026 { --c: var(--c26); }
+	.kt-stacks { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); align-items: end; min-height: 4rem; border-bottom: 1px solid #4d6a88; }
+	.kt-stacks span { display: flex; flex-direction: column-reverse; align-items: center; gap: 3px; height: 100%; padding-bottom: 5px; }
+	.kt-stacks .kt-dot { --d: min(calc(100cqw / var(--n) * 0.64), calc(13rem / var(--max) - 3px), 1.15rem); width: var(--d); height: var(--d); background: var(--c); transition: background 0.25s ease, opacity 0.25s ease; }
+	.kt-stacks .kt-dot--ab { background: none; border-color: var(--c); }
+	.kt-stacks .is-same .kt-dot { background: #fff; }
+	.kt-stacks .is-same .kt-dot--ab { background: none; border-color: #fff; }
+	.kt-dot { flex: none; width: 0.75rem; height: 0.75rem; border-radius: 50%; background: #fff; }
+	.kt-dot--ab { border-radius: 0; background: none; border: 2px solid #fff; rotate: 45deg; scale: 0.78; }
+	.kt-median { position: absolute; top: 2.35rem; bottom: 0; z-index: 3; pointer-events: none; margin: 0; border-left: 1px solid rgb(255 255 255 / 0.8); }
+	.kt-median span { display: block; padding-left: 0.5rem; margin-top: -0.25rem; width: max-content; font-size: 0.88rem; line-height: 1.3; color: #fff; background: var(--night); position: relative; z-index: 3; margin-left: 2px; }
+	.kt-median.is-right span { translate: -100%; padding: 0 0.6rem 0 0; }
+	.kt-ticks { position: absolute; inset: auto 0 0; height: 1.5rem; }
+	.kt-ticks span { position: absolute; translate: -50%; font-size: 0.85rem; color: #a9b8c8; }
+	.kt-you { position: absolute; z-index: 2; left: var(--you); top: 4.6rem; bottom: 1.9rem; width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 4px rgb(255 255 255 / 0.12); }
+	.kt-yours { margin-top: 0.8rem; }
+	.kt-you[hidden], .kt-yours[hidden], .kt-tabs[hidden] { display: none; }
+	.kt-yours label { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-top: 1.1rem; color: #ffdcc2; }
+	.kt-yours output { font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -0.02em; color: #fff; }
+	.kt-yours input { display: block; width: calc(100% + 26px); height: 2.4rem; margin: 0 -13px; background: none; cursor: grab; -webkit-appearance: none; appearance: none; }
+	.kt-yours input::-webkit-slider-runnable-track { height: 2px; background: #6f87a0; }
+	.kt-yours input::-moz-range-track { height: 2px; background: #6f87a0; }
+	.kt-yours input::-webkit-slider-thumb { -webkit-appearance: none; width: 26px; height: 26px; margin-top: -12px; border: 0; border-radius: 50%; background: #fff; }
+	.kt-yours input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: #fff; }
+	.kt-yours input:focus-visible { outline: 2px solid var(--dusk); }
+	.kt-yours p { margin: 0.5rem 0 0; min-height: 3.2em; font-size: 1.05rem; line-height: 1.55; color: #e6ecf3; }
 
-	.kt-details { margin-top: 1rem; font-size: 0.92rem; }
-	.kt-details summary { cursor: pointer; color: var(--navy); font-weight: 600; }
+	/* Rent control next to newer buildings */
+	.kt-groups { margin: 2.2rem 0 2.6rem; }
+	.kt-groups figcaption { margin-bottom: 0.9rem; color: var(--ink-light); }
+	.kt-share { display: flex; gap: 3px; margin-bottom: 3px; }
+	.kt-share span { min-width: 2.4rem; padding: 0.55rem 0.8rem; background: #f0b48c; color: #071a30; font-weight: 600; white-space: nowrap; }
+	.kt-share .kt-share__ab { background: #d5dfe9; }
+	.kt-cards { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3px; }
+	.kt-card { padding: clamp(1.35rem, 2.8vw, 2.4rem); background: #eef2f6; }
+	.kt-card--rso { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; align-content: start; background: var(--night); color: #cfd9e4; }
+	.kt-card--rso > :is(h4, .kt-card__sub) { grid-column: 1 / -1; }
+	.kt-card h4 { margin: 0; font-family: var(--font-serif); font-size: clamp(1.45rem, 2.2vw, 1.95rem); font-weight: 400; line-height: 1.15; color: var(--navy-dark); }
+	.kt-card--rso h4 { color: #fff; }
+	.kt-card__sub { margin: 0.3rem 0 0.6rem; font-size: 0.95rem; }
+	.kt-metric { display: flex; flex-direction: column; padding-top: 1.1rem; }
+	.kt-metric__label { font-size: 0.92rem; }
+	.kt-metric__value { font-family: var(--font-serif); font-size: clamp(1.8rem, 2.9vw, 2.6rem); font-weight: 380; line-height: 1.2; letter-spacing: -0.025em; color: var(--navy-dark); }
+	.kt-card--rso .kt-metric__value { color: #ffdcc2; }
+	.kt-metric__was { font-size: 0.9rem; }
+	.kt-metric__was b { margin-left: 0.3rem; white-space: nowrap; }
+	.kt-card--rso .kt-metric__was b { color: #fff; }
+	.kt-card__thin { margin: 1.4rem 0 0; font-size: 0.95rem; line-height: 1.6; }
 
-	/* Rent control vs AB 1482 cards */
-	.kt-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; max-width: 760px; }
-	.kt-card { border: 2px solid var(--navy); border-radius: 0; overflow: hidden; background: #fff; }
-	.kt-card h4 { margin: 0; padding: 0.8rem 1rem; text-align: center; font-size: 0.9rem; color: #fff; background: var(--navy); }
-	.kt-card--ab { align-self: start; }
-	.kt-card--ab h4 { background: var(--gold-dark); }
-	.kt-card__sub { margin: 0; padding: 0.6rem 1rem; text-align: center; font-size: 0.82rem; line-height: 1.35; background: var(--paper-alt); color: var(--ink); }
-	.kt-card__thin { margin: 0; padding: 0.8rem 1rem 1rem; font-size: 0.88rem; line-height: 1.5; color: var(--ink-soft); border-top: 1px solid var(--border); }
-	.kt-metric { display: grid; gap: 0.15rem; padding: 0.8rem 1rem 0.7rem; border-top: 1px solid var(--border); }
-	.kt-metric__label { font-size: 0.875rem; font-weight: 700; color: var(--ink-light); }
-	.kt-metric__value { font-family: var(--font-serif); font-size: 1.75rem; font-weight: 700; line-height: 1.15; color: #2f6db0; font-variant-numeric: tabular-nums; }
-	.kt-metric__delta { margin-left: 0.6rem; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 700; color: var(--ink); }
-	.kt-metric__was { font-size: 0.85rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
-	.kt-metric__was b { color: #8a6516; margin-right: 0.3rem; }
+	/* Quarters */
+	.kt-tabs { display: flex; gap: 1.5rem; }
+	.kt-tabs button { padding: 0.5rem 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; font-size: 1rem; color: #a9b8c8; cursor: pointer; }
+	.kt-tabs button:hover { color: #fff; }
+	.kt-tabs button[aria-pressed='true'] { color: #fff; border-color: var(--dusk); }
+	.kt-cols { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(0.9rem, 4vw, 3.5rem); margin-bottom: 1.4rem; }
+	.kt-q__bars { display: flex; align-items: flex-end; gap: 3px; height: clamp(12rem, 24vw, 19rem); padding-top: 2.2rem; border-bottom: 1px solid #4d6a88; }
+	.kt-q__bars span { position: relative; flex: 1; height: var(--h); transition: height 0.8s var(--ease) calc(var(--i) * 70ms); }
+	.kt-q__bars b { position: absolute; left: 50%; bottom: 100%; translate: -50% -0.2rem; font-family: var(--font-serif); font-size: clamp(1.05rem, 2.2vw, 1.6rem); font-weight: 400; line-height: 1.2; color: #fff; }
+	.kt-quarters.is-volume .kt-q__bars b { font-size: clamp(0.74rem, 1.6vw, 1.2rem); }
+	.kt-q.is-part .kt-q__bars span { opacity: 0.62; }
+	.kt-q p { margin: 0.6rem 0 0; text-align: center; font-weight: 600; color: #fff; }
+
+	/* Tables and notes */
+	.kt-details { margin-top: 1.8rem; border-top: 1px solid #35516f; }
+	.kt-details summary { padding: 0.9rem 0; cursor: pointer; font-size: 0.98rem; font-weight: 600; color: #ffdcc2; }
+	.kt-details summary:focus-visible { outline: 2px solid var(--dusk); }
+	.kt-wrap { overflow-x: auto; margin-bottom: 1rem; }
+	.kt-table { width: 100%; min-width: 30rem; border-collapse: collapse; font-size: 0.98rem; line-height: 1.4; }
+	.kt-table th, .kt-table td { padding: 0.7rem 0.9rem 0.7rem 0; border-bottom: 1px solid #27425f; text-align: right; font-weight: 400; font-variant-numeric: tabular-nums; color: #cfd9e4; background: none; }
+	.kt-table th:first-child { text-align: left; }
+	.kt-table thead th { color: #a9b8c8; vertical-align: bottom; }
+	.kt-table .kt-now { color: #fff; font-weight: 600; }
+	.kt-table .kt-grp th { padding-top: 1.3rem; color: #ffdcc2; }
+	.kt-sub { display: block; font-size: 0.85rem; color: #a9b8c8; }
+	.kt-source { margin: 1.1rem 0 0; font-size: 0.86rem; line-height: 1.55; color: #a9b8c8; }
+	.kt-groups .kt-source { color: var(--ink-light); }
+
+	/* Bars grow in when they come into view (the script adds is-armed first) */
+	.kt-cell__bars i { transition: width 0.9s var(--ease) calc(var(--i) * 60ms); }
+	.kt-grow.is-armed .kt-cell__bars i { width: 0; }
+	.kt-grow.is-armed .kt-q__bars span { height: 0; }
+
+	@media (min-width: 1240px) { .kt-cells { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+	@media (max-width: 860px) {
+		.kt-figs { grid-template-columns: 1fr 1fr; }
+		.kt-ticks span:nth-child(even) { display: none; }
+		.kt-cells { grid-template-columns: 1fr 1fr; }
+		.kt-cards { grid-template-columns: minmax(0, 1fr); }
+		.kt-panel { margin-inline: -1.35rem; padding-inline: 1.35rem; }
+	}
+	@media (prefers-reduced-motion: reduce) { .kt-cell__bars i, .kt-q__bars span { transition: none; } }
 </style>
+
+<script>
+	// "Slide to your building's price per unit": a line across both years, and how many sales were below and above it.
+	document.querySelectorAll<HTMLElement>('.kt-dots').forEach((fig) => {
+		const bands: [number, number, number][] = JSON.parse(fig.dataset.bands!);
+		const plot = fig.querySelector<HTMLElement>('.kt-plot')!;
+		const input = fig.querySelector('input')!;
+		const out = fig.querySelector('output')!;
+		const note = fig.querySelector<HTMLElement>('.kt-yours p')!;
+		const rows = [...fig.querySelectorAll('.kt-stacks')].map((r) => [...r.children]);
+		const total = bands.reduce((n, b) => n + b[2], 0);
+		const move = () => {
+			const v = Number(input.value);
+			const at = Math.min(bands.length - 1, Math.floor((v - bands[0][0]) / 25000));
+			plot.style.setProperty('--you', `${((v - Number(input.min)) / (Number(input.max) - Number(input.min))) * 100}%`);
+			out.textContent = `$${v.toLocaleString('en-US')}`;
+			rows.forEach((r) => r.forEach((c, i) => c.classList.toggle('is-same', i === at)));
+			const below = bands.slice(0, at).reduce((n, b) => n + b[2], 0);
+			const above = total - below - bands[at][2];
+			const last = at === bands.length - 1;
+			note.textContent = last ? `Of the ${total} ${fig.dataset.name} sales in 2026, ${bands[at][2]} reached this top range, $${bands[at][0].toLocaleString('en-US')} a unit and up.` : `Of the ${total} ${fig.dataset.name} sales in 2026, ${below} sold in a lower price range, ${bands[at][2]} in the same $25,000 range, and ${above} in a higher one.`;
+		};
+		fig.querySelectorAll<HTMLElement>('.kt-you, .kt-yours').forEach((e) => (e.hidden = false));
+		input.addEventListener('input', move);
+		move();
+	});
+
+	document.querySelectorAll<HTMLElement>('.kt-quarters').forEach((fig) => {
+		const tabs = fig.querySelector<HTMLElement>('.kt-tabs')!;
+		tabs.hidden = false;
+		tabs.addEventListener('click', (e) => {
+			const b = (e.target as HTMLElement).closest('button');
+			if (!b) return;
+			tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+			fig.classList.toggle('is-volume', b.dataset.measure === 'volume');
+			fig.querySelectorAll<HTMLElement>('.kt-q__bars span').forEach((s) => {
+				const [h, text] = s.dataset[b.dataset.measure!]!.split('|');
+				s.style.setProperty('--h', `${h}%`);
+				s.firstElementChild!.textContent = text;
+			});
+		});
+	});
+
+	if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+			if (!e.isIntersecting) return;
+			e.target.classList.remove('is-armed');
+			io.unobserve(e.target);
+		}), { threshold: 0.2 });
+		document.querySelectorAll('.kt-grow').forEach((el) => {
+			if (el.getBoundingClientRect().top < innerHeight) return;
+			el.classList.add('is-armed');
+			io.observe(el);
+		});
+	}
+</script>

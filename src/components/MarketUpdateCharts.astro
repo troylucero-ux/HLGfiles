@@ -337,4 +337,26 @@ const maxBand = Math.max(...MU.bands.map((b) => b.sharePct));
 			font-size: 0.82rem;
 		}
 	}
+
+	/* ---------- Dusk look, as in the submarket reports ---------- */
+	.mu-wrap { margin: 2.2rem 0 2.6rem; padding: clamp(1.35rem, 3vw, 2.75rem); background: var(--night); }
+	.mu-table { font-size: 1.05rem; color: #cfd9e4; }
+	.mu-table caption { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 380; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+	.mu-table thead th { padding: 0.7rem 1rem 0.7rem 0; background: none; border-bottom: 1px solid #4d6a88; font-size: 0.95rem; font-weight: 400; color: #ffdcc2; vertical-align: bottom; }
+	.mu-table tbody th, .mu-table tbody td { padding: 0.95rem 1rem 0.95rem 0; border-color: #27425f; color: #cfd9e4; }
+	.mu-table tbody td { font-family: var(--font-serif); font-size: 1.25rem; color: #fff; }
+	.mu-table tr > :last-child { padding-right: 0; }
+	.mu-source { font-size: 0.88rem; line-height: 1.55; color: #a9b8c8; }
+	.mu-bars { max-width: none; margin: 2.2rem 0 2.6rem; padding: clamp(1.35rem, 3vw, 2.75rem); background: var(--night); color: #cfd9e4; }
+	.mu-cap { margin-bottom: 1.5rem; max-width: 24em; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 380; line-height: 1.14; letter-spacing: -0.02em; color: #fff; }
+	.mu-row { padding-block: 0.65rem; }
+	.mu-row__name { font-size: 1rem; }
+	.mu-row__track { height: 2.1rem; background: #12304e; }
+	.mu-row__bar { border: 0; background: #8fa3ba; }
+	.mu-row:hover .mu-row__bar { background: #f0b48c; }
+	.mu-row--line .mu-row__bar, .mu-row--line:hover .mu-row__bar { background: var(--gold); }
+	.mu-row__val { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: #fff; white-space: nowrap; }
+	.mu-row__meta { font-size: 0.9rem; color: #a9b8c8; }
+	@media (max-width: 860px) { .mu-bars, .mu-wrap { margin-inline: -1.35rem; padding-inline: 1.35rem; } }
+	@media (max-width: 640px) { .mu-row, .mu-row--simple { grid-template-columns: 1fr auto; grid-template-areas: 'name val' 'track track'; } .mu-row:not(.mu-row--simple) { grid-template-areas: 'name val' 'track track' 'meta meta'; } .mu-row__name { font-size: 1rem; } .mu-row__track { height: 1.4rem; } }
 </style>

@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import { MARKET_REPORT_NOV_2026 as R } from '../../data/marketReportNov2026';
 import { TREASURY, COSTAR_LATEST as C } from '../../data/marketReportNov2026Context';
 import { site } from '../../data/site';
+import NeighborhoodBars from '../../components/report/NeighborhoodBars.astro';
 
 // The newest report. When next month's data is generated (node scripts/market-update.mjs), point these imports
 // at the new data files and update the links and dates below. `dataThrough` is the last day of sales in the data; `updated` is the
@@ -37,24 +38,10 @@ const slot = plotW / months.length;
 
 // Monthly sales volume
 const maxVol = Math.max(...months.map((m) => m.volumeMillions));
-const volTop = Math.ceil(maxVol / 100) * 100;
-const volTicks = [0, volTop / 2, volTop];
+const maxSales = Math.max(...months.map((m) => m.sales));
+const fullMonth = (n: number) => new Date(2026, n - 1, 15).toLocaleDateString('en-US', { month: 'long' });
 const peakIdx = months.findIndex((m) => m.volumeMillions === maxVol);
-const barW = slot * 0.62;
-const bars = months.map((m, i) => {
-	const h = (m.volumeMillions / volTop) * plotH;
-	return {
-		i,
-		label: monthNames[m.month - 1],
-		v: m.volumeMillions,
-		sales: m.sales,
-		x: padL + slot * i + (slot - barW) / 2,
-		y: padT + plotH - h,
-		h,
-		cx: padL + slot * i + slot / 2,
-		peak: i === peakIdx,
-	};
-});
+const peak = months[peakIdx];
 
 // Cap rate (older buildings) against the 10-year Treasury monthly average, on one shared axis
 const caps = months.map((m) => m.olderCapRateMedian);
@@ -167,43 +154,50 @@ const faqSchema = {
 		</div>
 	</section>
 
-	<section class="section section-alt">
+	<section class="mx">
 		<div class="container">
-			<h2>What Sold: Monthly Sales Volume</h2>
-			<p class="chart-note">Dollar volume of apartment sales in Los Angeles County, in millions of dollars. The last month is partial if the report ends before month-end.</p>
-			<div class="mr-card mr-anim chart-card">
-				<ul class="chart-stats" role="list">
-					<li><strong>${(all.volumeMillions / 1000).toFixed(2)}B</strong> total volume</li>
-					<li><strong>{all.sales.toLocaleString('en-US')}</strong> sales</li>
-					<li><strong>{bars[peakIdx].label}</strong> was the busiest month, at ${maxVol}M</li>
-				</ul>
-				<figure class="chart">
-					<svg viewBox={`0 0 ${W} ${H}`} role="img" aria-label={`Bar chart of monthly apartment sales volume in millions of dollars, ${bars[0].label} to ${bars[bars.length - 1].label}`}>
-						{
-							volTicks.map((t) => {
-								const y = padT + plotH - (t / volTop) * plotH;
-								return (
-									<g>
-										<line x1={padL} y1={y} x2={W - padR} y2={y} class={t === 0 ? 'axis' : 'grid'} />
-										<text x={padL - 8} y={y + 4} text-anchor="end" class="tick">{t === 0 ? '0' : `$${t}M`}</text>
-									</g>
-								);
-							})
-						}
-						{
-							bars.map((b) => (
-								<g class="bar-g" tabindex="0" data-tip={`${b.label}: $${b.v.toLocaleString('en-US')} million across ${b.sales} sales`} style={`--i:${b.i}`}>
-									<rect x={padL + slot * b.i} y={padT} width={slot} height={plotH} class="hit" />
-									<rect x={b.x} y={b.y} width={barW} height={b.h} rx="3" class={b.peak ? 'bar bar--peak' : 'bar'} />
-									<text x={b.cx} y={b.y - 7} text-anchor="middle" class={b.peak ? 'val val--peak' : 'val'}>{b.v}</text>
-									<text x={b.cx} y={H - 12} text-anchor="middle" class="tick">{b.label}</text>
-								</g>
-							))
-						}
-					</svg>
-				</figure>
-				<details class="mr-data">
-					<summary>View this chart as a table</summary>
+			<div class="mx__grid">
+				<div>
+					<h2>What Sold: Monthly Sales Volume</h2>
+					<p class="chart-note">Dollar volume of apartment sales in Los Angeles County. Point at a month to read it. The last month is partial if the report ends before month-end.</p>
+					<div class="mx__read" id="mx-read" aria-live="polite">
+						<p class="mx__month">{fullMonth(peak.month)}</p>
+						<p class="mx__big">${maxVol}M</p>
+						<p class="mx__more"><b>{peak.sales}</b> sales. Median price per unit for older buildings: <b>{money(peak.olderPricePerUnit)}</b></p>
+					</div>
+				</div>
+				<div>
+					<div class="mx__tabs" role="group" aria-label="Show" id="mx-tabs" hidden>
+						<button type="button" data-by="v" aria-pressed="true">Dollar volume</button>
+						<button type="button" data-by="s" aria-pressed="false">Number of sales</button>
+					</div>
+					<div class="mx__bars mr-anim" id="mx-bars">
+						{months.map((m, i) => (
+							<button
+								type="button"
+								class:list={['mx__bar', { 'is-on': i === peakIdx }]}
+								style={`--v:${((m.volumeMillions / maxVol) * 100).toFixed(1)}%;--s:${((m.sales / maxSales) * 100).toFixed(1)}%;--i:${i}`}
+								data-month={fullMonth(m.month)}
+								data-v={m.volumeMillions}
+								data-s={m.sales}
+								data-ppu={money(m.olderPricePerUnit)}
+								aria-label={`${fullMonth(m.month)}: $${m.volumeMillions} million across ${m.sales} sales`}
+							>
+								<span class="mx__val">{m.volumeMillions}</span>
+								<i></i>
+								<span class="mx__name">{monthNames[m.month - 1]}</span>
+							</button>
+						))}
+					</div>
+				</div>
+			</div>
+			<ul class="chart-stats" role="list">
+				<li><strong>${(all.volumeMillions / 1000).toFixed(2)}B</strong> total volume</li>
+				<li><strong>{all.sales.toLocaleString('en-US')}</strong> sales</li>
+				<li><strong>{monthNames[peak.month - 1]}</strong> was the busiest month, at ${maxVol}M</li>
+			</ul>
+			<details class="mr-data">
+				<summary>View this chart as a table</summary>
 					<div class="table-wrap">
 						<table>
 							<thead>
@@ -216,8 +210,7 @@ const faqSchema = {
 							</tbody>
 						</table>
 					</div>
-				</details>
-			</div>
+			</details>
 		</div>
 	</section>
 
@@ -294,7 +287,77 @@ const faqSchema = {
 	</section>
 
 	<section class="section section-alt">
-		<div class="container two-col">
+		<div class="container">
+			<h2>Older Buildings by Number of Units</h2>
+			<p class="chart-note">Pick the size closest to your building. Medians for buildings built before 1978, {fmt(R.firstSale)} to {fmt(R.lastSale)}.</p>
+			<div class="size" id="size">
+				<div class="size__tabs" role="group" aria-label="Number of units">
+					{R.sizes.map((s, i) => (
+						<button type="button" aria-pressed={i === 0 ? 'true' : 'false'} data-ppu={s.olderPricePerUnit} data-cap={s.olderCapRateMedian.toFixed(2)} data-ask={s.askingMedianPct} data-sales={s.olderSales} style={`--w:${((s.olderPricePerUnit / Math.max(...R.sizes.map((x) => x.olderPricePerUnit))) * 100).toFixed(1)}%`}>
+							{s.label}
+						</button>
+					))}
+				</div>
+				<dl class="size__read" aria-live="polite">
+					<div class="size__main"><dt>Median price per unit</dt><dd data-show="ppu">{money(R.sizes[0].olderPricePerUnit)}</dd></div>
+					<div><dt>Median cap rate</dt><dd data-show="cap">{R.sizes[0].olderCapRateMedian.toFixed(2)}%</dd></div>
+					<div><dt>Sale price next to asking</dt><dd data-show="ask">{R.sizes[0].askingMedianPct}%</dd></div>
+					<div><dt>Sales this year</dt><dd data-show="sales">{R.sizes[0].olderSales}</dd></div>
+				</dl>
+			</div>
+			<details class="mr-data">
+				<summary>See all four sizes in a table</summary>
+					<div class="table-wrap">
+						<table class="rich">
+							<thead>
+								<tr><th>Size</th><th>Sales</th><th>Median $/unit</th><th>Median cap rate</th></tr>
+							</thead>
+							<tbody>
+								{
+									R.sizes.map((s) => (
+										<tr>
+											<td>{s.label}</td>
+											<td>
+												<span class="cell-n">{s.olderSales}</span>
+												<span class="minibar" style={`--w:${((s.olderSales / maxS) * 100).toFixed(0)}%`}></span>
+											</td>
+											<td>{money(s.olderPricePerUnit)}</td>
+											<td>{s.olderCapRateMedian.toFixed(2)}%</td>
+										</tr>
+									))
+								}
+							</tbody>
+						</table>
+					</div>
+			</details>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="container">
+			<div class="asking">
+				<h2>How Far Below Asking Buildings Sold</h2>
+				<div class="mr-card mr-anim ask">
+					<div class="ask__big">
+						<span class="ask__num">{R.asking.medianPct}%</span>
+						<span class="ask__lbl">of the asking price was the median sale price, about {money(R.asking.medianDollarsBelow)} below asking.</span>
+					</div>
+					<div class="stack" role="img" aria-label={`Share of sales by how far below asking they sold: ${askSlices.map((s) => `${s.label} ${s.pct}%`).join(', ')}`}>
+						{
+							askSlices.map((s, i) => (
+								<span class={`stack__seg stack__seg--${s.cls}`} style={`flex:${s.pct};--i:${i}`} data-tip={`${s.label}: ${s.pct}% of sales`} tabindex="0">
+									{s.pct}%
+								</span>
+							))
+						}
+					</div>
+					<ul class="stack-legend" role="list">
+						{askSlices.map((s) => <li><span class={`sw sw--${s.cls}`} aria-hidden="true"></span>{s.label}</li>)}
+					</ul>
+				</div>
+				<p class="fine">Based on {R.asking.sales.toLocaleString('en-US')} sales with a recorded asking price.</p>
+			</div>
+			<div class="two-col">
 			<div>
 				<h2>Older Buildings, Quarter by Quarter</h2>
 				<div class="mr-card mr-anim">
@@ -323,60 +386,6 @@ const faqSchema = {
 				</div>
 			</div>
 			<div>
-				<h2>Older Buildings by Number of Units</h2>
-				<div class="mr-card mr-anim">
-					<div class="table-wrap">
-						<table class="rich">
-							<thead>
-								<tr><th>Size</th><th>Sales</th><th>Median $/unit</th><th>Median cap rate</th></tr>
-							</thead>
-							<tbody>
-								{
-									R.sizes.map((s) => (
-										<tr>
-											<td>{s.label}</td>
-											<td>
-												<span class="cell-n">{s.olderSales}</span>
-												<span class="minibar" style={`--w:${((s.olderSales / maxS) * 100).toFixed(0)}%`}></span>
-											</td>
-											<td>{money(s.olderPricePerUnit)}</td>
-											<td>{s.olderCapRateMedian.toFixed(2)}%</td>
-										</tr>
-									))
-								}
-							</tbody>
-						</table>
-					</div>
-				</div>
-			</div>
-		</div>
-	</section>
-
-	<section class="section">
-		<div class="container two-col">
-			<div>
-				<h2>How Far Below Asking Buildings Sold</h2>
-				<div class="mr-card mr-anim ask">
-					<div class="ask__big">
-						<span class="ask__num">{R.asking.medianPct}%</span>
-						<span class="ask__lbl">of the asking price was the median sale price, about {money(R.asking.medianDollarsBelow)} below asking.</span>
-					</div>
-					<div class="stack" role="img" aria-label={`Share of sales by how far below asking they sold: ${askSlices.map((s) => `${s.label} ${s.pct}%`).join(', ')}`}>
-						{
-							askSlices.map((s, i) => (
-								<span class={`stack__seg stack__seg--${s.cls}`} style={`flex:${s.pct};--i:${i}`} data-tip={`${s.label}: ${s.pct}% of sales`} tabindex="0">
-									{s.pct}%
-								</span>
-							))
-						}
-					</div>
-					<ul class="stack-legend" role="list">
-						{askSlices.map((s) => <li><span class={`sw sw--${s.cls}`} aria-hidden="true"></span>{s.label}</li>)}
-					</ul>
-				</div>
-				<p class="fine">Based on {R.asking.sales.toLocaleString('en-US')} sales with a recorded asking price.</p>
-			</div>
-			<div>
 				<h2>Where the Sales Happened</h2>
 				<div class="mr-card mr-anim">
 					<ul class="bands" role="list">
@@ -393,10 +402,13 @@ const faqSchema = {
 				</div>
 				<p class="fine">Median sale price: {money(R.medianSalePrice)}. The $5.4 million line is where the City of Los Angeles transfer tax steps up; try the <a href="/measure-ula-calculator/">Measure ULA calculator</a>.</p>
 			</div>
+			</div>
 		</div>
 	</section>
 
-	<section class="section section-alt">
+	<NeighborhoodBars />
+
+	<section class="section">
 		<div class="container">
 			<h2>Rates, Vacancy, and Rents</h2>
 			<ul class="ctx" role="list">
@@ -711,35 +723,12 @@ const faqSchema = {
 		fill: transparent;
 	}
 
-	.chart .bar {
-		fill: var(--navy);
-		transition: fill 0.15s ease;
-		transform-box: fill-box;
-		transform-origin: center bottom;
-	}
-
-	.chart .bar--peak {
-		fill: var(--gold);
-	}
-
-	.bar-g:hover .bar,
-	.bar-g:focus .bar {
-		fill: var(--navy-dark);
-	}
-
-	.bar-g:hover .bar--peak,
-	.bar-g:focus .bar--peak {
-		fill: var(--gold-dark);
-	}
-
-	.bar-g,
 	.dot-g {
 		outline: none;
 		cursor: default;
 	}
 
-	.dot-g:focus .hit,
-	.bar-g:focus .hit {
+	.dot-g:focus .hit {
 		fill: rgb(20 70 122 / 0.07);
 	}
 
@@ -791,10 +780,6 @@ const faqSchema = {
 		font-size: 11px;
 		font-weight: 600;
 		fill: var(--ink);
-	}
-
-	.chart .val--peak {
-		fill: var(--gold-dark);
 	}
 
 	.chart .val--gold {
@@ -1141,15 +1126,10 @@ const faqSchema = {
 		transform: none;
 	}
 
-	.mr-armed .bar,
 	.mr-armed .stack__seg,
 	.mr-armed .bands__fill,
 	.mr-armed .minibar::after {
 		transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms + 150ms);
-	}
-
-	.mr-armed .bar {
-		transform: scaleY(0);
 	}
 
 	.mr-armed .stack__seg,
@@ -1158,7 +1138,6 @@ const faqSchema = {
 		transform: scaleX(0);
 	}
 
-	.mr-armed.is-in .bar,
 	.mr-armed.is-in .stack__seg,
 	.mr-armed.is-in .bands__fill,
 	.mr-armed.is-in .minibar::after {
@@ -1233,6 +1212,111 @@ const faqSchema = {
 			gap: 0.4rem;
 		}
 	}
+
+	/* ---------- Dusk look ---------- */
+	.tiles li { border: 0; padding: 1.5rem 1.5rem 1.6rem; }
+	.tiles__n { font-size: clamp(2.2rem, 3.8vw, 3.4rem); font-weight: 350; letter-spacing: -0.03em; }
+	.tiles__l { font-size: 0.92rem; }
+	.fine, .mr-data { font-size: 0.9rem; }
+	.mr-card { padding: 0; margin-top: 1.5rem; border: 0; background: none; box-shadow: none; }
+	.mr-data { margin-top: 1.5rem; border-top: 1px solid var(--border); }
+	.mr-data summary { padding: 0.9rem 0; font-size: 0.98rem; }
+	table { font-size: 1rem; }
+	.section h2 { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 350; line-height: 1.04; letter-spacing: -0.03em; }
+	.two-col h2 { font-size: clamp(1.7rem, 2.9vw, 2.5rem); }
+	.sw--gold { background: #b0603a; }
+	.chart .line--gold { stroke: #b0603a; }
+	.chart .dot--gold { stroke: #b0603a; }
+	.chart .val--gold { fill: #974a27; }
+	.minibar { height: 6px; }
+	.minibar::after { background: #b0603a; }
+
+	/* Months: point at a bar and the large number follows */
+	.mx { padding-block: clamp(3.25rem, 6vw, 5.75rem); background: var(--night); color: #cfd9e4; }
+	.mx__grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5.5rem); align-items: end; }
+	.mx h2 { margin: 0 0 1rem; font-size: clamp(2rem, 3.7vw, 3.3rem); font-weight: 350; line-height: 1.04; letter-spacing: -0.03em; color: #fff; }
+	.mx .chart-note { color: #cfd9e4; }
+	.mx__read { margin-top: clamp(1.5rem, 4vw, 3.5rem); }
+	.mx__read p { margin: 0; }
+	.mx__month { font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 1.75rem); color: #ffdcc2; }
+	.mx__big { font-family: var(--font-serif); font-size: clamp(4rem, 9.5vw, 8.6rem); font-weight: 320; line-height: 0.98; letter-spacing: -0.05em; color: #fff; font-variant-numeric: lining-nums tabular-nums; }
+	.mx__read .mx__more { min-height: 3.2em; margin-top: 0.8rem; }
+	.mx__more b { color: #fff; }
+	.mx__tabs { display: flex; gap: 1.6rem; margin-bottom: 1.4rem; }
+	.mx__tabs[hidden] { display: none; }
+	.mx__tabs button { padding: 0.5rem 0; border: 0; border-bottom: 2px solid transparent; background: none; font: inherit; color: #a9b8c8; cursor: pointer; }
+	.mx__tabs button:hover { color: #fff; }
+	.mx__tabs button[aria-pressed='true'] { color: #fff; border-color: var(--dusk); }
+	.mx__bars { display: flex; gap: clamp(2px, 0.5vw, 7px); height: clamp(17rem, 50vh, 27rem); }
+	.mx__bar { flex: 1; min-width: 0; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; padding: 0; border: 0; background: none; font: inherit; color: #a9b8c8; cursor: pointer; --h: var(--v); }
+	.mx__bars.by-sales .mx__bar { --h: var(--s); }
+	.mx__bar i { height: calc(var(--h) * 0.82); background: #33506e; transition: background 0.25s ease, height 0.8s var(--ease) calc(var(--i) * 30ms); }
+	.mx__bar.is-on i { background: var(--dusk); }
+	.mx__bar.is-on { color: #ffdcc2; }
+	.mx__bar:focus-visible { outline: 2px solid var(--dusk); outline-offset: 3px; }
+	.mx__val { padding-bottom: 0.35rem; font-size: clamp(0.74rem, 1.15vw, 1rem); text-align: center; font-variant-numeric: tabular-nums; }
+	.mx__name { padding-top: 0.5rem; font-size: clamp(0.72rem, 1.1vw, 0.95rem); text-align: center; }
+	.mr-armed .mx__bar i { height: 0; }
+	.mr-armed.is-in .mx__bar i { height: calc(var(--h) * 0.82); }
+	.mx .chart-stats { margin: clamp(1.8rem, 3.5vw, 3rem) 0 0; padding: 1.3rem 0 0; border: 0; border-top: 1px solid #35516f; font-size: 1rem; color: #cfd9e4; gap: 0.5rem 3rem; }
+	.mx .chart-stats strong { font-size: 1.7rem; font-weight: 380; color: #fff; }
+	.mx .mr-data { border-color: #35516f; }
+	.mx .mr-data summary { color: #ffdcc2; }
+	.mx :is(th, td) { border-color: #27425f; color: #cfd9e4; }
+
+	/* Pick a size */
+	.size { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: clamp(1.75rem, 5vw, 5.5rem); align-items: center; margin-top: 1.8rem; }
+	.size__tabs button { position: relative; display: block; width: 100%; padding: clamp(0.8rem, 1.5vw, 1.2rem) 0; border: 0; border-top: 1px solid #ccd5df; background: none; text-align: left; font-family: var(--font-serif); font-size: clamp(1.55rem, 2.9vw, 2.6rem); font-weight: 370; line-height: 1.1; letter-spacing: -0.025em; color: #5d6f82; cursor: pointer; transition: color 0.3s ease, padding 0.5s var(--ease); }
+	.size__tabs button:hover { color: var(--navy-dark); }
+	.size__tabs button[aria-pressed='true'] { padding-left: 1.5rem; color: var(--navy-dark); }
+	.size__tabs button::before { content: ''; position: absolute; left: 0; top: 20%; bottom: 20%; width: 3px; background: #b0603a; transform: scaleY(0); transition: transform 0.5s var(--ease); }
+	.size__tabs button[aria-pressed='true']::before { transform: none; }
+	.size__tabs button:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
+	.size__read { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.6rem 1.25rem; margin: 0; padding: clamp(1.5rem, 3.2vw, 3rem); background: #fff; }
+	.size__main { grid-column: 1 / -1; }
+	.size__read dt { font-size: 0.95rem; color: var(--ink-light); }
+	.size__read dd { margin: 0; font-family: var(--font-serif); font-size: clamp(1.5rem, 2.5vw, 2.2rem); letter-spacing: -0.02em; color: var(--navy-dark); font-variant-numeric: lining-nums tabular-nums; }
+	.size__main dd { font-size: clamp(3.3rem, 7vw, 6.4rem); font-weight: 330; line-height: 1.05; letter-spacing: -0.045em; }
+
+	/* Asking price */
+	.asking { margin-bottom: clamp(3rem, 6vw, 5.5rem); }
+	.ask__big { align-items: flex-end; gap: 1.6rem; margin-bottom: 1.5rem; }
+	.ask__num { font-size: clamp(4.5rem, 11vw, 9.5rem); font-weight: 320; line-height: 0.85; letter-spacing: -0.05em; }
+	.ask__lbl { max-width: 24rem; font-size: 1.1rem; }
+	.stack { height: clamp(4rem, 8vw, 6.5rem); gap: 3px; }
+	.stack__seg { place-items: end start; padding: 0.6rem 0.8rem; font-family: var(--font-serif); font-size: clamp(1rem, 2vw, 1.7rem); font-weight: 400; }
+	.stack__seg--s1, .sw--s1 { background: #071a30; }
+	.stack__seg--s2, .sw--s2 { background: #33506e; }
+	.stack__seg--s3, .sw--s3 { background: #f0b48c; }
+	.stack__seg--s4, .sw--s4 { background: #f7dccb; }
+	.stack__seg--s3, .stack__seg--s4 { color: #071a30; }
+	.stack-legend { font-size: 0.95rem; }
+	.bands__fill { background: #33506e; }
+	.bands__label, .bands__val { font-size: 0.98rem; }
+
+	/* Context, call to action, questions */
+	.ctx { gap: clamp(1.5rem, 4vw, 4rem); }
+	.ctx li { padding: 1.3rem 0 0; border: 0; border-top: 1px solid var(--navy-dark); }
+	.ctx__n { font-size: clamp(3rem, 6vw, 5.4rem); font-weight: 330; letter-spacing: -0.045em; }
+	.ctx__l { font-size: 1.05rem; font-weight: 600; color: #974a27; }
+	.ctx__s { font-size: 1rem; }
+	.cta-band { padding-block: clamp(3.5rem, 7vw, 6.5rem); background: linear-gradient(180deg, rgb(7 26 48 / 0.62), rgb(7 26 48 / 0.88)), url('/images/scenes/harvard.webp') center 40% / cover, var(--night); }
+	.cta-band h2 { max-width: 15ch; margin-bottom: 1rem; font-size: clamp(2.2rem, 4.8vw, 4.3rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+	.cta-band p { max-width: 36rem; font-size: 1.1rem; }
+	.cta-band .btn { background: #fff; border-color: #fff; color: var(--navy-dark); }
+	.cta-band .btn:hover { background: var(--dusk); border-color: var(--dusk); }
+	.faq__item { margin: 0; padding: 0; border: 0; border-top: 1px solid var(--border); }
+	.faq__item summary { padding-block: 1.25rem; font-size: clamp(1.25rem, 2vw, 1.7rem); letter-spacing: -0.015em; }
+
+	@media (max-width: 860px) {
+		.mx__grid, .size { grid-template-columns: minmax(0, 1fr); }
+		.mx__bars { height: 17rem; }
+		.two-col { gap: 3rem; }
+		.size__read { grid-template-columns: 1fr 1fr; }
+		.stack__seg { padding: 0.5rem; }
+		.cta-band { background-image: linear-gradient(180deg, rgb(7 26 48 / 0.62), rgb(7 26 48 / 0.88)), url('/images/scenes/harvard-sm.webp'); }
+	}
+	@media (prefers-reduced-motion: reduce) { .mx__bar i, .size__tabs button, .size__tabs button::before { transition: none; } }
 </style>
 
 <script>
@@ -1258,6 +1342,63 @@ const faqSchema = {
 		el.addEventListener('pointerleave', () => (tip.hidden = true));
 		el.addEventListener('focus', () => show(el));
 		el.addEventListener('blur', () => (tip.hidden = true));
+	});
+
+	// Months: pointing at a bar (or reaching it with the keyboard) puts its numbers in the large readout.
+	const bars = document.getElementById('mx-bars')!;
+	const tabs = document.getElementById('mx-tabs')!;
+	const read = document.getElementById('mx-read')!;
+	const months = [...bars.querySelectorAll<HTMLButtonElement>('.mx__bar')];
+	let by: 'v' | 's' = 'v';
+	let month = months.find((m) => m.classList.contains('is-on'))!;
+	const readMonth = () => {
+		const d = month.dataset;
+		months.forEach((m) => m.classList.toggle('is-on', m === month));
+		const [name, big, more] = [...read.children] as HTMLElement[];
+		name.textContent = d.month!;
+		big.textContent = by === 'v' ? `$${d.v}M` : d.s!;
+		const b = [...more.querySelectorAll('b')];
+		b[0].textContent = by === 'v' ? d.s! : `$${d.v} million`;
+		b[0].nextSibling!.textContent = `${by === 'v' ? ' sales' : ' in sales'}. Median price per unit for older buildings: `;
+		b[1].textContent = d.ppu!;
+	};
+	months.forEach((m) => ['pointerenter', 'focus', 'click'].forEach((e) => m.addEventListener(e, () => {
+		month = m;
+		readMonth();
+	})));
+	tabs.hidden = false;
+	tabs.addEventListener('click', (e) => {
+		const b = (e.target as HTMLElement).closest('button');
+		if (!b) return;
+		by = b.dataset.by as 'v' | 's';
+		tabs.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+		bars.classList.toggle('by-sales', by === 's');
+		months.forEach((m) => (m.firstElementChild!.textContent = m.dataset[by]!));
+		readMonth();
+	});
+
+	// Building size: the numbers run to the new value.
+	const size = document.getElementById('size')!;
+	const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const ppu = size.querySelector<HTMLElement>('[data-show="ppu"]')!;
+	let shown = Number(size.querySelector('button')!.dataset.ppu);
+	size.addEventListener('click', (e) => {
+		const b = (e.target as HTMLElement).closest('button');
+		if (!b) return;
+		size.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+		size.querySelector('[data-show="cap"]')!.textContent = `${b.dataset.cap}%`;
+		size.querySelector('[data-show="ask"]')!.textContent = `${b.dataset.ask}%`;
+		size.querySelector('[data-show="sales"]')!.textContent = b.dataset.sales!;
+		const from = shown;
+		const to = (shown = Number(b.dataset.ppu));
+		const start = performance.now();
+		const step = (now: number) => {
+			if (shown !== to) return;
+			const p = calm ? 1 : Math.min(1, (now - start) / 600);
+			ppu.textContent = `$${Math.round(from + (to - from) * (1 - (1 - p) ** 3)).toLocaleString('en-US')}`;
+			if (p < 1) requestAnimationFrame(step);
+		};
+		requestAnimationFrame(step);
 	});
 
 	// Fade-and-rise, and bars and lines that draw in, for blocks that start below the fold.

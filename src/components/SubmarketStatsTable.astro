@@ -57,6 +57,7 @@ const rows = submarkets
 						</th>
 						<td>
 							{money(r.ppu!.median)}
+							<span class="stats-table__bar" style={`--w:${((r.ppu!.median / rows[0].ppu!.median) * 100).toFixed(1)}%`} aria-hidden="true" />
 							<span class="stats-table__note">{r.ppu!.compCount} sales</span>
 						</td>
 						<td>{r.psf ? money(r.psf.median) : 'n/a'}</td>
@@ -147,4 +148,17 @@ const rows = submarkets
 		color: var(--ink-light);
 		margin-top: 0.75rem;
 	}
+
+	/* ---------- Dusk look ---------- */
+	.stats-table { font-size: 1.02rem; }
+	.stats-table caption { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 380; line-height: 1.14; letter-spacing: -0.02em; }
+	.stats-table thead th { padding: 0.7rem 1rem 0.7rem 0; background: none; border-bottom: 1px solid var(--navy-dark); font-size: 0.95rem; color: #974a27; vertical-align: bottom; }
+	.stats-table tbody th, .stats-table tbody td { padding: 0.85rem 1rem 0.85rem 0; }
+	.stats-table tbody th { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; }
+	.stats-table tbody td:nth-child(2) { font-family: var(--font-serif); font-size: 1.3rem; color: var(--navy-dark); }
+	.stats-table tr > :last-child { padding-right: 0; }
+	.stats-table tbody tr:hover :is(th, td) { background: #f2f4f7; }
+	.stats-table__bar { display: block; width: var(--w); height: 4px; margin: 0.2rem 0 0.2rem auto; background: #b0603a; }
+	.stats-table__note { font-family: var(--font-sans); font-size: 0.86rem; }
+	.stats-table__source { font-size: 0.88rem; line-height: 1.55; }
 </style>

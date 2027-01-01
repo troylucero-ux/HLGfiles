@@ -1,7 +1,7 @@
 ---
 // Table, monthly line charts and rent control vs AB 1482 cards for the "LA Apartment Market Update: 2026 vs 2025"
 // article. Every number comes from src/data/marketYtd.ts, which scripts/market-ytd.mjs generates, so a refresh only
-// needs that script rerun. Two series, 2025 (gold) and 2026 (blue), labeled directly and in a legend; chart colors were
+// needs that script rerun. Two series, 2025 (slate) and 2026 (peach), labeled directly and in a legend; chart colors were
 // checked for color-blind separation. A data table sits under each chart for readers and for search engines.
 import { MARKET_YTD as D } from '../data/marketYtd';
 import { n0, usd, bn, vol, k, capf, pct, arrow, capDelta, askPts, numWord } from '../lib/marketYtdFormat';
@@ -391,4 +391,46 @@ const metrics = [
 		color: #8a6516;
 		margin-right: 0.3rem;
 	}
+
+	/* ---------- Dusk look, as in the submarket reports: 2025 slate, 2026 peach ---------- */
+	.my-wrap { margin: 2.2rem 0 2.6rem; padding: clamp(1.35rem, 3vw, 2.75rem); background: var(--night); }
+	.my-table { font-size: 1.05rem; color: #cfd9e4; }
+	.my-table caption { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 380; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+	.my-table thead th { padding: 0.7rem 1rem 0.7rem 0; background: none; border-bottom: 1px solid #4d6a88; font-size: 0.95rem; font-weight: 400; color: #ffdcc2; vertical-align: bottom; }
+	.my-table tbody th, .my-table tbody td { padding: 0.95rem 1rem 0.95rem 0; border-color: #27425f; color: #cfd9e4; }
+	.my-table tbody td { font-family: var(--font-serif); font-size: 1.25rem; color: #fff; }
+	.my-table tr > :last-child { padding-right: 0; }
+	.my-source { font-size: 0.88rem; line-height: 1.55; color: #a9b8c8; }
+	.my-fig { margin: 2.2rem 0 2.6rem; padding: clamp(1.35rem, 3vw, 2.75rem); background: var(--night); color: #cfd9e4; }
+	.my-fig .my-wrap { margin: 0 0 1rem; padding: 0; }
+	.my-fig .my-table tbody td { font-family: inherit; font-size: 1rem; }
+	.my-fig figcaption { margin-bottom: 1rem; font-size: clamp(1.5rem, 2.4vw, 2.1rem); font-weight: 380; line-height: 1.12; letter-spacing: -0.02em; color: #fff; }
+	.my-legend, .my-legend__note { font-weight: 400; color: #cfd9e4; }
+	.my-panels { gap: 2rem 3rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); }
+	.my-panel h4 { margin-bottom: 0.6rem; font-weight: 500; color: #ffdcc2; }
+	.my-key--25 { background: #8fa3ba; }
+	.my-key--26 { background: #f0b48c; }
+	.my-key--open { background: var(--night); border-color: #f0b48c; }
+	.my-grid { stroke: #223c58; }
+	.my-tick { fill: #a9b8c8; }
+	.my-line--25 { stroke: #8fa3ba; stroke-width: 3; }
+	.my-line--26 { stroke: #f0b48c; }
+	.my-dot--25 { fill: #8fa3ba; }
+	.my-dot--open { fill: var(--night); stroke: #f0b48c; }
+	.my-end { font-weight: 600; }
+	.my-end--25 { fill: #b9c7d6; }
+	.my-end--26 { fill: #ffdcc2; }
+	.my-details { border-top: 1px solid #35516f; }
+	.my-details summary { padding: 0.9rem 0; font-size: 0.98rem; color: #ffdcc2; }
+	.my-cards { gap: 3px; margin-top: 1.5rem; }
+	.my-card { border: 0; background: #12304e; padding: clamp(1.2rem, 2vw, 1.8rem); }
+	.my-card h4, .my-card--ab h4, .my-card--rest h4 { padding: 0; background: none; text-align: left; font-family: var(--font-serif); font-size: clamp(1.4rem, 2vw, 1.8rem); font-weight: 400; color: #fff; }
+	.my-card__sub { min-height: 4.2em; padding: 0.4rem 0 0; background: none; text-align: left; font-size: 0.92rem; line-height: 1.4; color: #cfd9e4; }
+	.my-metric { padding: 1rem 0 0.9rem; border-color: #2b4b6c; }
+	.my-metric__label, .my-metric__was { font-size: 0.92rem; font-weight: 400; color: #cfd9e4; }
+	.my-metric__value { font-size: clamp(1.8rem, 2.7vw, 2.4rem); font-weight: 380; letter-spacing: -0.025em; color: #ffdcc2; }
+	.my-metric__delta { font-size: 0.9rem; font-weight: 600; letter-spacing: 0; color: #fff; }
+	.my-metric__was b { font-weight: 400; color: #a9b8c8; }
+	@media (max-width: 860px) { .my-fig, .my-wrap { margin-inline: -1.35rem; padding-inline: 1.35rem; } .my-fig .my-wrap { margin-inline: 0; } }
+	@media (max-width: 640px) { .my-wrap > .my-table { min-width: 0; font-size: 0.95rem; } .my-wrap > .my-table tbody td { font-size: 1.05rem; } .my-wrap > .my-table :is(th, td) { padding-right: 0.5rem; } }
 </style>

@@ -1,0 +1,87 @@
+---
+// Every neighborhood we report on, side by side: one column each, tallest first. Each column opens that report.
+import { reportBoard } from '../../lib/reportBoard';
+import { REPORT_THROUGH, type ReportArea } from '../../data/submarketReportAreas';
+
+interface Props {
+	current?: ReportArea;
+}
+const { current } = Astro.props;
+const here = reportBoard.find((r) => r.area === current);
+const top = Math.max(...reportBoard.flatMap((r) => [r.now, r.last ?? 0]));
+const usd = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+const h = (n: number) => +((n / top) * 100).toFixed(1);
+const others = reportBoard.filter((r) => r.cut !== 1978).map((r) => `${r.cut} in ${r.name}`);
+---
+
+<section class="hoods">
+	<div class="container">
+		<div class="hoods__head">
+			<h2>{here ? `${here.name} next to ${reportBoard.length - 1} other neighborhoods` : 'Now look at your neighborhood'}</h2>
+			<p>Median price per unit for older buildings, January 1 to {REPORT_THROUGH}. Each column opens that neighborhood’s full report.</p>
+		</div>
+		<div class="hoods__scroll">
+			<ol class="hoods__bars" role="list">
+				{
+					reportBoard.map((r, i) => (
+						<li>
+							<a href={r.href} class:list={['hood', { 'is-here': r.area === current }]} aria-current={r.area === current ? 'page' : undefined} style={`--h:${h(r.now)}%;--i:${i}`}>
+								<span class="hood__plot" aria-hidden="true"><i></i></span>
+								<b>{usd(r.now / 1000)}K{r.few && '*'}</b>
+								<span class="hood__name">{r.name}</span>
+							</a>
+						</li>
+					))
+				}
+			</ol>
+		</div>
+		<p class="hoods__note">
+			Older means built before 1978{others.length > 0 && ` (before ${others.join(', ')})`}. {reportBoard.some((r) => r.few) && '* Fewer than 10 sales, so read it with care. '}Source: CoStar; analysis by Highlight Multifamily Group. Provisional. <a href="/submarket-reports/">Compare all the reports</a>
+		</p>
+	</div>
+</section>
+
+<style>
+	.hoods { padding-block: clamp(3.25rem, 6vw, 5.5rem); background: var(--night); color: #cfd9e4; }
+	.hoods__head { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 1rem 4rem; align-items: end; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+	.hoods h2 { margin: 0; max-width: 17ch; font-size: clamp(2rem, 4.2vw, 3.7rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; color: #fff; }
+	.hoods p { margin: 0; }
+	.hoods__bars { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 4px; margin: 0; padding: 0; list-style: none; }
+	.hood { display: flex; flex-direction: column; height: 100%; color: #cfd9e4; }
+	.hood:hover { text-decoration: none; }
+	.hood__plot { position: relative; display: block; height: clamp(11rem, 36vh, 19rem); }
+	.hood__plot i { position: absolute; inset: auto 0 0; height: var(--h); font-style: normal; background: #33506e; transition: background 0.35s ease, height 0.9s var(--ease) calc(var(--i) * 40ms); }
+	.hood:hover .hood__plot i, .hood:focus-visible .hood__plot i { background: #ffdcc2; }
+	.hood.is-here .hood__plot i { background: var(--dusk); }
+	.hoods__bars.is-armed .hood__plot i { height: 0; }
+	.hood b { padding-top: 0.7rem; font-family: var(--font-serif); font-size: clamp(0.98rem, 1.32vw, 1.25rem); font-weight: 400; color: #fff; }
+	.hood__name { padding-right: 0.3rem; font-size: 0.9rem; line-height: 1.25; }
+	.hood.is-here .hood__name, .hood.is-here b { color: #ffdcc2; font-weight: 500; }
+	.hood:focus-visible { outline: 2px solid var(--dusk); outline-offset: 4px; }
+	.hoods__note { margin-top: 1.6rem !important; font-size: 0.9rem; color: #a9b8c8; }
+	.hoods__note a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+	@media (max-width: 1000px) {
+		.hoods__head { grid-template-columns: 1fr; }
+		.hoods__scroll { overflow-x: auto; margin-inline: -1.35rem; padding-inline: 1.35rem; scrollbar-width: thin; scrollbar-color: #4d6a88 transparent; }
+		.hoods__bars { grid-auto-columns: 6.2rem; padding-bottom: 1rem; }
+		.hood b { font-size: 1.15rem; }
+	}
+	@media (prefers-reduced-motion: reduce) { .hood__plot i { transition: none; } }
+</style>
+
+<script>
+	const bars = document.querySelector<HTMLElement>('.hoods__bars');
+	if (bars) {
+		const here = bars.querySelector<HTMLElement>('.is-here');
+		const scroller = bars.parentElement!;
+		if (here) scroller.scrollLeft = here.offsetLeft - scroller.clientWidth / 2;
+		if (!matchMedia('(prefers-reduced-motion: reduce)').matches && bars.getBoundingClientRect().top > innerHeight) {
+			bars.classList.add('is-armed');
+			new IntersectionObserver((entries, io) => {
+				if (!entries[0].isIntersecting) return;
+				bars.classList.remove('is-armed');
+				io.disconnect();
+			}, { rootMargin: '0px 0px -20% 0px' }).observe(scroller);
+		}
+	}
+</script>

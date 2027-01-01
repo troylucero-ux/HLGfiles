@@ -10,7 +10,9 @@ import DepreciationRecaptureExample from '../../components/DepreciationRecapture
 import MarketUpdateCharts from '../../components/MarketUpdateCharts.astro';
 import MarketYtdCharts from '../../components/MarketYtdCharts.astro';
 import SubmarketReportCharts from '../../components/SubmarketReportCharts.astro';
+import NeighborhoodBars from '../../components/report/NeighborhoodBars.astro';
 import { REPORT_AREAS } from '../../data/submarketReportAreas';
+import { coverFor } from '../../lib/scenes';
 import ArticleFaq from '../../components/ArticleFaq.astro';
 import InsightVisual from '../../components/InsightVisual.astro';
 import { articleVisuals } from '../../data/articleVisuals';
@@ -70,6 +72,9 @@ const faqSchema = faqs.length
 const dateFormatted = formatQuarter(post.date);
 // Submarket market reports (Koreatown, Hollywood, ...) name their area here so their headings pick up the matching charts.
 const reportName = post.reportArea ? REPORT_AREAS[post.reportArea].name : null;
+// The LA-wide market reports share the layout of the submarket reports: photo header, wide charts, and the neighborhoods at the end.
+const LA_REPORTS = ['la-apartment-market-update-2026-vs-2025-ytd', 'la-apartment-market-report-october-2026', 'la-apartment-market-update-q3-2026', 'la-apartment-cap-rates-and-prices-by-neighborhood-2026'];
+const isReport = Boolean(reportName) || LA_REPORTS.includes(post.slug);
 const updatedFormatted = post.updated ? new Date(`${post.updated}T12:00:00`).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : null;
 const visuals = articleVisuals[post.slug] ?? {};
 // Graphics follow a section's paragraphs. With takeBoxes they sit above the opinion box and closing note, so the order is facts, picture, opinion.
@@ -111,14 +116,31 @@ const articleSchema = {
 };
 ---
 
-<BaseLayout title={post.seoTitle ?? post.title} description={post.description} image={socialImageFor(post.image?.src)}>
+<BaseLayout title={post.seoTitle ?? post.title} description={post.description} image={socialImageFor(post.image?.src)} darkTop={isReport}>
 	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
 	{faqSchema && <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />}
 	{esSlug && <link rel="alternate" hreflang="en" href={`${site.url}/insights/${post.slug}/`} slot="head" />}
 	{esSlug && <link rel="alternate" hreflang="es" href={`${site.url}/es/insights/${esSlug}/`} slot="head" />}
 	{esSlug && <link rel="alternate" hreflang="x-default" href={`${site.url}/insights/${post.slug}/`} slot="head" />}
 
+	{isReport && (
+		<header class="page-hero rp-head" style={`--hero-img: url(${coverFor(post.slug)?.srcset.split(', ')[1].split(' ')[0]})`}>
+			<div class="container">
+				<Breadcrumbs light items={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: post.title }]} />
+				<h1>{post.title}</h1>
+				<p>{post.description}</p>
+				<div class="rp-head__meta">
+					{byline && <p>By <a href={byline.path}>{byline.name}</a>, {site.name}</p>}
+					<p>{dateFormatted}{updatedFormatted && ` | Updated ${updatedFormatted}`}</p>
+					{esSlug && <p><a href={`/es/insights/${esSlug}/`} hreflang="es" lang="es">Leer en español &rarr;</a></p>}
+				</div>
+				{post.reportArea && <SubmarketReportCharts area={post.reportArea} kind="figures" />}
+			</div>
+		</header>
+	)}
+
 	<article>
+		{!isReport && (
 		<header class="art-head">
 		<div class="container">
 			<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Insights', href: '/insights/' }, { label: post.title }]} />
@@ -132,7 +154,8 @@ const articleSchema = {
 		</div>
 		<Cover class="art-head__cover" slug={post.slug} sizes="100vw" eager />
 		</header>
-		<div class="container post-detail">
+		)}
+		<div class:list={['container post-detail', { 'is-report': isReport }]}>
 
 			{post.highlights && post.highlights.length > 0 && (
 				<aside class="post-highlights" aria-labelledby="the-highlights">
@@ -245,6 +268,7 @@ const articleSchema = {
 			</div>
 		</div>
 	</article>
+	{isReport && <NeighborhoodBars current={post.reportArea} />}
 
 	<section class="section section-alt">
 		<div class="container">
@@ -254,6 +278,18 @@ const articleSchema = {
 </BaseLayout>
 
 <style>
+	/* ---------- Submarket market reports: wide charts, text at reading width ---------- */
+	:global(#main) > .rp-head { min-height: min(50rem, 100svh); }
+	:global(#main) > .rp-head h1 { max-width: 19ch; font-size: clamp(2.4rem, min(5vw, 8.6vh), 4.9rem); }
+	:global(#main) > .rp-head .rp-head__meta { display: flex; flex-wrap: wrap; gap: 0.2rem 1.8rem; }
+	:global(#main) > .rp-head .rp-head__meta p { margin: 0; font-size: 0.95rem; color: #d3dce6; }
+	:global(#main) .post-detail.is-report { max-width: 62rem; }
+	.is-report .post-detail__body > :is(h2, p), .is-report .post-highlights { max-width: 45rem; }
+	@media (min-width: 1240px) {
+		:global(#main) .post-detail.is-report:has(> .post-toc) { max-width: var(--max-width); grid-template-columns: 14rem minmax(0, 1fr); column-gap: 4rem; }
+		:global(#main) .post-detail.is-report:has(> .post-toc) > * { max-width: none; }
+		:global(#main) .post-detail.is-report:has(> .post-toc) > .post-highlights { max-width: 45rem; }
+	}
 	.post-detail__body p .para-label { display: block; margin-bottom: 0.2rem; color: var(--navy-dark); font-size: 1.05rem; }
 	/* Temporary storm emergency rent notice; remove with src/data/emergencyRentNote.ts. */
 	.post-detail__body p.rent-alert {

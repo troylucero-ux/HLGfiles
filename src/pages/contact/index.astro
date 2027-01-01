@@ -2,249 +2,225 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BOVForm from '../../components/BOVForm.astro';
 import OMRequestForm from '../../components/OMRequestForm.astro';
+import ExchangeConsultForm from '../../components/ExchangeConsultForm.astro';
 import { team, site } from '../../data/site';
 
-// This page is statically prerendered, so Astro.url has no access to the request's query string —
-// the ?intent= heading swap has to happen client-side after load (see the script below).
+// This page is statically prerendered, so Astro.url has no access to the request's query string:
+// the ?intent= choice has to happen client-side after load (see the script below).
+// Each reason opens one of three forms. `heading` replaces the title of the valuation form.
+const reasons = [
+	{ id: 'bov', form: 'bov', label: 'Find out what my building is worth' },
+	{ id: 'sell', form: 'bov', label: 'Talk about selling', heading: 'Let’s Talk About Selling Your Building' },
+	{ id: '1031', form: 'xc', label: 'Plan a 1031 exchange' },
+	{ id: 'probate', form: 'bov', label: 'Sort out an inherited or trust property', heading: 'Start a Confidential Conversation' },
+	{ id: 'om', form: 'om', label: 'Get the offering memorandum for a listing' },
+];
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(site.officeAddress)}`;
 ---
 
 <BaseLayout
 	title="Contact Highlight Multifamily Group"
 	description="Contact Josh Kaplan and Troy Lucero at Highlight Multifamily Group for LA apartment building sales, 1031 exchanges, and trust or probate sales."
 >
-	<section class="page-hero">
-		<div class="container">
-			<span class="eyebrow">Contact</span>
-			<h1>Let's Talk About Your Property</h1>
-			<p>Reach out directly, or send us your details below and we'll follow up within one business day.</p>
-		</div>
-	</section>
-
-	<section class="section">
-		<div class="container contact-grid" id="contact-grid">
-			<div class="contact-cards">
-				{
-					team.map((member) => (
-						<div class="contact-card contact-card--person">
-							{member.headshot && <img src={member.headshot} alt="" width="140" height="140" loading="lazy" />}
-							<div>
-							<h2>{member.name}</h2>
-							<p class="contact-card__title">
-								{member.title} | {site.name}
-							</p>
-							<p class="contact-card__department">{member.department}</p>
-							<a href={`tel:${member.phone.replace(/\D/g, '')}`}>{member.phone}</a>
-							<a class="contact-card__email" href={`mailto:${member.email}`}>{member.email}</a>
-							{member.languages.includes('Spanish') && <p class="contact-card__lang">Habla español · Speaks Spanish</p>}
-							<p class="contact-card__dre">DRE #{member.dre}</p>
+	<section class="page-hero meet">
+		<div class="container meet__grid">
+			<div class="meet__text">
+				<span class="eyebrow">Contact</span>
+				<h1>Let's Talk About Your Property</h1>
+				<p>Reach out directly, or send us your details below and we'll follow up within one business day.</p>
+				<div class="meet__people">
+					{
+						team.map((member) => (
+							<div class="person" data-person={member.slug}>
+								<h2>{member.name}</h2>
+								<p class="person__role">{member.title} | {site.name}<br />{member.department}</p>
+								<a class="person__phone" href={`tel:${member.phone.replace(/\D/g, '')}`}>{member.phone}</a>
+								<div class="person__mail">
+									<a href={`mailto:${member.email}`}>{member.email}</a>
+									<button type="button" data-copy={member.email} hidden>Copy</button>
+								</div>
+								<p class="person__fine">{member.languages.includes('Spanish') && <span>Habla español · Speaks Spanish</span>}DRE #{member.dre}</p>
 							</div>
-						</div>
-					))
-				}
-				<div class="contact-card">
-					<h2>Office</h2>
-					<p>{site.brokerage}</p>
-					<p>{site.officeAddress}</p>
-					<p class="contact-card__dre">Office DRE #{site.officeDRE}</p>
+						))
+					}
 				</div>
 			</div>
-
-			<div id="bov-form-wrap">
-				<BOVForm showLanguage />
-			</div>
-			<div id="om-form-wrap" hidden>
-				<OMRequestForm />
+			<div class="meet__photo" aria-hidden="true">
+				<img class="half half--left" src="/images/bio/josh-kaplan-troy-lucero-together.webp" srcset="/images/bio/josh-kaplan-troy-lucero-together-480.webp 480w, /images/bio/josh-kaplan-troy-lucero-together.webp 860w" sizes="(max-width: 860px) 250px, 560px" alt="" width="860" height="860" fetchpriority="high" />
+				<img class="half half--right" src="/images/bio/josh-kaplan-troy-lucero-together.webp" srcset="/images/bio/josh-kaplan-troy-lucero-together-480.webp 480w, /images/bio/josh-kaplan-troy-lucero-together.webp 860w" sizes="(max-width: 860px) 250px, 560px" alt="" width="860" height="860" />
 			</div>
 		</div>
 	</section>
 
-	<section class="section visit-office">
-		<div class="container">
-			<div class="visit-office__intro">
-				<h2>Visit Our Office</h2>
-				<div class="visit-office__details">
-					<p>{site.brokerage}<br />{site.officeAddress}</p>
-					<p>Phone: {site.phone}</p>
+	<section class="section help" id="contact-grid">
+		<div class="container help__grid">
+			<div class="help__list">
+				<h2>What can we help with?</h2>
+				<div role="group" aria-label="Choose a reason to open the right form">
+					{
+						reasons.map((r, i) => (
+							<button type="button" class="reason" data-reason={r.id} data-form={r.form} data-heading={r.heading} aria-pressed={i === 0 ? 'true' : 'false'}>
+								{r.label}
+							</button>
+						))
+					}
 				</div>
+				<a class="reason reason--link" href="/es/como-vendemos-edificios-de-apartamentos/#formulario" hreflang="es" lang="es">Prefiero hablar en español</a>
 			</div>
-			<iframe
-				class="visit-office__map"
-				src="https://storage.googleapis.com/maps-solutions-4ze9oqx72w/locator-plus/q0yb/locator-plus.html"
-				title="Highlight Multifamily Group office location"
-				width="100%"
-				height="500"
-				style="border:0;"
-				loading="lazy"
-				referrerpolicy="no-referrer-when-downgrade"
-				allowfullscreen></iframe>
+			<div class="help__form">
+				<div id="bov-form-wrap" data-panel="bov"><BOVForm showLanguage /></div>
+				<div id="xc-form-wrap" data-panel="xc" hidden><ExchangeConsultForm /></div>
+				<div id="om-form-wrap" data-panel="om" hidden><OMRequestForm /></div>
+			</div>
 		</div>
+	</section>
+
+	<section class="office">
+		<div class="office__card">
+			<h2>Visit Our Office</h2>
+			<p class="office__address">{site.brokerage}<br />{site.officeAddress}</p>
+			<p>Phone: <a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{site.phone}</a></p>
+			<p class="office__dre">Office DRE #{site.officeDRE}</p>
+			<div class="office__actions">
+				<a class="btn" href={directions} target="_blank" rel="noopener noreferrer">Get Directions</a>
+				<button type="button" data-copy={`${site.brokerage}, ${site.officeAddress}`} hidden>Copy address</button>
+			</div>
+		</div>
+		<iframe
+			class="office__map"
+			src="https://storage.googleapis.com/maps-solutions-4ze9oqx72w/locator-plus/q0yb/locator-plus.html"
+			title="Highlight Multifamily Group office location"
+			width="100%"
+			height="560"
+			loading="lazy"
+			referrerpolicy="no-referrer-when-downgrade"
+			allowfullscreen></iframe>
 	</section>
 </BaseLayout>
 
 <style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: 3rem;
-		border-bottom: 1px solid var(--border);
+	/* Top: the two of us, with each person's details. Pointing at one brings that person forward (in the picture Troy is on the left, Josh on the right). */
+	:global(#main) .meet { min-height: min(54rem, 100svh); padding-bottom: 0; align-items: flex-end; }
+	.meet__grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 3rem); align-items: end; }
+	.meet__text { padding-bottom: clamp(1.8rem, 5vh, 3.5rem); }
+	:global(#main) .meet h1 { max-width: 13ch; font-size: clamp(2.7rem, min(5.6vw, 9.6vh), 5.4rem); }
+	.meet__people { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 2.6vw, 2.75rem); margin-top: clamp(1.4rem, 4vh, 2.75rem); }
+	.person { padding-top: 1rem; border-top: 1px solid rgb(255 255 255 / 0.4); transition: opacity 0.45s ease, border-color 0.45s ease; }
+	.person h2 { margin: 0 0 0.25rem; font-size: clamp(1.5rem, 2vw, 1.9rem); font-weight: 400; line-height: 1.1; color: #fff; }
+	:global(#main) > .meet .meet__people .person p { margin: 0; max-width: none; font-size: 0.9rem; line-height: 1.5; color: #d3dce6; }
+	.person__phone { display: block; margin: 0.55rem 0 0.15rem; font-family: var(--font-serif); font-size: clamp(1.6rem, 2.5vw, 2.35rem); font-weight: 350; line-height: 1.15; letter-spacing: -0.02em; color: #ffdcc2; }
+	.person__mail { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.8rem; margin-bottom: 0.5rem; }
+	.person__mail a { color: #fff; text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgb(255 255 255 / 0.45); overflow-wrap: anywhere; }
+	.person__mail button { padding: 0.2rem 0; border: 0; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: #ffdcc2; cursor: pointer; }
+	.person__mail button:hover { color: #fff; }
+	.person__fine span { display: block; color: #ffdcc2; }
+	.meet__photo { position: relative; align-self: end; width: min(100%, 76vh, 35rem); aspect-ratio: 1; justify-self: end; }
+	.half { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: filter 0.5s ease, opacity 0.5s ease; }
+	.half--left { -webkit-mask: linear-gradient(90deg, #000 44%, transparent 53%); mask: linear-gradient(90deg, #000 44%, transparent 53%); }
+	.half--right { -webkit-mask: linear-gradient(90deg, transparent 44%, #000 53%); mask: linear-gradient(90deg, transparent 44%, #000 53%); }
+	@media (hover: hover) and (min-width: 861px) {
+		.meet:has([data-person='josh-kaplan']:is(:hover, :focus-within)) :is(.half--left, [data-person='troy-lucero']),
+		.meet:has([data-person='troy-lucero']:is(:hover, :focus-within)) :is(.half--right, [data-person='josh-kaplan']) { opacity: 0.38; }
 	}
 
-	.contact-grid {
-		display: grid;
-		grid-template-columns: 1fr 1.4fr;
-		gap: 3rem;
-		align-items: start;
-	}
+	/* Reasons on the left, the matching form on the right */
+	.help__grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 6vw, 6rem); align-items: start; }
+	.help__list { position: sticky; top: calc(var(--header-h) + 2rem); }
+	.help__list h2 { margin: 0 0 1.4rem; font-size: clamp(1.15rem, 1.6vw, 1.4rem); font-weight: 450; letter-spacing: -0.01em; color: #974a27; }
+	.reason { position: relative; display: block; width: 100%; padding: clamp(0.8rem, 1.5vw, 1.15rem) 0; border: 0; border-top: 1px solid var(--border); background: none; text-align: left; font-family: var(--font-serif); font-size: clamp(1.45rem, 2.45vw, 2.3rem); font-weight: 380; line-height: 1.1; letter-spacing: -0.022em; color: #66788b; cursor: pointer; transition: color 0.3s ease, padding 0.5s var(--ease); }
+	.reason--link { border-bottom: 1px solid var(--border); }
+	.reason:hover { color: var(--navy-dark); text-decoration: none; }
+	.reason[aria-pressed='true'] { padding-left: 1.5rem; color: var(--navy-dark); }
+	.reason::before { content: ''; position: absolute; left: 0; top: 18%; bottom: 18%; width: 3px; background: #b0603a; transform: scaleY(0); transition: transform 0.5s var(--ease); }
+	.reason[aria-pressed='true']::before { transform: none; }
+	.reason:focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
+	.help__form { scroll-margin-top: calc(var(--header-h) + 1.25rem); }
+	.help__form :global(:is(.xc, .om-form)) { margin: 0; padding: clamp(1.4rem, 3vw, 2.4rem); border: 0; background: #f2f4f7; }
+	.help__form :global(:is(.xc, .om-form)::before) { content: ''; display: block; height: 10rem; margin: calc(-1 * clamp(1.4rem, 3vw, 2.4rem)) calc(-1 * clamp(1.4rem, 3vw, 2.4rem)) 1.8rem; background: url('/images/scenes/avenue-sm.webp') center 60% / cover; }
+	.help__form :global(.om-form::before) { background-image: url('/images/scenes/lockwood-sm.webp'); }
+	.help__form :global(:is(.xc, .om-form) h2) { font-size: clamp(1.8rem, 3vw, 2.6rem); line-height: 1.05; }
+	.help__form > div { scroll-margin-top: calc(var(--header-h) + 1.25rem); }
+	.help__form > .is-in { animation: form-in 0.55s var(--ease); }
+	@keyframes form-in { from { opacity: 0; transform: translateY(16px); } }
 
-	#bov-form-wrap,
-	#om-form-wrap {
-		scroll-margin-top: calc(var(--header-h) + 1.25rem);
-	}
+	/* The office: the live map at dusk, with our card over the map's own address list */
+	.office { position: relative; display: grid; grid-template-columns: max(26rem, 34%) 1fr; min-height: 35rem; overflow: hidden; background: var(--night); color: #dfe6ee; }
+	.office__card { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; padding: 3rem clamp(1.5rem, 3vw, 3rem) 3rem max(2rem, calc((100vw - var(--max-width)) / 2 + 2rem)); background: var(--night); }
+	.office h2 { margin: 0 0 1.4rem; font-size: clamp(2.2rem, 3.8vw, 3.5rem); font-weight: 350; line-height: 1; color: #fff; }
+	.office p { margin: 0 0 0.6rem; }
+	.office p a { color: #fff; }
+	.office__address { font-family: var(--font-serif); font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; color: #ffdcc2; }
+	.office__dre { font-size: 0.88rem; }
+	.office__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.4rem; margin-top: 1.2rem; }
+	.office__actions .btn { background: #fff; border-color: #fff; color: var(--navy-dark); }
+	.office__actions .btn:hover { background: var(--dusk); border-color: var(--dusk); }
+	.office__actions button { padding: 0.5rem 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.5); background: none; font: inherit; font-weight: 600; color: #fff; cursor: pointer; }
+	.office__map { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(0.92) hue-rotate(185deg) saturate(0.55) brightness(0.95); mix-blend-mode: lighten; }
 
-	.contact-cards {
-		display: grid;
-		gap: 1.5rem;
-	}
-
-	.contact-card {
-		background: var(--paper);
-		border-top: 1px solid var(--border);
-		padding: 1.75rem 0 0.5rem;
-	}
-
-	.contact-card--person {
-		display: grid;
-		grid-template-columns: 8.5rem minmax(0, 1fr);
-		gap: 1.5rem;
-		align-items: start;
-	}
-
-	.contact-card--person img {
-		width: 100%;
-		aspect-ratio: 4 / 5;
-		object-fit: cover;
-	}
-
-	.contact-card h2 {
-		margin-bottom: 0.3rem;
-		font-size: 1.6rem;
-	}
-
-	.contact-card a {
-		display: block;
-		font-weight: 600;
-	}
-
-	.contact-card__title {
-		color: var(--gold-dark);
-		font-weight: 600;
-		font-size: 0.875rem;
-		margin-bottom: 0;
-	}
-
-	.contact-card__department {
-		color: var(--ink-light);
-		font-weight: 600;
-		font-size: 0.875rem;
-		margin-bottom: 0.5rem;
-	}
-
-	.contact-card__lang {
-		color: var(--gold-dark);
-		font-weight: 600;
-		font-size: 0.85rem;
-		margin-top: 0.4rem;
-	}
-
-	.contact-card__dre {
-		font-size: 0.8rem;
-		color: var(--ink-light);
-		margin-top: 0.5rem;
-	}
-
-	.visit-office {
-		border-top: 1px solid var(--border);
-	}
-
-	.visit-office__intro {
-		display: flex;
-		flex-wrap: wrap;
-		align-items: baseline;
-		justify-content: space-between;
-		gap: 0.5rem 2.5rem;
-		margin-bottom: 1.25rem;
-	}
-
-	.visit-office__intro h2 {
-		margin: 0;
-	}
-
-	.visit-office__details {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.25rem 2rem;
-	}
-
-	.visit-office__details p {
-		margin: 0;
-	}
-
-	.visit-office__map {
-		display: block;
-		width: 100%;
-		height: 500px;
-		border: 1px solid var(--border);
-		border-radius: 0;
-	}
-
+	@media (min-width: 861px) and (max-height: 740px) { .person__role { display: none; } .meet__people { margin-top: 1.2rem; } .meet__text { padding-bottom: 1.2rem; } .meet__photo { width: min(100%, 70vh); } }
+	@media (max-width: 1000px) { .meet__people { grid-template-columns: 1fr; } .help__grid { grid-template-columns: minmax(0, 1fr); } .help__list { position: static; } }
 	@media (max-width: 860px) {
-		.contact-grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.contact-card--person {
-			grid-template-columns: 6rem minmax(0, 1fr);
-			gap: 1.1rem;
-		}
-
-		.contact-card a {
-			overflow-wrap: anywhere;
-		}
-
-		/* Keeps the whole address on one line on a phone. */
-		.contact-card--person .contact-card__email {
-			font-size: clamp(0.76rem, 3.6vw, 1rem);
-		}
-
-		.visit-office__map {
-			height: 380px;
-		}
+		:global(#main) > .meet { min-height: 0; padding-bottom: 0; }
+		.meet__grid { grid-template-columns: minmax(0, 1fr); }
+		.meet__text { padding-bottom: 0; }
+		.person__phone { font-size: 2rem; }
+		.person__mail a { font-size: clamp(0.92rem, 4.1vw, 1.05rem); }
+		.meet__photo { width: 16.5rem; justify-self: center; }
+		.half { -webkit-mask: none; mask: none; }
+		.half--right { display: none; }
+		.reason { font-size: 1.42rem; }
+		.office { display: block; }
+		.office__card { padding: 2.75rem 1.35rem; }
+		/* On a phone the map puts its own address list underneath; our card already has the address, so the section ends at the map. */
+		.office__map { position: static; display: block; height: 52rem; margin-bottom: -33.8rem; }
 	}
+	@media (prefers-reduced-motion: reduce) { .help__form > .is-in { animation: none; } .reason, .half, .person { transition: none; } }
 </style>
 
 <script>
-	const intentHeadings: Record<string, string> = {
-		probate: 'Start a Confidential Conversation',
-		'nnn-dst': "Let's Talk Through Your Options",
-	};
-	const intent = new URLSearchParams(window.location.search).get('intent');
+	const buttons = [...document.querySelectorAll<HTMLButtonElement>('.reason[data-reason]')];
+	const panels = [...document.querySelectorAll<HTMLElement>('[data-panel]')];
+	const title = document.querySelector<HTMLElement>('#bov-form-wrap .bov-form h2')!;
+	const plain = title.textContent!;
+	const form = document.querySelector<HTMLElement>('.help__form')!;
 
-	if (intent === 'om') {
-		// A buyer requesting a specific listing's Offering Memorandum gets a dedicated, shorter
-		// form instead of the seller-facing BOV form (which asks for the visitor's own property).
-		document.getElementById('bov-form-wrap')?.setAttribute('hidden', '');
-		document.getElementById('om-form-wrap')?.removeAttribute('hidden');
-	} else {
-		const heading = intent && intentHeadings[intent];
-		if (heading) {
-			const h2 = document.querySelector('.bov-form h2');
-			if (h2) h2.textContent = heading;
+	const choose = (id: string, move = false) => {
+		const button = buttons.find((b) => b.dataset.reason === id);
+		if (!button) return;
+		buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+		title.textContent = button.dataset.heading ?? plain;
+		for (const p of panels) {
+			p.hidden = p.dataset.panel !== button.dataset.form;
+			p.classList.remove('is-in');
+			if (!p.hidden && move) {
+				void p.offsetWidth;
+				p.classList.add('is-in');
+			}
 		}
+		// On a phone the form sits under the list, so bring it up.
+		if (move && innerWidth <= 1000) form.scrollIntoView({ block: 'start' });
+	};
+	buttons.forEach((b) => b.addEventListener('click', () => choose(b.dataset.reason!, true)));
+
+	// Links that ask for something specific (?intent=) open on the right form, and at the form instead of the top of the page.
+	// Going back to this page keeps the visitor's own scroll position.
+	const intent = new URLSearchParams(location.search).get('intent');
+	if (intent) {
+		choose(intent === 'nnn-dst' ? '1031' : intent);
+		const arrived = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
+		if (arrived !== 'back_forward' && arrived !== 'reload') form.scrollIntoView({ behavior: 'instant', block: 'start' });
 	}
 
-	// Links that ask for something specific (?intent=) open at the form, not at the top of the page.
-	// Going back to this page keeps the visitor's own scroll position.
-	const arrived = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined)?.type;
-	if (intent && arrived !== 'back_forward' && arrived !== 'reload') {
-		document.getElementById(intent === 'om' ? 'om-form-wrap' : 'bov-form-wrap')?.scrollIntoView({ behavior: 'instant', block: 'start' });
-	}
+	if (navigator.clipboard)
+		document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+			const label = b.textContent!;
+			b.hidden = false;
+			b.addEventListener('click', async () => {
+				try {
+					await navigator.clipboard.writeText(b.dataset.copy!);
+					b.textContent = 'Copied';
+					setTimeout(() => (b.textContent = label), 2000);
+				} catch {}
+			});
+		});
 </script>

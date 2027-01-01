@@ -19,7 +19,10 @@ const hood = Object.fromEntries(submarkets.map((s) => [s.slug, s.name]));
 const beat = [1.65, 2.1, 1.35, 0.95, 1.55, 1.2, 1.75, 1.05];
 const paints = ['navy', 'dusk', 'mist'];
 let painted = 0;
-const tiles = closings.map((sale, i) => {
+// The list is sorted by price, with one exception: the page opens on our largest Los Angeles sale, ahead of the Texas one.
+const FIRST = '131-171-s-burlington-ave-los-angeles-ca-90057';
+const inOrder = [...closings].sort((a, b) => Number(b.slug === FIRST) - Number(a.slug === FIRST));
+const tiles = inOrder.map((sale, i) => {
 	const small = widthOf(sale.images?.[0]) < 480;
 	return { sale, small, r: small ? 0.92 : beat[i % beat.length], paint: small ? paints[painted++ % 3] : '', place: (sale.submarket && hood[sale.submarket]) || (sale.state === 'CA' ? sale.city : `${sale.city}, ${sale.state}`) };
 });
