@@ -184,7 +184,19 @@
 				}),
 			{ rootMargin: '1800px 0px' },
 		);
-		later.forEach((img) => early.observe(img));
+		// The first screen comes first: this starts once the page has loaded, or as soon as the visitor scrolls or touches.
+		let started = false;
+		const start = () => {
+			if (started) return;
+			started = true;
+			later.forEach((img) => early.observe(img));
+		};
+		if (document.readyState === 'complete') start();
+		else {
+			window.addEventListener('load', () => setTimeout(start, 200), { once: true });
+			window.addEventListener('scroll', start, { once: true, passive: true });
+			window.addEventListener('touchstart', start, { once: true, passive: true });
+		}
 	}
 	document.addEventListener(
 		'error',

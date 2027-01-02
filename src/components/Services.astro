@@ -19,11 +19,15 @@ const sizes = '(max-width: 900px) 100vw, 1600px';
 	<div class="help__stage" aria-hidden="true">
 		<div class="help__frame">
 			{
-				services.map((s, i) => (
+				services.map((s, i) => {
+					const set = s.srcset ? { srcset: s.srcset, sizes } : photoSizes(s.photo, sizes);
+					// Only the first photo shows at the start; the script below fetches the others once the first screen has loaded.
+					return (
 					<figure class={i === 0 ? 'is-on' : undefined} data-place={s.place}>
-						<img src={s.photo} {...(s.srcset ? { srcset: s.srcset, sizes } : photoSizes(s.photo, sizes))} alt="" width="1200" height="800" loading="lazy" />
+						{i === 0 ? <img src={s.photo} {...set} alt="" width="1200" height="800" loading="lazy" /> : <img data-src={s.photo} data-srcset={set?.srcset} sizes={set?.sizes} alt="" width="1200" height="800" />}
 					</figure>
-				))
+					);
+				})
 			}
 			<p class="help__place"><span>{services[0].place}</span></p>
 		</div>
@@ -282,6 +286,28 @@ const sizes = '(max-width: 900px) 100vw, 1600px';
 		const sweep = 'cubic-bezier(0.7, 0, 0.15, 1)';
 		let at = 0;
 		let layer = 1;
+
+		// The photos behind the first one: fetched together as the section comes near, after the first screen has loaded.
+		const fetchPhotos = () =>
+			help.querySelectorAll<HTMLImageElement>('img[data-src]').forEach((img) => {
+				if (img.dataset.srcset) img.srcset = img.dataset.srcset;
+				img.src = img.dataset.src!;
+				img.removeAttribute('data-src');
+			});
+		const near = new IntersectionObserver(
+			(entries) => {
+				if (!entries.some((entry) => entry.isIntersecting)) return;
+				near.disconnect();
+				fetchPhotos();
+			},
+			{ rootMargin: '1800px 0px' },
+		);
+		const watch = () => near.observe(help);
+		if (document.readyState === 'complete') watch();
+		else {
+			window.addEventListener('load', () => window.setTimeout(watch, 200), { once: true });
+			window.addEventListener('scroll', watch, { once: true, passive: true });
+		}
 
 		const show = (i: number) => {
 			if (i === at || i < 0) return;
