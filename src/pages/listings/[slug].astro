@@ -205,7 +205,7 @@ const videoSchema = listing.youtubeId
 							<ul class={`lhero__mosaic${gallery.length >= 3 ? ' lhero__mosaic--3' : ''}`} role="list">
 								<li class="lhero__tile lhero__tile--lead">
 									<button type="button" data-open-photo="0" aria-label={`Open photo: ${gallery[0].caption}`}>
-										<img src={gallery[0].full} alt={`${listing.name}, ${listing.city}: ${gallery[0].caption}`} width="1600" height="1200" fetchpriority="high" />
+										<img src={gallery[0].full} srcset={`${gallery[0].thumb} 640w, ${gallery[0].full} 1600w`} sizes="(max-width: 900px) 67vw, 45vw" alt={`${listing.name}, ${listing.city}: ${gallery[0].caption}`} width="1600" height="1200" fetchpriority="high" />
 										<span class="lhero__cap">{gallery[0].caption}</span>
 									</button>
 								</li>

@@ -318,3 +318,6 @@ a:hover > .cover img, a:hover .cover img { scale: 1.045; }
 
 /* The thank-you pages are centered, so their headline is too. */
 #main > .ty-hero h1 { margin-inline: auto; }
+
+/* Links inside small print and checklists read as links without relying on color. */
+#main :is(.om-gate__consent, .ri-hint, .ri-rule li, .lag-check li) a { text-decoration: underline; text-underline-offset: 3px; }
