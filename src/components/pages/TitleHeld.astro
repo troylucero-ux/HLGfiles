@@ -1,0 +1,66 @@
+---
+// "How was the title held?" on the trust and estate page, in both languages. The answers repeat what our inherited-building guide says.
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const t = {
+	en: {
+		h: 'How was the title held?',
+		p: 'It decides who can sell, and whether the court is involved. Pick one.',
+		opts: [
+			{ q: 'In a living trust', big: 'Usually no probate', a: 'The successor trustee can generally sell under the terms of the trust, without probate.' },
+			{ q: 'In the owner’s own name', big: 'Usually probate', a: 'A building the owner held in their own name generally goes through probate, because an apartment building is worth far more than California’s limit for small estates.' },
+			{ q: 'Jointly, and a co-owner is living', big: 'Often no probate', a: 'Some forms of title, such as joint tenancy with a co-owner who is still living, can also pass without probate.' },
+		],
+		fine: 'General information, not legal advice. Ask a probate attorney how title is held.',
+	},
+	es: {
+		h: '¿Cómo estaba el título?',
+		p: 'De eso depende quién puede vender y si interviene la corte. Escoja una opción.',
+		opts: [
+			{ q: 'En un fideicomiso en vida', big: 'Normalmente sin probate', a: 'El fideicomisario sucesor generalmente puede vender según los términos del fideicomiso, sin probate.' },
+			{ q: 'A nombre propio del dueño', big: 'Normalmente con probate', a: 'Un edificio que el dueño tenía a su propio nombre generalmente pasa por probate, porque un edificio de apartamentos vale mucho más que el límite de California para herencias pequeñas.' },
+			{ q: 'En conjunto, y un copropietario vive', big: 'Muchas veces sin probate', a: 'Algunas formas de título, como la tenencia conjunta (joint tenancy) con un copropietario que sigue vivo, también pueden pasar sin probate.' },
+		],
+		fine: 'Información general, no asesoría legal. Pregunte a un abogado de sucesiones cómo está el título.',
+	},
+}[lang];
+---
+
+<section class="held">
+	<div class="container held__grid">
+		<div>
+			<h2>{t.h}</h2>
+			<p>{t.p}</p>
+			<div class="held__opts">
+				{t.opts.map((o, i) => (
+					<label><input type="radio" name="held" value={i} checked={i === 0} /><span>{o.q}</span></label>
+				))}
+			</div>
+		</div>
+		<div class="held__ans" aria-live="polite">
+			{t.opts.map((o, i) => (
+				<div data-i={i}><p class="held__big">{o.big}</p><p>{o.a}</p></div>
+			))}
+			<p class="held__fine">{t.fine}</p>
+		</div>
+	</div>
+</section>
+
+<style>
+	.held { padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--night); color: #cfd9e4; }
+	.held__grid { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+	.held h2 { margin: 0 0 0.8rem; font-size: clamp(2.3rem, 4.6vw, 4.5rem); font-weight: 345; line-height: 0.98; letter-spacing: -0.035em; color: #fff; }
+	.held p { margin: 0; max-width: 36rem; font-size: 1.12rem; line-height: 1.65; }
+	.held__opts { margin-top: 1.8rem; border-bottom: 1px solid #35516f; }
+	.held__opts label { display: block; border-top: 1px solid #35516f; cursor: pointer; }
+	.held__opts input { position: absolute; opacity: 0; }
+	.held__opts span { display: block; padding: 1rem 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 1.85rem); line-height: 1.2; letter-spacing: -0.018em; color: #a9b8c8; transition: color 0.3s ease, padding 0.5s var(--ease); }
+	.held__opts label:hover span { color: #fff; }
+	.held__opts :checked + span { padding-left: 1rem; color: var(--dusk); }
+	.held__opts :focus-visible + span { outline: 3px solid var(--dusk); outline-offset: -3px; }
+	.held__ans { display: grid; align-content: end; }
+	.held__ans > div { display: none; }
+	.held:has([value='0']:checked) [data-i='0'], .held:has([value='1']:checked) [data-i='1'], .held:has([value='2']:checked) [data-i='2'] { display: block; }
+	.held .held__big { max-width: 9em; margin-bottom: 1.4rem; font-family: var(--font-serif); font-size: clamp(3rem, 6.6vw, 6.6rem); font-weight: 340; line-height: 0.92; letter-spacing: -0.045em; color: #ffdcc2; }
+	.held .held__fine { margin-top: 1.6rem; font-size: 0.95rem; color: #a9b8c8; }
+	@media (min-width: 1000px) { .held__grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 8rem); } .held__ans { min-height: 24rem; } }
+</style>

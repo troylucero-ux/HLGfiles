@@ -1,0 +1,157 @@
+/* One look for the three calculators (calc- value, ula- Measure ULA, ri- rent increase): large open fields on white, answers on night. */
+#main :is(.calc-main, .ula-main, .ri-main) { margin: 0; padding-block: clamp(3rem, 6vw, 6rem); }
+#main :is(.calc-grid, .ula-grid, .ri-grid) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: clamp(2.5rem, 7vw, 8rem); margin-top: 0; align-items: start; }
+#main :is(.calc-card, .ula-card, .ri-card:not(.ri-card--result, .ri-skip)) { padding: 0; border: 0; background: none; box-shadow: none; overflow: visible; }
+#main :is(.calc-card, .ula-card)::before { display: none; }
+#main :is(.calc-card__head, .ula-card__head, .ri-card__head) h2 { margin: 0 0 0.6rem; font-size: clamp(2.3rem, 4.4vw, 4.2rem); font-weight: 345; line-height: 1; letter-spacing: -0.034em; }
+#main :is(.calc-card__head, .ula-card__head, .ri-card__head) p { margin: 0 0 clamp(1.8rem, 3.5vw, 3rem); font-size: 1.12rem; color: var(--ink); }
+
+/* Fields: a question, and a large answer on a line */
+#main :is(.calc-field, .ula-field, .ri-field) { margin-bottom: 1.9rem; }
+#main :is(.calc-field, .ula-field, .ri-field) label { display: block; margin-bottom: 0.15rem; font-size: 1rem; font-weight: 500; color: #974a27; }
+#main :is(.calc-field, .ula-field) label svg { display: none; }
+#main :is(.calc-field__optional, .ula-field__optional) { font-weight: 400; color: var(--ink-light); }
+#main :is(.calc-field, .ula-field, .ri-field) :is(input, select) { min-height: 3.4rem; padding: 0.35rem 0; border: 0; border-bottom: 1px solid var(--navy-dark); border-radius: 0; background-color: transparent; box-shadow: none; font-family: var(--font-serif); font-size: clamp(1.45rem, 2.2vw, 2rem); font-weight: 380; letter-spacing: -0.015em; color: var(--navy-dark); text-overflow: ellipsis; }
+#main :is(.calc-field, .ula-field, .ri-field) select { appearance: none; padding-right: 2rem; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none' stroke='%23b0603a' stroke-width='2'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.2rem center; }
+#main .ri-field select, #main .ula-field select { font-size: clamp(1.15rem, 1.6vw, 1.45rem); }
+#main :is(.calc-field, .ula-field, .ri-field) input::placeholder { color: #8a98a8; opacity: 1; }
+#main :is(.calc-field, .ula-field, .ri-field) :is(input, select):focus { outline: none; border-color: #b0603a; box-shadow: 0 2px 0 #b0603a; }
+#main :is(.calc-field, .ula-field, .ri-field) :is(input, select):focus-visible { outline: 3px solid var(--dusk); outline-offset: 4px; }
+#main :is(.calc-money, .ula-money, .ri-money) > span { left: 0; font-family: var(--font-serif); font-size: clamp(1.45rem, 2.2vw, 2rem); font-weight: 380; color: #b0603a; }
+#main :is(.calc-money, .ula-money, .ri-money) input { padding-left: 1.5rem; }
+#main :is(.calc-field__hint, .ula-field__hint, .ri-hint) { margin-top: 0.55rem; font-size: 0.95rem; line-height: 1.5; color: var(--ink-light); }
+#main :is(.calc-row, .ula-row, .ri-row) { gap: 0 clamp(1.5rem, 4vw, 4rem); align-items: start; }
+#main :is(.calc-error, .ula-error) { color: #974a27; font-size: 1rem; }
+#main :is(.calc-submit, .ula-submit) { margin-top: 0.6rem; padding: 1.35rem 1.5rem; background: var(--night); box-shadow: none; font-size: 1.1rem; font-weight: 600; transition: background 0.3s ease; }
+#main :is(.calc-submit, .ula-submit):hover { transform: none; filter: none; background: #14477a; box-shadow: none; }
+#main :is(.calc-disclaimer, .ula-disclaimer, .ri-disclaimer) { margin-top: 1.2rem; font-size: 0.92rem; line-height: 1.55; }
+#main .ri-more { padding-top: 1.1rem; }
+#main .ri-more summary { font-size: 1.05rem; }
+
+/* Working, then the answer */
+#main :is(.calc-loading, .ula-loading) { margin-top: 2.5rem; padding: clamp(1.5rem, 3.5vw, 3rem); border: 0; background: var(--night); color: #cfd9e4; }
+#main :is(.calc-loading__step, .ula-loading__step) { font-size: clamp(1.5rem, 2.8vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; color: #fff; }
+#main :is(.calc-loading__bar, .ula-loading__bar) { height: 3px; border-radius: 0; background: #27425f; }
+#main :is(.calc-loading__bar, .ula-loading__bar) span { border-radius: 0; background: var(--dusk); }
+#main :is(.calc-loading__done, .ula-loading__done) { color: #cfd9e4; font-size: 1rem; }
+#main :is(.calc-loading__done, .ula-loading__done) li::before { color: var(--dusk); }
+#main :is(.calc-result, .ula-result) { margin-top: 2.5rem; padding: clamp(1.6rem, 4vw, 3.4rem); border: 0; background: var(--night); text-align: left; color: #cfd9e4; scroll-margin-top: 6rem; }
+#main :is(.calc-result, .ula-result, .calc-loading, .ula-loading, .ri-card--result) .eyebrow { font-size: 1.05rem; font-weight: 500; color: #ffdcc2; }
+#main :is(.calc-result__range, .ula-result__big) { margin: 0.5rem 0 1rem; font-size: clamp(3rem, 7vw, 6rem); font-weight: 340; line-height: 0.95; letter-spacing: -0.05em; color: #fff; }
+#main .calc-result__range--none { font-size: clamp(1.9rem, 3.8vw, 3.2rem); line-height: 1.06; letter-spacing: -0.03em; }
+#main .calc-result__scale { max-width: none; height: 3px; margin: 0 0 1.4rem; border-radius: 0; background: #27425f; }
+#main .calc-result__scale span { border-radius: 0; background: var(--dusk); }
+#main :is(.calc-result__based-on, .calc-result__ppu, .ula-result__sub) { font-size: 1.1rem; line-height: 1.55; color: #fff; }
+#main .calc-result__detail { padding: 1rem 0; border: 0; border-block: 1px solid #27425f; background: none; font-size: 1rem; color: #cfd9e4; }
+#main .calc-result__detail summary { color: #fff; }
+#main .calc-result__precise { font-weight: 400; color: #cfd9e4; }
+#main :is(.calc-result__cta, .ula-result__cta) { background: var(--dusk); color: var(--night); }
+#main :is(.calc-result__cta, .ula-result__cta):hover { background: #fff; color: var(--night); }
+
+/* ULA tables and the warning */
+#main .ula-flag { margin: 1.4rem 0; padding: 0 0 0 1.2rem; border: 0; border-left: 2px solid var(--dusk); border-radius: 0; background: none; font-size: 1.1rem; line-height: 1.6; color: #ffdcc2; }
+#main .ula-flag :is(strong, b) { color: #fff; }
+#main :is(.ula-breakdown, .ula-whatif) { background: none; color: #fff; }
+#main :is(.ula-breakdown, .ula-whatif) caption { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 380; letter-spacing: -0.018em; color: #fff; }
+#main :is(.ula-breakdown, .ula-whatif) :is(th, td) { padding: 0.8rem 0; border-color: #27425f; background: none; font-size: 1.02rem; font-weight: 400; color: #e3e9f0; }
+#main .ula-whatif thead th { color: #ffdcc2; }
+#main .ula-breakdown .is-total :is(th, td) { font-family: var(--font-serif); font-size: 1.5rem; color: #ffdcc2; }
+#main .ula-whatif .is-you { background: none; }
+#main .ula-whatif .is-you :is(th, td) { font-weight: 600; color: var(--dusk); }
+
+/* The side column: one night panel */
+#main :is(.calc-aside, .ula-aside) { gap: 0; background: var(--night); padding: clamp(1.5rem, 3vw, 2.8rem); }
+#main :is(.calc-panel, .ula-panel) { padding: 0 0 1.8rem; border: 0; background: none; box-shadow: none; color: #cfd9e4; }
+#main :is(.calc-panel, .ula-panel) + :is(.calc-panel, .ula-panel) { padding-top: 1.6rem; border-top: 1px solid #27425f; }
+#main :is(.calc-panel, .ula-panel) h2 { margin: 0 0 0.9rem; font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 380; line-height: 1.1; letter-spacing: -0.02em; color: #fff; }
+#main :is(.calc-panel, .ula-panel) p { font-size: 1rem; line-height: 1.6; color: #cfd9e4; }
+#main .calc-steps li { gap: 1.1rem; }
+#main .calc-steps li > span { width: 2.2rem; height: auto; border-radius: 0; background: none; place-items: start; font-size: 2.6rem; font-weight: 350; line-height: 0.9; color: var(--dusk); }
+#main .calc-steps strong { font-weight: 600; color: #fff; }
+#main :is(.calc-panel__btn, .ula-panel__btn) { padding: 1.05rem 1rem; font-size: 1rem; }
+#main :is(.calc-panel__btn, .ula-panel__btn):hover { background: var(--dusk); }
+#main .calc-aside__note { text-align: left; font-size: 0.92rem; color: #a9b8c8; }
+#main .ula-levels { gap: 0; }
+#main .ula-levels li { display: block; padding: 1rem 0; border: 0; border-top: 1px solid #27425f; background: none; }
+#main .ula-levels strong { display: block; font-family: var(--font-serif); font-size: clamp(1.9rem, 3.2vw, 2.9rem); font-weight: 350; line-height: 1.05; letter-spacing: -0.035em; color: #ffdcc2; }
+#main .ula-levels span { font-size: 1.05rem; color: #cfd9e4; }
+
+/* Rent increase answer */
+#main .ri-card--result { position: sticky; top: calc(var(--header-h) + 1.5rem); padding: clamp(1.6rem, 3.2vw, 3rem); border: 0; background: var(--night); box-shadow: none; }
+#main .ri-big { margin: 0.4rem 0 0.5rem; font-size: clamp(3.4rem, 7.4vw, 7rem); font-weight: 335; line-height: 0.92; letter-spacing: -0.055em; font-variant-numeric: lining-nums; }
+#main .ri-sub { font-size: 1.1rem; }
+#main .ri-flag { padding: 0 0 0 1rem; border: 0; border-left: 2px solid var(--dusk); background: none; font-size: 1rem; line-height: 1.5; color: #ffdcc2; }
+#main .ri-stats div { display: block; padding: 0.9rem 0; border-color: #27425f; }
+#main .ri-stats dt { font-size: 1rem; }
+#main .ri-stats dd { text-align: left; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.2vw, 2rem); font-weight: 380; letter-spacing: -0.02em; color: #fff; }
+#main .ri-btn { padding: 1.15rem 1rem; border-radius: 0; background: #fff; }
+#main .ri-btn:hover { background: var(--dusk); }
+#main .ri-call { color: #fff; font-size: 1rem; text-decoration: underline; text-underline-offset: 4px; }
+.ri-slide { display: block; width: 100%; height: 2rem; margin: 0.8rem 0 0; appearance: none; background: linear-gradient(#b0603a, #b0603a) 0 50% / var(--at, 50%) 2px no-repeat, linear-gradient(#b9c4d0, #b9c4d0) 0 50% / 100% 2px no-repeat; cursor: pointer; }
+#main .ri-field .ri-slide { min-height: 0; padding: 0; border: 0; box-shadow: none; background: linear-gradient(#b0603a, #b0603a) 0 50% / var(--at, 50%) 2px no-repeat, linear-gradient(#b9c4d0, #b9c4d0) 0 50% / 100% 2px no-repeat; }
+.ri-slide::-webkit-slider-thumb { appearance: none; width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: var(--navy-dark); box-shadow: 0 0 0 7px rgb(240 180 140 / 0.45); }
+.ri-slide::-moz-range-thumb { width: 1.5rem; height: 1.5rem; border: 0; border-radius: 50%; background: var(--navy-dark); }
+
+/* Five skipped years */
+.skip { padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--dusk); color: var(--night); }
+#main .skip h2 { margin: 0 0 1rem; max-width: 12em; font-size: clamp(2.5rem, 5.4vw, 5.2rem); font-weight: 340; line-height: 0.96; letter-spacing: -0.04em; color: var(--night); }
+#main .skip p { max-width: 48rem; margin: 0; font-size: 1.15rem; line-height: 1.6; color: var(--night); }
+.skip__bars { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; align-items: end; height: clamp(15rem, 30vw, 25rem); margin: clamp(1.5rem, 4vw, 3rem) 0 0; }
+.skip__bars > div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.skip__bars strong { margin-bottom: 0.4rem; font-family: var(--font-serif); font-size: clamp(1.05rem, 2.8vw, 2.5rem); font-weight: 370; line-height: 1; letter-spacing: -0.03em; }
+.skip__bars i { display: block; background: var(--night); transition: height 0.6s var(--ease); }
+.skip__bars span { padding-top: 0.5rem; }
+.skip details { margin-top: 2rem; }
+.skip summary { cursor: pointer; font-weight: 600; }
+#main .skip :is(.ri-table th, .ri-table td) { border-color: rgb(7 26 48 / 0.3); }
+#main .skip .ri-table thead th { background: none; color: var(--night); }
+
+/* Text sections */
+#main .ri-text, #main .ula-notes, #main :is(.ri-faq, .ula-faq) { max-width: var(--max-width); }
+#main :is(.ri-text, .ula-notes) > h2 { margin: 0 0 1rem; max-width: 15em; font-size: clamp(2.1rem, 3.9vw, 3.7rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+#main :is(.ri-text, .ula-notes) > p { max-width: 48rem; font-size: 1.1rem; line-height: 1.7; }
+#main :is(.ri-rules, .ri-compare, .ri-examples) { gap: 0 clamp(1.5rem, 4vw, 4rem); margin-block: clamp(1.8rem, 4vw, 3rem) 0; }
+#main :is(.ri-rule, .ri-compare__col, .ri-example) { padding: 1.2rem 0 2.2rem; border: 0; border-top: 1px solid var(--navy-dark); background: none; }
+#main .ri-rule h3, #main .ri-compare__col h3, #main .ri-example h3 { font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 390; line-height: 1.15; letter-spacing: -0.02em; }
+#main .ri-rule__num { margin: 0.5rem 0 0.6rem; font-size: clamp(3.6rem, 8vw, 7.4rem); font-weight: 335; line-height: 0.9; letter-spacing: -0.055em; }
+#main .ri-rules--cities .ri-rule__num { font-size: clamp(3rem, 4.6vw, 4.6rem); }
+#main .ri-rule__when { font-size: 1rem; font-weight: 500; color: #974a27; }
+#main :is(.ri-rule, .ri-compare__col) ul { padding: 0; list-style: none; font-size: 1.02rem; }
+#main :is(.ri-rule, .ri-compare__col) li { margin: 0; padding: 0.6rem 0; border-top: 1px solid var(--border); }
+#main .ri-compare__col h4 { margin: 1.3rem 0 0.5rem; font-size: 1.05rem; color: #974a27; }
+#main .ri-points { max-width: 48rem; padding: 0; list-style: none; }
+#main .ri-points li { margin: 0; padding: 1.1rem 0; border-top: 1px solid var(--border); font-size: 1.08rem; }
+#main .ri-points strong { display: block; font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; letter-spacing: -0.015em; color: var(--navy-dark); }
+#main .ri-example p { font-size: 1.05rem; line-height: 1.6; }
+#main .ri-example:hover h3 { color: #974a27; }
+#main :is(.ri-history, .ula-more) { max-width: none; padding: 1.1rem 0; border: 0; border-block: 1px solid var(--border); background: none; }
+#main :is(.ri-history, .ula-more) summary { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 400; color: var(--navy-dark); }
+#main .ri-text .ri-table thead th { background: none; border-bottom: 1px solid var(--navy-dark); color: #974a27; font-size: 1rem; }
+#main .ri-text .ri-table :is(th, td) { padding: 0.9rem 1rem 0.9rem 0; font-size: 1rem; }
+#main .ri-bookmark { max-width: 52rem; margin-top: 2rem; padding: 0 0 0 1.3rem; border: 0; border-left: 2px solid #b0603a; background: none; }
+#main .ri-bookmark h2 { font-size: 1.6rem; font-weight: 390; letter-spacing: -0.02em; }
+#main .ri-bookmark p { font-size: 1.05rem; }
+
+/* Slide the price along the tax line */
+.cliff { padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--night); color: #cfd9e4; }
+#main .cliff h2 { margin: 0 0 0.8rem; max-width: 12em; font-size: clamp(2.5rem, 5.2vw, 5rem); font-weight: 340; line-height: 0.97; letter-spacing: -0.04em; color: #fff; }
+.cliff__top { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 4rem; }
+.cliff__now p { margin: 0; font-size: 1.05rem; }
+#main .cliff__tax { font-family: var(--font-serif); font-size: clamp(3rem, 7vw, 6.6rem); font-weight: 340; line-height: 0.92; letter-spacing: -0.05em; color: #ffdcc2; font-variant-numeric: lining-nums; }
+.cliff svg { display: block; width: 100%; height: clamp(13rem, 28vw, 24rem); margin-top: 1.5rem; overflow: visible; }
+.cliff__say { min-height: 3.2em; max-width: 50rem; margin: 1rem 0 0; font-size: 1.15rem; line-height: 1.6; color: #fff; }
+.cliff .ri-slide { margin: 0; background: linear-gradient(var(--dusk), var(--dusk)) 0 50% / var(--at, 40%) 2px no-repeat, linear-gradient(#4d6a88, #4d6a88) 0 50% / 100% 2px no-repeat; }
+.cliff .ri-slide::-webkit-slider-thumb { background: #fff; }
+.cliff .ri-slide:focus-visible, .ri-slide:focus-visible { outline: 3px solid var(--dusk); outline-offset: 4px; }
+.cliff__ticks { display: flex; justify-content: space-between; color: #a9b8c8; }
+
+@media (max-width: 980px) {
+	#main :is(.calc-grid, .ula-grid, .ri-grid) { grid-template-columns: minmax(0, 1fr); }
+	#main :is(.calc-aside, .ula-aside, .ri-card--result) { position: static; }
+}
+@media (max-width: 860px) { #main :is(.ri-rules, .ri-compare, .ri-examples) { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 640px) { #main :is(.calc-row, .ula-row) { grid-template-columns: minmax(0, 1fr); } #main :is(.calc-result, .ula-result, .calc-loading, .ula-loading, .calc-aside, .ula-aside, .ri-card--result) { margin-inline: -1.35rem; padding-inline: 1.35rem; } }
+@media (prefers-reduced-motion: reduce) { .skip__bars i { transition: none; } }
+#main .calc-field select { font-size: clamp(1.1rem, 1.5vw, 1.35rem); }
+#main :is(.ula-breakdown, .ula-whatif) :is(th, td):not(:first-child) { text-align: right; }
+#main .calc-result__range:not(.calc-result__range--none) { font-size: clamp(2.3rem, 4.5vw, 4.5rem); white-space: nowrap; }

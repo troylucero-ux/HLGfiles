@@ -3,6 +3,7 @@ import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import BOVForm from '../../components/BOVForm.astro';
+import PhotoTiles from '../../components/tiles/PhotoTiles.astro';
 import YouTubeFacade from '../../components/YouTubeFacade.astro';
 import sharp from 'sharp';
 import { closings } from '../../data/closings';
@@ -136,183 +137,134 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 <BaseLayout title={seoTitle} description={seoDescription} image={image} darkTop>
 	{videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
 
-	<header class={heroWide ? 'sold-hero' : 'sold-hero sold-hero--compact'}>
-		{
-			heroWide && image && (
-				<>
-					<img class="sold-hero__img" src={image} {...photoSizes(image, '(max-width: 860px) 170vw, 100vw')} alt={imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" />
-					<div class="sold-hero__shade" />
-				</>
-			)
-		}
-		<div class="container sold-hero__inner">
-			<div class="sold-hero__text">
-				<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Closed Sales', href: '/closed-sales/' }, { label: sale.name }]} />
-				<div class="sold-hero__badge">
-					<span class="sold-hero__badge-tag">Sold</span>
-					{sale.soldDate && <span class="sold-hero__badge-date">{formatSoldDate(sale.soldDate)}</span>}
+	<header class:list={['deal', { 'deal--small': !heroWide }]}>
+		{heroWide && image && <img class="deal__img" src={image} {...photoSizes(image, '(max-width: 860px) 170vw, 100vw')} alt={imageAlt} width="1200" height="800" loading="eager" fetchpriority="high" />}
+		<div class="container deal__inner">
+			<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Closed Sales', href: '/closed-sales/' }, { label: sale.name }]} />
+			<div class="deal__row">
+				<div>
+					<h1>{sale.name}{saleYear ? ` (${saleYear})` : ''}</h1>
+					<p class="deal__place">
+						{place}{submarket && <>, <a href={`/submarkets/${submarket.slug}/`}>{submarket.name}</a></>}
+					</p>
+					<p class="deal__price"><span>Sold{sale.soldDate ? ` ${formatSoldDate(sale.soldDate)}` : ''}</span>{formatPriceFull(sale.price)}</p>
 				</div>
-				<h1>{sale.name}{saleYear ? ` (${saleYear})` : ''}</h1>
-				<p class="sold-hero__location">
-					{place}
-					{
-						submarket && (
-							<>
-								{' '}
-								&middot; <a href={`/submarkets/${submarket.slug}/`}>{submarket.name}</a>
-							</>
-						)
-					}
-				</p>
+				{!heroWide && image && <img class="deal__thumb" style={`--thumb-w:${heroNaturalWidth}px`} src={image} alt={imageAlt} width={heroNaturalWidth} height={heroNaturalHeight} loading="eager" fetchpriority="high" />}
 			</div>
-			{!heroWide && image && <img class="sold-hero__thumb" style={`--thumb-w:${heroNaturalWidth}px`} src={image} alt={imageAlt} width={heroNaturalWidth} height={heroNaturalHeight} loading="eager" fetchpriority="high" />}
 		</div>
 	</header>
 
-	<section class="sold-stats" aria-label="Key figures">
-		<div class="container">
-			<dl class="sold-stats__grid">
-				{
-					stats.map((st) => (
-						<div class={st.featured ? 'sold-stats__card sold-stats__card--featured' : 'sold-stats__card'}>
-							<dt>{st.label}</dt>
-							<dd>{st.value}</dd>
-						</div>
-					))
-				}
-			</dl>
+	<section class="figs" aria-label="Key figures">
+		<dl class="container">
+			{stats.filter((st) => !st.featured && st.label !== 'Sale Date').map((st) => (
+				<div>
+					<dt>{st.label}</dt>
+					<dd>{st.value}</dd>
+				</div>
+			))}
+		</dl>
+	</section>
+
+	<section class="section">
+		<div class="container about">
+			<h2>Sale Summary</h2>
+			<div class="about__text">
+				<p class="about__lead">{summary}</p>
+				{sale.blurb && <p>{blurbParts.map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>}
+				{submarket && (
+					<p>
+						The property sits in the <a href={`/submarkets/${submarket.slug}/`}>{submarket.name}</a> submarket ({submarket.region}){submarket.walkScore !== undefined ? `, which scores ${submarket.walkScore} for Walk Score${submarket.transitScore !== undefined ? ` and ${submarket.transitScore} for Transit Score` : ''}` : ''}.
+					</p>
+				)}
+				<p>
+					This sale is part of the <a href="/closed-sales/">Highlight Multifamily Group track record</a>.
+					{closingCoordinates[sale.slug] && (
+						<>
+							{' '}
+							<a href={`/closed-sales/map/?sale=${sale.slug}`}>See it on our closed sales map</a>.
+						</>
+					)}
+				</p>
+				{caseStudy && (
+					<a href={`/case-studies/${caseStudy.slug}/`} class="about__case">
+						<span class="eyebrow">Case Study</span>
+						<strong>{caseStudy.title}</strong>
+						<span>{caseStudy.summary}</span>
+						<span class="about__go">Read the full case study &rarr;</span>
+					</a>
+				)}
+			</div>
 		</div>
 	</section>
 
-	<article class="section">
-		<div class="container sold-layout">
-			<div class="sold-main">
-				{sale.youtubeId && <YouTubeFacade youtubeId={sale.youtubeId} title={`${sale.name} Video Tour`} />}
-
-				<div class="sale-detail__body">
-					<h2>Sale Summary</h2>
-					<p>{summary}</p>
-					{sale.blurb && <p>{blurbParts.map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>}
-					{
-						submarket && (
-							<p>
-								The property sits in the <a href={`/submarkets/${submarket.slug}/`}>{submarket.name}</a> submarket ({submarket.region}){submarket.walkScore !== undefined ? `, which scores ${submarket.walkScore} for Walk Score${submarket.transitScore !== undefined ? ` and ${submarket.transitScore} for Transit Score` : ''}` : ''}.
-							</p>
-						)
-					}
-					<p>
-						This sale is part of the <a href="/closed-sales/">Highlight Multifamily Group track record</a>.
-						{closingCoordinates[sale.slug] && (
-							<>
-								{' '}
-								<a href={`/closed-sales/map/?sale=${sale.slug}`}>See it on our closed sales map</a>.
-							</>
-						)}
-					</p>
-				</div>
-
-				{
-					sale.story && sale.story.length > 0 && (
-						<div class="sold-story">
-							<span class="sold-story__label">The Story</span>
-							<h2>The story behind this sale</h2>
-							{sale.story.map((para) => (
-								<p>{para}</p>
-							))}
-						</div>
-					)
-				}
-
-				{
-					gallery.length > 0 && (
-						<div class="sold-gallery">
-							<h2>Photos</h2>
-							<div class="sold-gallery__grid">
-								{gallery.map((src, i) => {
-									// A file name with "-staged" marks a virtually staged photo, which is labelled as such.
-									const staged = /-staged\./.test(src);
-									const cls = gallery.length % 2 === 1 && i === 0 ? 'sold-gallery__wide' : undefined;
-									const img = <img class={cls} src={src} {...photoSizes(src, cls ? '(max-width: 860px) 100vw, 800px' : '(max-width: 860px) 60vw, 440px')} alt={`${sale.name}, ${sale.city}: photo ${i + 2}${staged ? ' (virtually staged)' : ''}`} width="800" height="600" loading="lazy" />;
-									return staged ? (
-										<figure class={`sold-gallery__staged${cls ? ' sold-gallery__staged--wide' : ''}`}>
-											{img}
-											<figcaption>Virtually staged</figcaption>
-										</figure>
-									) : (
-										img
-									);
-								})}
-							</div>
-						</div>
-					)
-				}
-
-				{
-					caseStudy && (
-						<a href={`/case-studies/${caseStudy.slug}/`} class="sale-detail__casestudy">
-							<span class="eyebrow">Case Study</span>
-							<strong>{caseStudy.title}</strong>
-							<span>{caseStudy.summary}</span>
-							<span class="sale-detail__casestudy-cta">Read the full case study &rarr;</span>
-						</a>
-					)
-				}
+	{sale.story && sale.story.length > 0 && (
+		<section class="story">
+			<div class="container about">
+				<h2>The story behind this sale</h2>
+				<div class="about__text">{sale.story.map((para) => <p>{para}</p>)}</div>
 			</div>
+		</section>
+	)}
 
-			<aside class="sold-aside">
-				<div class="sold-cta">
-					<span class="sold-cta__label">Own a building like this?</span>
-					<h2>See what yours could sell for</h2>
-					<p>A free estimate takes about 60 seconds, built on real closed sales near you. No sign-up to see your range.</p>
-					<a href="/property-value/" class="sold-cta__btn" data-cta="sold-page-estimate">Get my free estimate</a>
-					<a href={phoneHref} class="sold-cta__call" data-cta="sold-page-call">Or call {site.phone}</a>
-				</div>
-			</aside>
-		</div>
+	{sale.youtubeId && (
+		<section class="section">
+			<div class="container tour"><YouTubeFacade youtubeId={sale.youtubeId} title={`${sale.name} Video Tour`} /></div>
+		</section>
+	)}
 
-		<div class="container sold-more">
-			{
-				related.length > 0 && (
-					<div class="sale-detail__related">
-						<h2>{sameSubmarket.length >= 3 && submarket ? `More Sales in ${submarket.name}` : 'Related Closed Sales'}</h2>
-						<ul class="sold-cards">
-							{related.map((r) => (
-								<li>
-									<a href={`/closed-sales/${r.slug}/`}>
-										{r.images?.[0] ? <img src={r.images[0]} {...photoSizes(r.images[0], '(max-width: 640px) 100vw, 420px')} alt="" width="400" height="260" loading="lazy" /> : <span class="sold-cards__ph" aria-hidden="true">SOLD</span>}
-										<span class="sold-cards__name">{r.name}</span>
-										<span class="sale-detail__related-meta">
-											{r.city}, {r.state} &middot; {r.units ? `${r.units} Units` : 'Development Site'} &middot; Sold for {formatPrice(r.price)}
-										</span>
-									</a>
-								</li>
-							))}
-						</ul>
+	{gallery.length > 0 && (
+		<section class="reel">
+			<div class="container reel__head">
+				<h2>Photos</h2>
+				{gallery.length > 1 && (
+					<div class="reel__btns" hidden>
+						<button type="button" data-go="-1" aria-label="Earlier photos"><span aria-hidden="true">&larr;</span></button>
+						<button type="button" data-go="1" aria-label="More photos"><span aria-hidden="true">&rarr;</span></button>
 					</div>
-				)
-			}
+				)}
+			</div>
+			<div class:list={['reel__strip', { 'reel__strip--one': gallery.length === 1 }]} tabindex="0" role="region" aria-label="Photo strip">
+				{gallery.map((src, i) => {
+					// A file name with "-staged" marks a virtually staged photo, which is labelled as such.
+					const staged = /-staged\./.test(src);
+					return (
+						<figure>
+							<img src={src} {...photoSizes(src, '(max-width: 860px) 90vw, 900px')} alt={`${sale.name}, ${sale.city}: photo ${i + 2}${staged ? ' (virtually staged)' : ''}`} width="800" height="600" loading="lazy" />
+							{staged && <figcaption>Virtually staged</figcaption>}
+						</figure>
+					);
+				})}
+			</div>
+		</section>
+	)}
 
-			{
-				activeListings.length > 0 && (
-					<div class="sale-detail__related">
-						<h2>Available Now{submarket ? ` in ${submarket.name}` : ''}</h2>
-						<ul>
-							{activeListings.map((l) => (
-								<li>
-									<a href={`/listings/${l.slug}/`}>
-										<span>{l.name}</span>
-										<span class="sale-detail__related-meta">
-											{l.units ? `${l.units} Units` : 'Development Site'} &middot; {l.askingPrice ? formatPrice(l.askingPrice) : 'Contact for Pricing'}
-										</span>
-									</a>
-								</li>
-							))}
-						</ul>
-					</div>
-				)
-			}
+	<section class="yours">
+		<div class="container yours__row">
+			<div>
+				<p class="yours__ask">Own a building like this?</p>
+				<h2>See what yours could sell for</h2>
+				<p>A free estimate takes about 60 seconds, built on real closed sales near you. No sign-up to see your range.</p>
+			</div>
+			<div class="yours__acts">
+				<a href="/property-value/" class="yours__btn" data-cta="sold-page-estimate">Get my free estimate</a>
+				<a href={phoneHref} class="yours__call" data-cta="sold-page-call">Or call {site.phone}</a>
+			</div>
 		</div>
-	</article>
+	</section>
+
+	{related.length > 0 && (
+		<section class="more">
+			<h2 class="container">{sameSubmarket.length >= 3 && submarket ? `More Sales in ${submarket.name}` : 'Related Closed Sales'}</h2>
+			<PhotoTiles items={related.map((r) => ({ href: `/closed-sales/${r.slug}/`, big: formatPrice(r.price), title: r.name, text: `${r.city}, ${r.state}, ${r.units ? `${r.units} Units` : 'Development Site'}`, image: r.images?.[0], note: 'Sold' }))} />
+		</section>
+	)}
+
+	{activeListings.length > 0 && (
+		<section class="more">
+			<h2 class="container">Available Now{submarket ? ` in ${submarket.name}` : ''}</h2>
+			<PhotoTiles items={activeListings.map((l) => ({ href: `/listings/${l.slug}/`, big: l.askingPrice ? formatPrice(l.askingPrice) : 'Contact for Pricing', title: l.name, text: l.units ? `${l.units} Units` : 'Development Site', image: l.image, note: 'For sale now' }))} />
+		</section>
+	)}
 
 	<section class="section section-alt">
 		<div class="container">
@@ -321,459 +273,90 @@ const phoneHref = `tel:${site.phone.replace(/\D/g, '')}`;
 	</section>
 </BaseLayout>
 
+<script>
+	const strip = document.querySelector<HTMLElement>('.reel__strip');
+	const btns = document.querySelector<HTMLElement>('.reel__btns');
+	if (strip && btns) {
+		const check = () => (btns.hidden = strip.scrollWidth <= strip.clientWidth + 4);
+		btns.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => strip.scrollBy({ left: Number(b.dataset.go) * strip.clientWidth * 0.6, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })));
+		check();
+		addEventListener('load', check);
+		addEventListener('resize', check);
+	}
+</script>
+
 <style>
-	.sold-hero {
-		position: relative;
-		color: #fff;
-		min-height: clamp(380px, 52vw, 560px);
-		display: flex;
-		align-items: flex-end;
-		overflow: hidden;
-		background: var(--navy-dark);
-		/* The site header floats over this section, so the text always starts below it. */
-		padding-block: max(calc(var(--header-h) + 1.1rem), clamp(2rem, 6vw, 4.5rem)) clamp(4.5rem, 8vw, 6.5rem);
-	}
-
-	.sold-hero__img {
-		position: absolute;
-		inset: 0;
-		width: 100%;
-		height: 100%;
-		object-fit: cover;
-	}
-
-	.sold-hero__shade {
-		position: absolute;
-		inset: 0;
-		background: linear-gradient(180deg, rgb(12 46 80 / 0.5) 0%, rgb(12 46 80 / 0.25) 38%, rgb(12 46 80 / 0.92) 100%);
-	}
-
-	.sold-hero__inner {
-		position: relative;
-		width: 100%;
-	}
-
-	.sold-hero :global(.breadcrumbs),
-	.sold-hero :global(.breadcrumbs a),
-	.sold-hero :global(.breadcrumbs li:last-child),
-	.sold-hero :global(.breadcrumbs li:last-child *) {
-		color: rgb(255 255 255 / 0.9);
-	}
-
-	/* Flat "SOLD" label with the closing date, above the property name. */
-	.sold-hero__badge {
-		display: flex;
-		align-items: center;
-		gap: 0.9rem;
-		margin: 1.1rem 0 0.6rem;
-	}
-
-	.sold-hero__badge-tag {
-		background: var(--gold);
-		color: var(--navy-dark);
-		font-weight: 700;
-		font-size: 0.875rem;
-		padding: 0.4rem 0.85rem 0.4rem 1rem;
-	}
-
-	.sold-hero__badge-date {
-		border-left: 2px solid rgb(217 196 145 / 0.7);
-		padding-left: 0.9rem;
-		font-weight: 700;
-		font-size: 0.875rem;
-		color: var(--gold-light);
-	}
-
-	.sold-hero h1 {
-		color: #fff;
-		margin: 0.3rem 0 0.3rem;
-		text-shadow: 0 2px 18px rgb(0 0 0 / 0.35);
-	}
-
-	.sold-hero__location {
-		margin: 0;
-		font-weight: 600;
-		color: rgb(255 255 255 / 0.92);
-	}
-
-	.sold-hero__location a {
-		color: var(--gold-light);
-	}
-
-	/* Compact header for sales whose photos are too small to run full width without looking blurry. */
-	.sold-hero--compact {
-		min-height: 0;
-		background: var(--navy-dark);
-		padding-block: calc(var(--header-h) + clamp(1.1rem, 3vw, 2.5rem)) clamp(4.5rem, 8vw, 6rem);
-		align-items: center;
-	}
-
-	.sold-hero--compact .sold-hero__inner {
-		display: grid;
-		grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-		gap: clamp(1.5rem, 4vw, 3rem);
-		align-items: end;
-	}
-
-	.sold-hero__thumb {
-		justify-self: end;
-		width: 100%;
-		max-width: clamp(240px, calc(var(--thumb-w) * 1.4), 520px);
-		max-height: 340px;
-		object-fit: cover;
-		border: 3px solid var(--gold);
-		border-radius: 0;
-		box-shadow: 0 14px 34px rgb(0 0 0 / 0.35);
-	}
-
-	.sold-stats {
-		position: relative;
-		z-index: 3;
-		margin-top: -3.25rem;
-	}
-
-	.sold-stats__grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-		gap: 0.75rem;
-		margin: 0;
-	}
-
-	.sold-stats__card {
-		background: var(--navy-dark);
-		color: #fff;
-		padding: 1.1rem 1.2rem;
-		border-radius: 0;
-		border-top: 1px solid var(--navy-dark);
-		box-shadow: 0 12px 30px rgb(12 46 80 / 0.22);
-	}
-
-	.sold-stats__card--featured {
-		background: var(--gold);
-		border-top-color: var(--navy-dark);
-		color: var(--navy-dark);
-	}
-
-	.sold-stats__card dt {
-		font-size: 0.875rem;
-		font-weight: 700;
-		opacity: 0.8;
-	}
-
-	/* Full-strength label on the gold card: at 80% opacity navy on gold falls below the 4.5:1 contrast minimum. */
-	.sold-stats__card--featured dt {
-		opacity: 1;
-	}
-
-	.sold-stats__card dd {
-		margin: 0.3rem 0 0;
-		font-family: var(--font-serif);
-		font-size: clamp(1.35rem, 2.6vw, 1.85rem);
-		line-height: 1.15;
-		color: var(--gold-light);
-	}
-
-	.sold-stats__card--featured dd {
-		color: var(--navy-dark);
-	}
-
-	.sold-layout {
-		display: grid;
-		grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
-		gap: clamp(1.5rem, 4vw, 3.5rem);
-		align-items: start;
-	}
-
-	.sold-main :global(.yt-facade) {
-		margin-bottom: 2rem;
-	}
-
-	.sale-detail__body {
-		font-size: 1.05rem;
-		line-height: 1.75;
-	}
-
-	.sale-detail__body h2 {
-		font-size: 1.5rem;
-	}
-
-	.sold-story {
-		margin: 2.5rem 0;
-		padding: 1.75rem 1.75rem 1.25rem;
-		background: var(--paper-alt);
-		border-left: 4px solid var(--gold);
-		border-radius: 0;
-		font-size: 1.08rem;
-		line-height: 1.75;
-	}
-
-	.sold-story__label {
-		display: block;
-		font-size: 0.875rem;
-		font-weight: 700;
-		color: var(--gold-dark);
-	}
-
-	.sold-story h2 {
-		margin-top: 0.3rem;
-		font-size: 1.5rem;
-	}
-
-	.sold-gallery {
-		margin: 2.5rem 0;
-	}
-
-	.sold-gallery h2 {
-		font-size: 1.35rem;
-	}
-
-	.sold-gallery__grid {
-		display: grid;
-		grid-template-columns: repeat(2, 1fr);
-		gap: 0.75rem;
-	}
-
-	.sold-gallery__grid img {
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-		border-radius: 0;
-	}
-
-	.sold-gallery__staged {
-		position: relative;
-		margin: 0;
-	}
-
-	.sold-gallery__staged--wide {
-		grid-column: span 2;
-	}
-
-	.sold-gallery__staged figcaption {
-		position: absolute;
-		left: 0.6rem;
-		bottom: 0.6rem;
-		background: rgb(12 46 80 / 0.85);
-		color: #fff;
-		font-size: 0.72rem;
-		font-weight: 600;
-		letter-spacing: 0.04em;
-		padding: 0.2rem 0.55rem;
-		border-radius: 0;
-	}
-
-	.sold-gallery__grid .sold-gallery__wide {
-		grid-column: span 2;
-		aspect-ratio: 16 / 9;
-	}
-
-	.sold-aside {
-		position: sticky;
-		top: 1.5rem;
-	}
-
-	.sold-cta {
-		background: var(--navy-dark);
-		color: #fff;
-		padding: 1.75rem;
-		border-radius: 0;
-		border-top: 1px solid var(--navy-dark);
-		box-shadow: 0 14px 34px rgb(12 46 80 / 0.25);
-	}
-
-	.sold-cta__label {
-		display: block;
-		font-size: 0.875rem;
-		font-weight: 700;
-		color: var(--gold-light);
-	}
-
-	.sold-cta h2 {
-		color: #fff;
-		font-size: 1.5rem;
-		margin: 0.4rem 0 0.6rem;
-	}
-
-	.sold-cta p {
-		color: rgb(255 255 255 / 0.88);
-		font-size: 0.98rem;
-		margin: 0 0 1.25rem;
-	}
-
-	.sold-cta__btn {
-		display: block;
-		text-align: center;
-		background: var(--gold);
-		color: var(--navy-dark);
-		font-weight: 700;
-		padding: 0.85rem 1rem;
-		border-radius: 0;
-		text-decoration: none;
-		transition: background 0.2s ease;
-	}
-
-	.sold-cta__btn:hover {
-		background: var(--gold-light);
-		color: var(--navy-dark);
-		text-decoration: none;
-	}
-
-	.sold-cta__call {
-		display: block;
-		text-align: center;
-		margin-top: 0.85rem;
-		color: #fff;
-		font-weight: 600;
-	}
-
-	.sale-detail__casestudy {
-		display: flex;
-		flex-direction: column;
-		gap: 0.35rem;
-		margin: 2.5rem 0;
-		padding: 1.5rem;
-		background: var(--paper-alt);
-		border-left: 4px solid var(--gold);
-		border-radius: 0;
-		color: var(--ink);
-	}
-
-	.sale-detail__casestudy:hover {
-		text-decoration: none;
-	}
-
-	.sale-detail__casestudy strong {
-		font-family: var(--font-serif);
-		font-size: 1.2rem;
-		font-weight: 500;
-		color: var(--navy-dark);
-	}
-
-	.sale-detail__casestudy-cta {
-		font-weight: 600;
-		font-size: 0.85rem;
-		color: var(--navy);
-	}
-
-	.sold-more {
-		margin-top: 2.5rem;
-	}
-
-	.sale-detail__related {
-		border-top: 1px solid var(--border);
-		padding-top: 1.5rem;
-		margin-top: 2rem;
-	}
-
-	.sale-detail__related h2 {
-		font-size: 1.35rem;
-	}
-
-	.sale-detail__related ul {
-		list-style: none;
-		padding: 0;
-		display: grid;
-		gap: 0.75rem;
-	}
-
-	.sale-detail__related a {
-		display: flex;
-		flex-direction: column;
-		gap: 0.2rem;
-		padding: 1rem 1.25rem;
-		border: 1px solid var(--border);
-		border-radius: 0;
-		font-family: var(--font-serif);
-		font-weight: 500;
-		color: var(--navy-dark);
-		transition:
-			border-color 0.2s ease,
-			transform 0.2s ease;
-	}
-
-	.sale-detail__related a:hover {
-		border-color: var(--gold);
-		text-decoration: none;
-	}
-
-	.sale-detail__related .sold-cards {
-		grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-		gap: 1rem;
-	}
-
-	.sold-cards a {
-		padding: 0;
-		overflow: hidden;
-		gap: 0;
-	}
-
-	.sold-cards a:hover {
-		transform: translateY(-2px);
-	}
-
-	.sold-cards img {
-		width: 100%;
-		aspect-ratio: 3 / 2;
-		object-fit: cover;
-		display: block;
-	}
-
-	.sold-cards__ph {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		aspect-ratio: 3 / 2;
-		background: var(--navy-dark);
-		color: var(--gold-light);
-		font-family: var(--font-sans);
-		font-weight: 900;
-		font-size: 1.6rem;
-		letter-spacing: 0.12em;
-	}
-
-	.sold-cards__name {
-		display: block;
-		padding: 0.8rem 1.1rem 0.15rem;
-	}
-
-	.sold-cards .sale-detail__related-meta {
-		padding: 0 1.1rem 0.9rem;
-	}
-
-	.sale-detail__related-meta {
-		font-family: var(--font-sans);
-		font-weight: 400;
-		font-size: 0.85rem;
-		color: var(--ink-light);
-	}
-
-	@media (max-width: 860px) {
-		.sold-layout {
-			grid-template-columns: 1fr;
-		}
-
-		.sold-aside {
-			position: static;
-		}
-
-		.sold-stats {
-			margin-top: -2.5rem;
-		}
-
-		.sold-hero--compact .sold-hero__inner {
-			grid-template-columns: 1fr;
-		}
-
-		.sold-hero__thumb {
-			justify-self: start;
-		}
-
-		.sold-stats__grid {
-			grid-template-columns: repeat(2, 1fr);
-		}
-
-		.sold-stats__card--featured {
-			grid-column: span 2;
-		}
-	}
+	/* ---------- Photo and price ---------- */
+	.deal { position: relative; display: flex; align-items: flex-end; min-height: min(56rem, 100svh); padding-block: calc(var(--header-h) + 2rem) clamp(2rem, 6vh, 4.5rem); overflow: hidden; background: var(--night); color: #fff; }
+	.deal--small { min-height: 0; padding-top: calc(var(--header-h) + 3.5rem); }
+	.deal__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+	.deal:not(.deal--small)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.94), rgb(7 26 48 / 0.5) 42%, rgb(7 26 48 / 0.06) 70%), linear-gradient(180deg, rgb(7 26 48 / 0.62), rgb(7 26 48 / 0) 9rem); }
+	.deal__inner { position: relative; z-index: 1; width: 100%; }
+	.deal__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; }
+	:global(#main) .deal h1 { margin: 0.8rem 0 0; max-width: 18em; font-size: clamp(1.7rem, 3.2vw, 3rem); font-weight: 400; line-height: 1.08; letter-spacing: -0.02em; color: #fff; }
+	.deal__place { margin: 0.3rem 0 0; font-size: 1.1rem; }
+	.deal__place a { color: #ffdcc2; text-decoration: underline; text-underline-offset: 4px; }
+	.deal__price { margin: clamp(0.8rem, 2vh, 1.4rem) 0 0; font-family: var(--font-serif); font-size: clamp(3.2rem, 11vw, 11rem); font-weight: 340; line-height: 0.88; letter-spacing: -0.055em; font-variant-numeric: lining-nums; }
+	.deal__price span { display: block; margin-bottom: 0.7rem; font-family: var(--font-sans); font-size: 1.05rem; line-height: 1.4; letter-spacing: 0; color: #ffdcc2; }
+	.deal__thumb { width: min(100%, var(--thumb-w)); height: auto; max-height: 24rem; object-fit: cover; }
+	:global(#main) .deal :global(.breadcrumbs :is(a, span, li)) { color: #cfd9e4; }
+	@media (min-width: 960px) {
+		.deal--small .deal__row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); margin-top: 1.5rem; }
+		.deal--small .deal__thumb { width: 100%; max-width: 46rem; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; justify-self: end; }
+		.deal--small .deal__price { font-size: clamp(3.2rem, 7.4vw, 7.6rem); }
+	}
+
+
+	/* ---------- Figures ---------- */
+	.figs { background: var(--night); color: #cfd9e4; }
+	.figs dl { display: flex; flex-wrap: wrap; gap: 1.5rem clamp(2.5rem, 7vw, 7.5rem); margin-block: 0; padding-block: clamp(1.6rem, 3vw, 2.6rem); }
+	.figs dl::before { content: ''; flex: 0 0 100%; height: 1px; margin-bottom: 0.4rem; background: #35516f; }
+	.figs dt { color: #ffdcc2; }
+	.figs dd { margin: 0; font-family: var(--font-serif); font-size: clamp(1.8rem, 3.2vw, 3rem); font-weight: 360; line-height: 1.1; letter-spacing: -0.03em; color: #fff; }
+
+	/* ---------- Words ---------- */
+	.about { display: grid; gap: 1.2rem; }
+	.about h2, .more h2, .reel h2 { margin-block: 0; font-size: clamp(2.1rem, 3.9vw, 3.7rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+	.about__text { max-width: 46rem; font-size: 1.1rem; line-height: 1.72; }
+	.about__text p { margin: 0 0 1.2rem; }
+	.about__lead { font-family: var(--font-serif); font-size: clamp(1.4rem, 2.1vw, 1.95rem); font-weight: 370; line-height: 1.34; letter-spacing: -0.015em; color: var(--navy-dark); }
+	.about__case { display: block; margin-top: 2rem; padding-top: 1.3rem; border-top: 1px solid var(--navy-dark); color: var(--ink); }
+	.about__case:hover { text-decoration: none; }
+	.about__case span { display: block; }
+	.about__case strong { display: block; margin: 0.2rem 0 0.4rem; font-family: var(--font-serif); font-size: clamp(1.6rem, 2.6vw, 2.3rem); font-weight: 380; line-height: 1.12; letter-spacing: -0.02em; color: var(--navy-dark); }
+	.about__case:hover strong, .about__case:hover .about__go { color: #974a27; }
+	.about__go { margin-top: 0.7rem; font-weight: 600; color: var(--navy-dark); }
+	.story { padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--paper-alt); }
+	.tour { max-width: 72rem; }
+	@media (min-width: 1000px) {
+		.about { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+		.about h2 { position: sticky; top: calc(var(--header-h) + 2.5rem); }
+	}
+
+	/* ---------- Photos ---------- */
+	.reel__head { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: clamp(1.2rem, 2.4vw, 2rem); }
+	.reel__btns { display: flex; gap: 0.5rem; }
+	.reel__btns[hidden] { display: none; }
+	.reel__btns button { width: 3.2rem; height: 3.2rem; border: 1px solid var(--navy-dark); background: #fff; font-size: 1.3rem; color: var(--navy-dark); cursor: pointer; transition: background 0.3s ease, color 0.3s ease; }
+	.reel__btns button:hover { background: var(--navy-dark); color: #fff; }
+	.reel__strip { display: flex; gap: 3px; overflow-x: auto; scroll-snap-type: x proximity; scrollbar-width: thin; scrollbar-color: #b0603a var(--paper-alt); }
+	.reel__strip:focus-visible, .reel__btns button:focus-visible { outline: 3px solid #b0603a; outline-offset: 2px; }
+	.reel__strip figure { position: relative; flex: none; margin: 0; scroll-snap-align: start; }
+	.reel__strip img { display: block; width: auto; max-width: 92vw; height: clamp(17rem, 62vh, 40rem); object-fit: cover; }
+	.reel__strip--one figure { flex: 1; }
+	.reel__strip--one img { width: 100%; max-width: none; }
+	.reel__strip figcaption { position: absolute; left: 0; bottom: 0; padding: 0.4rem 0.8rem; background: var(--night); color: #fff; font-size: 0.9rem; }
+
+	/* ---------- Ask ---------- */
+	.yours { padding-block: clamp(3rem, 6vw, 5.5rem); background: var(--dusk); color: var(--night); }
+	.reel + .yours { margin-top: 3px; }
+	.yours__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; }
+	.yours h2 { margin: 0.3rem 0 0.9rem; max-width: 12em; font-size: clamp(2.4rem, 5vw, 4.8rem); font-weight: 350; line-height: 0.98; letter-spacing: -0.035em; color: var(--night); }
+	.yours p { margin: 0; max-width: 34rem; font-size: 1.1rem; }
+	.yours__acts { display: grid; gap: 0.9rem; justify-items: start; }
+	.yours__btn { padding: 1.05rem 1.9rem; background: var(--night); color: #fff; font-weight: 600; transition: background 0.3s ease; }
+	.yours__btn:hover { background: #14477a; color: #fff; text-decoration: none; }
+	.yours__call { color: var(--night); text-decoration: underline; text-underline-offset: 4px; }
+	.more { padding-top: clamp(3rem, 6vw, 5.5rem); }
+	.more h2 { margin-bottom: clamp(1.2rem, 2.4vw, 2rem); }
 </style>

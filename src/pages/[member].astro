@@ -5,6 +5,11 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import BOVForm from '../components/BOVForm.astro';
+import Portrait from '../components/Portrait.astro';
+import PhotoTiles from '../components/tiles/PhotoTiles.astro';
+import { closings } from '../data/closings';
+import { formatPrice } from '../lib/format';
+import '../styles/rest.css';
 import { site, team, testimonials } from '../data/site';
 import { caseStudies } from '../data/caseStudies';
 
@@ -53,7 +58,7 @@ const personSchema = {
 >
 	<script type="application/ld+json" set:html={JSON.stringify(personSchema)} slot="head" />
 
-	<section class="page-hero">
+	<section class="page-hero person">
 		<div class="container">
 			<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'About', href: '/about/' }, { label: member.name }]} />
 			<span class="eyebrow">{member.title}</span>
@@ -61,81 +66,48 @@ const personSchema = {
 			<p>
 				{member.department} at {site.name}, part of {site.brokerage}. DRE #{member.dre}.
 			</p>
+			<div class="person__acts">
+				<a href={`tel:${member.phone.replace(/\D/g, '')}`} class="btn btn-gold">Call {first}: {member.phone}</a>
+				<a href={`mailto:${member.email}`} class="btn btn-outline">Email {first}</a>
+			</div>
 		</div>
+		<Portrait slug={member.slug} alt={`${member.name}, ${member.title} at ${site.name}`} eager />
 	</section>
 
 	<section class="section">
-		<div class="container profile">
-			<img class="profile__photo" src={member.headshot} alt={`${member.name}, ${member.title} at ${site.name}`} width="364" height="364" loading="eager" />
-			<div class="profile__content">
-				{member.bio.map((p) => <p>{p}</p>)}
-
-				<dl class="profile__facts">
-					<div>
-						<dt>Education</dt>
-						<dd>{member.education}</dd>
-					</div>
-					<div>
-						<dt>Specialties</dt>
-						<dd>{member.specialties.join(', ')}</dd>
-					</div>
-					<div>
-						<dt>License</dt>
-						<dd>California DRE #{member.dre}</dd>
-					</div>
+		<div class="container life">
+			<div class="life__bio">{member.bio.map((p) => <p>{p}</p>)}</div>
+			<div>
+				<dl>
+					<div><dt>Education</dt><dd>{member.education}</dd></div>
+					<div><dt>Specialties</dt><dd>{member.specialties.join(', ')}</dd></div>
+					<div><dt>License</dt><dd>California DRE #{member.dre}</dd></div>
 				</dl>
-
-				<div class="profile__contact">
-					<a href={`tel:${member.phone.replace(/\D/g, '')}`} class="btn btn-gold">Call {first}: {member.phone}</a>
-					<a href={`mailto:${member.email}`} class="btn btn-outline">Email {first}</a>
-				</div>
-
-				<ul class="profile__social">
-					{member.linkedin && (
-						<li>
-							<a href={member.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
-						</li>
-					)}
-					{member.instagram && (
-						<li>
-							<a href={member.instagram} target="_blank" rel="noopener noreferrer">Instagram</a>
-						</li>
-					)}
-					{member.facebook && (
-						<li>
-							<a href={member.facebook} target="_blank" rel="noopener noreferrer">Facebook</a>
-						</li>
-					)}
+				<ul>
+					{[['LinkedIn', member.linkedin], ['Instagram', member.instagram], ['Facebook', member.facebook]].filter(([, href]) => href).map(([label, href]) => (
+						<li><a href={href} target="_blank" rel="noopener noreferrer">{label}</a></li>
+					))}
 				</ul>
 			</div>
 		</div>
 	</section>
 
-	<section class="section section-alt">
+	<section class="rp-dusk">
 		<div class="container">
-			<h2>The Highlight Multifamily Group Record</h2>
-			<div class="stat-row">
-				<div>
-					<span class="stat-row__num">{site.statsPrecise.units.toLocaleString('en-US')}+</span>
-					<span class="stat-row__label">Units Closed</span>
-				</div>
-				<div>
-					<span class="stat-row__num">${Math.round(site.statsPrecise.volume / 1000000)}M+</span>
-					<span class="stat-row__label">In Sale Value</span>
-				</div>
-				<div>
-					<span class="stat-row__num">{site.statsPrecise.landSqFt.toLocaleString('en-US')} SF</span>
-					<span class="stat-row__label">Land for Development Closed</span>
-				</div>
-			</div>
-			<p>
+			<h2 class="rp-h2">The Highlight Multifamily Group Record</h2>
+			<dl class="rp-figs">
+				<div><dt>Units Closed</dt><dd>{site.statsPrecise.units.toLocaleString('en-US')}+</dd></div>
+				<div><dt>In Sale Value</dt><dd>${Math.round(site.statsPrecise.volume / 1000000)}M+</dd></div>
+				<div><dt>Land for Development Closed</dt><dd>{site.statsPrecise.landSqFt.toLocaleString('en-US')} SF</dd></div>
+			</dl>
+			<p class="record">
 				Every sale is listed with its address, size, and price on our <a href="/closed-sales/">closed sales</a> page.
 			</p>
 		</div>
 	</section>
 
 	<section class="section">
-		<div class="container how">
+		<div class="container rp-split">
 			<h2>Direct, Persistent, and Hands-On</h2>
 			<p>
 				{first} and {partner.name.split(' ')[0]} work every listing themselves. They make the calls to investors and other brokers directly, negotiate directly with
@@ -149,38 +121,23 @@ const personSchema = {
 		</div>
 	</section>
 
-	<section class="section section-alt">
-		<div class="container">
-			<h2>Case Studies</h2>
-			<div class="cs-grid">
-				{
-					profileCaseStudies.map((cs) => (
-						<a href={`/case-studies/${cs.slug}/`} class="cs-card">
-							<strong>{cs.title}</strong>
-							<span>{cs.summary}</span>
-						</a>
-					))
-				}
-			</div>
-		</div>
+	<section class="rp-more first">
+		<h2 class="container">Case Studies</h2>
+		<PhotoTiles items={profileCaseStudies.map((cs) => { const c = closings.find((s) => s.slug === cs.closingSlug); return { href: `/case-studies/${cs.slug}/`, big: c ? formatPrice(c.price) : 'Case study', title: cs.title, text: cs.summary, image: cs.images?.[0] ?? c?.images?.[0] }; })} />
 	</section>
 
 	<section class="section">
 		<div class="container">
-			<h2>What Clients Say About Working With Josh and Troy</h2>
-			<div class="reviews">
-				{
-					featuredReviews.map((t) => (
-						<figure class="review">
-							<blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
-							<figcaption>{t.attribution}</figcaption>
-						</figure>
-					))
-				}
+			<h2 class="rp-h2">What Clients Say About Working With Josh and Troy</h2>
+			<div class="words">
+				{featuredReviews.map((t) => (
+					<figure>
+						<blockquote>&ldquo;{t.quote}&rdquo;</blockquote>
+						<figcaption>{t.attribution}</figcaption>
+					</figure>
+				))}
 			</div>
-			<p>
-				<a href="/testimonials/">Read all reviews &rarr;</a>
-			</p>
+			<p><a href="/testimonials/">Read all reviews &rarr;</a></p>
 		</div>
 	</section>
 
@@ -191,173 +148,27 @@ const personSchema = {
 	</section>
 </BaseLayout>
 
+
 <style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: 3rem;
-		border-bottom: 1px solid var(--border);
-	}
-
-	.page-hero p {
-		max-width: 700px;
-		color: var(--ink-soft);
-	}
-
-	.profile {
-		display: grid;
-		grid-template-columns: 260px 1fr;
-		gap: 3rem;
-		align-items: start;
-	}
-
-	.profile__photo {
-		width: 100%;
-		height: auto;
-		aspect-ratio: 1 / 1;
-		object-fit: cover;
-		border-radius: 0;
-	}
-
-	.profile__content p {
-		font-size: 1.05rem;
-		line-height: 1.75;
-	}
-
-	.profile__facts {
-		display: grid;
-		gap: 1rem;
-		margin: 2rem 0;
-		padding-block: 1.5rem;
-		border-block: 1px solid var(--border);
-	}
-
-	.profile__facts dt {
-		font-size: 0.875rem;
-		color: var(--gold-dark);
-		font-weight: 600;
-	}
-
-	.profile__facts dd {
-		margin: 0.2rem 0 0;
-	}
-
-	.profile__contact {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-	}
-
-	.profile__social {
-		display: flex;
-		gap: 1.25rem;
-		list-style: none;
-		padding: 0;
-		margin: 1.5rem 0 0;
-		font-weight: 600;
-	}
-
-	.stat-row {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 2.5rem;
-		margin: 1.5rem 0;
-	}
-
-	.stat-row__num {
-		display: block;
-		font-family: var(--font-serif);
-		font-size: 2.25rem;
-		color: var(--navy-dark);
-	}
-
-	.stat-row__label {
-		display: block;
-		font-size: 0.875rem;
-		color: var(--ink-light);
-		font-weight: 600;
-	}
-
-	.how {
-		max-width: 780px;
-	}
-
-	.how p {
-		font-size: 1.05rem;
-		line-height: 1.75;
-	}
-
-	.cs-grid {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-		gap: 1rem;
-		margin-top: 1.5rem;
-	}
-
-	.cs-card {
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 0;
-		padding: 1.5rem;
-		color: var(--ink);
-		transition: border-color 0.2s ease;
-	}
-
-	.cs-card:hover {
-		border-color: var(--gold);
-		text-decoration: none;
-	}
-
-	.cs-card strong {
-		font-family: var(--font-serif);
-		font-weight: 500;
-		font-size: 1.1rem;
-		color: var(--navy-dark);
-	}
-
-	.cs-card span {
-		font-size: 0.9rem;
-		color: var(--ink-light);
-	}
-
-	.reviews {
-		display: grid;
-		grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-		gap: 1.5rem;
-		margin: 1.5rem 0;
-	}
-
-	.review {
-		margin: 0;
-		padding: 1.5rem;
-		background: var(--paper-alt);
-		border-left: 4px solid var(--gold);
-		border-radius: 0;
-	}
-
-	.review blockquote {
-		margin: 0 0 0.75rem;
-		font-style: italic;
-		font-size: 0.95rem;
-		line-height: 1.6;
-	}
-
-	.review figcaption {
-		font-weight: 700;
-		color: var(--navy);
-		font-size: 0.85rem;
-	}
-
-	@media (max-width: 760px) {
-		.profile {
-			grid-template-columns: 1fr;
-			gap: 1.5rem;
-		}
-
-		.profile__photo {
-			max-width: 260px;
-		}
-	}
+	:global(#main) > .person > :global(.portrait) { position: absolute; z-index: 0; right: max(1rem, calc((100vw - var(--max-width)) / 2)); bottom: 0; width: min(33vw, 27rem, 50svh); }
+	:global(#main) > .person h1 { font-size: clamp(3.6rem, 10vw, 10rem); line-height: 0.86; letter-spacing: -0.055em; }
+	.person__acts { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+	.life { display: grid; gap: 2rem; }
+	.life__bio p { max-width: 46rem; margin: 0 0 1.1rem; font-size: 1.12rem; line-height: 1.72; }
+	.life__bio p:first-child { font-family: var(--font-serif); font-size: clamp(1.45rem, 2.3vw, 2.15rem); font-weight: 365; line-height: 1.34; letter-spacing: -0.018em; color: var(--navy-dark); }
+	.life dl { margin: 0; }
+	.life dl > div { padding: 1.1rem 0; border-top: 1px solid var(--border); }
+	.life dt { color: #974a27; }
+	.life dd { margin: 0.2rem 0 0; font-size: 1.08rem; line-height: 1.55; }
+	.life ul { display: flex; flex-wrap: wrap; gap: 0.6rem 1.6rem; margin: 0; padding: 1.1rem 0 0; border-top: 1px solid var(--border); list-style: none; }
+	.record { margin: 1.8rem 0 0; }
+	.record a { text-decoration: underline; }
+	.first { padding-top: 0 !important; }
+	.words { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem clamp(1.5rem, 4vw, 4rem); margin-bottom: 1.8rem; }
+	.words figure { margin: 0; padding-top: 1.3rem; border-top: 1px solid var(--navy-dark); }
+	.words blockquote { margin: 0; font-family: var(--font-serif); font-size: clamp(1.25rem, 1.7vw, 1.55rem); font-weight: 370; line-height: 1.38; letter-spacing: -0.012em; color: var(--navy-dark); }
+	.words figcaption { margin-top: 1rem; color: #974a27; }
+	@media (min-width: 1000px) { .life { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: clamp(3rem, 8vw, 9rem); align-items: start; } }
+	@media (min-width: 701px) { :global(#main) > .person { min-height: min(50rem, 92svh); } :global(#main) > .person > :global(.container) > * { max-width: 60%; } }
+	@media (max-width: 700px) { :global(#main) > .person > :global(.portrait) { position: relative; order: -1; right: auto; width: 13rem; margin: 0 auto -1rem; } }
 </style>

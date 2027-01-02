@@ -1,8 +1,10 @@
 ---
+import '../../styles/tools.css';
+import FaqSplit from '../../components/pages/FaqSplit.astro';
+import { toParts } from '../../lib/inlineLinks';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BOVForm from '../../components/BOVForm.astro';
 import GoogleStars from '../../components/GoogleStars.astro';
-import ArticleFaq from '../../components/ArticleFaq.astro';
 import { stripLinks } from '../../lib/inlineLinks';
 import { site } from '../../data/site';
 
@@ -207,6 +209,26 @@ const faqSchema = {
 		</div>
 	</section>
 
+	<section class="cliff" id="cliff" hidden>
+		<div class="container">
+			<div class="cliff__top">
+				<h2>One dollar over the line</h2>
+				<div class="cliff__now">
+					<p>Transfer taxes at <strong id="cliff-price"></strong></p>
+					<p class="cliff__tax" id="cliff-tax"></p>
+				</div>
+			</div>
+			<svg viewBox="0 0 1000 360" preserveAspectRatio="none" aria-hidden="true">
+				<path id="cliff-area" fill="#f0b48c" fill-opacity="0.16" />
+				<path id="cliff-on" fill="#f0b48c" />
+				<line id="cliff-x" y1="0" y2="360" stroke="#fff" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+			</svg>
+			<input class="ri-slide" id="cliff-range" type="range" min="3000000" max="14000000" step="50000" value="5400000" aria-label="Sale price in the City of Los Angeles" />
+			<div class="cliff__ticks" aria-hidden="true"><span>$3M</span><span>City of Los Angeles sale price</span><span>$14M</span></div>
+			<p class="cliff__say" id="cliff-say" aria-live="polite"></p>
+		</div>
+	</section>
+
 	<section class="section section-alt">
 		<div class="container ula-notes">
 			<h2>How Measure ULA Works</h2>
@@ -241,9 +263,14 @@ const faqSchema = {
 	</section>
 
 	<section class="section">
-		<div class="container ula-faq">
-			<ArticleFaq faqs={faqs} />
-		</div>
+		<FaqSplit title="Frequently Asked Questions">
+			{faqs.map((f) => (
+				<details>
+					<summary>{f.q}</summary>
+					<p>{toParts(f.a).map((part) => (part.href ? <a href={part.href} {...(part.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{part.text}</a> : part.text))}</p>
+				</details>
+			))}
+		</FaqSplit>
 	</section>
 
 	<section class="section section-alt" id="bov-form">
@@ -549,6 +576,43 @@ const faqSchema = {
 	if (fromLink && digits(fromLink) >= 100000) {
 		priceInput.value = digits(fromLink).toLocaleString('en-US');
 		render(false);
+	}
+
+	// Slide the price along the City of LA tax line. Uses the same tax rules as the calculator above.
+	{
+		const el = (id) => document.getElementById(id);
+		const range = el('cliff-range');
+		const LO = 3000000;
+		const HI = 14000000;
+		const top = totalTax(HI, 'la') * 1.04;
+		const X = (p) => ((p - LO) / (HI - LO)) * 1000;
+		const Y = (t) => 360 - (t / top) * 352;
+		const shape = (to) => {
+			const stops = [LO, 5400000, 5400001, 10899999, 10900000, HI].filter((p) => p < to);
+			return `M0 360 ${[...stops, to].map((p) => `L${X(p).toFixed(1)} ${Y(totalTax(p, 'la')).toFixed(1)}`).join(' ')} L${X(to).toFixed(1)} 360Z`;
+		};
+		el('cliff-area').setAttribute('d', shape(HI));
+		const draw = () => {
+			const p = Number(range.value);
+			const tax = totalTax(p, 'la');
+			el('cliff-price').textContent = money(p);
+			el('cliff-tax').textContent = money(tax);
+			el('cliff-on').setAttribute('d', shape(p));
+			el('cliff-x').setAttribute('x1', String(X(p)));
+			el('cliff-x').setAttribute('x2', String(X(p)));
+			range.style.setProperty('--at', `${X(p) / 10}%`);
+			const line = LINES.la.filter((l) => p >= l.start).pop();
+			const keep = p - tax;
+			const under = line ? line.below - totalTax(line.below, 'la') : 0;
+			el('cliff-say').textContent = !line
+				? `At or under $5,400,000 there is no Measure ULA tax. You keep ${money(keep)} after transfer taxes.`
+				: keep < under
+					? `You keep ${money(keep)} after transfer taxes. That is ${money(under - keep)} less than a sale at ${line.belowLabel}.`
+					: `You keep ${money(keep)} after transfer taxes. That is ${money(keep - under)} more than a sale at ${line.belowLabel}.`;
+		};
+		el('cliff').hidden = false;
+		range.addEventListener('input', draw);
+		draw();
 	}
 </script>
 

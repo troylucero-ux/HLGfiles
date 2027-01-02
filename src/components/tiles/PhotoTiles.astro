@@ -1,0 +1,70 @@
+---
+// Rows of photos that touch, with the price or headline on the photo. The one being pointed at slides open. Used for the sales, listings and case
+// studies on the neighborhood, sale and case study pages. A photo too small for its tile is left out and the tile is a flat color instead.
+import { photoSizes } from '../../lib/photoSizes';
+import sizesData from '../../data/photoSizes.json';
+
+interface Props {
+	items: { href: string; big: string; title: string; text: string; image?: string; note?: string }[];
+	/** Headline level for each tile. */
+	as?: 'h2' | 'h3';
+}
+const { items, as: Tag = 'h3' } = Astro.props;
+const widthOf = (src?: string) => (src ? ((sizesData as Record<string, { width: number }>)[src]?.width ?? 0) : 0);
+// Two or three to a row, never one alone unless there is only one.
+const perRow = items.length % 3 === 1 && items.length !== 1 ? [2, 2] : [3];
+const rows: (typeof items)[] = [];
+let left = [...items];
+while (left.length) {
+	const n = left.length === 4 || left.length === 2 ? 2 : perRow.length === 2 && rows.length < 2 ? 2 : 3;
+	rows.push(left.slice(0, n));
+	left = left.slice(n);
+}
+const paints = ['navy', 'dusk'];
+let k = 0;
+---
+
+<div class="pt">
+	{
+		rows.map((row) => (
+			<div class:list={['pt__row', { 'pt__row--one': row.length === 1 }]}>
+				{row.map((x) => {
+					const small = widthOf(x.image) < 480;
+					return (
+						<a href={x.href} class:list={['pt__tile', small && `pt__tile--${paints[k++ % 2]}`]}>
+							{x.image && !small && <img src={x.image} {...photoSizes(x.image, '(max-width: 700px) 100vw, 50vw')} alt="" width="900" height="600" loading="lazy" />}
+							<span class="pt__text">
+								<span class="pt__big">{x.big}</span>
+								<Tag>{x.title}</Tag>
+								<span class="pt__meta">{x.text}</span>
+								{x.note && <span class="pt__note">{x.note}</span>}
+							</span>
+						</a>
+					);
+				})}
+			</div>
+		))
+	}
+</div>
+
+<style>
+	.pt { display: grid; gap: 3px; }
+	.pt__row { display: flex; gap: 3px; height: clamp(17rem, 27vw, 25rem); }
+	.pt__row--one { height: clamp(18rem, 34vw, 30rem); }
+	.pt__tile { position: relative; flex: 1 1 0; display: flex; align-items: flex-end; overflow: hidden; background: var(--night); color: #fff; transition: flex-grow 0.8s var(--ease); }
+	.pt__tile:hover { text-decoration: none; }
+	.pt__tile:focus-visible { outline: 3px solid var(--dusk); outline-offset: -3px; }
+	.pt__tile img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+	.pt__tile:has(img)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.9), rgb(7 26 48 / 0.35) 48%, rgb(7 26 48 / 0.02) 75%); }
+	.pt__tile--navy { background: #14477a; }
+	.pt__tile--dusk { background: var(--dusk); color: var(--night); }
+	.pt__text { position: relative; z-index: 1; padding: clamp(1.1rem, 2vw, 1.9rem); min-width: 0; }
+	.pt__big { display: block; font-family: var(--font-serif); font-size: clamp(2rem, 3.5vw, 3.3rem); font-weight: 350; line-height: 1; letter-spacing: -0.035em; }
+	.pt__text :is(h2, h3) { margin: 0.55rem 0 0.1rem; font-family: var(--font-sans); font-size: 1.05rem; font-weight: 600; line-height: 1.3; letter-spacing: 0; color: inherit; }
+	.pt__meta, .pt__note { display: block; font-size: 1rem; line-height: 1.45; }
+	.pt__note { margin-top: 0.3rem; color: #ffdcc2; }
+	.pt__tile--dusk .pt__note { color: var(--night); }
+	@media (hover: hover) { .pt__row:not(.pt__row--one) .pt__tile:is(:hover, :focus-visible) { flex-grow: 1.55; } }
+	@media (max-width: 700px) { .pt__row { flex-direction: column; height: auto; } .pt__tile { flex: none; min-height: 15rem; } .pt__tile--navy, .pt__tile--dusk { min-height: 10rem; } }
+	@media (prefers-reduced-motion: reduce) { .pt__tile { transition: none; } }
+</style>

@@ -1,0 +1,18 @@
+---
+// One person cut from the photo of Josh and Troy together (Troy stands on the left, Josh on the right). The side where they overlap fades out,
+// so it needs a dark background.
+const { slug, alt = '', eager = false } = Astro.props as { slug: string; alt?: string; eager?: boolean };
+---
+
+<div class:list={['portrait', `portrait--${slug}`]}>
+	<img src="/images/bio/josh-kaplan-troy-lucero-together.webp" alt={alt} width="860" height="860" loading={eager ? 'eager' : 'lazy'} />
+</div>
+
+<style>
+	.portrait { position: relative; width: min(100%, 27rem); aspect-ratio: 44 / 76; overflow: hidden; }
+	.portrait img { position: absolute; bottom: auto; width: 195.5%; max-width: none; height: auto; top: 0; }
+	.portrait--troy-lucero { -webkit-mask: linear-gradient(90deg, #000 62%, transparent 92%); mask: linear-gradient(90deg, #000 62%, transparent 92%); }
+	.portrait--troy-lucero img { left: 0; }
+	.portrait--josh-kaplan { -webkit-mask: linear-gradient(270deg, #000 76%, transparent 99%); mask: linear-gradient(270deg, #000 76%, transparent 99%); }
+	.portrait--josh-kaplan img { right: 0; }
+</style>

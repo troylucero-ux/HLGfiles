@@ -1,0 +1,141 @@
+/* Triple-net and DST guide (English and Spanish): open tables, flat graphics, calculators on night. */
+#main .toc { top: var(--header-h); background: #fff; }
+#main .toc a { padding: 0.35rem 0; font-size: 1rem; font-weight: 500; }
+#main .toc a:hover { color: #974a27; }
+#main .section > .container > h2 { margin: 0 0 1.2rem; max-width: 14em; font-size: clamp(2.3rem, 4.6vw, 4.4rem); font-weight: 345; line-height: 0.99; letter-spacing: -0.036em; }
+#main .section > .narrow { max-width: var(--max-width); }
+#main .section > .narrow > p { max-width: 48rem; font-size: 1.1rem; line-height: 1.7; }
+#main .lead { max-width: 48rem; font-size: 1.12rem; line-height: 1.65; }
+#main .sub { margin: clamp(3rem, 6vw, 6rem) 0 1rem; font-size: clamp(1.8rem, 3vw, 2.9rem); font-weight: 360; line-height: 1.05; letter-spacing: -0.028em; }
+#main .sub + p { max-width: 48rem; }
+#main .fine { font-size: 0.95rem; }
+
+#main .help-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 0 clamp(2rem, 6vw, 7rem); }
+#main .help-card { padding: 1.3rem 0 1.8rem; border: 0; border-top: 1px solid var(--navy-dark); background: none; }
+#main .help-card h3 { font-size: clamp(1.7rem, 2.8vw, 2.6rem); font-weight: 360; line-height: 1.05; letter-spacing: -0.028em; }
+#main .help-card p { font-size: 1.08rem; line-height: 1.65; }
+
+/* How they work */
+#main .how { gap: 3px; margin-top: clamp(2rem, 4vw, 3.5rem); }
+#main .how__panel { padding: clamp(1.4rem, 3.2vw, 3rem); border: 0; background: var(--night); color: #cfd9e4; }
+#main .how__panel + .how__panel { background: #0c2a47; }
+#main .how figcaption { display: block; margin-bottom: 1.6rem; font-size: clamp(1.5rem, 2.4vw, 2.2rem); font-weight: 370; letter-spacing: -0.02em; color: #fff; }
+#main .how__kicker { display: block; margin-bottom: 0.3rem; font-size: 1rem; font-weight: 500; letter-spacing: 0; color: #ffdcc2; }
+#main .node, #main .node--other, #main .node--trust, #main .node--you { align-items: flex-start; justify-content: flex-start; padding: 1.2rem 0 0; border: 0; border-top: 1px solid #4d6a88; background: none; text-align: left; color: #fff; }
+#main .node svg { color: var(--dusk); }
+#main .node strong { font-family: var(--font-serif); font-size: 1.5rem; font-weight: 390; letter-spacing: -0.018em; }
+#main .node span { font-size: 1rem; line-height: 1.5; color: #cfd9e4; }
+#main .flow__label { font-size: 0.95rem; font-weight: 500; color: #ffdcc2; }
+#main .flow__arrow { background: var(--dusk); }
+#main .how__note { font-size: 1rem; color: #cfd9e4; }
+
+/* Tables */
+#main .table-scroll { border: 0; background: none; }
+#main .cmp :is(th, td) { padding: 1.1rem 1.6rem 1.1rem 0; border-color: var(--border); font-size: 1.02rem; }
+#main .cmp thead th { padding-block: 0.4rem 0.8rem; background: none; border-bottom: 1px solid var(--navy-dark); font-family: var(--font-serif); font-size: clamp(1.3rem, 1.9vw, 1.75rem); font-weight: 390; letter-spacing: -0.018em; color: var(--navy-dark); }
+#main .cmp tbody th { background: none; font-weight: 600; color: #974a27; }
+#main .cmp__total :is(th, td) { background: none; font-family: var(--font-serif); font-size: 1.35rem; font-weight: 400; }
+
+/* Graphics */
+#main :is(.lm, .rc, .db__card) { padding: clamp(1.2rem, 2.6vw, 2.2rem) 0; border: 0; border-top: 1px solid var(--navy-dark); background: none; }
+#main :is(.lm, .rc, .db__card) figcaption { font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 390; letter-spacing: -0.02em; }
+#main .lm table { border-spacing: 3px; }
+#main .lm th { font-size: 0.95rem; letter-spacing: 0; }
+#main .lm .chip.chip { padding: 0.95rem 0.4rem; font-size: 0.95rem; font-weight: 600; }
+#main .lm__key .chip.chip { padding: 0.4rem 0.9rem; font-size: 0.9rem; }
+#main .lm .chip.chip--T { background: var(--night); }
+#main .lm .chip.chip--L { background: var(--dusk); color: var(--night); }
+#main .lm .chip.chip--V { border: 1px solid var(--navy-dark); background: transparent; }
+#main :is(.split, .track) { gap: 3px; height: clamp(3rem, 5vw, 4.6rem); }
+#main :is(.split__seg--loan, .seg--loan, .sw--loan) { background: var(--dusk); }
+#main :is(.split__seg--eq, .seg--equity, .sw--eq) { background: var(--night); }
+#main :is(.split__seg--cost, .sw--cost) { background: #8ea0b3; }
+#main :is(.seg--gap, .sw--gap) { border: 1px dashed #66788b; background: transparent; }
+#main .legend li { font-size: 1.02rem; }
+#main .bar-row__head { font-size: 1.1rem; }
+#main .tag { padding: 0; border-radius: 0; background: none; font-size: 1rem; }
+#main .tag--ok { color: var(--navy-dark); }
+#main .tag--no { color: #974a27; }
+#main :is(.bar-row__cap, .db__note, .lm__note, .rc__note) { font-size: 1rem; }
+#main :is(.rc__line--s) { stroke: #c9743f; }
+#main :is(.rc__dot--s) { fill: #c9743f; }
+#main .rc__end--s { fill: #974a27; }
+#main .rc__sw--s { border-top-color: #c9743f; }
+#main .rc__tip { box-shadow: none; background: var(--night); }
+
+/* Examples */
+#main .scen-grid { gap: 0 clamp(1.5rem, 3vw, 3rem); }
+#main :is(.scen, .scen--ok, .scen--no) { padding: 1.2rem 0 1.8rem; border: 0; border-top: 1px solid var(--navy-dark); background: none; }
+#main .scen h4 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 400; line-height: 1.15; letter-spacing: -0.018em; }
+#main .scen p { font-size: 1rem; line-height: 1.6; }
+#main .scen .scen__tag { display: block; margin: 0 0 0.2rem; padding: 0; border-radius: 0; background: none; font-size: 1rem; font-weight: 600; color: var(--navy-dark); }
+#main .scen--no .scen__tag { color: #974a27; }
+#main .real-grid { gap: 3px; }
+#main .real { padding: clamp(1.4rem, 3vw, 2.8rem); background: var(--night); }
+#main .real:nth-child(even) { background: #0c2a47; }
+#main .real__tag { font-size: 1rem; font-weight: 500; color: #ffdcc2; }
+#main .real h4 { font-size: clamp(1.7rem, 2.6vw, 2.5rem); font-weight: 360; line-height: 1.05; letter-spacing: -0.028em; }
+#main .real__meta { font-size: 1rem; color: #ffdcc2; }
+#main .real p { font-size: 1.05rem; line-height: 1.65; }
+#main .real a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Calculators */
+#main #tools { background: var(--night); color: #cfd9e4; }
+#main #tools :is(h2, h3) { color: #fff; }
+#main #tools .lead { color: #cfd9e4; }
+#main .tool { margin-top: clamp(2.5rem, 5vw, 5rem); border: 0; border-top: 1px solid #4d6a88; background: none; box-shadow: none; scroll-margin-top: 9rem; }
+#main .tool__head { padding: 1.4rem 0 0; }
+#main .tool__head h3 { font-size: clamp(1.9rem, 3.4vw, 3.3rem); font-weight: 350; line-height: 1; letter-spacing: -0.032em; }
+#main .tool__head p { margin-top: 0.6rem; font-size: 1.1rem; color: #cfd9e4; }
+#main .tool__body { gap: clamp(2rem, 6vw, 6rem); padding: 1.8rem 0 0; }
+#main .tool__form { gap: 1.3rem; }
+#main .tool__form label { gap: 0; font-size: 1rem; font-weight: 500; color: #ffdcc2; }
+#main .tool__form :is(input, select) { width: 100%; padding: 0.3rem 0; border: 0; border-bottom: 1px solid #6f859d; background: none; font-family: var(--font-serif); font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 380; letter-spacing: -0.015em; color: #fff; }
+#main .tool__form select option { color: var(--ink); font-family: var(--font-sans); font-size: 1rem; }
+#main .tool__form :is(input, select):focus { outline: none; border-color: var(--dusk); box-shadow: 0 2px 0 var(--dusk); }
+#main .tool__form :is(input, select):focus-visible { outline: 3px solid var(--dusk); outline-offset: 4px; }
+#main .tool__out { padding: 0; background: none; color: #cfd9e4; font-size: 1.05rem; line-height: 1.6; }
+#main .out-label { margin-top: 1.4rem; font-size: 1.05rem; font-weight: 500; color: #cfd9e4; }
+#main .out-label:first-child { margin-top: 0; }
+#main .out-big { font-size: clamp(2.5rem, 5.4vw, 5rem); font-weight: 340; line-height: 1; letter-spacing: -0.045em; color: #ffdcc2; font-variant-numeric: lining-nums; }
+#main .out-big small { letter-spacing: 0; color: #cfd9e4; }
+#main .out-note { border-color: #35516f; font-size: 1rem; }
+#main .out-note strong { color: #fff; }
+#main .out-warn { color: var(--dusk); }
+#main .out-table { font-size: 1rem; }
+#main .out-table :is(th, td) { padding: 0.65rem 0.6rem 0.65rem 0; border-color: #35516f; }
+#main .out-table thead th { color: #ffdcc2; }
+#main .out-table tfoot td { color: #fff; }
+#main .out-scroll { scrollbar-color: #4d6a88 transparent; }
+#main .tool__note { padding: 1.2rem 0 0; color: #a9b8c8; }
+
+/* Checklists: tap an item to cross it off */
+#main .check-cols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); gap: 2rem clamp(2rem, 6vw, 7rem); margin-top: 2.5rem; }
+#main .check-col { padding: 0; border: 0; background: none; }
+#main .check-col h3 { margin-bottom: 1rem; font-size: clamp(1.7rem, 2.6vw, 2.4rem); font-weight: 370; letter-spacing: -0.026em; }
+#main .checks { gap: 0; }
+#main .checks li { padding: 1rem 0 1rem 2.2rem; border-top: 1px solid var(--border); }
+#main .checks li::before { top: 1.45rem; border-color: #b0603a; }
+#main .checks strong { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 400; letter-spacing: -0.012em; }
+#main .checks span { font-size: 1rem; }
+#main .gloss { gap: 0 clamp(2rem, 6vw, 7rem); margin-top: 2rem; }
+#main .gloss__item { padding: 1.1rem 0 1.4rem; border: 0; border-top: 1px solid var(--border); }
+#main .gloss dt { font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 390; letter-spacing: -0.018em; }
+#main .gloss dd { font-size: 1.02rem; }
+
+/* FAQ */
+#main .faq-list { gap: 0; margin-top: 2rem; }
+#main .faq-item { padding: 0; border: 0; border-top: 1px solid var(--border); background: none; }
+#main .faq-item summary { padding: 1.15rem 0; font-family: var(--font-serif); font-size: clamp(1.25rem, 1.8vw, 1.6rem); font-weight: 400; letter-spacing: -0.016em; }
+#main .faq-item summary:hover { color: #974a27; }
+#main .faq-item p { max-width: 48rem; margin: 0 0 1.4rem; font-size: 1.08rem; }
+@media (max-width: 700px) { #main .cmp tr { padding: 1rem 0; border: 0; border-top: 1px solid var(--navy-dark); background: none; } #main .cmp :is(th, td) { padding: 0.5rem 0; border: 0; } #main .cmp td::before { font-size: 0.95rem; font-weight: 500; color: #974a27; } #main .cmp tbody th { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 400; } #main .flow__arrow::after { border-top-color: var(--dusk); } }
+#main .exchange-timeline rect:first-of-type { fill: var(--dusk); }
+#main .exchange-timeline rect:nth-of-type(2) { fill: var(--night); }
+#main .exchange-timeline circle { fill: #fff; stroke: var(--navy-dark); }
+#main .exchange-timeline__swatch--gold { background: var(--dusk); }
+#main .exchange-timeline__swatch--navy { background: var(--night); }
+#main .exchange-timeline__legend { font-size: 1rem; }
+#main .exchange-timeline__desc { font-size: 14px; color: var(--ink); }
+#main .lm .chip.chip--T { color: #fff; }
+#main .lm .chip.chip--V { color: var(--navy-dark); }

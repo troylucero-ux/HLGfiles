@@ -5,7 +5,9 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { caseStudies } from '../../data/caseStudies';
 import { closings } from '../../data/closings';
 import { submarkets } from '../../data/submarkets';
-import ArticleFaq from '../../components/ArticleFaq.astro';
+import PhotoTiles from '../../components/tiles/PhotoTiles.astro';
+import FaqSplit from '../../components/pages/FaqSplit.astro';
+import sizesData from '../../data/photoSizes.json';
 import { toParts } from '../../lib/inlineLinks';
 import { site, testimonials } from '../../data/site';
 import { formatPrice, soldWhen } from '../../lib/format';
@@ -112,301 +114,183 @@ const articleSchema = {
 		name: site.name,
 	},
 };
+// The widest photo opens the page. A study with only small photos opens on a dark panel with the photo beside the words.
+const widthOf = (src?: string) => (src ? ((sizesData as Record<string, { width: number }>)[src]?.width ?? 0) : 0);
+const heroPhoto = photos.find((p) => widthOf(p) >= 1000) ?? photos[0];
+const heroWide = widthOf(heroPhoto) >= 1000;
+const otherPhotos = photos.filter((p) => p !== heroPhoto);
+const acts = [
+	{ title: 'The Opportunity', text: cs.opportunity },
+	{ title: 'The Solution', text: cs.solution },
+	{ title: 'The Results', text: cs.results },
+];
 ---
 
-<BaseLayout title={`${cs.title} Case Study`} description={cs.summary} image={socialImage}>
+<BaseLayout title={`${cs.title} Case Study`} description={cs.summary} image={socialImage} darkTop>
 	<script type="application/ld+json" set:html={JSON.stringify(articleSchema)} slot="head" />
 	<script type="application/ld+json" set:html={JSON.stringify(faqSchema)} slot="head" />
-	<article class="section">
-		<div class="container cs-detail">
-			<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Case Studies', href: '/case-studies/' }, { label: cs.title }]} />
-			<span class="eyebrow">Case Study</span>
-			<h1>{cs.title} Case Study</h1>
-			<p class="cs-detail__location">{cs.location}</p>
-			<span class="cs-detail__tags">
-				{cs.dealType.map((t) => <span class="tag">{dealTypeLabels[t]}</span>)}
-			</span>
-
-			{
-				photos.length > 0 && (
-					<div class={`cs-detail__gallery ${photos.length > 1 ? 'cs-detail__gallery--multi' : ''}`}>
-						{photos.map((src) => (
-							<img src={src} {...photoSizes(src, photos.length > 1 ? '(max-width: 640px) 110vw, 480px' : '(max-width: 640px) 150vw, 900px')} alt={`${cs.title}, ${cs.location}`} width="760" height="440" loading="lazy" />
-						))}
+	<article>
+		<header class:list={['study', { 'study--small': !heroWide }]}>
+			{heroWide && <img class="study__img" src={heroPhoto} {...photoSizes(heroPhoto, '(max-width: 860px) 170vw, 100vw')} alt={`${cs.title}, ${cs.location}`} width="1200" height="800" loading="eager" fetchpriority="high" />}
+			<div class="container study__inner">
+				<Breadcrumbs items={[{ label: 'Home', href: '/' }, { label: 'Case Studies', href: '/case-studies/' }, { label: cs.title }]} />
+				<div class="study__row">
+					<div>
+						<p class="study__kind">{cs.dealType.map((t) => dealTypeLabels[t]).join(', ')}</p>
+						<h1>{cs.title} Case Study</h1>
+						<p class="study__place">{cs.location}</p>
 					</div>
-				)
-			}
+					{!heroWide && heroPhoto && <img class="study__thumb" src={heroPhoto} alt={`${cs.title}, ${cs.location}`} width="760" height="440" loading="eager" />}
+				</div>
+				{closing && (
+					<dl class="study__figs">
+						<div><dt>Sale Price</dt><dd>${closing.price.toLocaleString()}</dd></div>
+						{closing.units && <div><dt>Units</dt><dd>{closing.units}</dd></div>}
+						{closing.sqft && <div><dt>Building Size</dt><dd>{closing.sqft.toLocaleString()} SF</dd></div>}
+						{pricePerUnit && <div><dt>Price per Unit</dt><dd>{money(pricePerUnit)}</dd></div>}
+						{pricePerSf && <div><dt>Price per SF</dt><dd>{money(pricePerSf)}</dd></div>}
+					</dl>
+				)}
+			</div>
+		</header>
 
-			{
-				closing && (
-					<div class="cs-detail__facts">
+		<div class="acts">
+			{acts.map((a, i) => (
+				<section class={`act act--${i + 1}`}>
+					<div class="container act__grid">
+						<h2>{a.title}</h2>
 						<div>
-							<dt>Sale Price</dt>
-							<dd>${closing.price.toLocaleString()}</dd>
-						</div>
-						{closing.units && (
-							<div>
-								<dt>Units</dt>
-								<dd>{closing.units}</dd>
-							</div>
-						)}
-						{closing.sqft && (
-							<div>
-								<dt>Building Size</dt>
-								<dd>{closing.sqft.toLocaleString()} SF</dd>
-							</div>
-						)}
-						{pricePerUnit && (
-							<div>
-								<dt>Price per Unit</dt>
-								<dd>{money(pricePerUnit)}</dd>
-							</div>
-						)}
-						{pricePerSf && (
-							<div>
-								<dt>Price per SF</dt>
-								<dd>{money(pricePerSf)}</dd>
-							</div>
-						)}
-					</div>
-				)
-			}
-
-			<div class="cs-detail__body">
-				<h2>The Opportunity</h2>
-				<p>{cs.opportunity}</p>
-				<h2>The Solution</h2>
-				<p>{cs.solution}</p>
-				<h2>The Results</h2>
-				<p>{cs.results}</p>
-				{
-					cs.addendum && (
-						<>
-							<h2>{cs.addendum.heading}</h2>
-							<p>{toParts(cs.addendum.text).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
-						</>
-					)
-				}
-				{
-					closing && (
-						<p>
-							See the full <a href={`/closed-sales/${closing.slug}/`}>closed sale record for {closing.name}</a>.
-						</p>
-					)
-				}
-			</div>
-
-			{
-				nextSteps.length > 0 && (
-					<div class="cs-detail__next">
-						<h2>If You Are in a Similar Situation</h2>
-						{nextSteps.map((g) => (
-							<>
-								<h3>{g.heading}</h3>
-								<p>
-									{toParts(g.text).map((part) =>
-										part.href ? <a href={part.href}>{part.text}</a> : part.text,
-									)}
+							<p class="act__text">{a.text}</p>
+							{i === 2 && closing && (
+								<p class="act__more">
+									See the full <a href={`/closed-sales/${closing.slug}/`}>closed sale record for {closing.name}</a>.
 								</p>
-							</>
-						))}
+							)}
+						</div>
 					</div>
-				)
-			}
-
-			{
-				testimonial && (
-					<figure class="cs-detail__testimonial">
-						<blockquote>&ldquo;{testimonial.quote}&rdquo;</blockquote>
-						<figcaption>{testimonial.attribution}</figcaption>
-					</figure>
-				)
-			}
-
-			<div class="cs-detail__links">
-				{
-					cs.submarket && (
-						<a href={`/submarkets/${cs.submarket}/`} class="btn btn-outline">
-							Explore the {submarkets.find((m) => m.slug === cs.submarket)?.name ?? cs.submarket.replace(/-/g, ' ')} Submarket
-						</a>
-					)
-				}
-				<a href="/contact/?intent=bov" class="btn btn-gold">Get a Free Broker Opinion of Value</a>
-			</div>
-
-			<ArticleFaq faqs={faqs} />
-
-			{
-				nearbySales.length > 0 && (
-					<div class="cs-detail__related">
-						<h2>More Closed Sales Nearby</h2>
-						<ul>
-							{nearbySales.map((c) => (
-								<li>
-									<a href={`/closed-sales/${c.slug}/`}>
-										{c.name}, {c.city}
-									</a>{' '}
-									({formatPrice(c.price)})
-								</li>
-							))}
-						</ul>
-					</div>
-				)
-			}
-
-			{
-				related.length > 0 && (
-					<div class="cs-detail__related">
-						<h2>Related Case Studies</h2>
-						<ul>
-							{related.map((r) => (
-								<li>
-									<a href={`/case-studies/${r.slug}/`}>{r.title}</a>
-								</li>
-							))}
-						</ul>
-					</div>
-				)
-			}
+				</section>
+			))}
 		</div>
+
+		{otherPhotos.length > 0 && (
+			<div class="strip">
+				{otherPhotos.map((src) => <img src={src} {...photoSizes(src, '(max-width: 640px) 110vw, 60vw')} alt={`${cs.title}, ${cs.location}`} width="760" height="440" loading="lazy" />)}
+			</div>
+		)}
+
+		{cs.addendum && (
+			<section class="section">
+				<div class="container split">
+					<h2>{cs.addendum.heading}</h2>
+					<p>{toParts(cs.addendum.text).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
+				</div>
+			</section>
+		)}
+
+		{testimonial && (
+			<figure class="said">
+				<div class="container">
+					<blockquote>&ldquo;{testimonial.quote}&rdquo;</blockquote>
+					<figcaption>{testimonial.attribution}</figcaption>
+				</div>
+			</figure>
+		)}
+
+		<section class="section section-alt">
+			<div class="container split">
+				{nextSteps.length > 0 ? <h2>If You Are in a Similar Situation</h2> : <div />}
+				<div>
+					{nextSteps.map((g) => (
+						<div class="next">
+							<h3>{g.heading}</h3>
+							<p>{toParts(g.text).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
+						</div>
+					))}
+					<div class="acts__links">
+						<a href="/contact/?intent=bov" class="btn btn-gold">Get a Free Broker Opinion of Value</a>
+						{cs.submarket && (
+							<a href={`/submarkets/${cs.submarket}/`} class="btn btn-outline">
+								Explore the {submarkets.find((m) => m.slug === cs.submarket)?.name ?? cs.submarket.replace(/-/g, ' ')} Submarket
+							</a>
+						)}
+					</div>
+				</div>
+			</div>
+		</section>
+
+		{nearbySales.length > 0 && (
+			<section class="more">
+				<h2 class="container">More Closed Sales Nearby</h2>
+				<PhotoTiles items={nearbySales.map((c) => ({ href: `/closed-sales/${c.slug}/`, big: formatPrice(c.price), title: `${c.name}, ${c.city}`, text: c.units ? `${c.units} Units` : 'Development Site', image: c.images?.[0], note: 'Sold' }))} />
+			</section>
+		)}
+
+		<section class="section">
+			<FaqSplit title="Frequently Asked Questions">
+				{faqs.map((f) => (
+					<details>
+						<summary>{f.q}</summary>
+						<p>{toParts(f.a).map((part) => (part.href ? <a href={part.href}>{part.text}</a> : part.text))}</p>
+					</details>
+				))}
+			</FaqSplit>
+		</section>
+
+		{related.length > 0 && (
+			<section class="more more--end">
+				<h2 class="container">Related Case Studies</h2>
+				<PhotoTiles items={related.map((r) => { const c = closings.find((x) => x.slug === r.closingSlug); return { href: `/case-studies/${r.slug}/`, big: c ? formatPrice(c.price) : 'Read', title: r.title, text: r.dealType.map((d) => dealTypeLabels[d]).join(', '), image: r.images?.[0] ?? c?.images?.[0] }; })} />
+			</section>
+		)}
 	</article>
 </BaseLayout>
 
 <style>
-	.cs-detail {
-		max-width: 760px;
+	.study { position: relative; display: flex; align-items: flex-end; min-height: min(60rem, 100svh); padding-block: calc(var(--header-h) + 2rem) clamp(1.8rem, 4vh, 3rem); overflow: hidden; background: var(--night); color: #fff; }
+	.study--small { min-height: 0; padding-top: calc(var(--header-h) + 3.5rem); }
+	.study__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 45%; }
+	.study:not(.study--small)::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.96), rgb(7 26 48 / 0.55) 45%, rgb(7 26 48 / 0.08) 74%), linear-gradient(180deg, rgb(7 26 48 / 0.62), rgb(7 26 48 / 0) 9rem); }
+	.study__inner { position: relative; z-index: 1; width: 100%; }
+	.study__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; }
+	.study__kind { margin: 1rem 0 0.6rem; color: #ffdcc2; font-size: 1.05rem; }
+	:global(#main) .study h1 { margin: 0; max-width: 12em; font-size: clamp(2.7rem, 7vw, 7.2rem); font-weight: 340; line-height: 0.95; letter-spacing: -0.045em; color: #fff; }
+	.study__place { margin: 1rem 0 0; font-size: 1.15rem; }
+	.study__thumb { width: min(100%, 26rem); height: auto; }
+	:global(#main) .study :global(.breadcrumbs :is(a, span, li)) { color: #cfd9e4; }
+	@media (min-width: 960px) {
+		.study--small .study__row { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 5rem); margin-top: 1.5rem; }
+		.study--small .study__thumb { width: 100%; max-width: 46rem; max-height: none; aspect-ratio: 3 / 2; object-fit: cover; justify-self: end; }
+		
 	}
+	.study__figs { display: flex; flex-wrap: wrap; gap: 1.2rem clamp(2rem, 5.5vw, 6rem); margin: clamp(1.5rem, 4vh, 2.8rem) 0 0; padding-top: 1.2rem; border-top: 1px solid rgb(255 255 255 / 0.35); }
+	.study__figs dt { color: #ffdcc2; }
+	.study__figs dd { margin: 0; font-family: var(--font-serif); font-size: clamp(1.6rem, 2.9vw, 2.7rem); font-weight: 370; line-height: 1.1; letter-spacing: -0.03em; }
 
-	.cs-detail__location {
-		color: var(--ink-light);
-		font-weight: 600;
+	/* Three acts: day, dusk, night. */
+	.act { padding-block: clamp(3.5rem, 8vw, 8rem); }
+	.act--2 { background: var(--dusk); color: var(--night); }
+	.act--3 { background: var(--night); color: #fff; }
+	.act h2 { margin: 0 0 1.2rem; font-size: clamp(2.5rem, 5.4vw, 5.4rem); font-weight: 340; line-height: 0.95; letter-spacing: -0.042em; }
+	.act--2 h2 { color: var(--night); }
+	.act--3 h2 { color: #ffdcc2; }
+	.act__text { margin: 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 1.85rem); font-weight: 370; line-height: 1.42; letter-spacing: -0.012em; }
+	.act__more { margin: 1.8rem 0 0; }
+	.act__more a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+	.strip { display: flex; gap: 3px; margin-top: 3px; }
+	.strip img { flex: 1 1 0; min-width: 0; height: clamp(15rem, 34vw, 32rem); object-fit: cover; }
+	.split h2, .more h2 { margin-block: 0 1.4rem; font-size: clamp(2.1rem, 3.9vw, 3.7rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+	.split p { max-width: 46rem; margin: 0; font-size: 1.1rem; line-height: 1.7; }
+	.next { padding-block: 1.3rem; border-top: 1px solid var(--border); }
+	.next h3 { margin: 0 0 0.5rem; font-size: clamp(1.35rem, 1.9vw, 1.7rem); font-weight: 400; letter-spacing: -0.018em; }
+	.acts__links { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-top: 1.4rem; }
+	.said { margin: 0; padding-block: clamp(3.5rem, 7vw, 7rem); }
+	.said blockquote { margin: 0; max-width: 30em; font-family: var(--font-serif); font-size: clamp(1.6rem, 3.2vw, 3rem); font-weight: 350; line-height: 1.24; letter-spacing: -0.022em; color: var(--navy-dark); }
+	.said figcaption { margin-top: 1.4rem; font-size: 1.05rem; color: #974a27; }
+	.more { padding-top: clamp(3rem, 6vw, 5.5rem); }
+	.more--end { padding-top: 0; }
+	@media (min-width: 1000px) {
+		.act__grid, .split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+		.act h2, .split h2 { position: sticky; top: calc(var(--header-h) + 2.5rem); }
 	}
-
-	.cs-detail__tags {
-		display: flex;
-		gap: 0.5rem;
-		margin: 1rem 0 2rem;
-	}
-
-	.cs-detail__gallery {
-		margin-bottom: 2rem;
-	}
-
-	.cs-detail__gallery img {
-		width: 100%;
-		height: 420px;
-		object-fit: cover;
-		border-radius: 0;
-	}
-
-	.cs-detail__gallery--multi {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: 0.75rem;
-	}
-
-	.cs-detail__gallery--multi img {
-		height: 280px;
-	}
-
-	@media (max-width: 640px) {
-		.cs-detail__gallery--multi {
-			grid-template-columns: 1fr;
-		}
-	}
-
-	.tag {
-		font-size: 0.875rem;
-		font-weight: 700;
-		background: var(--navy-tint);
-		color: var(--navy-dark);
-		padding: 0.3rem 0.7rem;
-		border-radius: 0;
-	}
-
-	.cs-detail__testimonial {
-		background: var(--paper-alt);
-		border-left: 4px solid var(--gold);
-		border-radius: 0;
-		padding: 1.75rem 2rem;
-		margin: 2.5rem 0;
-	}
-
-	.cs-detail__testimonial blockquote {
-		margin: 0 0 0.75rem;
-		font-size: 1.1rem;
-		font-style: italic;
-	}
-
-	.cs-detail__testimonial figcaption {
-		font-weight: 700;
-		color: var(--navy);
-		font-size: 0.9rem;
-	}
-
-	.cs-detail__facts {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 1.25rem 2.5rem;
-		border-top: 1px solid var(--border);
-		border-bottom: 1px solid var(--border);
-		padding-block: 1.5rem;
-		margin-bottom: 2.5rem;
-	}
-
-	.cs-detail__facts dt {
-		font-size: 0.875rem;
-		color: var(--ink-light);
-		font-weight: 600;
-	}
-
-	.cs-detail__facts dd {
-		margin: 0.3rem 0 0;
-		font-family: var(--font-serif);
-		font-size: 1.6rem;
-		font-weight: 400;
-		color: var(--navy-dark);
-	}
-
-	.cs-detail__body {
-		font-size: 1.05rem;
-		line-height: 1.75;
-	}
-
-	.cs-detail__body h2 {
-		margin-top: 2.25rem;
-		font-size: 1.5rem;
-	}
-
-	.cs-detail__links {
-		display: flex;
-		gap: 1rem;
-		flex-wrap: wrap;
-		margin: 2.5rem 0;
-	}
-
-	.cs-detail__next {
-		margin: 2.5rem 0;
-		padding-top: 1.5rem;
-		border-top: 1px solid var(--border);
-	}
-
-	.cs-detail__next h3 {
-		font-size: 1.1rem;
-		margin: 1.25rem 0 0.4rem;
-	}
-
-	.cs-detail__related {
-		border-top: 1px solid var(--border);
-		padding-top: 1.5rem;
-	}
-
-	.cs-detail__related ul {
-		list-style: none;
-		padding: 0;
-	}
-
-	.cs-detail__related li {
-		margin-bottom: 0.5rem;
-	}
+	@media (max-width: 700px) { .strip { flex-direction: column; } .strip img { flex: none; width: 100%; } .study { min-height: 0; } .study:not(.study--small) { padding-top: calc(var(--header-h) + 38svh); } }
 </style>

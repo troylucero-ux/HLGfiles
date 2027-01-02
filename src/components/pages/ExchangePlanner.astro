@@ -1,0 +1,109 @@
+---
+// Type a closing date, see the two IRS deadlines as real dates. Used on the 1031 page in both languages. Without the script the day counts show.
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'es' };
+const t = {
+	en: {
+		label: 'When does your sale close?', ext: 'Add our 30-day closing extension', window45: '45-Day Identification Window', window180: '180-Day Exchange Window',
+		days: [
+			{ n: 0, day: 'Day 0', what: 'Relinquished property sale closes' },
+			{ n: 45, day: 'Day 45', what: 'Deadline to identify replacement properties' },
+			{ n: 180, day: 'Day 180', what: 'Exchange must close' },
+		],
+		gap: 'That gives you {n} days from the originally scheduled closing to identify a property.',
+		tax: 'Your tax return for {y} is normally due in mid-April, before day 180. Without an extension, the exchange has to close by then.',
+		fine: 'These are calendar days. Confirm your exact dates with your qualified intermediary and CPA.',
+	},
+	es: {
+		label: '¿Cuándo cierra su venta?', ext: 'Agregar nuestra extensión de cierre de 30 días', window45: 'Plazo de 45 días para identificar', window180: 'Plazo de 180 días para el intercambio',
+		days: [
+			{ n: 0, day: 'Día 0', what: 'Cierra la venta de su propiedad' },
+			{ n: 45, day: 'Día 45', what: 'Fecha límite para identificar propiedades de reemplazo' },
+			{ n: 180, day: 'Día 180', what: 'El intercambio debe cerrar' },
+		],
+		gap: 'Eso le da {n} días, a partir del cierre programado originalmente, para identificar una propiedad.',
+		tax: 'Su declaración de impuestos de {y} normalmente vence a mediados de abril, antes del día 180. Sin una prórroga, el intercambio tiene que cerrar para esa fecha.',
+		fine: 'Son días de calendario. Confirme sus fechas exactas con su intermediario calificado y su contador.',
+	},
+}[lang];
+---
+
+<div class="plan" data-lang={lang} data-gap={t.gap} data-tax={t.tax}>
+	<form class="plan__form" hidden>
+		<label for="plan-date">{t.label}</label>
+		<input type="date" id="plan-date" />
+		<label class="plan__ext"><input type="checkbox" /> <span>{t.ext}</span></label>
+	</form>
+	<ol class="plan__days">
+		{t.days.map((d) => (
+			<li data-n={d.n}>
+				<span class="plan__day">{d.day}</span>
+				<strong aria-live="polite">{d.day}</strong>
+				<span>{d.what}</span>
+			</li>
+		))}
+	</ol>
+	<div class="plan__bars" aria-hidden="true">
+		<span class="plan__bar plan__bar--45">{t.window45}</span>
+		<span class="plan__bar plan__bar--180">{t.window180}</span>
+	</div>
+	<p class="plan__say" aria-live="polite" hidden></p>
+	<p class="plan__fine">{t.fine}</p>
+</div>
+
+<script>
+	document.querySelectorAll<HTMLElement>('.plan').forEach((plan) => {
+		const form = plan.querySelector<HTMLFormElement>('form')!;
+		const date = form.querySelector<HTMLInputElement>('input[type=date]')!;
+		const ext = form.querySelector<HTMLInputElement>('input[type=checkbox]')!;
+		const say = plan.querySelector<HTMLElement>('.plan__say')!;
+		const items = [...plan.querySelectorAll<HTMLElement>('li')];
+		const loc = plan.dataset.lang === 'es' ? 'es-US' : 'en-US';
+		const show = (d: Date) => d.toLocaleDateString(loc, { month: 'short', day: 'numeric', year: 'numeric' });
+		const draw = () => {
+			const [y, m, d] = date.value.split('-').map(Number);
+			if (!y || y < 2000 || y > 2100) return;
+			const shift = ext.checked ? 30 : 0;
+			const at = (n: number) => new Date(y, m - 1, d + shift + n);
+			items.forEach((li) => (li.querySelector('strong')!.textContent = show(at(Number(li.dataset.n)))));
+			const closes = at(0);
+			const notes = [];
+			if (shift) notes.push(plan.dataset.gap!.replace('{n}', '75'));
+			if (at(180) > new Date(closes.getFullYear() + 1, 3, 15)) notes.push(plan.dataset.tax!.replace('{y}', String(closes.getFullYear())));
+			say.textContent = notes.join(' ');
+			say.hidden = !notes.length;
+		};
+		const soon = new Date();
+		soon.setDate(soon.getDate() + 60);
+		date.value = `${soon.getFullYear()}-${String(soon.getMonth() + 1).padStart(2, '0')}-${String(soon.getDate()).padStart(2, '0')}`;
+		form.hidden = false;
+		form.addEventListener('submit', (e) => e.preventDefault());
+		form.addEventListener('input', draw);
+		draw();
+	});
+</script>
+
+<style>
+	.plan { margin: clamp(1.8rem, 4vw, 3.2rem) 0; }
+	.plan__form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.6rem; margin-bottom: clamp(1.8rem, 4vw, 3.4rem); }
+	.plan__form[hidden] { display: none; }
+	.plan__form > label:first-child { font-family: var(--font-serif); font-size: clamp(1.4rem, 2.2vw, 2rem); color: #fff; }
+	.plan__form input[type='date'] { min-height: 3.2rem; padding: 0.5rem 1rem; border: 1px solid #fff; border-radius: 0; background: transparent; font: inherit; font-size: 1.15rem; color: #fff; color-scheme: dark; }
+	.plan__ext { display: flex; align-items: center; gap: 0.7rem; cursor: pointer; color: #cfd9e4; }
+	.plan__ext input { width: 1.35rem; height: 1.35rem; margin: 0; accent-color: #f0b48c; }
+	.plan__form :is(input):focus-visible { outline: 3px solid var(--dusk); outline-offset: 2px; }
+	.plan__days { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem clamp(1.5rem, 4vw, 4rem); margin: 0; padding: 0; list-style: none; }
+	.plan__days li { display: flex; flex-direction: column; }
+	.plan__day { color: #ffdcc2; }
+	.plan__days strong { margin: 0.25rem 0 0.5rem; font-family: var(--font-serif); font-size: clamp(2.2rem, 5vw, 5rem); font-weight: 340; line-height: 0.98; letter-spacing: -0.045em; color: #fff; font-variant-numeric: lining-nums; }
+	.plan__bars { position: relative; display: grid; gap: 3px; margin-top: clamp(1.5rem, 3vw, 2.6rem); font-size: 0.95rem; }
+	.plan__bar { padding: 0.65rem 0.9rem; white-space: nowrap; }
+	.plan__bar--45 { width: 25%; min-width: max-content; background: var(--dusk); color: var(--night); }
+	.plan__bar--180 { background: #1f4468; color: #fff; }
+	.plan__say { max-width: 46rem; margin: 1.4rem 0 0; font-size: 1.1rem; line-height: 1.6; color: #fff; }
+	.plan__fine { margin: 0.9rem 0 0; color: #a9b8c8; }
+	@media (max-width: 760px) {
+		.plan__days { grid-template-columns: 1fr; gap: 0; }
+		.plan__days li { padding: 1rem 0; border-top: 1px solid #35516f; }
+		.plan__days strong { font-size: 2.9rem; }
+	}
+</style>

@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import BOVForm from '../../../components/BOVForm.astro';
+import FaqSplit from '../../../components/pages/FaqSplit.astro';
+import TitleHeld from '../../../components/pages/TitleHeld.astro';
+import '../../../styles/rest.css';
 import { site } from '../../../data/site';
 import { ES } from '../../../data/esSlugs';
 
@@ -68,7 +71,7 @@ const faqSchema = {
 	</section>
 
 	<section class="section">
-		<div class="container narrow">
+		<div class="container rp-split">
 			<h2>Una mano firme en un proceso difícil</h2>
 			<p>
 				Cuando un edificio de apartamentos pasa por un fideicomiso o una herencia, las personas responsables muchas veces están manejando el duelo, la
@@ -89,27 +92,24 @@ const faqSchema = {
 		</div>
 	</section>
 
-	<section class="section section-alt">
-		<div class="container narrow">
-			<h2>Preguntas sobre la venta de fideicomisos y herencias</h2>
-			<div class="faq-list">
-				{
-					faqs.map((f) => (
-						<details class="faq-item">
-							<summary>{f.q}</summary>
-							<p set:html={f.a} />
-						</details>
-					))
-				}
-			</div>
-			<p class="faq-cta">
+	<TitleHeld lang="es" />
+
+	<section class="section">
+		<FaqSplit title="Preguntas sobre la venta de fideicomisos y herencias">
+			{faqs.map((f) => (
+				<details>
+					<summary>{f.q}</summary>
+					<p set:html={f.a} />
+				</details>
+			))}
+			<p slot="side">
 				Vea más respuestas en nuestras <a href="/es/preguntas-frecuentes/">preguntas frecuentes completas</a>. Esta página es información general, no asesoría
 				legal ni de impuestos. Consulte con su abogado y su contador.
 			</p>
-		</div>
+		</FaqSplit>
 	</section>
 
-	<section class="section" id="formulario">
+	<section class="section section-alt" id="formulario">
 		<div class="container">
 			<BOVForm
 				lang="es"
@@ -120,53 +120,3 @@ const faqSchema = {
 	</section>
 </BaseLayout>
 
-<style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: clamp(3rem, 7vw, 5rem);
-	}
-
-	.page-hero p {
-		max-width: 700px;
-		font-size: 1.1rem;
-		line-height: 1.7;
-	}
-
-	.narrow {
-		max-width: 720px;
-	}
-
-	.narrow p {
-		font-size: 1.05rem;
-		line-height: 1.75;
-	}
-
-	.faq-list {
-		display: grid;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-
-	.faq-item {
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 0;
-		padding: 1.15rem 1.5rem;
-	}
-
-	.faq-item summary {
-		font-weight: 600;
-		cursor: pointer;
-		color: var(--navy-dark);
-	}
-
-	.faq-item p {
-		margin-top: 0.75rem;
-		margin-bottom: 0;
-	}
-
-	.faq-cta {
-		margin-top: 1.5rem;
-		font-size: 0.9rem;
-	}
-</style>

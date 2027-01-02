@@ -1,0 +1,67 @@
+/* Small pages: thank-you, 404, link page, legal, sales map. */
+#main .ty-hero { text-align: left; }
+#main .ty-hero__badge { display: none; }
+#main .ty-hero :is(h1, p) { margin-inline: 0; }
+#main .ty-hero a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+#main .ty-next h2 { text-align: left; margin-bottom: 2rem; }
+#main .ty-grid { grid-template-columns: 1fr; gap: 0; }
+#main .ty-card { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 0.3rem 3rem; align-items: center; padding: clamp(1.1rem, 2.4vw, 2rem) 0; border: 0; border-top: 1px solid var(--navy-dark); background: none; transition: padding 0.5s var(--ease); }
+#main .ty-card:hover { padding-left: 1.2rem; }
+#main .ty-card h3 { grid-row: 1 / span 2; margin: 0; font-size: clamp(1.8rem, 3.8vw, 3.6rem); font-weight: 345; line-height: 1; letter-spacing: -0.034em; }
+#main .ty-card:hover h3 { color: #974a27; }
+#main .ty-card p { align-self: end; margin: 0; font-size: 1.05rem; }
+#main .ty-card span { align-self: start; margin: 0; font-size: 1rem; }
+#main .ty-back { text-align: left; }
+@media (max-width: 760px) { #main .ty-card { grid-template-columns: minmax(0, 1fr); } #main .ty-card h3 { grid-row: auto; } }
+
+#main .not-found__submarkets { display: block; columns: 17rem 4; column-gap: 2.5rem; margin-top: 1.5rem; }
+#main .submarket-chip { display: block; padding: 0.55rem 0; border: 0; border-top: 1px solid var(--border); break-inside: avoid; font-size: clamp(1.25rem, 1.7vw, 1.6rem); letter-spacing: -0.016em; }
+#main .submarket-chip:hover { color: #974a27; }
+#main .not-found__actions .btn-outline { border-color: rgb(255 255 255 / 0.7); background: transparent; color: #fff; }
+#main .not-found__actions .btn-outline:hover { border-color: #fff; background: #fff; color: var(--night); }
+
+/* The link page people open from our social profiles */
+#main .links { padding: 0 0 4rem; background: var(--night); color: #cfd9e4; }
+#main .links__wrap { max-width: 34rem; padding-inline: 1.35rem; text-align: left; }
+#main .links__avatar { width: 100%; height: auto; margin: 0 0 1.5rem; border: 0; border-radius: 0; background: none; aspect-ratio: 5 / 4; object-fit: cover; object-position: 50% 12%; mask-image: linear-gradient(#000 62%, transparent); }
+#main .links h1 { margin: -4.6rem 0 0.7rem; position: relative; font-size: clamp(2.5rem, 11vw, 3.6rem); font-weight: 345; line-height: 0.96; letter-spacing: -0.04em; color: #fff; }
+#main .links__lead { max-width: none; margin: 0 0 1.6rem; font-size: 1.08rem; color: #cfd9e4; }
+#main .links__featured { padding: 1.5rem 1.4rem; background: var(--dusk); box-shadow: none; text-align: left; }
+#main .links__featured:is(:hover, :focus-visible) { transform: none; background: #fff; }
+#main .links__featured strong { font-family: var(--font-serif); font-size: 1.7rem; font-weight: 400; line-height: 1.08; letter-spacing: -0.024em; }
+#main .links__featured span { margin-top: 0.5rem; font-size: 1rem; }
+#main .links h2 { margin: 2.6rem 0 0.4rem; font-size: 1.05rem; font-weight: 500; letter-spacing: 0; color: #ffdcc2; }
+#main .links__list { gap: 0; }
+#main .links__list .links__btn, #main .links__list:not(.links__list--articles):not(.links__list--listings) .links__btn { padding: 1.05rem 0; border: 0; border-top: 1px solid #27425f; background: none; }
+#main .links__list .links__btn:is(:hover, :focus-visible) { transform: none; box-shadow: none; }
+#main .links__list .links__btn strong { font-family: var(--font-serif); font-size: 1.4rem; font-weight: 390; line-height: 1.15; letter-spacing: -0.018em; color: #fff; }
+#main .links__list .links__btn:hover strong { color: var(--dusk); }
+#main .links__list .links__btn span { font-size: 1rem; color: #cfd9e4; }
+#main .links__foot, #main .links__foot a { color: #cfd9e4; }
+
+/* Legal pages */
+#main .legal .narrow { max-width: var(--max-width); }
+#main .legal h1 { margin: 0 0 1rem; max-width: 12em; font-size: clamp(2.8rem, 6vw, 6rem); font-weight: 340; line-height: 0.96; letter-spacing: -0.042em; }
+#main .legal h2 { margin: 2.6rem 0 0.7rem; padding-top: 1.1rem; border-top: 1px solid var(--border); font-size: clamp(1.5rem, 2.2vw, 2rem); font-weight: 380; letter-spacing: -0.022em; }
+#main .legal :is(p, ul) { max-width: 48rem; font-size: 1.08rem; line-height: 1.7; }
+
+/* The sales map page */
+#main .filters { gap: 1.5rem clamp(1.5rem, 4vw, 4rem); margin-bottom: 2rem; }
+#main .filters__group label { font-size: 1rem; font-weight: 500; color: #974a27; }
+#main .filters__group select { appearance: none; min-width: 15rem; padding: 0.3rem 2rem 0.45rem 0; border: 0; border-bottom: 1px solid var(--navy-dark); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20' fill='none' stroke='%23b0603a' stroke-width='2'%3E%3Cpath d='M4 7l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 0.2rem center; font-family: var(--font-serif); font-size: clamp(1.2rem, 1.7vw, 1.5rem); color: var(--navy-dark); }
+#main .sales-map-layout { gap: 3px; grid-template-columns: minmax(0, 1fr) 25rem; }
+#main #sales-map { border: 0; }
+#main .sales-map-legend { border: 0; background: var(--night); font-size: 0.95rem; font-weight: 400; color: #fff; }
+#main .dot { border: 0; box-shadow: none; }
+#main .dot--apartment { background: #6f9fd0; }
+#main .dot--land { background: var(--dusk); }
+#main .sales-list-wrap { border: 0; background: var(--night); scrollbar-color: #4d6a88 transparent; }
+#main .sales-item { gap: 1.1rem; padding: 1rem 1.2rem; border-color: #27425f; }
+#main .sales-item.is-active { background: #12304e; }
+#main :is(.sales-item img, .sales-item__noimg) { width: 104px; height: 80px; background: #12304e; }
+#main .sales-item__name { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 390; line-height: 1.15; letter-spacing: -0.014em; color: #fff; }
+#main .sales-item__meta { font-size: 0.95rem; color: #cfd9e4; }
+#main .sales-item__show { font-size: 0.95rem; color: #ffdcc2; }
+#main .sales-map-empty { color: #cfd9e4; }
+#main .sales-map-note { font-size: 0.98rem; }
+@media (max-width: 900px) { #main .sales-map-layout { grid-template-columns: minmax(0, 1fr); } #main .filters__group, #main .filters__group select { width: 100%; } }

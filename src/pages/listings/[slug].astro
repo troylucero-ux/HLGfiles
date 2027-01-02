@@ -1,4 +1,5 @@
 ---
+import '../../styles/listing.css';
 import { photoSizes } from '../../lib/photoSizes';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
@@ -183,7 +184,7 @@ const videoSchema = listing.youtubeId
 	: null;
 ---
 
-<BaseLayout title={seoTitle} description={seoDescription} image={listing.image} hideStickyCta>
+<BaseLayout title={seoTitle} description={seoDescription} image={listing.image} hideStickyCta darkTop>
 	<script type="application/ld+json" set:html={JSON.stringify(schema)} />
 	{videoSchema && <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />}
 
@@ -427,7 +428,7 @@ const videoSchema = listing.youtubeId
 					{listing.walk.closest.length > 0 && (
 						<ul class="lwalk__closest" role="list">
 							{listing.walk.closest.map((c) => (
-								<li>
+								<li style={`--min: ${c.minutes}`}>
 									<span class="lico lico--sm">
 										<svg viewBox="0 0 20 20" aria-hidden="true" set:html={ICON[kindIcon(c.kind)]} />
 									</span>

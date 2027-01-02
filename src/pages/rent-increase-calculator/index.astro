@@ -1,8 +1,10 @@
 ---
+import '../../styles/tools.css';
+import FaqSplit from '../../components/pages/FaqSplit.astro';
+import { toParts } from '../../lib/inlineLinks';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BOVForm from '../../components/BOVForm.astro';
 import GoogleStars from '../../components/GoogleStars.astro';
-import ArticleFaq from '../../components/ArticleFaq.astro';
 import { stripLinks } from '../../lib/inlineLinks';
 import { site } from '../../data/site';
 
@@ -191,6 +193,7 @@ const rentGapExamples = [
 						<div class="ri-field">
 							<label for="ri-pct">Increase you plan to give (%)</label>
 							<input id="ri-pct" type="number" inputmode="decimal" min="0" step="0.1" value="3" />
+							<input class="ri-slide" id="ri-slide" type="range" min="0" max="3" step="0.05" value="3" aria-label="Slide the increase" />
 							<span class="ri-hint" id="ri-pct-hint">The limit is 3%.</span>
 						</div>
 						<div class="ri-field">
@@ -234,11 +237,17 @@ const rentGapExamples = [
 				<a class="ri-call" href={`tel:+1${site.phone.replace(/\D/g, '')}`}>Or call {site.phone}</a>
 			</div>
 		</div>
+	</section>
 
+	<section class="skip">
 		<div class="container">
-			<div class="ri-card ri-skip">
-				<h2>The Cost of Skipping Increases</h2>
-				<p class="ri-skip__lede" id="ri-skip-lede"></p>
+			<h2>The Cost of Skipping Increases</h2>
+			<p class="ri-skip__lede" id="ri-skip-lede"></p>
+			<div class="skip__bars" id="ri-skip-bars" aria-hidden="true">
+				{[1, 2, 3, 4, 5].map((y) => <div><strong></strong><i></i><span>Year {y}</span></div>)}
+			</div>
+			<details>
+				<summary>See the rent per unit, year by year</summary>
 				<div class="ri-table-wrap">
 					<table class="ri-table">
 						<thead>
@@ -252,8 +261,13 @@ const rentGapExamples = [
 						<tbody id="ri-skip-body"></tbody>
 					</table>
 				</div>
-				<p class="ri-skip__note" id="ri-skip-note"></p>
-			</div>
+			</details>
+			<p class="ri-skip__note" id="ri-skip-note"></p>
+		</div>
+	</section>
+
+	<section class="section" aria-label="Keep this page">
+		<div class="container">
 			<aside class="ri-bookmark" aria-label="Bookmark this page">
 				<h2>Bookmark this page and check back</h2>
 				<p>
@@ -511,9 +525,14 @@ const rentGapExamples = [
 	</section>
 
 	<section class="section section-alt">
-		<div class="container ri-faq">
-			<ArticleFaq faqs={faqs} />
-		</div>
+		<FaqSplit title="Frequently Asked Questions">
+			{faqs.map((f) => (
+				<details>
+					<summary>{f.q}</summary>
+					<p>{toParts(f.a).map((part) => (part.href ? <a href={part.href} {...(part.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{part.text}</a> : part.text))}</p>
+				</details>
+			))}
+		</FaqSplit>
 	</section>
 
 	<section class="section" id="bov-form">
@@ -601,6 +620,11 @@ const rentGapExamples = [
 		$('ri-pct-hint').textContent = rule.pctHint;
 		$('ri-rent-label').textContent = rule.rentLabel;
 
+		const slide = $('ri-slide');
+		slide.max = String(rule.limit ?? 3);
+		slide.value = String(pct || 0);
+		slide.style.setProperty('--at', `${Math.min(100, ((pct || 0) / Number(slide.max)) * 100)}%`);
+
 		const flag = $('ri-flag');
 		flag.hidden = true;
 		if (!(pct >= 0)) pct = 0;
@@ -640,13 +664,19 @@ const rentGapExamples = [
 		const body = $('ri-skip-body');
 		body.innerHTML = '';
 		let running = 0;
+		const totals = [];
 		for (let y = 1; y <= 5; y++) {
 			const raised = rent * Math.pow(1 + effPct / 100, y);
 			running += (raised - rent) * 12 * units;
+			totals.push(running);
 			const tr = document.createElement('tr');
 			tr.innerHTML = `<th scope="row">Year ${y}</th><td>${money(raised)}</td><td>${money(rent)}</td><td>${money(running)}</td>`;
 			body.appendChild(tr);
 		}
+		[...$('ri-skip-bars').children].forEach((d, i) => {
+			d.querySelector('strong').textContent = money(totals[i]);
+			d.querySelector('i').style.height = `${running > 0 ? Math.max(1, (totals[i] / running) * 78) : 0}%`;
+		});
 		const yr5 = (rent * Math.pow(1 + effPct / 100, 5) - rent) * 12 * units;
 		const val5 = cap > 0 ? yr5 / (cap / 100) : 0;
 		$('ri-skip-lede').textContent =
@@ -671,6 +701,10 @@ const rentGapExamples = [
 	$('ri-rent').addEventListener('input', () => {
 		const d = digits($('ri-rent').value);
 		$('ri-rent').value = d ? Math.round(d).toLocaleString('en-US') : '';
+		update();
+	});
+	$('ri-slide').addEventListener('input', () => {
+		$('ri-pct').value = $('ri-slide').value;
 		update();
 	});
 	update();

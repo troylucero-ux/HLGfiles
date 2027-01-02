@@ -54,7 +54,6 @@ const latest = es
 	? [...postsEs].sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3).map((p) => ({ href: `/es/insights/${p.slug}/`, title: p.title, when: formatTrimestre(p.date), cover: p.slug, enSlug: p.enSlug }))
 	: latestEn.map((p) => ({ href: p.href, title: p.title, when: formatQuarter(p.date), cover: p.href === SUBMARKET_UPDATE.href ? 'la-submarket-update' : p.href.split('/')[2], enSlug: undefined }));
 
-// icon: path data for a 24x24 line icon
 const tools = [
 	{
 		href: '/property-value/',
@@ -62,7 +61,6 @@ const tools = [
 		title: 'Property Value Calculator',
 		text: 'Enter your rents and building details to see a value range based on recent sales in your neighborhood.',
 		cta: 'Estimate my value',
-		icon: 'M3 21V10l9-7 9 7v11M9 21v-6h6v6',
 	},
 	{
 		href: '/measure-ula-calculator/',
@@ -70,7 +68,6 @@ const tools = [
 		title: 'Measure ULA Calculator',
 		text: 'See transfer taxes and what you would have left at any sale price, and when a higher price leaves you with less.',
 		cta: 'Check my net proceeds',
-		icon: 'M5 3h14v18H5zM8 7h8M8 12h2M14 12h2M8 16h2M14 16h2',
 	},
 	{
 		href: '/rent-increase-calculator/',
@@ -78,7 +75,6 @@ const tools = [
 		title: 'Rent Increase Calculator',
 		text: 'See what the legal increase could add to income, value and refinancing in Los Angeles, Pasadena, Santa Monica and West Hollywood.',
 		cta: 'See the upside',
-		icon: 'M3 17l6-6 4 4 8-8M15 7h6v6',
 	},
 	{
 		href: '/market-report/',
@@ -86,7 +82,6 @@ const tools = [
 		title: 'Monthly Market Report',
 		text: 'Sales, price per unit, cap rates and the 10-year Treasury, built from sales data and updated monthly.',
 		cta: 'Read the report',
-		icon: 'M4 20V10M10 20V4M16 20v-7M22 20H2',
 	},
 	{
 		href: '/triple-net-dst/',
@@ -94,7 +89,6 @@ const tools = [
 		title: 'Triple Net & DST Calculators',
 		text: 'Thinking about a passive 1031 replacement? Compare the options and try the numbers on your own building.',
 		cta: 'Compare options',
-		icon: 'M4 8h13l-3-3M20 16H7l3 3',
 	},
 	{
 		href: '/faqs/',
@@ -102,7 +96,6 @@ const tools = [
 		title: 'Owner FAQs',
 		text: 'Short answers to common questions about selling, value, rent control, Measure ULA, taxes and 1031 exchanges.',
 		cta: 'Find an answer',
-		icon: 'M12 22a10 10 0 100-20 10 10 0 000 20zM9.3 9.3a2.8 2.8 0 115 1.7c-.9.8-2.3 1.4-2.3 3M12 17.5v.1',
 	},
 ].map(({ es: spanish, ...t }) => (es ? { ...t, ...spanish } : t));
 
@@ -152,19 +145,16 @@ const listSchema = {
 		</div>
 	</section>
 
-	<section class="section res-tools" aria-labelledby="tools-heading">
+	<section class="tools" aria-labelledby="tools-heading">
 		<div class="container">
 			<h2 id="tools-heading">{t.tools}</h2>
-			<ul class="tool-grid" role="list">
+			<ul role="list">
 				{tools.map((tool) => (
 					<li>
-						<a href={tool.href} class="tool-card">
-							<span class="tool-card__icon" aria-hidden="true">
-								<svg viewBox="0 0 24 24"><path d={tool.icon} /></svg>
-							</span>
+						<a href={tool.href}>
 							<h3>{tool.title}</h3>
 							<p>{tool.text}</p>
-							<span class="tool-card__cta">{tool.cta} &rarr;</span>
+							<span>{tool.cta} &rarr;</span>
 						</a>
 					</li>
 				))}
@@ -172,338 +162,124 @@ const listSchema = {
 		</div>
 	</section>
 
-	<section class="section section-alt" aria-labelledby="guides-heading">
-		<div class="container">
-			<h2 id="guides-heading">{t.topics}</h2>
-			<ul class="topic-grid" role="list">
-				{topicCards.map((c) => (
-					<li class="topic-card" id={es ? c.id : undefined}>
+	<section class="section" aria-labelledby="guides-heading">
+		<div class="container find">
+			<div class="find__pick">
+				<h2 id="guides-heading">{t.topics}</h2>
+				{topicCards.map((c, i) => (
+					<label><input type="radio" name="topic" value={String(i)} checked={i === 0} /><span>{c.title}</span></label>
+				))}
+			</div>
+			<div class="find__show">
+				{topicCards.map((c, i) => (
+					<div class="find__topic" data-i={i} id={es ? c.id : undefined}>
 						<h3>{es ? c.title : <a href={`/owner-guides/#${c.id}`}>{c.title}</a>}</h3>
 						<p>{c.intro}</p>
 						<ul role="list">
-							{c.list.slice(0, 2).map((p) => (
-								<li><a href={p.href}>{p.title}</a></li>
+							{(es ? c.list : c.list.slice(0, 4)).map((p) => (
+								<li>
+									<a href={p.href}>
+										<Cover slug={p.href.split('/').filter(Boolean).pop()!} enSlug={es ? postsEs.find((x) => p.href.endsWith(`/${x.slug}/`))?.enSlug : undefined} sizes="160px" />
+										<span>{p.title}</span>
+									</a>
+								</li>
 							))}
 						</ul>
-						{!es && <a class="topic-card__all" href={`/owner-guides/#${c.id}`}>See this topic ({c.list.length} {c.list.length === 1 ? 'guide' : 'guides'}) &rarr;</a>}
-						{es && c.list.length > 2 && (
-							<details class="topic-card__more">
-								<summary>Ver {c.list.length - 2} {c.list.length === 3 ? 'guía más' : 'guías más'}</summary>
-								<ul role="list">
-									{c.list.slice(2).map((p) => (
-										<li><a href={p.href}>{p.title}</a></li>
-									))}
-								</ul>
-							</details>
-						)}
-					</li>
+						{!es && <a class="find__all" href={`/owner-guides/#${c.id}`}>See this topic ({c.list.length} {c.list.length === 1 ? 'guide' : 'guides'}) &rarr;</a>}
+					</div>
 				))}
-				<li class:list={['topic-card', 'topic-card--dark', { 'topic-card--row': topicCards.length % 3 === 0 }]}>
-					<h3>{t.ask}</h3>
-					<p>{t.askText}</p>
-					<a href={t.askHref} class="topic-card__btn">{t.askButton}</a>
-					<a href={`tel:+1${site.phone.replace(/\D/g, '')}`} class="topic-card__call">{t.call} {site.phone}</a>
-				</li>
-			</ul>
+			</div>
 		</div>
 	</section>
 
-	<section class="section" aria-labelledby="latest-heading">
+	<section class="ask">
+		<div class="container ask__row">
+			<div>
+				<h2>{t.ask}</h2>
+				<p>{t.askText}</p>
+			</div>
+			<div class="ask__acts">
+				<a href={t.askHref} class="ask__btn">{t.askButton}</a>
+				<a href={`tel:+1${site.phone.replace(/\D/g, '')}`}>{t.call} {site.phone}</a>
+			</div>
+		</div>
+	</section>
+
+	<section class="section fresh" aria-labelledby="latest-heading">
 		<div class="container">
 			<h2 id="latest-heading">{t.latest}</h2>
-			<ul class="latest-grid" role="list">
+			<ul role="list">
 				{latest.map((p) => (
 					<li>
-						<a href={p.href} class="latest-card">
+						<a href={p.href}>
 							<Cover slug={p.cover} enSlug={p.enSlug} />
-							<div>
-								<span>{p.when}</span>
-								<h3>{p.title}</h3>
-							</div>
+							<span>{p.when}</span>
+							<h3>{p.title}</h3>
 						</a>
 					</li>
 				))}
 			</ul>
-			<p class="latest-more"><a href={t.allHref} class="btn btn-outline">{t.all}</a></p>
+			<p><a href={t.allHref} class="btn btn-outline">{t.all}</a></p>
 		</div>
 	</section>
 </BaseLayout>
 
 <style>
-	.res-hero {
-		color: #fff;
-		background: var(--navy-dark);
-		padding-block: 2.25rem clamp(3rem, 6vw, 4.5rem);
+	ul { margin: 0; padding: 0; list-style: none; }
+	:global(#main) .tools h2, :global(#main) .find h2, :global(#main) .fresh h2 { margin: 0 0 clamp(1.4rem, 3vw, 2.4rem); font-size: clamp(2.1rem, 3.9vw, 3.7rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+	/* ---------- Tools: a night index ---------- */
+	.tools { padding-block: clamp(3.5rem, 7vw, 7rem) clamp(2.5rem, 5vw, 5rem); background: var(--night); color: #cfd9e4; }
+	:global(#main) .tools h2 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); color: #ffdcc2; letter-spacing: -0.01em; }
+	.tools a { display: grid; gap: 0.3rem 3rem; padding: clamp(1.1rem, 2.2vw, 1.9rem) 0; border-top: 1px solid #27425f; color: inherit; transition: padding 0.6s var(--ease); }
+	.tools a:hover { text-decoration: none; }
+	:global(#main) .tools h3 { margin: 0; font-size: clamp(1.9rem, 4.6vw, 4.4rem); font-weight: 340; line-height: 1; letter-spacing: -0.038em; color: #fff; transition: color 0.3s ease; }
+	.tools p { margin: 0; max-width: 32rem; line-height: 1.55; }
+	.tools a > span { color: #ffdcc2; font-weight: 600; }
+	.tools a:focus-visible { outline: 3px solid var(--dusk); outline-offset: 3px; }
+	@media (min-width: 1000px) {
+		.tools a { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: center; }
+		.tools h3 { grid-row: 1 / span 2; }
+		.tools p { align-self: end; }
+		.tools a > span { align-self: start; }
 	}
+	@media (hover: hover) { .tools ul:hover h3 { color: #6f859d; } .tools li a:is(:hover, :focus-visible) { padding-left: 1.5rem; } :global(#main) .tools li a:is(:hover, :focus-visible) h3 { color: var(--dusk); } }
 
-	.res-hero__eyebrow {
-		display: inline-block;
-		font-size: 0.875rem;
-		font-weight: 700;
-		color: var(--gold-light);
-		margin-bottom: 0.9rem;
-	}
+	/* ---------- Guides by topic ---------- */
+	.find { display: grid; gap: 2rem; }
+	.find__pick input { position: absolute; opacity: 0; }
+	.find__pick label { display: block; border-top: 1px solid var(--border); cursor: pointer; }
+	.find__pick label span { display: block; padding: 0.95rem 0; font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 1.85rem); font-weight: 380; line-height: 1.15; letter-spacing: -0.02em; color: #66788b; transition: color 0.3s ease, padding 0.5s var(--ease); }
+	.find__pick label:hover span { color: var(--navy-dark); }
+	.find__pick :checked + span { padding-left: 1rem; color: #974a27; }
+	.find__pick :focus-visible + span { outline: 3px solid var(--dusk); outline-offset: -3px; }
+	.find__topic { display: none; }
+	.find:has([value='0']:checked) [data-i='0'], .find:has([value='1']:checked) [data-i='1'], .find:has([value='2']:checked) [data-i='2'], .find:has([value='3']:checked) [data-i='3'], .find:has([value='4']:checked) [data-i='4'], .find:has([value='5']:checked) [data-i='5'], .find:has([value='6']:checked) [data-i='6'], .find:has([value='7']:checked) [data-i='7'] { display: block; }
+	.find__topic:target { display: block; }
+	.find__topic h3 { margin: 0 0 0.6rem; font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 360; letter-spacing: -0.028em; }
+	.find__topic h3 a { color: inherit; }
+	.find__topic > p { max-width: 38rem; margin: 0 0 1.4rem; font-size: 1.1rem; line-height: 1.6; }
+	.find__topic li a { display: grid; grid-template-columns: clamp(5.5rem, 9vw, 8rem) minmax(0, 1fr); gap: 1.2rem; align-items: center; padding: 0.9rem 0; border-top: 1px solid var(--border); font-family: var(--font-serif); font-size: clamp(1.15rem, 1.6vw, 1.4rem); line-height: 1.22; letter-spacing: -0.012em; color: var(--navy-dark); }
+	.find__topic li a:hover { color: #974a27; text-decoration: none; }
+	.find__topic li :global(img), .find__topic li :global(.cover) { aspect-ratio: 4 / 3; }
+	.find__all { display: inline-block; margin-top: 1.1rem; font-weight: 600; }
+	@media (min-width: 1000px) { .find { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; } .find__pick { position: sticky; top: calc(var(--header-h) + 2rem); } .find__show { min-height: 44rem; } }
 
-	.res-hero h1 {
-		color: #fff;
-		font-size: clamp(2.1rem, 4.6vw, 3.4rem);
-		max-width: 26ch;
-		text-wrap: balance;
-		margin: 0 0 1rem;
-	}
+	/* ---------- Ask ---------- */
+	.ask { padding-block: clamp(3rem, 6vw, 5.5rem); background: var(--dusk); color: var(--night); }
+	.ask__row { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 2rem 4rem; }
+	:global(#main) .ask h2 { margin: 0 0 0.8rem; max-width: 12em; font-size: clamp(2.3rem, 4.8vw, 4.6rem); font-weight: 345; line-height: 0.98; letter-spacing: -0.036em; color: var(--night); }
+	.ask p { max-width: 36rem; margin: 0; font-size: 1.12rem; line-height: 1.6; }
+	.ask__acts { display: grid; gap: 0.9rem; justify-items: start; }
+	.ask__acts a { color: var(--night); text-decoration: underline; text-underline-offset: 4px; }
+	.ask__acts .ask__btn { padding: 1.05rem 1.9rem; background: var(--night); color: #fff; font-weight: 600; text-decoration: none; transition: background 0.3s ease; }
+	.ask__acts .ask__btn:hover { background: #14477a; }
 
-	.res-hero__lede {
-		max-width: 62ch;
-		font-size: 1.12rem;
-		color: #d7e0ea;
-		margin: 0;
-	}
-
-	.res-hero__lang {
-		margin: 1rem 0 0;
-		font-weight: 600;
-		font-size: 0.92rem;
-	}
-
-	.res-hero__lang a {
-		color: var(--gold-light);
-	}
-
-	.res-tools {
-		padding-top: clamp(3rem, 6vw, 4.5rem);
-	}
-
-	.tool-grid,
-	.topic-grid,
-	.latest-grid {
-		list-style: none;
-		margin: 1.75rem 0 0;
-		padding: 0;
-		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
-		gap: 1.25rem;
-	}
-
-	.tool-card {
-		display: flex;
-		flex-direction: column;
-		height: 100%;
-		padding: 1.6rem 1.6rem 1.4rem;
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-top: 1px solid var(--navy-dark);
-		color: var(--ink);
-		transition: transform 0.2s ease, box-shadow 0.2s ease;
-	}
-
-	.tool-card:hover {
-		transform: translateY(-3px);
-		box-shadow: 0 18px 40px -24px rgba(12, 46, 80, 0.4);
-		text-decoration: none;
-	}
-
-	.tool-card__icon {
-		display: inline-flex;
-		align-items: center;
-		justify-content: center;
-		width: 46px;
-		height: 46px;
-		border-radius: 50%;
-		background: var(--navy-dark);
-		margin-bottom: 1rem;
-	}
-
-	.tool-card__icon svg {
-		width: 22px;
-		height: 22px;
-		fill: none;
-		stroke: var(--gold-light);
-		stroke-width: 1.7;
-		stroke-linecap: round;
-		stroke-linejoin: round;
-	}
-
-	.tool-card h3 {
-		font-size: 1.28rem;
-		margin: 0 0 0.5rem;
-	}
-
-	.tool-card p {
-		color: var(--ink-soft);
-		font-size: 0.95rem;
-		margin: 0 0 1.1rem;
-	}
-
-	.tool-card__cta {
-		margin-top: auto;
-		font-weight: 600;
-		font-size: 0.9rem;
-		color: var(--navy);
-	}
-
-	.topic-card {
-		display: flex;
-		flex-direction: column;
-		background: var(--paper);
-		border: 1px solid var(--border);
-		padding: 1.5rem 1.6rem 1.35rem;
-	}
-
-	.topic-card h3 {
-		font-size: 1.25rem;
-		margin: 0 0 0.5rem;
-	}
-
-	.topic-card h3 a {
-		color: var(--navy-dark);
-	}
-
-	.topic-card > p {
-		color: var(--ink-soft);
-		font-size: 0.93rem;
-		margin: 0 0 0.9rem;
-	}
-
-	.topic-card ul {
-		list-style: none;
-		margin: 0 0 1rem;
-		padding: 0;
-		border-top: 1px solid var(--border-soft);
-	}
-
-	.topic-card ul li {
-		padding: 0.55rem 0;
-		border-bottom: 1px solid var(--border-soft);
-		font-size: 0.9rem;
-		line-height: 1.45;
-	}
-
-	.topic-card__all {
-		margin-top: auto;
-		font-weight: 600;
-		font-size: 0.9rem;
-	}
-
-	.topic-card--dark {
-		background: var(--navy-dark);
-		border-color: var(--navy-dark);
-		grid-column: span 2;
-		justify-content: center;
-		align-items: flex-start;
-	}
-
-	.topic-card--row {
-		grid-column: 1 / -1;
-	}
-
-	.topic-card__more {
-		margin-top: auto;
-	}
-
-	.topic-card__more summary {
-		padding-block: 0.3rem;
-		font-weight: 600;
-		font-size: 0.9rem;
-		color: var(--navy);
-		cursor: pointer;
-	}
-
-	.topic-card__more ul {
-		margin: 0.5rem 0 0;
-	}
-
-	.topic-card--dark h3 {
-		color: #fff;
-		font-size: 1.55rem;
-	}
-
-	.topic-card--dark > p {
-		color: #d7e0ea;
-		max-width: 52ch;
-	}
-
-	.topic-card__btn {
-		background: var(--gold-light);
-		color: var(--navy-dark);
-		font-weight: 700;
-		font-size: 0.875rem;
-		padding: 0.8rem 1.3rem;
-		border-radius: 0;
-	}
-
-	.topic-card__call {
-		color: #fff;
-		margin-top: 0.8rem;
-		font-weight: 600;
-	}
-
-	.latest-card {
-		display: block;
-		height: 100%;
-		border: 1px solid var(--border);
-		background: var(--paper);
-		color: var(--ink);
-	}
-
-	.latest-card:hover {
-		border-color: var(--gold);
-		text-decoration: none;
-	}
-
-	.latest-card img {
-		width: 100%;
-		aspect-ratio: 4 / 3;
-		object-fit: cover;
-	}
-
-	.latest-card .latest-card__blank {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		aspect-ratio: 4 / 3;
-		background: var(--navy-dark);
-		color: var(--gold-light);
-		font-family: var(--font-serif);
-		font-size: 1.5rem;
-		text-transform: none;
-		letter-spacing: 0;
-	}
-
-	.latest-card div {
-		padding: 1rem 1.2rem 1.2rem;
-	}
-
-	.latest-card span {
-		font-size: 0.875rem;
-		color: var(--ink-light);
-	}
-
-	.latest-card h3 {
-		font-size: 1.1rem;
-		margin: 0.35rem 0 0;
-	}
-
-	.latest-more {
-		margin: 1.75rem 0 0;
-	}
-
-	@media (max-width: 960px) {
-		.tool-grid,
-		.topic-grid,
-		.latest-grid {
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-		}
-	}
-
-	@media (max-width: 640px) {
-		.tool-grid,
-		.topic-grid,
-		.latest-grid {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.topic-card--dark {
-			grid-column: auto;
-		}
-	}
+	/* ---------- Latest ---------- */
+	.fresh ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 2rem clamp(1.2rem, 2.4vw, 2.4rem); margin-bottom: 2rem; }
+	.fresh li a { display: block; color: var(--ink); }
+	.fresh li a:hover { text-decoration: none; }
+	.fresh li span { display: block; margin-top: 1rem; color: #974a27; }
+	.fresh h3 { margin: 0.25rem 0 0; font-size: clamp(1.35rem, 2vw, 1.8rem); font-weight: 390; line-height: 1.14; letter-spacing: -0.02em; }
+	.fresh li a:hover h3 { color: #974a27; }
+	@media (prefers-reduced-motion: reduce) { .tools a, .find__pick label span { transition: none; } }
 </style>

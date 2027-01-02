@@ -1,0 +1,60 @@
+/* Shared pieces for the service, team and resource pages: a title on the left with text on the right, full-width night and dusk bands,
+   photo panels, numbered steps and big open figures. Loaded only by the pages that use them. */
+#main :is(.rp-split, .rp-wide) > h2, #main .rp-h2 { margin: 0 0 1.4rem; font-size: clamp(2.1rem, 3.9vw, 3.7rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+#main .rp-split > :is(p, ul), #main .rp-wide > p { max-width: 46rem; font-size: 1.12rem; line-height: 1.72; }
+#main .rp-split > p:first-of-type { font-family: var(--font-serif); font-size: clamp(1.35rem, 2vw, 1.85rem); font-weight: 370; line-height: 1.38; letter-spacing: -0.014em; color: var(--navy-dark); }
+@media (min-width: 1000px) {
+	#main .rp-split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(3rem, 7vw, 8rem); align-items: start; }
+	#main .rp-split > h2 { grid-column: 1; grid-row: 1 / span 12; }
+	#main .rp-split > :not(h2) { grid-column: 2; }
+	#main .rp-split > .rp-full { grid-column: 1 / -1; }
+}
+.rp-night { padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--night); color: #cfd9e4; }
+#main .rp-night :is(h2, h3) { color: #fff; }
+#main .rp-night p a { color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+.rp-dusk { padding-block: clamp(3.5rem, 7vw, 7rem); background: var(--dusk); color: var(--night); }
+#main .rp-dusk :is(h2, h3, p, a) { color: var(--night); }
+
+/* ---------- Plain facts in columns ---------- */
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); column-gap: clamp(1.5rem, 4vw, 4rem); margin-top: clamp(2rem, 4vw, 3.5rem); }
+.rule { padding: 1.3rem 0 1.8rem; border-top: 1px solid var(--navy-dark); }
+.rule__label { display: block; margin-bottom: 0.5rem; font-family: var(--font-serif); font-size: clamp(1.4rem, 2vw, 1.8rem); font-weight: 380; line-height: 1.15; letter-spacing: -0.018em; color: var(--navy-dark); }
+.rule p { margin: 0; line-height: 1.65; }
+
+/* ---------- Photo panels that open ---------- */
+#main .routes { display: flex; gap: 3px; margin: 0; }
+#main .route { position: relative; flex: 1 1 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: clamp(30rem, 46vw, 44rem); padding: clamp(1.3rem, 2.4vw, 2.6rem); overflow: hidden; border: 0; background: var(--night) var(--photo) center / cover; color: #e3e9f0; isolation: isolate; transition: flex-grow 0.8s var(--ease); }
+#main .route::after { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(0deg, rgb(7 26 48 / 0.96) 20%, rgb(7 26 48 / 0.72) 52%, rgb(7 26 48 / 0.12) 88%); }
+#main .route:nth-child(1) { --photo: url('/images/scenes/burlington.webp'); }
+#main .route:nth-child(2) { --photo: url('/images/scenes/ocean.webp'); }
+#main .route:nth-child(3) { --photo: url('/images/scenes/towers.webp'); }
+#main .route h3 { margin: 0 0 0.8rem; font-size: clamp(1.8rem, 2.9vw, 2.8rem); font-weight: 360; line-height: 1.02; letter-spacing: -0.03em; color: #fff; }
+#main .route p { margin: 0 0 1.1rem; max-width: 30rem; line-height: 1.6; }
+#main .route a { color: #ffdcc2; font-weight: 600; }
+@media (hover: hover) and (min-width: 1000px) { #main .route:is(:hover, :focus-within) { flex-grow: 1.35; } }
+@media (max-width: 999px) { #main .routes { flex-direction: column; } #main .route { min-height: 27rem; } }
+
+/* ---------- Steps ---------- */
+#main .steps { display: block; margin: 0; }
+#main .step { display: grid; grid-template-columns: clamp(3.4rem, 8vw, 7rem) minmax(0, 1fr); gap: 0; padding: clamp(1.3rem, 2.6vw, 2.2rem) 0; border: 0; border-top: 1px solid var(--border); background: none; }
+#main .step:first-child { border-color: var(--navy-dark); }
+#main .step__num { display: block; width: auto; height: auto; border: 0; background: none; font-family: var(--font-serif); font-size: clamp(3rem, 6vw, 5.4rem); font-weight: 340; line-height: 0.82; letter-spacing: -0.04em; color: #b0603a; }
+#main .step h3 { margin: 0 0 0.6rem; font-size: clamp(1.4rem, 2vw, 1.85rem); font-weight: 390; line-height: 1.15; letter-spacing: -0.02em; }
+#main .step p { margin: 0; max-width: 42rem; font-size: 1.08rem; line-height: 1.68; }
+@media (min-width: 1000px) { .rp-stick { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(3rem, 7vw, 8rem); align-items: start; } #main .rp-stick > h2 { position: sticky; top: calc(var(--header-h) + 2.5rem); } }
+
+/* ---------- Odds and ends ---------- */
+#main .rp-links { display: grid; gap: 0; }
+#main .rp-links a { padding: 1.2rem 0; border: 0; border-top: 1px solid var(--border); border-radius: 0; background: none; text-align: left; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.6vw, 2.3rem); font-weight: 370; line-height: 1.15; letter-spacing: -0.022em; color: var(--navy-dark); transition: color 0.3s ease, padding 0.5s var(--ease); }
+#main .rp-links a:hover { padding-left: 1rem; color: #974a27; text-decoration: none; }
+#main .rp-fine { max-width: 60rem; margin: 2rem 0 0; font-size: 0.95rem; line-height: 1.6; color: var(--ink-light); }
+#main .rp-more { padding-top: clamp(3rem, 6vw, 5.5rem); }
+#main .rp-more > :is(h2, h3) { margin-block: 0 clamp(1.2rem, 2.4vw, 2rem); font-size: clamp(2.1rem, 3.9vw, 3.7rem); font-weight: 350; line-height: 1.02; letter-spacing: -0.03em; }
+#main .rp-more > h3 { margin-top: clamp(2.5rem, 5vw, 4.5rem); font-size: clamp(1.5rem, 2.4vw, 2.2rem); }
+.lang-link { margin-top: 1rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.6rem; }
+.rp-figs { display: flex; flex-wrap: wrap; gap: 1.6rem clamp(2.5rem, 8vw, 8.5rem); margin: 0; }
+.rp-figs dt { order: 2; margin-top: 0.4rem; font-size: 1.05rem; }
+.rp-figs > div { display: flex; flex-direction: column; }
+.rp-figs dd { margin: 0; font-family: var(--font-serif); font-size: clamp(3.4rem, 8.5vw, 8.6rem); font-weight: 340; line-height: 0.92; letter-spacing: -0.055em; }
+@media (prefers-reduced-motion: reduce) { #main .route, #main .rp-links a { transition: none; } }

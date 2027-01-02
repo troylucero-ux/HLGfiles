@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import BOVForm from '../../components/BOVForm.astro';
+import FaqSplit from '../../components/pages/FaqSplit.astro';
+import Portrait from '../../components/Portrait.astro';
+import '../../styles/rest.css';
 import { site, team } from '../../data/site';
 
 const troy = team.find((m) => m.slug === 'troy-lucero')!;
@@ -15,6 +18,17 @@ const explain = [
 	'Taxes on a sale: capital gains, depreciation recapture, and how a 1031 exchange can defer them.',
 	'Measure ULA, the City of Los Angeles transfer tax, and whether it applies to your sale.',
 	'Every document, line by line. The contracts are written in English, and we walk through each one with you in Spanish before you sign.',
+];
+
+// The same list as on the Spanish page, for the language switch.
+const explainEs = [
+	'Cuánto vale su edificio, con una opinión de valor (Broker Opinion of Value) gratis y confidencial.',
+	'Cómo funciona una venta de principio a fin: el precio, las ofertas, el escrow (el proceso de cierre con un tercero neutral) y el día del cierre.',
+	'El control de rentas de Los Ángeles (RSO) y cómo afecta el precio y a sus inquilinos.',
+	'Qué pasa con sus inquilinos cuando se vende el edificio y qué no cambia para ellos.',
+	'Los impuestos de una venta: ganancias de capital, recuperación de la depreciación y cómo un intercambio 1031 puede diferirlos.',
+	'La Medida ULA, el impuesto de transferencia de la Ciudad de Los Ángeles, y si aplica a su venta.',
+	'Cada documento, línea por línea. Los contratos están escritos en inglés, y los revisamos con usted en español antes de que firme.',
 ];
 
 const faqs = [
@@ -75,7 +89,7 @@ const faqSchema = {
 	</section>
 
 	<section class="section">
-		<div class="container narrow">
+		<div class="container rp-split">
 			<h2>Understand Every Step Before You Decide</h2>
 			<p>
 				A building sale involves money, taxes, tenants, and contracts. When the conversation happens in a second language, it is easy to nod along
@@ -89,17 +103,23 @@ const faqSchema = {
 		</div>
 	</section>
 
-	<section class="section section-alt">
-		<div class="container narrow">
-			<h2>The Whole Process, in Plain Language</h2>
-			<ul class="check-list">
-				{explain.map((item) => <li>{item}</li>)}
-			</ul>
+	<section class="talk">
+		<div class="container talk__grid">
+			<div class="talk__text">
+				<h2>The Whole Process, in Plain Language</h2>
+				<div class="talk__pick" role="group" aria-label="Language" hidden>
+					<button type="button" data-l="en" aria-pressed="true">In English</button>
+					<button type="button" data-l="es" aria-pressed="false" lang="es">En español</button>
+				</div>
+				<ul data-l="en">{explain.map((item) => <li>{item}</li>)}</ul>
+				<ul data-l="es" lang="es" hidden>{explainEs.map((item) => <li>{item}</li>)}</ul>
+			</div>
+			<Portrait slug="troy-lucero" alt="Troy Lucero, fluent in Spanish and English" />
 		</div>
 	</section>
 
 	<section class="section">
-		<div class="container narrow">
+		<div class="container rp-split">
 			<h2>Helping Your Parents Sell the Family Building</h2>
 			<p>
 				Often the owners are parents who bought the building many years ago, and their children help with the decision. We are used to that. We can
@@ -114,9 +134,7 @@ const faqSchema = {
 	</section>
 
 	<section class="section section-alt">
-		<div class="container narrow">
-			<h2>Spanish-Speaking Broker FAQs</h2>
-			<div class="faq-list">
+		<FaqSplit title="Spanish-Speaking Broker FAQs">
 				{
 					faqs.map((f) => (
 						<details class="faq-item">
@@ -125,9 +143,8 @@ const faqSchema = {
 						</details>
 					))
 				}
-			</div>
-			<p class="faq-cta">See more answers on our <a href="/faqs/">full FAQ page</a>.</p>
-		</div>
+			<p slot="side">See more answers on our <a href="/faqs/">full FAQ page</a>.</p>
+		</FaqSplit>
 	</section>
 
 	<section class="section">
@@ -141,85 +158,32 @@ const faqSchema = {
 	</section>
 </BaseLayout>
 
+
+<script>
+	const pick = document.querySelector<HTMLElement>('.talk__pick')!;
+	const lists = [...document.querySelectorAll<HTMLElement>('.talk ul')];
+	pick.hidden = false;
+	pick.querySelectorAll('button').forEach((b) =>
+		b.addEventListener('click', () => {
+			pick.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+			lists.forEach((l) => (l.hidden = l.dataset.l !== b.dataset.l));
+		}),
+	);
+</script>
+
 <style>
-	.page-hero {
-		background: var(--paper-alt);
-		padding-block: clamp(3rem, 7vw, 5rem);
-	}
-
-	.page-hero p {
-		max-width: 700px;
-		font-size: 1.1rem;
-		line-height: 1.7;
-	}
-
-	.hero-actions {
-		display: flex;
-		flex-wrap: wrap;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-
-	.narrow {
-		max-width: 720px;
-	}
-
-	.narrow p {
-		font-size: 1.05rem;
-		line-height: 1.75;
-	}
-
-	.check-list {
-		list-style: none;
-		padding: 0;
-		margin: 1.25rem 0 0;
-		display: grid;
-		gap: 0.85rem;
-	}
-
-	.check-list li {
-		position: relative;
-		padding-left: 1.9rem;
-		line-height: 1.65;
-	}
-
-	.check-list li::before {
-		content: '';
-		position: absolute;
-		left: 0;
-		top: 0.5rem;
-		width: 0.9rem;
-		height: 0.5rem;
-		border-left: 2px solid var(--gold-dark);
-		border-bottom: 2px solid var(--gold-dark);
-		transform: rotate(-45deg);
-	}
-
-	.faq-list {
-		display: grid;
-		gap: 0.75rem;
-		margin-top: 1.5rem;
-	}
-
-	.faq-item {
-		background: var(--paper);
-		border: 1px solid var(--border);
-		border-radius: 0;
-		padding: 1.15rem 1.5rem;
-	}
-
-	.faq-item summary {
-		font-weight: 600;
-		cursor: pointer;
-		color: var(--navy-dark);
-	}
-
-	.faq-item p {
-		margin-top: 0.75rem;
-		margin-bottom: 0;
-	}
-
-	.faq-cta {
-		margin-top: 1.5rem;
-	}
+	.talk { overflow: clip; padding-top: clamp(3.5rem, 7vw, 7rem); background: var(--night); color: #cfd9e4; }
+	.talk__grid { display: grid; gap: 1rem clamp(2rem, 6vw, 7rem); }
+	.talk__text { padding-bottom: clamp(2rem, 6vw, 6rem); }
+	.talk h2 { margin: 0 0 1.4rem; max-width: 11em; font-size: clamp(2.3rem, 4.6vw, 4.5rem); font-weight: 345; line-height: 0.98; letter-spacing: -0.035em; color: #fff; }
+	.talk__pick { display: flex; gap: 1.8rem; margin-bottom: 1.2rem; }
+	.talk__pick[hidden], .talk ul[hidden] { display: none; }
+	.talk__pick button { padding: 0.5rem 0; border: 0; border-bottom: 2px solid transparent; background: none; font-family: var(--font-serif); font-size: clamp(1.3rem, 2vw, 1.8rem); color: #a9b8c8; cursor: pointer; }
+	.talk__pick [aria-pressed='true'] { color: #ffdcc2; border-color: var(--dusk); }
+	.talk__pick button:focus-visible { outline: 3px solid var(--dusk); outline-offset: 3px; }
+	.talk ul { margin: 0; padding: 0; list-style: none; }
+	.talk li { padding: 0.95rem 0; border-top: 1px solid #27425f; font-size: 1.1rem; line-height: 1.55; }
+	.talk :global(.portrait) { justify-self: center; align-self: end; }
+	@media (min-width: 1000px) { .talk__grid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } .talk :global(.portrait) { position: sticky; top: calc(100vh - 47rem); width: 27rem; } }
+	@media (max-width: 999px) { .talk :global(.portrait) { width: 17rem; } }
 </style>

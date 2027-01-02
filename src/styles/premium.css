@@ -112,6 +112,10 @@ h2 { line-height: 1.06; letter-spacing: -0.022em; }
 /* The old hand-drawn skylines give way to the real one. */
 .calc-hero__skyline, .t-hero__skyline, [class$='-hero__skyline'] { display: none; }
 
+/* The star line in a header is plain text, not a pill. */
+#main .gstars { padding: 0; border: 0; background: none; font-size: 1rem; font-weight: 500; }
+#main .gstars--dark .gstars__stars { color: var(--dusk); }
+
 /* Chips and small facts in a header read as one line of text instead of pills. */
 #main [class*='-hero__chips'] li { background: none; border: 0; border-left: 1px solid rgb(255 255 255 / 0.4); border-radius: 0; padding: 0.1rem 0 0.1rem 0.9rem; font-size: 0.95rem; font-weight: 500; letter-spacing: 0; }
 #main [class*='-hero__chips'] { gap: 0.6rem 1.4rem; }

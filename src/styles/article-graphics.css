@@ -1,0 +1,68 @@
+/* Graphics inside the English articles (InsightVisual): open, flat and large. No colored boxes. */
+#main .av { margin: clamp(2.2rem, 4vw, 3.4rem) 0; padding: 1.3rem 0; border: 0; border-block: 1px solid var(--navy-dark); border-radius: 0; background: none; }
+#main .av figcaption { margin-bottom: 1.2rem; font-family: var(--font-serif); font-size: clamp(1.4rem, 2.2vw, 1.9rem); font-weight: 390; line-height: 1.15; letter-spacing: -0.02em; text-transform: none; color: var(--navy-dark); }
+#main .av-stats ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: 0.6rem 2rem; }
+#main .av-stats li { padding: 0.4rem 0; background: none; text-align: left; }
+#main .av-stats strong { font-size: clamp(2.3rem, 4.2vw, 3.7rem); font-weight: 345; line-height: 1; letter-spacing: -0.04em; font-variant-numeric: lining-nums; }
+#main .av-stats span { font-size: 1rem; color: var(--ink); }
+#main :is(.av-status, .av-cards) li { background: none; }
+#main :is(.av-status__icon, .av-cards__icon) { width: 2rem; height: 2rem; border-radius: 0; place-items: start; background: none; }
+#main :is(.av-status__icon, .av-cards__icon) svg { width: 1.7rem; height: 1.7rem; stroke: #b0603a; stroke-width: 1.5; }
+#main :is(.av-status, .av-cards, .av-timeline) strong { font-family: var(--font-serif); font-size: clamp(1.2rem, 1.6vw, 1.4rem); font-weight: 400; line-height: 1.2; letter-spacing: -0.012em; }
+#main :is(.av-status, .av-cards, .av-timeline) p { margin-top: 0.3rem; font-size: 1.02rem; line-height: 1.55; color: var(--ink); }
+#main .av-status__pill, #main .av-status .is-law .av-status__pill { min-width: 0; padding: 0; border: 0; border-radius: 0; background: none; font-size: 1rem; font-weight: 600; letter-spacing: 0; text-transform: none; text-align: right; color: #974a27; }
+#main .av-status .is-law .av-status__pill { color: var(--navy-dark); }
+#main .av-timeline ol { gap: 0; }
+#main .av-timeline ol::before { display: none; }
+#main .av-timeline li { gap: 1.3rem; padding: 1rem 0; border-top: 1px solid var(--border); }
+#main .av-timeline li:first-child { border-top: 0; }
+#main .av-timeline__dot, #main .av-timeline li.is-warn .av-timeline__dot { width: 2.2rem; height: auto; border-radius: 0; place-items: start; background: none; font-family: var(--font-serif); font-size: 2.3rem; font-weight: 350; line-height: 0.95; color: #b0603a; }
+#main .av-cards ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 0 2.5rem; }
+#main .av-cards li { gap: 1rem; padding: 1.1rem 0; border: 0; border-top: 1px solid var(--border); }
+#main .av-compare__grid { gap: 1.5rem 3rem; }
+#main :is(.av-compare__col, .av-compare__col--yes, .av-compare__col--no) { padding: 0; border: 0; background: none; }
+#main .av-compare h3 { font-size: clamp(1.3rem, 1.8vw, 1.6rem); font-weight: 400; color: var(--navy-dark); }
+#main .av-compare h3 svg { stroke: #b0603a; }
+#main .av-compare li { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--border); font-size: 1.02rem; }
+#main .av-compare li::before { display: none; }
+#main .av-bills ul { grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 3px; }
+#main .av-bills li { border: 0; background: #12304e; color: #cfd9e4; }
+#main .av-bills li.is-owners { background: var(--night); }
+#main .av-bills__head, #main .av-bills li.is-owners .av-bills__head { padding: 1.5rem 1.5rem 0; background: none; }
+#main .av-bills__head strong { font-size: clamp(2.1rem, 3.4vw, 3rem); font-weight: 350; letter-spacing: -0.035em; color: #fff; }
+#main .av-bills__head span { font-size: 1.05rem; color: #cfd9e4; }
+#main .av-bills__body { padding: 1rem 1.5rem 1.6rem; }
+#main .av-bills .av-bills__tag, #main .av-bills li.is-owners .av-bills__tag { padding: 0; background: none; font-size: 1rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #ffdcc2; }
+#main .av-bills em { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #ffdcc2; }
+#main :is(.av-bills__was, .av-bills__now) { padding: 0.9rem 0; border: 0; border-top: 1px solid #35516f; background: none; font-size: 1.02rem; color: #cfd9e4; }
+#main .av-bills__now { font-weight: 500; color: #fff; }
+#main .av-bills__arrow { display: none; }
+#main .av-bills .av-bills__who { font-size: 1rem; }
+#main .av-bills .av-bills__signed { font-size: 0.95rem; color: #a9b8c8; }
+#main .av-bills__more, #main .av-bills__more a { color: #fff; font-size: 1rem; text-decoration: underline; text-underline-offset: 3px; }
+#main .av-table table { background: none; font-size: 1.02rem; }
+#main .av-table :is(th, td) { padding: 0.85rem 1.2rem 0.85rem 0; border: 0; border-bottom: 1px solid var(--border); }
+#main .av-table thead th { border-bottom-color: var(--navy-dark); background: none; font-weight: 600; color: #974a27; }
+#main .av-table tbody th { background: none; font-weight: 600; }
+#main :is(.av-table__note, .av-lot__note, .av-netline__note, .av-bars__note, .av-balcony__note) { font-size: 0.95rem; }
+#main .av-bars__grid { gap: 2rem 3rem; }
+#main .av-bars__panel h3 { font-size: 1.1rem; font-weight: 600; }
+#main .av-bars__panel li { font-size: 1rem; }
+#main .av-bars__track { min-height: 2.6rem; background: none; }
+#main .av-bars__bar { height: 2.6rem; }
+#main .av-bars__bar--navy { background: var(--night); }
+#main .av-bars__bar--gold { background: var(--dusk); }
+#main .av-bars__track strong { font-size: 1.35rem; font-weight: 400; }
+#main .article-faq h2 { font-size: clamp(1.9rem, 3vw, 2.8rem); font-weight: 360; letter-spacing: -0.028em; }
+#main .article-faq .faq-list { gap: 0; }
+#main .article-faq .faq-item { padding: 0; border: 0; border-top: 1px solid var(--border); background: none; }
+#main .article-faq .faq-item summary { padding: 1.1rem 0; font-family: var(--font-serif); font-size: clamp(1.2rem, 1.7vw, 1.45rem); font-weight: 400; letter-spacing: -0.014em; }
+#main .article-faq .faq-item summary:hover { color: #974a27; }
+#main .article-faq .faq-item p { font-size: 1.05rem; }
+@media (max-width: 560px) { #main .av-status__pill { text-align: left; } #main .av-table--stack tr { padding-block: 0.8rem; border-top: 1px solid var(--navy-dark); } #main .av-table--stack :is(th, td) { padding: 0.35rem 0; border: 0; } #main .av-table--stack td::before { font-size: 0.95rem; font-weight: 500; letter-spacing: 0; text-transform: none; color: #974a27; } }
+#main :is(.av-netline__t--red, .av-balcony__t--red) { fill: #974a27; }
+#main .av-netline__drop { stroke: #b0603a; }
+#main .av-netline__zone { fill: var(--dusk); opacity: 0.3; }
+#main .av-netline__pt--gold { fill: #b0603a; }
+#main .av svg [fill='#f4efe2'], #main .av svg [fill='#efe9d8'] { fill: #eef1f6; }
+#main .av svg [fill='#d8d3c4'] { fill: #cfd7e1; }
