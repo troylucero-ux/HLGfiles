@@ -321,3 +321,7 @@ a:hover > .cover img, a:hover .cover img { scale: 1.045; }
 
 /* Links inside small print and checklists read as links without relying on color. */
 #main :is(.om-gate__consent, .ri-hint, .ri-rule li, .lag-check li) a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Background photos (and the one italic quote, which needs its own font file) load when the visitor gets close. See BaseLayout. */
+.bg-wait .bg-late:not(.bg-on), .bg-wait .bg-late:not(.bg-on)::before { background: var(--night) !important; }
+.bg-wait .ceo-quote:not(.bg-on) blockquote { font-style: normal !important; }

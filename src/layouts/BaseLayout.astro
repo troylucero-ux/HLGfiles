@@ -81,6 +81,25 @@ const builtAt = new Date().toISOString();
 			})();
 		</script>
 
+		<!-- Background photos below the first screen wait until the visitor scrolls near them: put class "bg-late" on the section.
+		     Without JavaScript they load normally. The matching rules are at the end of premium.css. -->
+		<script is:inline>
+			(function () {
+				if (!('IntersectionObserver' in window)) return;
+				document.documentElement.classList.add('bg-wait');
+				document.addEventListener('DOMContentLoaded', function () {
+					var io = new IntersectionObserver(function (seen) {
+						seen.forEach(function (e) {
+							if (!e.isIntersecting) return;
+							e.target.classList.add('bg-on');
+							io.unobserve(e.target);
+						});
+					}, { rootMargin: '900px 0px' });
+					document.querySelectorAll('.bg-late, .ceo-quote').forEach(function (el) { io.observe(el); });
+				});
+			})();
+		</script>
+
 		<!-- Fonts are hosted on this site (public/fonts, declared in global.css). The two used above the fold are preloaded so the
 		     headline does not wait on a stylesheet from another site; the italic is only fetched on pages that use it. -->
 		<link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />

@@ -33,9 +33,10 @@ const byPath: [RegExp, keyof typeof data.scenes][] = [
 
 export function sceneFor(pathname: string): { large: string; small: string } | undefined {
 	const name = byPath.find(([re]) => re.test(pathname))?.[1];
+	// Phones get a lighter copy (-phone) made by scripts/make-scenes.mjs.
 	// The land page moves its camera across the whole photo, so phones get the whole picture too, in a lighter copy
 	// (site.webp at 1300 px wide, made by hand with sharp; redo it if site.webp changes).
-	return name && { large: `/images/scenes/${name}.webp`, small: `/images/scenes/${name}${name === 'site' ? '-phone' : '-sm'}.webp` };
+	return name && { large: `/images/scenes/${name}.webp`, small: `/images/scenes/${name}-phone.webp` };
 }
 
 // Spanish articles share the cover of the English article they mirror; the four written in Spanish first borrow one.

@@ -38,6 +38,8 @@ async function make(kind, name, spec, w, h, small, mix, quality) {
 	const full = await dusk(spec, w, h, mix);
 	await sharp(full).webp({ quality }).toFile(out);
 	await sharp(full).resize(...small).webp({ quality }).toFile(out.replace('.webp', '-sm.webp'));
+	// The phone copy behind page headers. Very slightly softened, which saves a third of the weight and does not show under the header's shading.
+	if (kind === 'scenes' && name !== 'site') await sharp(full).resize(720, 810, { fit: 'cover' }).blur(0.4).webp({ quality: 40, effort: 6, smartSubsample: true }).toFile(out.replace('.webp', '-phone.webp'));
 	console.log(kind, name, Math.round(fs.statSync(out).size / 1024) + ' KB');
 }
 

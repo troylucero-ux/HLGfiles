@@ -28,6 +28,11 @@
 #main .route:nth-child(1) { --photo: url('/images/scenes/burlington.webp'); }
 #main .route:nth-child(2) { --photo: url('/images/scenes/ocean.webp'); }
 #main .route:nth-child(3) { --photo: url('/images/scenes/towers.webp'); }
+@media (max-width: 700px) {
+	#main .route:nth-child(1) { --photo: url('/images/scenes/burlington-sm.webp'); }
+	#main .route:nth-child(2) { --photo: url('/images/scenes/ocean-sm.webp'); }
+	#main .route:nth-child(3) { --photo: url('/images/scenes/towers-sm.webp'); }
+}
 #main .route h3 { margin: 0 0 0.8rem; font-size: clamp(1.8rem, 2.9vw, 2.8rem); font-weight: 360; line-height: 1.02; letter-spacing: -0.03em; color: #fff; }
 #main .route p { margin: 0 0 1.1rem; max-width: 30rem; line-height: 1.6; }
 #main .route a { color: #ffdcc2; font-weight: 600; }

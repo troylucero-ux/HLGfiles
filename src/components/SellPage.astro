@@ -360,7 +360,7 @@ const situationPics = [
 				{t.rent.map((p) => <p>{p}</p>)}
 				<p><a href={t.rentGuide.href}>{t.rentGuide.label}</a></p>
 			</div>
-			<div class="ask">
+			<div class="ask bg-late">
 				<h3>{t.askHeading}</h3>
 				<ol role="list">
 					{t.ask.map((q) => <li>{q}</li>)}
@@ -409,7 +409,7 @@ const situationPics = [
 
 	{
 		review && (
-			<section class="quote">
+			<section class="quote bg-late">
 				<div class="container">
 					<blockquote>
 						<p>“{review.before}<mark>{review.pull}</mark>{review.after}”</p>

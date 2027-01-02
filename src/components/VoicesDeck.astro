@@ -11,7 +11,7 @@ const t = {
 const cards = pick(['Martine M.', 'Lisa E.', 'Wanda', 'Arsine P.', 'Eman D.', 'Martha R.', 'Diana N.', 'Jorge M.'], lang);
 ---
 
-<section class="deck" id="reviews" aria-labelledby="deck-heading">
+<section class="deck bg-late" id="reviews" aria-labelledby="deck-heading">
 	<div class="container deck__grid">
 		<div class="deck__side">
 			<span class="deck__stars" aria-hidden="true">{[0, 1, 2, 3, 4].map(() => <svg viewBox="0 0 24 24"><path d={STAR} /></svg>)}</span>
@@ -65,6 +65,10 @@ const cards = pick(['Martine M.', 'Lisa E.', 'Wanda', 'Arsine P.', 'Eman D.', 'M
 		padding-block: clamp(3.5rem, 7vw, 6.5rem);
 		background: linear-gradient(100deg, rgb(7 26 48 / 0.96) 20%, rgb(7 26 48 / 0.62)), url('/images/scenes/clouds.webp') 50% 60% / cover;
 		color: #dfe6ee;
+	}
+
+	@media (max-width: 700px) {
+		.deck { background-image: linear-gradient(100deg, rgb(7 26 48 / 0.96) 20%, rgb(7 26 48 / 0.62)), url('/images/scenes/clouds-sm.webp'); }
 	}
 
 	.deck__grid {
