@@ -1,18 +1,19 @@
 ---
-// One person cut from the photo of Josh and Troy together (Troy stands on the left, Josh on the right). The side where they overlap fades out,
-// so it needs a dark background.
+// Josh or Troy, cut out from their own studio photo and standing in front of a dusk panel. The head rises above the panel; the panel's
+// sides trim the shoulders in a straight line, because the studio photos end there. Photos: public/images/bio/*-cutout.webp.
 const { slug, alt = '', eager = false } = Astro.props as { slug: string; alt?: string; eager?: boolean };
+const file = `/images/bio/${slug}-cutout`;
+const [width, height] = slug === 'troy-lucero' ? [894, 1116] : [860, 1116];
 ---
 
 <div class:list={['portrait', `portrait--${slug}`]}>
-	<img src="/images/bio/josh-kaplan-troy-lucero-together.webp" alt={alt} width="860" height="860" loading={eager ? 'eager' : 'lazy'} />
+	<img src={`${file}.webp`} srcset={`${file}-sm.webp ${width / 2}w, ${file}.webp ${width}w`} sizes="(max-width: 700px) 290px, 480px" alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} />
 </div>
 
 <style>
-	.portrait { position: relative; width: min(100%, 27rem); aspect-ratio: 44 / 76; overflow: hidden; }
-	.portrait img { position: absolute; bottom: auto; width: 195.5%; max-width: none; height: auto; top: 0; }
-	.portrait--troy-lucero { -webkit-mask: linear-gradient(90deg, #000 62%, transparent 92%); mask: linear-gradient(90deg, #000 62%, transparent 92%); }
-	.portrait--troy-lucero img { left: 0; }
-	.portrait--josh-kaplan { -webkit-mask: linear-gradient(270deg, #000 76%, transparent 99%); mask: linear-gradient(270deg, #000 76%, transparent 99%); }
-	.portrait--josh-kaplan img { right: 0; }
+	.portrait { position: relative; width: min(100%, 27rem); aspect-ratio: 1 / 1.42; overflow: hidden; isolation: isolate; }
+	.portrait::before { content: ''; position: absolute; z-index: -1; inset: 15% 0 0; background: linear-gradient(180deg, #e7b193, #a97c8b 52%, #4c4f78); }
+	.portrait img { position: absolute; bottom: 0; width: 112%; max-width: none; height: auto; }
+	.portrait--troy-lucero img { left: -6.5%; }
+	.portrait--josh-kaplan img { left: -11%; }
 </style>

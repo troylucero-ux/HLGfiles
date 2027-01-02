@@ -46,8 +46,8 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 				</div>
 			</div>
 			<div class="meet__photo" aria-hidden="true">
-				<img class="half half--left" src="/images/bio/josh-kaplan-troy-lucero-together.webp" srcset="/images/bio/josh-kaplan-troy-lucero-together-480.webp 480w, /images/bio/josh-kaplan-troy-lucero-together.webp 860w" sizes="(max-width: 860px) 250px, 560px" alt="" width="860" height="860" fetchpriority="high" />
-				<img class="half half--right" src="/images/bio/josh-kaplan-troy-lucero-together.webp" srcset="/images/bio/josh-kaplan-troy-lucero-together-480.webp 480w, /images/bio/josh-kaplan-troy-lucero-together.webp 860w" sizes="(max-width: 860px) 250px, 560px" alt="" width="860" height="860" />
+				<img class="stand stand--troy" src="/images/bio/troy-lucero-cutout.webp" srcset="/images/bio/troy-lucero-cutout-sm.webp 447w, /images/bio/troy-lucero-cutout.webp 894w" sizes="(max-width: 860px) 250px, 430px" alt="" width="894" height="1116" />
+				<img class="stand stand--josh" src="/images/bio/josh-kaplan-cutout.webp" srcset="/images/bio/josh-kaplan-cutout-sm.webp 430w, /images/bio/josh-kaplan-cutout.webp 860w" sizes="(max-width: 860px) 250px, 430px" alt="" width="860" height="1116" fetchpriority="high" />
 			</div>
 		</div>
 	</section>
@@ -114,13 +114,17 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 	.person__mail button { padding: 0.2rem 0; border: 0; background: none; font: inherit; font-size: 0.9rem; font-weight: 600; color: #ffdcc2; cursor: pointer; }
 	.person__mail button:hover { color: #fff; }
 	.person__fine span { display: block; color: #ffdcc2; }
-	.meet__photo { position: relative; align-self: end; width: min(100%, 76vh, 35rem); aspect-ratio: 1; justify-self: end; }
-	.half { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transition: filter 0.5s ease, opacity 0.5s ease; }
-	.half--left { -webkit-mask: linear-gradient(90deg, #000 44%, transparent 53%); mask: linear-gradient(90deg, #000 44%, transparent 53%); }
-	.half--right { -webkit-mask: linear-gradient(90deg, transparent 44%, #000 53%); mask: linear-gradient(90deg, transparent 44%, #000 53%); }
+	.meet__photo { position: relative; align-self: end; width: min(100%, 86vh, 39rem); aspect-ratio: 1.13; justify-self: end; }
+	/* Two separate cut-outs. Troy's studio photo ends at his shoulder, so Josh always stands in front of that edge. */
+	.stand { position: absolute; bottom: 0; width: auto; max-width: none; transition: filter 0.5s ease; }
+	.stand--troy { left: 0; height: 92%; }
+	.stand--josh { right: 0; height: 97%; }
 	@media (hover: hover) and (min-width: 861px) {
-		.meet:has([data-person='josh-kaplan']:is(:hover, :focus-within)) :is(.half--left, [data-person='troy-lucero']),
-		.meet:has([data-person='troy-lucero']:is(:hover, :focus-within)) :is(.half--right, [data-person='josh-kaplan']) { opacity: 0.38; }
+		.meet:has([data-person='josh-kaplan']:is(:hover, :focus-within)) [data-person='troy-lucero'],
+		.meet:has([data-person='troy-lucero']:is(:hover, :focus-within)) [data-person='josh-kaplan'] { opacity: 0.38; }
+		/* The other person steps into shadow. Darker, never see-through. */
+		.meet:has([data-person='josh-kaplan']:is(:hover, :focus-within)) .stand--troy,
+		.meet:has([data-person='troy-lucero']:is(:hover, :focus-within)) .stand--josh { filter: brightness(0.42) saturate(0.7); }
 	}
 
 	/* Reasons on the left, the matching form on the right */
@@ -157,7 +161,7 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 	.office__actions button { padding: 0.5rem 0; border: 0; border-bottom: 1px solid rgb(255 255 255 / 0.5); background: none; font: inherit; font-weight: 600; color: #fff; cursor: pointer; }
 	.office__map { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; filter: invert(0.92) hue-rotate(185deg) saturate(0.55) brightness(0.95); mix-blend-mode: lighten; }
 
-	@media (min-width: 861px) and (max-height: 740px) { .person__role { display: none; } .meet__people { margin-top: 1.2rem; } .meet__text { padding-bottom: 1.2rem; } .meet__photo { width: min(100%, 70vh); } }
+	@media (min-width: 861px) and (max-height: 740px) { .person__role { display: none; } .meet__people { margin-top: 1.2rem; } .meet__text { padding-bottom: 1.2rem; } .meet__photo { width: min(100%, 79vh); } }
 	@media (max-width: 1000px) { .meet__people { grid-template-columns: 1fr; } .help__grid { grid-template-columns: minmax(0, 1fr); } .help__list { position: static; } }
 	@media (max-width: 860px) {
 		:global(#main) > .meet { min-height: 0; padding-bottom: 0; }
@@ -165,16 +169,14 @@ const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeU
 		.meet__text { padding-bottom: 0; }
 		.person__phone { font-size: 2rem; }
 		.person__mail a { font-size: clamp(0.92rem, 4.1vw, 1.05rem); }
-		.meet__photo { width: 16.5rem; justify-self: center; }
-		.half { -webkit-mask: none; mask: none; }
-		.half--right { display: none; }
+		.meet__photo { width: 19.5rem; justify-self: center; }
 		.reason { font-size: 1.42rem; }
 		.office { display: block; }
 		.office__card { padding: 2.75rem 1.35rem; }
 		/* On a phone the map puts its own address list underneath; our card already has the address, so the section ends at the map. */
 		.office__map { position: static; display: block; height: 52rem; margin-bottom: -33.8rem; }
 	}
-	@media (prefers-reduced-motion: reduce) { .help__form > .is-in { animation: none; } .reason, .half, .person { transition: none; } }
+	@media (prefers-reduced-motion: reduce) { .help__form > .is-in { animation: none; } .reason, .stand, .person { transition: none; } }
 </style>
 
 <script>
