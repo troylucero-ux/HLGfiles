@@ -170,17 +170,40 @@
 		draw();
 	}
 
-	// Photos: ask for each one well before it reaches the screen (phones otherwise wait until it is almost in view), ask for a
-	// whole sideways strip at once, and try again if a weak signal drops one.
-	const later = document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]');
+	// Photos: ask for each one well before it reaches the screen (phones otherwise wait until it is almost in view).
+	// Photos inside a strip that swipes sideways, a scrolling list or a closed panel never count as "near" on their own, so the
+	// strip or panel is watched for them and its photos are fetched together.
+	const later = [...document.querySelectorAll<HTMLImageElement>('img[loading="lazy"]')];
+	const shown = (el: Element) => el.getClientRects().length > 0;
+	const holderOf = (img: HTMLImageElement): Element => {
+		const closed = img.closest('details:not([open])');
+		if (closed) return closed;
+		let el: Element | null = img.parentElement;
+		let holder: Element = img;
+		while (el && el !== document.body) {
+			if (!shown(img) && !shown(holder)) holder = el;
+			else if ((el.scrollWidth > el.clientWidth + 30 || el.scrollHeight > el.clientHeight + 30) && getComputedStyle(el).overflow !== 'visible') return el;
+			el = el.parentElement;
+		}
+		return holder;
+	};
 	if ('IntersectionObserver' in window) {
+		const groups = new Map<Element, HTMLImageElement[]>();
+		const ask = (imgs: HTMLImageElement[]) =>
+			imgs.forEach((img, i) => {
+				if (i > 0) img.fetchPriority = 'low';
+				img.loading = 'eager';
+			});
 		const early = new IntersectionObserver(
 			(entries) =>
 				entries.forEach((entry) => {
 					if (!entry.isIntersecting) return;
 					early.unobserve(entry.target);
-					const strip = entry.target.closest('.showcase__track');
-					(strip ? strip.querySelectorAll('img') : [entry.target as HTMLImageElement]).forEach((img) => (img.loading = 'eager'));
+					const imgs = groups.get(entry.target) ?? [];
+					ask(imgs.slice(0, 3));
+					// The rest are fetched at the first touch, so the next ones are there before a swipe reaches them.
+					const rest = imgs.slice(3);
+					if (rest.length) ['touchstart', 'scroll', 'pointerenter'].forEach((name) => entry.target.addEventListener(name, () => ask(rest), { once: true, passive: true }));
 				}),
 			{ rootMargin: '1800px 0px' },
 		);
@@ -189,7 +212,11 @@
 		const start = () => {
 			if (started) return;
 			started = true;
-			later.forEach((img) => early.observe(img));
+			later.forEach((img) => {
+				const holder = holderOf(img);
+				groups.set(holder, [...(groups.get(holder) ?? []), img]);
+			});
+			groups.forEach((_, holder) => early.observe(holder));
 		};
 		if (document.readyState === 'complete') start();
 		else {
@@ -198,23 +225,48 @@
 			window.addEventListener('touchstart', start, { once: true, passive: true });
 		}
 	}
-	document.addEventListener(
-		'error',
-		(event) => {
-			const img = event.target;
-			if (!(img instanceof HTMLImageElement) || !img.getAttribute('src')) return;
-			const tries = Number(img.dataset.tries ?? 0);
-			if (tries >= 3) return;
-			img.dataset.tries = String(tries + 1);
-			setTimeout(() => {
-				const { src, srcset } = img;
-				img.srcset = '';
-				img.src = src;
-				if (srcset) img.srcset = srcset;
-			}, 1200 * (tries + 1));
-		},
-		true,
-	);
+
+	// Weak signal: a photo that fails is asked for again, up to three times, and again when the signal or the visitor comes back.
+	const again = (img: HTMLImageElement) => {
+		const tries = Number(img.dataset.tries ?? 0);
+		if (tries >= 3) return;
+		img.dataset.tries = String(tries + 1);
+		setTimeout(() => {
+			const { src, srcset } = img;
+			img.srcset = '';
+			img.src = src;
+			if (srcset) img.srcset = srcset;
+		}, 1200 * tries + 300);
+	};
+	const failed = (img: HTMLImageElement) => Boolean(img.getAttribute('src')) && img.complete && img.naturalWidth === 0 && !/\.svg/.test(img.src);
+	document.addEventListener('error', (event) => event.target instanceof HTMLImageElement && event.target.getAttribute('src') && again(event.target), true);
+	// Photos that failed before this script was ready.
+	[...document.images].filter(failed).forEach(again);
+	const comeBack = () => {
+		if (document.visibilityState !== 'visible') return;
+		[...document.images].filter(failed).forEach((img) => {
+			img.dataset.tries = '0';
+			again(img);
+		});
+	};
+	window.addEventListener('online', comeBack);
+	window.addEventListener('pageshow', comeBack);
+	document.addEventListener('visibilitychange', comeBack);
+
+	// The photo behind the page header is a background, which browsers never retry, so it is checked here.
+	const scene = getComputedStyle(document.body).getPropertyValue(window.innerWidth <= 700 ? '--scene-sm' : '--scene').match(/url\("?([^")]+)/)?.[1];
+	if (scene) {
+		const check = (n: number) => {
+			const probe = new Image();
+			probe.onload = () => {
+				if (n) ['--scene', '--scene-sm'].forEach((name) => document.body.style.setProperty(name, `url(${probe.src})`));
+			};
+			probe.onerror = () => n < 3 && setTimeout(() => check(n + 1), 1500 * (n + 1));
+			probe.src = n ? `${scene}?again=${n}` : scene;
+		};
+		if (document.readyState === 'complete') check(0);
+		else window.addEventListener('load', () => check(0), { once: true });
+	}
 
 	// Headings below the fold rise in word by word. Headings with their own markup inside are left alone.
 	function splitHeadings() {

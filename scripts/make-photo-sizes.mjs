@@ -13,6 +13,8 @@ const SRC = 'public/images/listings';
 const OUT = 'public/images/sized';
 const MANIFEST = 'src/data/photoSizes.json';
 const WIDTHS = [480, 800, 1200];
+// Busy photos (trees, rooftops) are pressed a little harder until they fit, in KB, so they do not stall on a phone.
+const MOST = { 480: 55, 800: 125, 1200: 240 };
 
 const old = fs.existsSync(MANIFEST) ? JSON.parse(fs.readFileSync(MANIFEST, 'utf8')) : {};
 const next = {};
@@ -32,13 +34,19 @@ for (const f of files) {
 	const base = f.replace(/\.[^.]+$/, '');
 	const file = (w) => path.join(OUT, `${base}-${w}.webp`);
 	const prev = old[key];
-	if (prev && prev.bytes === bytes && prev.widths.every((w) => fs.existsSync(file(w)))) {
+	if (prev && prev.bytes === bytes && prev.widths.every((w) => fs.existsSync(file(w)) && (fs.statSync(file(w)).size <= MOST[w] * 1024 || prev.pressed))) {
 		next[key] = prev;
 	} else {
 		const { width } = await sharp(full).rotate().toBuffer({ resolveWithObject: true }).then((r) => r.info);
 		const widths = [];
+		let pressed = false;
 		for (const w of WIDTHS.filter((x) => x < width * 0.9)) {
-			const buf = await sharp(full).rotate().resize({ width: w }).webp({ quality: 78, effort: 6 }).toBuffer();
+			let buf;
+			for (const quality of [78, 70, 62, 55]) {
+				buf = await sharp(full).rotate().resize({ width: w }).webp({ quality, effort: 6 }).toBuffer();
+				if (buf.length <= MOST[w] * 1024) break;
+				if (quality === 55) pressed = true;
+			}
 			// A copy that is not clearly smaller than the original is not worth serving.
 			if (buf.length > bytes * 0.85) continue;
 			fs.mkdirSync(path.dirname(file(w)), { recursive: true });
@@ -46,7 +54,7 @@ for (const f of files) {
 			widths.push(w);
 			made++;
 		}
-		next[key] = { width, bytes, widths };
+		next[key] = { width, bytes, widths, ...(pressed && { pressed }) };
 	}
 	next[key].widths.forEach((w) => keep.add(path.normalize(file(w))));
 }

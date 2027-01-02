@@ -972,7 +972,8 @@
 			480,
 			800,
 			1200
-		]
+		],
+		"pressed": true
 	},
 	"/images/listings/3815-don-tomaso-dr-los-angeles-ca-90008/gallery/upper-level-view.webp": {
 		"width": 1600,
@@ -1027,7 +1028,8 @@
 			480,
 			800,
 			1200
-		]
+		],
+		"pressed": true
 	},
 	"/images/listings/4143-don-tomaso-dr-los-angeles-ca-90008/gallery/aerial.webp": {
 		"width": 1600,
@@ -1072,7 +1074,8 @@
 			480,
 			800,
 			1200
-		]
+		],
+		"pressed": true
 	},
 	"/images/listings/4412-4414-lockwood-ave-los-angeles-ca-90029/4412-4414-lockwood-ave-los-angeles-ca.webp": {
 		"width": 1000,

@@ -16,11 +16,17 @@ const entryFor = (src?: string) => {
 
 const copy = (src: string, w: number) => src.replace('/images/listings/', '/images/sized/').replace(/\.[^.]+$/, `-${w}.webp`);
 
+// The newest phones ask for three dots per point, which triples a photo's weight for a difference nobody can see. They get two.
+const forPhones = (sizes: string) => {
+	const phone = sizes.match(/^(?:\(max-width: \d+px\) )?(\d+)vw/);
+	return phone ? `(max-width: 700px) and (min-resolution: 2.5dppx) ${Math.round(Number(phone[1]) * 0.67)}vw, ${sizes}` : sizes;
+};
+
 // Use as <img src={src} {...photoSizes(src, '(max-width: 640px) 100vw, 400px')} />
 export function photoSizes(src: string | undefined, sizes: string): { srcset?: string; sizes?: string } {
 	const entry = entryFor(src);
 	if (!src || !entry) return {};
-	return { srcset: [...entry.widths.map((w) => `${copy(src, w)} ${w}w`), `${src} ${entry.width}w`].join(', '), sizes };
+	return { srcset: [...entry.widths.map((w) => `${copy(src, w)} ${w}w`), `${src} ${entry.width}w`].join(', '), sizes: forPhones(sizes) };
 }
 
 // The smallest copy, for thumbnails.
